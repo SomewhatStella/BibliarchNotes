@@ -6,6 +6,8 @@ const PDF_FONTS = ['gelasio', 'tinos', 'arimo', 'dejavu-sans'].flatMap(f => [`./
 const config: NextConfig = {
   turbopack: { root: process.cwd() },
   devIndicators: false,
+  // Set by `next upgrade --agent=security` (16.4.3 → 16.4.6, published security advisory).
+  experimental: { agentUpgrade: 'security' },
   // The PDF and cover routes run headless Chromium; keep these out of the bundler and
   // ship the serverless Chromium binary with those functions (used on Vercel).
   serverExternalPackages: ['@sparticuz/chromium', 'playwright-core', 'playwright'],
