@@ -1,4 +1,7 @@
 /* Editor UI tokens, including body portals. Only active while a board is mounted.
+   Dark mode themes the editor's CHROME only (header, toolbar, sidebar, inspector, menus,
+   dialogs). The board itself — its background, every card and line — looks the same in
+   light and dark: .canvas-ground below puts the light values back for everything inside it.
    Never override authored inline colors, palette swatches, images or text-white
    on colored badges. Tailwind's semantic ink/parchment tokens retain opacity
    modifiers, hover, focus and border variants instead of blanket text rules. */
@@ -15,16 +18,8 @@ html[data-ui-theme='dark']:has(.notes-board-shell) {
 }
 html:has(.notes-board-shell) body { background: var(--ui-surface); color: var(--ui-ink); }
 .notes-board-shell { color: var(--ui-ink); }
-html[data-ui-theme='dark']:has(.notes-board-shell) .text-bibliarch-blue { color: var(--ui-accent); }
-html[data-ui-theme='dark'] .notes-board-shell[data-default-palette='true'] {
-  /* Only the unmodified built-in palette follows Appearance. Custom and
-     legacy palettes keep their canvas and accent colors in both modes. */
-  --color-canvas-bg: #131b29;
-  --color-node-default: #91b5f5;
-  --color-node-text: #f4efdf;
-  --color-connection-default: #91b5f5;
-}
-html[data-ui-theme='dark']:has(.notes-board-shell) .emboss {
+html[data-ui-theme='dark']:has(.notes-board-shell) .text-bibliarch-blue:not(.canvas-ground *) { color: var(--ui-accent); }
+html[data-ui-theme='dark']:has(.notes-board-shell) .emboss:not(.canvas-ground *) {
   background: var(--editor-card-bg);
   border-color: var(--ui-line);
   box-shadow: inset 0 1px 0 #ffffff0a, 0 2px 10px #0003;
@@ -32,17 +27,36 @@ html[data-ui-theme='dark']:has(.notes-board-shell) .emboss {
 html[data-ui-theme='dark'] .notes-board-shell .node-inspector {
   background: var(--ui-surface); border-color: var(--ui-line);
 }
-html[data-ui-theme='dark'] .notes-board-shell .table-node td { background-color: var(--ui-raised); }
-html[data-ui-theme='dark'] .notes-board-shell .table-node tr:nth-child(even) td { background-color: var(--ui-surface); }
-html[data-ui-theme='dark']:has(.notes-board-shell) .bg-ink-900\/20 { background-color: #0006; }
-html[data-ui-theme='dark']:has(.notes-board-shell) .bg-ink-900\/30 { background-color: #0008; }
+html[data-ui-theme='dark']:has(.notes-board-shell) .bg-ink-900\/20:not(.canvas-ground *) { background-color: #0006; }
+html[data-ui-theme='dark']:has(.notes-board-shell) .bg-ink-900\/30:not(.canvas-ground *) { background-color: #0008; }
+
+/* The board never changes with Appearance: inside it, every token is its light value
+   (the same numbers as the fallbacks in tailwind.config.js and html[data-ui-theme='light']
+   in site-theme.css), and native fields/scrollbars draw light. */
+.canvas-ground {
+  color-scheme: light;
+  --editor-parchment-50: 253 251 244;
+  --editor-parchment-100: 248 242 226;
+  --editor-parchment-200: 240 230 201;
+  --editor-ink-900: 43 36 22;
+  --editor-ink-700: 74 64 48;
+  --editor-ink-500: 122 110 87;
+  --editor-raised: 255 255 255;
+  --editor-card-bg: #fffdf7;
+  --ui-ink: #2b2416; --ui-muted: #7a6e57; --ui-accent: #2e5aac;
+  --ui-accent-dark: #234885; --ui-tint: #f8edc8; --ui-line: #e5dcc7;
+  --ui-on-accent: #fff; --ui-subtle: #6b6358;
+  --ui-workspace: #eeede6; --ui-surface: #fdfbf4; --ui-raised: #fff;
+  --ui-hover: #f8f2e2; --ui-field: #fff;
+  color: rgb(var(--editor-ink-900));
+}
 .notes-board-shell .board-toolbar .ui-theme-toggle { min-height: 32px; padding: 5px 10px; }
 @media (max-width: 700px) {
   .notes-board-shell .board-toolbar { gap: 8px; padding: 8px; }
   .notes-board-shell .board-toolbar .ui-theme-label { display: none; }
 }
 
-/* Floating board buttons (Delete line, Unlink): above every card, readable in light and dark. */
+/* Floating board buttons (Delete line, Unlink): above every card, the same in light and dark. */
 .board-pill{z-index:60;background:#1f2633;color:#fff;border:1px solid #ffffff22}
 .board-pill:hover{background:#2e5aac}
 
@@ -57,20 +71,20 @@ html[data-ui-theme='dark']:has(.notes-board-shell) .bg-ink-900\/30 { background-
 }
 
 /* Story palettes (derivePaletteVars in lib/color-palette.ts). The built-in default keeps the
-   original look; any other palette tints the cards, their colour strip and avatars, in light
-   and dark mode. The board's own background is the palette's, set in globals.css. */
+   original look; any other palette tints the cards, their colour strip and avatars — the same
+   in light and dark mode. The board's own background is the palette's, set in globals.css. */
 .notes-board-shell[data-default-palette='false'] { --color-node-default: var(--pal-accent-light); }
 .notes-board-shell[data-default-palette='false'] [data-node-id].emboss {
   background: var(--pal-fill-light);
   border-color: color-mix(in oklab, var(--pal-accent-light) 25%, transparent);
 }
 .notes-board-shell[data-default-palette='false'] [data-node-id] .font-display.text-ink-900 { color: var(--pal-text-light); }
-html[data-ui-theme='dark'] .notes-board-shell[data-default-palette='false'] { --color-node-default: var(--pal-accent-dark); }
-html[data-ui-theme='dark'] .notes-board-shell[data-default-palette='false'] [data-node-id].emboss {
-  background: var(--pal-fill-dark);
-  border-color: color-mix(in oklab, var(--pal-accent-dark) 30%, transparent);
-}
-html[data-ui-theme='dark'] .notes-board-shell[data-default-palette='false'] [data-node-id] .font-display.text-ink-900 { color: rgb(var(--editor-ink-900)); }
 
 /* The Open button on folder/character/place cards: a comfortable finger target on phones. */
 @media (pointer:coarse){ [data-open-card]{min-height:36px;min-width:68px} }
+
+/* A selected card's Rename/Style/Delete buttons stay the same on-screen size at any board zoom,
+   like the Unlink pill (CanvasView sets --board-zoom on the board layer). */
+[data-node-controls]{transform:scale(calc(1 / var(--board-zoom, 1)));transform-origin:bottom right}
+/* No hover on touch screens: the list-member and table row/column × are always shown there. */
+@media (hover:none){ .touch-show-x{color:rgb(var(--editor-ink-500, 122 110 87) / .6)!important} }

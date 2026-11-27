@@ -33,8 +33,10 @@ test('presets are all distinct and valid hex',()=>{
   const ids=new Set(P.PALETTE_PRESETS.map(p=>p.id));assert.equal(ids.size,P.PALETTE_PRESETS.length);
   for(const p of P.PALETTE_PRESETS)for(const c of Object.values(p.colors))assert.ok(P.isHexColor(c),`${p.name} ${c}`);
 });
-test('dark-mode and custom palette CSS is wired to the derived variables',()=>{
+// Reconstructed (an earlier uncommitted version of this test was lost): the board, custom
+// palettes included, looks the same in light and dark mode; only the chrome follows Appearance.
+test('custom palette CSS is wired to the derived variables, the same in light and dark',()=>{
   const css=readFileSync('src/app/board-theme.css','utf8');
   assert.match(css,/\[data-default-palette='false'\] \[data-node-id\]\.emboss \{\s*background: var\(--pal-fill-light\)/);
-  assert.match(css,/html\[data-ui-theme='dark'\] \.notes-board-shell\[data-default-palette='false'\] \[data-node-id\]\.emboss \{\s*background: var\(--pal-fill-dark\)/);
+  assert.doesNotMatch(css,/html\[data-ui-theme='dark'\] \.notes-board-shell\[data-default-palette='false'\]/);
 });

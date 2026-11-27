@@ -41,7 +41,8 @@ export function isBehindCards(node: StoryNode): boolean {
 export function shapeZIndex(node: StoryNode): number {
   if (node.shape?.kind === "frame") return -2;
   if (isBehindCards(node)) return -1;
-  return node.zIndex ?? 1;
+  // Never above drawn lines (45) or the board's own controls; same cap as MAX_CARD_Z in board-layout.ts.
+  return Math.min(node.zIndex ?? 1, 40);
 }
 
 /** The size a resize gesture may set: dividers keep their thickness, small doodles may stay small. */

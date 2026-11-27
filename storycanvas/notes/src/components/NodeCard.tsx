@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   FileText,
   MapPin,
@@ -36,6 +36,8 @@ import DrawingCard from "./DrawingCard";
 import ShapeCard from "./ShapeCard";
 import ChartBody from "./ChartBody";
 import { useCharacterLink, type LinkInfo } from "@/lib/use-character-link";
+import { displayZIndex } from "@/lib/board-layout";
+import { useCanvasStore } from "@/lib/store";
 
 const FOLDER_ICONS = { folder: Folder, book: BookOpen, archive: Archive, box: Box } as const;
 
@@ -59,14 +61,18 @@ export function renderedSize(node: StoryNode): { w: number; h: number } {
   return min ? { w: Math.max(node.width, min.w), h: Math.max(node.height, min.h) } : { w: node.width, h: node.height };
 }
 
+// What a list's "+" can add. No "List": a list inside a list shows as a plain row that can't be
+// opened or filled.
 const TYPE_ADD_CHOICES: { type: NodeType; label: string }[] = [
   { type: "character", label: "Character" },
   { type: "location", label: "Location" },
   { type: "text", label: "Text card" },
   { type: "folder", label: "Folder" },
-  { type: "list", label: "List" },
   { type: "compact-text", label: "Sticky note" },
 ];
+
+/** How long typing pauses before the words are written into the board (and so get autosaved). */
+const DRAFT_PUSH_MS = 400;
 
 const isTouch = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 // Whether the card was already selected when this finger came down (pressing selects it).
@@ -155,19 +161,83 @@ function CardNode({
   // broadcast), or this viewer has read-only access to the whole story.
   const editBlocked = pinnedLocked || readOnly || !!lockedBy;
 
+  // Words being typed are written into the board while you type (after a short pause, and right
+  // away if the tab is hidden or closed), so closing the tab mid-sentence can't lose them. The
+  // whole edit is still one undo step: see finishDraft in StoryBoard.
+  const session = useRef<{ field: NonNullable<typeof editing>; original: string; pushed: string | null; latest: string } | null>(null);
+  const draftTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const actionsRef = useRef(actions);
+  actionsRef.current = actions;
+  function pushDraft() {
+    if (draftTimer.current) clearTimeout(draftTimer.current);
+    draftTimer.current = null;
+    const s = session.current;
+    if (!s || !actionsRef.current.draftNode || s.latest === (s.pushed ?? s.original)) return;
+    s.pushed = s.latest;
+    actionsRef.current.draftNode(node.id, { [s.field]: s.latest } as Partial<StoryNode>);
+  }
+  function updateDraft(value: string) {
+    setDraft(value);
+    if (!session.current) return;
+    session.current.latest = value;
+    if (draftTimer.current) clearTimeout(draftTimer.current);
+    draftTimer.current = setTimeout(pushDraft, DRAFT_PUSH_MS);
+  }
+  useEffect(() => {
+    if (!editing) return;
+    const flushNow = () => {
+      pushDraft();
+      void useCanvasStore.getState().flushAll();
+    };
+    const onVisibility = () => document.visibilityState === "hidden" && flushNow();
+    window.addEventListener("pagehide", flushNow);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", flushNow);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing]);
+  // Unmounted mid-edit (board switched, card removed): keep what was typed, as one undo step.
+  useEffect(
+    () => () => {
+      const s = session.current;
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      session.current = null;
+      if (!s) return;
+      const a = actionsRef.current;
+      const patch = { [s.field]: s.latest } as Partial<StoryNode>;
+      if (s.pushed !== null && a.finishDraft) a.finishDraft(node.id, { [s.field]: s.original } as Partial<StoryNode>, patch);
+      else if (s.latest !== s.original) a.editNode(node.id, patch);
+      a.unlockNode(node.id);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
   function startEdit(field: typeof editing) {
     if (editBlocked || !field) return;
-    setDraft((shown[field as keyof StoryNode] as string) ?? "");
+    const value = (shown[field as keyof StoryNode] as string) ?? "";
+    setDraft(value);
     setEditing(field);
+    session.current = { field, original: value, pushed: null, latest: value };
     actions.lockNode(node.id, field);
   }
   function commitEdit() {
-    if (editing) actions.editNode(node.id, { [editing]: draft } as Partial<StoryNode>);
+    const s = session.current;
+    if (draftTimer.current) clearTimeout(draftTimer.current);
+    draftTimer.current = null;
+    session.current = null;
+    if (editing) {
+      const patch = { [editing]: draft } as Partial<StoryNode>;
+      if (s && s.pushed !== null && actions.finishDraft) actions.finishDraft(node.id, { [s.field]: s.original } as Partial<StoryNode>, patch);
+      else actions.editNode(node.id, patch);
+    }
     setEditing(null);
     actions.unlockNode(node.id);
   }
 
-  const edit = { editing, draft, setDraft, startEdit, commitEdit, onOpen: isOpenable ? open : undefined };
+  const edit = { editing, draft, setDraft: updateDraft, startEdit, commitEdit, onOpen: isOpenable ? open : undefined };
   const minSize = MIN_RENDER_SIZE[type];
   const renderWidth = minSize ? Math.max(node.width, minSize.w) : node.width;
   const renderHeight = minSize ? Math.max(node.height, minSize.h) : node.height;
@@ -203,7 +273,7 @@ function CardNode({
         top: node.y,
         width: renderWidth,
         height: renderHeight,
-        zIndex: selected ? 50 : node.zIndex ?? 1,
+        zIndex: selected ? 50 : displayZIndex(node.zIndex),
         cursor: editBlocked ? "default" : "var(--cursor-grab)",
       }}
     >
@@ -274,7 +344,7 @@ function CardNode({
           ) : type === "folder" ? (
             <FolderBody node={node} {...edit} />
           ) : type === "list" ? (
-            <ListBody node={node} allNodes={allNodes} actions={actions} {...edit} />
+            <ListBody node={node} allNodes={allNodes} actions={actions} readOnly={readOnly} {...edit} />
           ) : type === "table" ? (
             <TableBody node={node} actions={actions} showControls={selected && !editBlocked} readOnly={editBlocked} />
           ) : type === "relationship-canvas" ? (
@@ -645,7 +715,7 @@ function TableBody({ node, actions, showControls, readOnly = false }: { node: St
                     title="Delete row"
                     onMouseDown={(e) => e.stopPropagation()}
                     onClick={() => removeRow(r)}
-                    className="text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60"
+                    className="touch-show-x text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60"
                   >
                     <X size={11} />
                   </button>
@@ -777,7 +847,7 @@ function ColumnHeader({
           <button
             onMouseDown={(e) => e.stopPropagation()}
             onClick={onRemove}
-            className="flex-none text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60"
+            className="touch-show-x flex-none text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60"
           >
             <X size={10} />
           </button>
@@ -791,8 +861,9 @@ function ListBody({
   node,
   allNodes,
   actions,
+  readOnly = false,
   ...edit
-}: { node: StoryNode; allNodes: StoryNode[]; actions: BoardActions } & EditProps) {
+}: { node: StoryNode; allNodes: StoryNode[]; actions: BoardActions; readOnly?: boolean } & EditProps) {
   const [addingMember, setAddingMember] = useState(false);
   const children = (node.childIds ?? []).map((id) => allNodes.find((n) => n.id === id)).filter(Boolean) as StoryNode[];
   const grid = node.layoutMode === "grid" || node.layoutMode === "two-columns";
@@ -804,6 +875,7 @@ function ListBody({
           <ListIcon size={13} className="text-ink-500/70" />
           <EditableField node={node} field="text" {...edit} className="truncate font-display text-[13.5px] font-semibold text-ink-900" placeholder="Untitled" />
         </div>
+        {!readOnly && (
         <button
           title="Add list member"
           onMouseDown={(e) => e.stopPropagation()}
@@ -815,8 +887,9 @@ function ListBody({
         >
           <Plus size={14} />
         </button>
+        )}
       </div>
-      {addingMember && (
+      {addingMember && !readOnly && (
         <div onMouseDown={(e) => e.stopPropagation()} className="mx-3 mt-1 flex flex-wrap gap-1">
           {TYPE_ADD_CHOICES.map((c) => (
             <button
@@ -834,9 +907,9 @@ function ListBody({
       )}
       <div className={`scrollbar-thin mt-1.5 flex-1 overflow-auto px-2 pb-2 ${grid ? "grid grid-cols-2 gap-1.5" : "flex flex-col gap-1"}`}>
         {children.map((child) => (
-          <ListMemberRow key={child.id} child={child} actions={actions} />
+          <ListMemberRow key={child.id} child={child} actions={actions} readOnly={readOnly} />
         ))}
-        {children.length === 0 && !addingMember && <p className="px-1 text-[11.5px] text-ink-500/60">Empty — + to add someone.</p>}
+        {children.length === 0 && !addingMember && <p className="px-1 text-[11.5px] text-ink-500/60">{readOnly ? "Empty" : "Empty — + to add a card, or drag one in."}</p>}
       </div>
     </div>
   );
@@ -847,7 +920,7 @@ const LIST_OPENABLE = new Set<NodeType>(["folder", "location", "character"]);
 // A member reads as its own small node — the type's real icon in a colored
 // badge, not a generic bullet — and openable types (folder/location/
 // character) actually open on click, the same as their full-size cousins.
-function ListMemberRow({ child: member, actions }: { child: StoryNode; actions: BoardActions }) {
+function ListMemberRow({ child: member, actions, readOnly = false }: { child: StoryNode; actions: BoardActions; readOnly?: boolean }) {
   // A linked card in a list shows and opens its original, like it does on the board.
   const link = useCharacterLink(member);
   const child = link?.shown ?? member;
@@ -856,11 +929,28 @@ function ListMemberRow({ child: member, actions }: { child: StoryNode; actions: 
   const portrait = getImageUrl(child.profileImageUrl);
   const accent = child.color || "var(--color-node-default)";
   const openable = LIST_OPENABLE.has(child.type ?? "text") && !(link && !link.original);
+  // A single click opens after a short pause, so a double-click on the name can rename instead
+  // (opening at once unmounted the row before the second click landed).
+  const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelOpen = () => {
+    if (openTimer.current) clearTimeout(openTimer.current);
+    openTimer.current = null;
+  };
+  useEffect(() => cancelOpen, []);
 
   return (
     <div
       className={`group flex flex-none items-center gap-2.5 rounded-xl border border-ink-900/8 bg-editor-raised px-3 py-3 shadow-card ${openable ? "cursor-pointer hover:border-ink-900/20 hover:shadow-card-hover" : ""}`}
-      onClick={() => openable && actions.openNode(link?.original ?? member)}
+      onClick={(e) => {
+        if (!openable) return;
+        cancelOpen();
+        if (e.detail > 1) return; // the second click of a double-click
+        const target = link?.original ?? member;
+        openTimer.current = setTimeout(() => {
+          openTimer.current = null;
+          actions.openNode(target);
+        }, 260);
+      }}
       title={link ? (link.original ? `Linked from ${link.board}` : "The original was deleted") : undefined}
     >
       <div className="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-lg text-white" style={{ background: accent }}>
@@ -888,13 +978,16 @@ function ListMemberRow({ child: member, actions }: { child: StoryNode; actions: 
       ) : (
         <span
           onDoubleClick={(e) => {
+            if (readOnly) return;
             e.stopPropagation();
+            cancelOpen();
             setRenaming(true);
           }}
           onPointerDown={notePress}
           onClick={(e) => {
-            if (!isTouch() || !pressedSelected) return;
+            if (readOnly || !isTouch() || !pressedSelected) return;
             e.stopPropagation();
+            cancelOpen();
             setRenaming(true);
           }}
           className="flex-1 truncate font-display text-[13.5px] font-semibold text-ink-900"
@@ -903,16 +996,20 @@ function ListMemberRow({ child: member, actions }: { child: StoryNode; actions: 
         </span>
       )}
       {openable && <ChevronRight size={15} className="flex-none text-ink-500/40" />}
-      <button
-        onMouseDown={(e) => e.stopPropagation()}
-        onClick={(e) => {
-          e.stopPropagation();
-          actions.removeFromList(child.id);
-        }}
-        className="flex-none text-ink-500/0 group-hover:text-ink-500/60 hover:!text-bibliarch-rose"
-      >
-        <X size={12} />
-      </button>
+      {!readOnly && (
+        <button
+          title="Take out of the list"
+          aria-label="Take out of the list"
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            actions.removeFromList(member.id);
+          }}
+          className="touch-show-x flex-none text-ink-500/0 group-hover:text-ink-500/60 hover:!text-bibliarch-rose"
+        >
+          <X size={12} />
+        </button>
+      )}
     </div>
   );
 }

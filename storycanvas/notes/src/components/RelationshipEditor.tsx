@@ -98,16 +98,16 @@ export default function RelationshipEditor({
     onChange({ relationshipData: { selectedCharacters: members, relationships: next } });
   }
 
-  function beginDrag(id: string, clientX: number, clientY: number, startPos: { x: number; y: number }, offsetLeft: number, offsetTop: number) {
-    const dx = clientX - offsetLeft - startPos.x;
-    const dy = clientY - offsetTop - startPos.y;
-    dragRef.current = { id, dx, dy };
+  // `zoom` is the board's scale (the map sits inside the board's CSS transform), so a pointer
+  // move of N screen pixels is N / zoom map pixels; without it the person ran ahead of the cursor.
+  function beginDrag(id: string, clientX: number, clientY: number, startPos: { x: number; y: number }, zoom: number) {
+    dragRef.current = { id, dx: clientX, dy: clientY };
     setLivePos({ id, ...startPos });
     const onMove = (ev: MouseEvent) => {
       const d = dragRef.current;
       if (!d) return;
-      const x = clamp(ev.clientX - offsetLeft - d.dx, 0, w);
-      const y = clamp(ev.clientY - offsetTop - d.dy, 0, h);
+      const x = clamp(startPos.x + (ev.clientX - d.dx) / zoom, 0, w);
+      const y = clamp(startPos.y + (ev.clientY - d.dy) / zoom, 0, h);
       setLivePos({ id: d.id, x, y });
     };
     const onUp = () => {
@@ -308,7 +308,8 @@ export default function RelationshipEditor({
                 const root = rootRef.current;
                 if (!root) return;
                 const r = root.getBoundingClientRect();
-                beginDrag(m.id, e.clientX, e.clientY, m.position, r.left + 12, r.top + 12);
+                const zoom = root.offsetWidth > 0 ? r.width / root.offsetWidth : 1;
+                beginDrag(m.id, e.clientX, e.clientY, m.position, zoom || 1);
               }}
               className="pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab flex-col items-center gap-1 active:cursor-grabbing"
               style={{ left: pos.x, top: pos.y }}
@@ -414,7 +415,7 @@ export default function RelationshipEditor({
       {adding !== undefined &&
         typeof document !== "undefined" &&
         createPortal(
-          <div data-testid="tie-form" className="fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/25 p-4">
+          <div data-testid="tie-form" role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/25 p-4">
             <div className="pop-in emboss flex max-h-[90%] w-full max-w-2xl flex-col overflow-hidden rounded-2xl">
             <div className="flex items-center justify-between border-b border-ink-900/8 px-5 py-4">
               <p className="font-display text-[18px] font-semibold text-ink-900">{adding ? "Edit tie" : "New tie"}</p>

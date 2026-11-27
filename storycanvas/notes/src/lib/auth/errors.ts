@@ -72,6 +72,13 @@ export function authErrorMessage(error: LooseAuthError, fallback = FALLBACK): st
   if (raw.includes("rate limit") || error.status === 429) {
     return "Too many attempts — wait a minute and try again.";
   }
+  // Supabase reports the profiles.username unique clash (raised by the new-user trigger) as a
+  // 500 "Database error saving new user"; it must not fall through to "check your connection".
+  if (raw.includes("database error saving new user")) {
+    return "That username is already taken. Try another.";
+  }
+  // A server that's down or timing out (5xx, gateway pages, "<none>") gets the plain fallback.
+  if ((error.status ?? 0) >= 500 || /^<|fetch|network|timed? ?out/i.test(error.message ?? "")) return fallback;
   if (isPresentable(error.message)) return error.message as string;
   return fallback;
 }

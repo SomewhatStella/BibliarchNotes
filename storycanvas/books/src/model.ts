@@ -151,6 +151,10 @@ export type Book = {
   /** The printed wraparound cover (front, spine, back). */
   cover?: import('./cover').Cover;
   revisions: Revision[];
+  /** Snapshots taken just before a page was deleted. Kept apart from the 12 rolling automatic
+   * snapshots, so the every-minute automatic ones can't push them out and "Delete page"
+   * stays undoable from Review → Earlier versions. */
+  deletionRevisions?: Revision[];
 };
 export type Library = {
   version: 1;
@@ -266,8 +270,29 @@ export function addRevision(book: Book, kind: string): Book {
     ].slice(0, 12),
   };
 }
+/** How many "before deleting a page" snapshots are kept (newest first), separately from `revisions`. */
+export const DELETION_SNAPSHOTS = 5;
+export function addDeletionRevision(book: Book): Book {
+  return {
+    ...book,
+    deletionRevisions: [
+      {
+        id: uid(),
+        at: new Date().toISOString(),
+        kind: "Before deleting page",
+        title: book.title,
+        chapters: structuredClone(book.chapters),
+      },
+      ...(book.deletionRevisions || []),
+    ].slice(0, DELETION_SNAPSHOTS),
+  };
+}
+/** Every earlier version of a book, oldest first (automatic, manual and before-delete). */
+export function allRevisions(book: Book): Revision[] {
+  return [...book.revisions, ...(book.deletionRevisions || [])].sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
+}
 export function restoreRevision(book: Book, id: string): Book {
-  const r = book.revisions.find((x) => x.id === id);
+  const r = book.revisions.find((x) => x.id === id) || book.deletionRevisions?.find((x) => x.id === id);
   if (!r) throw Error("Snapshot not found");
   return {
     ...addRevision(book, "Before restore"),
@@ -429,7 +454,8 @@ export function parseLibrary(raw: string): Library {
         a.headingSize <= 48,
     );
     assert(Array.isArray(b.revisions) && b.revisions.length <= 12);
-    b.revisions.forEach((r: any) => {
+    if (b.deletionRevisions !== undefined) assert(Array.isArray(b.deletionRevisions) && b.deletionRevisions.length <= DELETION_SNAPSHOTS);
+    [...b.revisions, ...(b.deletionRevisions || [])].forEach((r: any) => {
       text(r.id);
       text(r.at);
       assert(!Number.isNaN(Date.parse(r.at)));

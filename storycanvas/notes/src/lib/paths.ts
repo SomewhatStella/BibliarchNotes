@@ -13,3 +13,11 @@ export function authReturnPath(value: unknown): string {
   if (url.pathname !== path.split('?')[0] || !/^\/notes\/(join\/[^/]+|story\/[^/]+|dashboard|settings)$/.test(url.pathname)) return fallback;
   return `${url.pathname.slice('/notes'.length)}${url.search}`;
 }
+
+/** "/login" or "/signup", keeping a valid returnUrl so switching forms doesn't drop an invite. */
+export function authSwitchHref(page: '/login' | '/signup', returnUrl: unknown): string {
+  const raw = Array.isArray(returnUrl) ? returnUrl[0] : returnUrl;
+  const safe = authReturnPath(raw);
+  // authReturnPath falls back to /dashboard for anything invalid; that's the default anyway.
+  return safe === '/dashboard' && raw !== '/dashboard' ? page : `${page}?returnUrl=${encodeURIComponent(safe)}`;
+}

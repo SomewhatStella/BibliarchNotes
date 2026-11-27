@@ -2,6 +2,7 @@
 import WorkspaceLinks from "./WorkspaceLinks";
 import ThemeToggle from "./ThemeToggle";
 import ExportMenu from "./ExportMenu";
+import type { ExportFormat } from "@/lib/export";
 
 import { ChevronRight, Eye, Settings, Palette, UserPlus, MessageSquare, Undo2, Redo2, ArchiveRestore, History, CircleHelp } from "lucide-react";
 import type { SaveStatus } from "@/lib/store";
@@ -37,7 +38,7 @@ export default function Toolbar({
   onOpenShare: () => void;
   onOpenPalette: () => void;
   onOpenFeedback: () => void;
-  onExport: () => void;
+  onExport: (format: ExportFormat) => Promise<string>;
   /** Saves this board as a PNG; resolves to a short message for the user, or null. */
   onExportPicture: () => Promise<string | null>;
   onOpenSettings: () => void;
@@ -114,7 +115,7 @@ export default function Toolbar({
           {onOpenHistory && <IconButton icon={<History size={16} />} title="Version history" onClick={onOpenHistory} />}
           <IconButton icon={<UserPlus size={16} />} title="Share" onClick={onOpenShare} tour="share" />
           <IconButton icon={<Palette size={16} />} title="Color palette" onClick={onOpenPalette} tour="palette" />
-          <ExportMenu onPicture={onExportPicture} onText={onExport} />
+          <ExportMenu onPicture={onExportPicture} onStory={onExport} />
           <IconButton icon={<MessageSquare size={16} />} title="Send feedback" onClick={onOpenFeedback} />
           <IconButton icon={<Settings size={16} />} title="Canvas settings" onClick={onOpenSettings} />
           {onOpenTutorial && <IconButton icon={<CircleHelp size={16} />} title="Tutorial" onClick={onOpenTutorial} tour="tutorial" />}
@@ -141,7 +142,7 @@ function IconButton({ icon, title, onClick, disabled = false, tour }: { icon: Re
 
 function SaveLabel({ status }: { status: SaveStatus }) {
   if (status === "idle") return null;
-  const text = status === "saving" ? "Saving…" : status === "saved" ? "Saved" : "Couldn't save";
-  const cls = status === "error" ? "text-bibliarch-rose" : status === "saving" ? "" : "text-bibliarch-blue";
+  const text = status === "saving" ? "Saving…" : status === "saved" ? "Saved" : status === "denied" ? "You don't have permission to edit this board" : "Couldn't save";
+  const cls = status === "error" || status === "denied" ? "text-bibliarch-rose" : status === "saving" ? "" : "text-bibliarch-blue";
   return <span className={cls}>{text}</span>;
 }

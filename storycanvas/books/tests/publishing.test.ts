@@ -1,4 +1,6 @@
-import { describe,it,expect } from 'vitest';
+import { describe,it,expect,vi } from 'vitest';
+// Sign-in and the per-writer render limit are covered in render-auth.test.ts; these tests exercise rendering.
+vi.mock('../src/render-auth',()=>({renderUser:async()=>({userId:'test-writer'}),takeRender:()=>null}));
 import JSZip from 'jszip';
 import { XMLValidator } from 'fast-xml-parser';
 import { PDFDocument } from 'pdf-lib';

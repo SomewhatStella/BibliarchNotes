@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { activityDay } from "@/lib/activity";
 import { Stat } from "@/components/AdminBits";
+import { dayLabel as label, fmtAvg, niceMax, pastLabel as span, type Range } from "@/lib/admin-days";
 
 interface Day {
   day: string;
@@ -28,34 +29,16 @@ interface Summary {
   tracking_since: string | null;
 }
 
-const RANGES = [7, 14, 30, 90, 365] as const;
-type Range = (typeof RANGES)[number];
-
-function utc(day: string): Date {
-  const [y = 1970, m = 1, d = 1] = day.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
-function label(day: string, style: "short" | "long" = "short"): string {
-  return utc(day).toLocaleDateString(undefined, {
-    timeZone: "UTC",
-    ...(style === "long" ? { weekday: "long", month: "long", day: "numeric" } : { month: "short", day: "numeric" }),
-  });
-}
-const fmtAvg = (n: number) => (n >= 10 ? Math.round(n).toLocaleString() : n.toFixed(1).replace(/\.0$/, ""));
 const pct = (part: number, whole: number) =>
   !whole ? "–" : !part ? "0%" : `${((100 * part) / whole).toFixed(part / whole >= 0.1 ? 0 : 1)}%`;
 const visitors = (n: number) => `${n.toLocaleString()} ${n === 1 ? "visitor" : "visitors"}`;
-const span = (r: Range) => (r === 365 ? "past year" : `past ${r} days`);
 
-export function VisitorsPanel() {
-  const [range, setRange] = useState<Range>(() => {
-    try {
-      const saved = Number(localStorage.getItem("bibliarch.admin.visitors.range"));
-      return (RANGES as readonly number[]).includes(saved) ? (saved as Range) : 30;
-    } catch {
-      return 30;
-    }
-  });
+export interface VisitorsSummary {
+  today: number;
+}
+
+/** Visitors without an account. The range comes from the admin page. */
+export function VisitorsPanel({ range, onSummary }: { range: Range; onSummary?: (s: VisitorsSummary) => void }) {
   const [data, setData] = useState<Record<number, Summary>>({});
   const [missing, setMissing] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -78,13 +61,6 @@ export function VisitorsPanel() {
     };
   }, [range, data]);
 
-  function pickRange(r: Range) {
-    setRange(r);
-    try {
-      localStorage.setItem("bibliarch.admin.visitors.range", String(r));
-    } catch {}
-  }
-
   const stats = useMemo(() => {
     if (!sum) return null;
     const past = sum.days.filter((d) => d.day < today);
@@ -99,6 +75,10 @@ export function VisitorsPanel() {
     };
   }, [sum, today]);
 
+  useEffect(() => {
+    if (stats) onSummary?.({ today: stats.today });
+  }, [stats, onSummary]);
+
   const startedInside = sum?.tracking_since && sum.days[0] && sum.tracking_since > sum.days[0].day ? sum.tracking_since : null;
 
   return (
@@ -107,13 +87,7 @@ export function VisitorsPanel() {
         <h2 id="visitors-title" className="admin-section-title">
           Visitors without an account
         </h2>
-        <div className="admin-segment" role="group" aria-label="How many past days">
-          {RANGES.map((r) => (
-            <button key={r} type="button" className={range === r ? "is-on" : ""} aria-pressed={range === r} onClick={() => pickRange(r)}>
-              {r === 365 ? "1 year" : `${r} days`}
-            </button>
-          ))}
-        </div>
+        <span className="admin-muted">People on bibliarch.com who weren’t signed in</span>
       </div>
 
       {missing ? (
@@ -233,20 +207,13 @@ function Breakdown({ title, first, rows, mono }: { title: string; first: string;
   );
 }
 
-function niceMax(n: number): number {
-  if (n <= 4) return 4;
-  const step = 10 ** Math.floor(Math.log10(n));
-  for (const k of [1, 2, 2.5, 5, 10]) if (k * step >= n) return k * step;
-  return 10 * step;
-}
-
 function StackChart({ days, today, hover, onHover }: { days: Day[]; today: string; hover: string | null; onHover: (d: string | null) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(880);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => e && setW(Math.max(260, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => e && e.contentRect.width > 0 && setW(Math.max(260, Math.round(e.contentRect.width))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

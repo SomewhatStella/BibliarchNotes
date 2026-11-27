@@ -8,7 +8,7 @@ import { uploadNodeImage } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/client";
 import { getStoryAccess, type StoryRole } from "@/lib/collaboration";
 import { useRealtimeCanvas, useStoryCoordination, usePresence, type LockedNode } from "@/lib/realtime";
-import { exportStoryAsText, downloadText } from "@/lib/export";
+import { exportStory, loadStoryDoc, type ExportFormat } from "@/lib/export";
 import { migrateLegacyImages } from "@/lib/migrate-images";
 import { applyPaletteToDOM, isDefaultPalette, normalizePalette, type ColorPalette } from "@/lib/color-palette";
 import type { ConnectionType, NodeType, StoryConnection, StoryNode } from "@/lib/types";
@@ -32,7 +32,9 @@ import { generateId } from "@/lib/node-factory";
 import { shapeDefaults } from "@/lib/shapes";
 import { BOARD_TEMPLATES, templateBounds, type BoardTemplateKey } from "@/lib/family-tree";
 import type { ShapeKind } from "@/lib/types";
-import { findNode, linkFields, linkedEdits } from "@/lib/character-links";
+import { boardKeyOf, findNode, linkFields, linkedEdits } from "@/lib/character-links";
+import { nextZIndex, topLeftFreeSpot } from "@/lib/board-layout";
+import { recallView, rememberView, viewKey } from "@/lib/view-memory";
 import { persistRegistryMigration } from "@/lib/use-shared-relationships";
 import LinkCharacterDialog from "./LinkCharacterDialog";
 import TutorialTour, { tourSeen } from "./TutorialTour";
@@ -67,7 +69,8 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   const [tourOpen, setTourOpen] = useState(false);
   // "Moved X into Y" with Undo, after dropping a card onto a folder or character.
   // `stepId` is that drop's undo step; the button only shows while it's still the latest step.
-  const [dropNotice, setDropNotice] = useState<{ text: string; stepId: number | null } | null>(null);
+  // `open` adds an "Open <board>" button that goes to where the card was moved.
+  const [dropNotice, setDropNotice] = useState<{ text: string; stepId: number | null; open?: { label: string; target: StoryNode; from: string; nodeId: string; spot: { x: number; y: number } } } | null>(null);
   const [trashOpen, setTrashOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   useEffect(() => {
@@ -87,8 +90,23 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   const [lockedNodes, setLockedNodes] = useState<Record<string, LockedNode>>({});
   const [kicked, setKicked] = useState(false);
 
+  // The role decides whether anything may be written. Until it's known the board is read-only
+  // and the store writes nothing (a viewer's refused saves used to loop "Couldn't save" forever).
+  const applyAccess = useCallback(
+    (a: { isOwner: boolean; role: StoryRole }) => {
+      setAccess(a);
+      useCanvasStore.getState().setCanEdit?.(storyId, a.role === "owner" || a.role === "editor");
+      return a;
+    },
+    [storyId]
+  );
+
   useEffect(() => {
-    store.loadStory(storyId).then(() => {
+    const loaded = store.loadStory(storyId);
+    const role = getStoryAccess(storyId).then(applyAccess);
+    Promise.all([loaded, role]).then(([, a]) => {
+      // Only someone who can save may rewrite cards: for a viewer this was a refused write.
+      if (a.role !== "owner" && a.role !== "editor") return;
       // Legacy nodes carrying a base64 image instead of a storage path blow
       // past the Realtime broadcast cap on every unrelated edit — found on
       // a real board with manga-panel moodboard images. Self-heals quietly,
@@ -99,7 +117,6 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
         store.withoutHistory(() => store.updateNode(canvasType, nodeId, { [field]: path }));
       });
     });
-    getStoryAccess(storyId).then(setAccess);
     createClient()
       .from("profiles")
       .select("username")
@@ -132,9 +149,18 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     function onBeforeUnload() {
       store.flushAll();
     }
+    // Phones (iOS Safari especially) often skip beforeunload; these fire when the tab is
+    // switched away from or closed.
+    function onHidden() {
+      if (document.visibilityState === "hidden") store.flushAll();
+    }
     window.addEventListener("beforeunload", onBeforeUnload);
+    window.addEventListener("pagehide", onBeforeUnload);
+    document.addEventListener("visibilitychange", onHidden);
     return () => {
       window.removeEventListener("beforeunload", onBeforeUnload);
+      window.removeEventListener("pagehide", onBeforeUnload);
+      document.removeEventListener("visibilitychange", onHidden);
       store.flushAll();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -146,13 +172,15 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   // exhaustive-deps over a memo whose only input is the store itself.
   const allCharacters = store.getAllCharacters();
   const saveStatus = store.saveStatus[currentCanvasType] ?? "idle";
-  const readOnly = access?.role === "viewer";
+  // Read-only until the role is known, for viewers, and once the database refuses a save.
+  const saveRefused = store.editable?.[storyId] === false;
+  const readOnly = !access || (access.role !== "owner" && access.role !== "editor") || saveRefused;
   const isOwner = access?.isOwner ?? false;
 
   // Fold old per-map relationship ties into the story-wide registry once the story is loaded
   // (editors only: a viewer can't save). Re-runs after a reconnect reload; a no-op when done.
   useEffect(() => {
-    if (access && access.role !== "viewer" && !store.loading) useCanvasStore.getState().withoutHistory(persistRegistryMigration); // a load-time import, not an undoable edit
+    if (access && (access.role === "owner" || access.role === "editor") && !store.loading) useCanvasStore.getState().withoutHistory(persistRegistryMigration); // a load-time import, not an undoable edit
   }, [access, store.loading]);
 
   // First visit: the guided tour opens by itself, once. Not for automated test browsers.
@@ -203,10 +231,10 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     }
   );
 
-  useStoryCoordination(
+  const coordination = useStoryCoordination(
     storyId,
     () => store.flushAll(),
-    () => getStoryAccess(storyId).then(setAccess),
+    () => getStoryAccess(storyId).then(applyAccess),
     () => setKicked(true),
     undefined
   );
@@ -241,8 +269,9 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     useCanvasStore.getState().syncBoard(currentCanvasType);
   }, [currentCanvasType]);
 
+  // Reads the live store, not this render's copy: keyboard handlers can run with a stale closure.
   function findOwningCanvasType(nodeId: string): string | undefined {
-    return Object.values(store.canvases).find((c) => c.nodes.some((n) => n.id === nodeId))?.canvas_type;
+    return Object.values(useCanvasStore.getState().canvases).find((c) => c.nodes.some((n) => n.id === nodeId))?.canvas_type;
   }
 
   const actions: BoardActions = {
@@ -272,12 +301,37 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
         broadcastCurrent(ct);
       }
     },
+    draftNode(id, patch) {
+      if (readOnly) return;
+      const ct = findOwningCanvasType(id);
+      if (!ct) return;
+      // Saved and broadcast like any edit, but not an undo step: finishDraft records the whole
+      // typing session as one.
+      store.withoutHistory(() => {
+        for (const u of linkedEdits(store.canvases, id, patch)) store.updateNode(u.canvasType, u.nodeId, u.patch);
+        store.updateNode(ct, id, patch);
+      });
+      broadcastCurrent(ct);
+    },
+    finishDraft(id, before, after) {
+      if (readOnly) return;
+      const ct = findOwningCanvasType(id);
+      if (!ct) return;
+      // Put the pre-edit text back quietly, then make the real edit, so one undo step goes from
+      // the text before typing began to the final text. Both happen before any save or broadcast.
+      store.withoutHistory(() => {
+        for (const u of linkedEdits(useCanvasStore.getState().canvases, id, before)) store.updateNode(u.canvasType, u.nodeId, u.patch);
+        store.updateNode(ct, id, before);
+      });
+      actions.editNode(id, after);
+    },
     deleteNode(id) {
       if (readOnly) return;
       const ct = findOwningCanvasType(id);
       if (ct) {
         // Kept for 30 days in Recently deleted, so a mistaken delete is never silent and final.
-        const captured = captureDeleted(boardOf(store.canvases[ct]!), id);
+        // The live board, so Recently deleted keeps what the card says now (not a stale render).
+        const captured = captureDeleted(boardOf(useCanvasStore.getState().canvases[ct]!), id);
         store.deleteNode(ct, id);
         broadcastCurrent(ct);
         if (captured) void recordDeletedNode(storyId, ct, captured.node, captured.members, captured.connections);
@@ -359,24 +413,34 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
       const ct = findOwningCanvasType(nodeId);
       if (!ct) return;
       const canvas = store.canvases[ct]!;
-      const target = canvas.nodes.find((n) => n.id === targetId);
+      const dropped = canvas.nodes.find((n) => n.id === targetId);
       const node = canvas.nodes.find((n) => n.id === nodeId);
-      if (!target || !node) return;
+      if (!dropped || !node) return;
+      // A linked card opens its original's board, so that's where the card goes. A link whose
+      // original was deleted has no board to open: refuse instead of hiding the card somewhere.
+      const target = dropped.refNodeId ? findNode(store.canvases, dropped.refNodeId)?.node : dropped;
+      const targetName = dropped.text || dropped.title || "that card";
+      if (!target) {
+        setDropNotice({ text: `Can't move into “${targetName}”: the original it links to was deleted`, stepId: null });
+        return;
+      }
       // Same board key the Open button uses, so the card shows up where the user will look.
-      const boardKey = target.linkedCanvasId || `${target.type}-canvas-${target.id}`;
+      const boardKey = boardKeyOf(target);
       const board = store.ensureCanvas(boardKey);
-      const below = board.nodes.filter((n) => !n.parentId).reduce((m, n) => Math.max(m, n.y + n.height), 40);
+      // Near the top-left of that board, where the view starts, and on top of what's there.
+      const spot = topLeftFreeSpot(board.nodes, node.width, node.height);
       // A list travels with its members.
       const members = (node.childIds ?? []).map((id) => canvas.nodes.find((n) => n.id === id)).filter(Boolean) as StoryNode[];
-      store.addNode(boardKey, { ...node, x: 80, y: below + 40 });
+      store.addNode(boardKey, { ...node, ...spot, zIndex: nextZIndex(board.nodes) });
       members.forEach((m) => store.addNode(boardKey, m));
       members.forEach((m) => store.deleteNode(ct, m.id));
       store.deleteNode(ct, nodeId);
       broadcastCurrent(ct);
       setSelectedId(null);
       setDropNotice({
-        text: `Moved “${node.text || node.title || "card"}” into ${target.text || target.title || "that card"}`,
+        text: `Moved “${node.text || node.title || "card"}” into ${targetName}`,
         stepId: useCanvasStore.getState().undoTopId,
+        open: { label: targetName, target, from: ct, nodeId, spot },
       });
     },
     async uploadNodeImage(nodeId, file) {
@@ -401,10 +465,27 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     },
     addNode(node) {
       if (readOnly) return;
-      store.addNode(currentCanvasType, node);
+      store.addNode(currentCanvasType, onTop(node));
       broadcastCurrent(currentCanvasType);
     },
   };
+
+  // A new card is stacked on top of the cards already on this board (capped below the board's own
+  // lines and controls; see lib/board-layout.ts).
+  function onTop(node: StoryNode): StoryNode {
+    node.zIndex = nextZIndex(currentCanvas?.nodes ?? []);
+    return node;
+  }
+
+  // Goes to the board a card was just moved into, scrolled so the card is in view, and selects it.
+  function openMovedCard(open: NonNullable<NonNullable<typeof dropNotice>["open"]>) {
+    const key = viewKey(storyId, boardKeyOf(open.target));
+    const zoom = recallView(key)?.zoom ?? (window.innerWidth <= 700 ? 0.6 : 1);
+    rememberView(key, { zoom, left: Math.max(0, (open.spot.x - 40) * zoom), top: Math.max(0, (open.spot.y - 40) * zoom) });
+    actions.openNode(open.target);
+    setSelectedId(open.nodeId);
+    setDropNotice(null);
+  }
 
   // Insert in the visible camera area, not below distant/offscreen content.
   function insertionPosition(node: StoryNode) {
@@ -438,7 +519,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   }
   function addNode(type: NodeType) {
     if (!currentCanvas || readOnly) return;
-    const node = newNode(type);
+    const node = onTop(newNode(type));
     Object.assign(node, insertionPosition(node));
     if (type === "line") {
       // A 200px arrow across the middle of the view; drag its three handles to bend and aim it.
@@ -456,7 +537,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
 
   function addShape(kind: ShapeKind, orientation?: "horizontal" | "vertical") {
     if (!currentCanvas || readOnly) return;
-    const node = newNode("shape", shapeDefaults(kind, orientation));
+    const node = onTop(newNode("shape", shapeDefaults(kind, orientation)));
     Object.assign(node, insertionPosition(node));
     setConnectMode(false);
     setPenMode(false);
@@ -515,6 +596,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
       board.connections.forEach(c => store.addConnection(key, c));
     }
     const node = newNode(template.displayType, {text:template.name,content:template.bio||'',title:template.name,summary:template.bio||'',profileImageUrl:template.profileImageUrl,locationIcon:template.customIcon,linkedCanvasId:instance.canvasType,customTemplateId:template.id});
+    onTop(node);
     Object.assign(node, insertionPosition(node));
     setConnectMode(false);
     setInspectorAnchor(null);
@@ -526,7 +608,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
 
   function linkExisting(original: StoryNode) {
     if (readOnly || !currentCanvas) return;
-    const node = newNode(original.type ?? "character", linkFields(original));
+    const node = onTop(newNode(original.type ?? "character", linkFields(original)));
     Object.assign(node, insertionPosition(node));
     setConnectMode(false);
     setInspectorAnchor(null);
@@ -567,9 +649,12 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     return `Saved “${name}” to your downloads.`;
   }
 
-  async function handleExport() {
-    const text = await exportStoryAsText(storyId, storyTitle);
-    downloadText(`${storyTitle.replace(/[^\w\- ]/g, "")}.txt`, text);
+  /** The whole story — every board and every folder inside folders — as Word, PDF, Markdown or text. */
+  async function handleExport(format: ExportFormat): Promise<string> {
+    // Boards open in this tab may hold edits that haven't reached the database yet.
+    const doc = await loadStoryDoc(storyId, storyTitle, useCanvasStore.getState().canvases);
+    if (doc.blocks.length === 0) return "This story is empty. Add a card first.";
+    return exportStory(doc, format, safeFileName(storyTitle));
   }
 
   async function restoreDeletedCard(rec: DeletedRecord): Promise<boolean> {
@@ -601,11 +686,17 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     setInspectorAnchor(null);
   }
 
+  // Any dialog of this board open: Backspace/Delete must not reach the selected card behind it.
+  const dialogOpenRef = useRef(false);
+  dialogOpenRef.current = settingsOpen || shareOpen || feedbackOpen || paletteOpen || typesOpen || linkOpen || tourOpen || trashOpen || historyOpen;
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
       if (e.key === "Delete" || e.key === "Backspace") {
+        if (dialogOpenRef.current || document.querySelector('[role="dialog"], [aria-modal="true"], dialog[open]')) return;
         if (selectedId) actions.deleteNode(selectedId);
         else if (selectedConnId) actions.deleteConnection(selectedConnId);
       }
@@ -685,6 +776,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
           <div className="editor-canvas">
           <CanvasView
             key={currentCanvasType}
+            viewKey={viewKey(storyId, currentCanvasType)}
             canvas={currentCanvas}
             onViewportChange={onViewportChange}
             allCharacters={allCharacters}
@@ -715,6 +807,11 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
           {dropNotice && (
             <div role="status" className="pop-in absolute bottom-12 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full solid-chip px-4 py-2 text-[12.5px] shadow-card">
               {dropNotice.text}
+              {dropNotice.open && dropNotice.open.from === currentCanvasType && (
+                <button onClick={() => openMovedCard(dropNotice.open!)} className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold">
+                  Open {dropNotice.open.label}
+                </button>
+              )}
               {dropNotice.stepId !== null && store.undoTopId === dropNotice.stepId && (
                 <button onClick={() => runHistory("undo")} className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold">Undo</button>
               )}
@@ -741,6 +838,8 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
           isOwner={isOwner}
           onClose={() => setShareOpen(false)}
           onLeave={() => router.push("/dashboard")}
+          onCollaboratorRemoved={coordination?.broadcastCollaboratorRemoved}
+          onRoleChanged={coordination?.broadcastRoleChange}
         />
       )}
       {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}

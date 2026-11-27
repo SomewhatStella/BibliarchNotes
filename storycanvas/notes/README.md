@@ -25,8 +25,8 @@ npm run dev     # internal-only: http://127.0.0.1:5202/notes
 ```
 
 For the integrated Storycanvas website, use `node scripts/start-storycanvas.mjs`
-from `../bibliarch-books`, then open **http://localhost:3210**. Notes is the
-`/notes` workspace and Books is `/books`. See `../bibliarch-books/docs/workspaces.md`
+from `../books`, then open **http://localhost:3210**. Notes is the
+`/notes` workspace and Books is `/books`. See `../books/docs/workspaces.md`
 for supervision, routing, storage-origin preservation, and verification.
 
 `.env.local` points at the same Supabase project storycanvas uses (copied
@@ -66,8 +66,7 @@ everything else storycanvas has:
   reasonable fast-follow if asked for.
 - **Not built, by deliberate choice**: templates (the Notes overhaul wishlist
   says to remove them — this rebuild never had them), a debug page (pure
-  developer tool, no end-user value), freehand line annotations, dragging an
-  *existing* card into a list (today you can only add a brand-new one),
+  developer tool, no end-user value), freehand line annotations,
   ownership transfer (the backend function exists in `lib/collaboration.ts`;
   no dialog UI yet).
 
@@ -91,7 +90,8 @@ everything else storycanvas has:
 - **The "Text Format sidebar"** (the live app's own recent addition) as
   `NodeInspector`: locked, font, text size, picture shape, image fit, folder
   icon, per-card colour — all backed by the real `settings` sub-object.
-- Pan/zoom, drag, resize, inline rename/edit, folder and location/character
+- Pan/zoom, drag, resize, drag an existing card into a list,
+  inline rename/edit, folder and location/character
   sub-boards (stamped empty on first open — no template system to stamp),
   connections (`leads-to` / `conflicts-with` / `relates-to`), a settings
   popup (grid size, snap, per-type palette).

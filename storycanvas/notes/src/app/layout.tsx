@@ -6,6 +6,7 @@ import "./feedback.css";
 import { ThemeBootstrap } from "../components/ThemeToggle";
 import { ActivityPing } from "../components/ActivityPing";
 import { VisitPing } from "../components/VisitPing";
+import { PlaytimePing } from "../components/PlaytimePing";
 
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <ActivityPing />
         <VisitPing />
+        <PlaytimePing />
       </body>
     </html>
   );

@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type WheelEvent as ReactWheelEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Magnet, Trash2, Unlink } from "lucide-react";
 import type { CanvasRow, ConnectionType, NodeType, StoryNode } from "@/lib/types";
 import { CONNECTION_TYPES } from "@/lib/types";
 import NodeCard, { renderedSize } from "./NodeCard";
 import { snapMove, snapResize, type Guide } from "@/lib/smart-snap";
-import { clampResize, framePassengers, isDecoration, shiftNodes, type NodeMove } from "@/lib/shapes";
+import { clampResize, framePassengers, shiftNodes, type NodeMove } from "@/lib/shapes";
+import { findDropTarget as dropTargetFor, pastDragThreshold, type DropTarget } from "@/lib/board-layout";
+import { recallView, rememberView } from "@/lib/view-memory";
 import SnapGuides from "./SnapGuides";
 import { PenOverlay, PenToolbar, usePenTool } from "./PenLayer";
 
@@ -34,6 +36,10 @@ export interface BoardActions {
   addNode?: (node: StoryNode) => void;
   /** Move several nodes as one edit (a frame and what's inside it). */
   moveNodes?: (moves: NodeMove[]) => void;
+  /** Words still being typed: written into the board (and autosaved) without an undo step of their own. */
+  draftNode?: (id: string, patch: Partial<StoryNode>) => void;
+  /** End of a typing session whose drafts were already written: one undo step from `before` to `after`. */
+  finishDraft?: (id: string, before: Partial<StoryNode>, after: Partial<StoryNode>) => void;
 }
 
 const WORLD_SIZE = 6000;
@@ -78,7 +84,10 @@ export default function CanvasView({
   onExitPenMode,
   smartSnap = false,
   onToggleSmartSnap,
+  viewKey,
 }: {
+  /** Story + board this view belongs to: its zoom and scroll are remembered under it. */
+  viewKey?: string;
   penMode?: boolean;
   onExitPenMode?: () => void;
   /** Alignment snapping to other cards' edges and centres (Alt while dragging skips it). */
@@ -102,9 +111,40 @@ export default function CanvasView({
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   // Cards are wider than a phone screen at full size, so phones start zoomed out.
-  const [zoom, setZoom] = useState(() => (typeof window !== "undefined" && window.innerWidth <= 700 ? 0.6 : 1));
+  // A board you've been on before opens at the zoom and scroll you left it at.
+  const [zoom, setZoom] = useState(() => (viewKey && recallView(viewKey)?.zoom) || (typeof window !== "undefined" && window.innerWidth <= 700 ? 0.6 : 1));
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
+  useLayoutEffect(() => {
+    const vp = viewportRef.current;
+    const saved = viewKey ? recallView(viewKey) : null;
+    if (!vp || !saved) return;
+    vp.scrollLeft = saved.left;
+    vp.scrollTop = saved.top;
+    // Runs once per board: CanvasView is keyed by board, so a new board is a new mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const saveViewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveView = useCallback(() => {
+    if (!viewKey) return;
+    if (saveViewTimer.current) clearTimeout(saveViewTimer.current);
+    saveViewTimer.current = setTimeout(() => {
+      saveViewTimer.current = null;
+      const vp = viewportRef.current;
+      if (vp) rememberView(viewKey, { zoom: zoomRef.current, left: vp.scrollLeft, top: vp.scrollTop });
+    }, 150);
+  }, [viewKey]);
+  useEffect(() => {
+    saveView();
+  }, [zoom, saveView]);
+  // Leaving the board (or the page) records where it was, even mid-debounce.
+  useEffect(() => {
+    const vp = viewportRef.current;
+    return () => {
+      if (saveViewTimer.current) clearTimeout(saveViewTimer.current);
+      if (viewKey && vp) rememberView(viewKey, { zoom: zoomRef.current, left: vp.scrollLeft, top: vp.scrollTop });
+    };
+  }, [viewKey]);
   const reportViewport = useCallback(() => {
     const vp = viewportRef.current;
     if (vp) onViewportChange?.({x: vp.scrollLeft / zoom, y: vp.scrollTop / zoom, width: vp.clientWidth / zoom, height: vp.clientHeight / zoom});
@@ -156,7 +196,7 @@ export default function CanvasView({
   const topLevelNodes = canvas.nodes.filter((n) => !n.parentId && n.type !== "line");
   const lineNodes = canvas.nodes.filter((n) => n.type === "line" && n.linePoints && !n.parentId);
   // While dragging a card: the list or folder/character it would drop into, outlined on the board.
-  const [dropTarget, setDropTarget] = useState<{ id: string; kind: "list" | "board" } | null>(null);
+  const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
 
   // Clicking a line only changed its stroke weight slightly — no visible
   // way to tell "this unlinks it" without already knowing the Delete-key
@@ -184,8 +224,10 @@ export default function CanvasView({
     [zoom]
   );
 
+  // Native listener with passive:false: React's onWheel is passive, so its preventDefault was
+  // ignored and Ctrl/⌘+wheel (and trackpad pinch) zoomed the whole page as well as the board.
   const onWheel = useCallback(
-    (e: ReactWheelEvent<HTMLDivElement>) => {
+    (e: WheelEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return; // plain wheel/trackpad = native scroll-pan
       e.preventDefault();
       const vp = viewportRef.current;
@@ -205,6 +247,12 @@ export default function CanvasView({
     },
     [zoom]
   );
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    vp.addEventListener("wheel", onWheel, { passive: false });
+    return () => vp.removeEventListener("wheel", onWheel);
+  }, [onWheel]);
 
   // Touch. One finger scrolls the board natively. Pinch zooms. A finger on a selected card
   // (or a line handle) feeds the same mouse handlers the desktop drag uses. A plain tap
@@ -280,24 +328,9 @@ export default function CanvasView({
     };
   }, []);
 
-  const dropRef = useRef<{ id: string; kind: "list" | "board" } | null>(null);
-  // Same rules as storycanvas: the dragged card's CENTER must land on the target (brushing an
-  // edge never swallows it), and anything that sat under the card when the drag began is ignored.
-  const findDropTarget = useCallback(
-    (node: StoryNode, x: number, y: number): { id: string; kind: "list" | "board" } | null => {
-      if (node.parentId || isDecoration(node)) return null;
-      const cx = x + node.width / 2, cy = y + node.height / 2;
-      const under = (t: StoryNode) => !(t.x + t.width < node.x || t.x > node.x + node.width || t.y + t.height < node.y || t.y > node.y + node.height);
-      const hit = (t: StoryNode) => cx > t.x && cx < t.x + t.width && cy > t.y && cy < t.y + t.height;
-      const others = canvas.nodes.filter((t) => t.id !== node.id && !t.parentId && t.type !== "line" && !under(t) && hit(t));
-      const listable = node.type === "folder" || node.type === "character" || node.type === "location" || node.type === "event";
-      const list = listable ? others.find((t) => t.type === "list") : undefined;
-      if (list) return { id: list.id, kind: "list" };
-      const board = others.find((t) => t.type === "folder" || t.type === "character" || t.type === "location");
-      return board ? { id: board.id, kind: "board" } : null;
-    },
-    [canvas.nodes]
-  );
+  const dropRef = useRef<DropTarget | null>(null);
+  // The dragged card's CENTER must land on the target; rules in lib/board-layout.ts.
+  const findDropTarget = useCallback((node: StoryNode, x: number, y: number) => dropTargetFor(node, x, y, canvas.nodes), [canvas.nodes]);
 
   // Lines: drag a handle to bend or aim it, or drag the line itself to move it.
   const beginLineDrag = useCallback(
@@ -353,10 +386,17 @@ export default function CanvasView({
         ? canvas.nodes.filter((n) => n.id !== id && !riding.has(n.id) && !n.parentId && n.type !== "line").map((n) => ({ x: n.x, y: n.y, ...renderedSize(n) }))
         : [];
       const size = renderedSize(node);
+      // A press only becomes a move/resize after the pointer travels a few pixels, like the
+      // connector dot: a plain click (with a pixel of jitter) must never snap the card to the grid.
+      let started = false;
 
       const onMove = (ev: MouseEvent) => {
         const ds = dragState.current;
         if (!ds) return;
+        if (!started) {
+          if (!pastDragThreshold(ev.clientX - ds.startX, ev.clientY - ds.startY)) return;
+          started = true;
+        }
         const dx = (ev.clientX - ds.startX) / zoom;
         const dy = (ev.clientY - ds.startY) / zoom;
         // Alt = place freely: no alignment snap and no grid snap for this move.
@@ -451,8 +491,10 @@ export default function CanvasView({
     <div className="relative flex h-full w-full flex-col overflow-hidden">
       <div
         ref={viewportRef}
-        onWheel={onWheel}
-        onScroll={reportViewport}
+        onScroll={() => {
+          reportViewport();
+          saveView();
+        }}
         onMouseDown={(e) => {
           if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasGround) {
             onSelect(null);
@@ -463,7 +505,7 @@ export default function CanvasView({
         className="scrollbar-thin canvas-ground min-h-0 w-full flex-1 overflow-auto"
         style={{ backgroundSize: `${18 * zoom}px ${18 * zoom}px`, backgroundAttachment: "local" }}
       >
-        <div data-canvas-ground style={{ width: WORLD_SIZE, height: WORLD_SIZE, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative" }}>
+        <div data-canvas-ground style={{ width: WORLD_SIZE, height: WORLD_SIZE, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative", ["--board-zoom" as string]: zoom }}>
           <svg width={WORLD_SIZE} height={WORLD_SIZE} className="pointer-events-none absolute left-0 top-0" style={{ zIndex: 0 }}>
             <defs>
               {Object.entries(CONN_COLOR).map(([key, color]) => (

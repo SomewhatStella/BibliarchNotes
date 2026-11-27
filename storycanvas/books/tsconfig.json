@@ -38,7 +38,9 @@
     ".next-header-clean/types/**/*.ts",
     ".next-header-clean/dev/types/**/*.ts",
     ".next-shared-account/types/**/*.ts",
-    ".next-shared-account/dev/types/**/*.ts"
+    ".next-shared-account/dev/types/**/*.ts",
+    ".next-verify/types/**/*.ts",
+    ".next-verify/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

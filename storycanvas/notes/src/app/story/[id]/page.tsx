@@ -16,7 +16,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+  if (!data.user) redirect(`/login?returnUrl=${encodeURIComponent(`/story/${id}`)}`);
 
   const { data: story, error } = await supabase.from("stories").select("*").eq("id", id).single();
   if (error || !story) redirect("/dashboard");

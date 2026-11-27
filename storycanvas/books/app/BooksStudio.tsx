@@ -4,6 +4,7 @@ import Editor from "../src/Editor";
 import BugReport from '../src/BugReport';
 import {ThemeToggle} from '../src/ThemeToggle';
 import CloudPanel from '../src/CloudPanel';
+import {renderAuthHeaders} from '../src/shared-auth';
 import {createLibraryStore, type LibraryStore} from '../src/library-storage';
 import {restoreWorkspace,WORKSPACE_KEY} from '../src/workspace';
 import {searchDocument} from '../src/documentSearch';
@@ -58,6 +59,8 @@ import {
   uid,
   parseLibrary,
   addRevision,
+  addDeletionRevision,
+  allRevisions,
   restoreRevision,
   reorder,
   wordCount,
@@ -83,6 +86,13 @@ function friendlyError(e:unknown){
 const presetSampleTitle=(id:string)=>({portfolio:'Collected works',poetry:'Quiet hours',journal:'Field notes',novel:'The long road','light-novel':'A new dawn'} as Record<string,string>)[id]||'Your title';
 const versionLabel=(kind:string)=>({'Automatic review snapshot':'Saved automatically','Manual review snapshot':'Saved by you','Before deleting page':'Before a page was deleted','Before removing picture':'Before a picture was removed'} as Record<string,string>)[kind]||(/restor/i.test(kind)?'Before going back to an earlier version':kind);
 const plural=(n:number,word:string)=>`${n.toLocaleString()} ${word}${n===1?'':'s'}`;
+/** The PDF route answers {"error": "..."} in plain words: show that sentence, not the raw JSON. */
+class PdfError extends Error {}
+async function pdfErrorText(response: Response): Promise<string> {
+  const text = await response.text().catch(() => "");
+  try { const message = JSON.parse(text)?.error; if (typeof message === "string" && message) return message; } catch {}
+  return response.status === 429 ? "Another book is being turned into a PDF right now. Please try again in a moment." : "Sorry, your book couldn’t be made into a PDF just now. Please try again in a minute.";
+}
 export default function Studio({userId}:{userId:string}) {
   const [cloudStatus,setCloudStatus]=useState('Opening your library…');
   const [deviceFresh,setDeviceFresh]=useState(false);
@@ -176,6 +186,11 @@ export default function Studio({userId}:{userId:string}) {
   const persistRef=useRef<()=>Promise<void>|void>(()=>{});
   // True only when a save on this device actually failed (not merely "about to save").
   const saveFailed=useRef(false);
+  // Books are stored in IndexedDB, which (unlike localStorage) fires no "storage" event in other tabs.
+  // Each successful save is announced on this channel so an older tab stops saving and says why.
+  const tabChannel=useRef<BroadcastChannel|null>(null);
+  const announceSaved=()=>{try{tabChannel.current?.postMessage({type:'saved'});}catch{}};
+  const otherTabMessage="Your books were changed in another tab. To avoid overwriting that work, saving here is paused. Download a copy of this page’s work, then reload.";
   useEffect(()=>{
     const flush=()=>{if(saveTimer.current!==undefined)persistRef.current();};
     const hidden=()=>{if(document.visibilityState==='hidden')flush();};
@@ -205,6 +220,9 @@ export default function Studio({userId}:{userId:string}) {
     return store.current?.save(l).then(r=>{
       if(generation!==saveGeneration.current || blocked.current)return;
       dirty.current=!r.ok;saveFailed.current=!r.ok;
+      if(r.ok)announceSaved();
+      // Another tab saved first: retrying here can never succeed, so pause and say so plainly.
+      else if(/another tab/i.test(r.error||"")){blocked.current=true;setStatus("Saving paused");setError(otherTabMessage);return;}
       setStatus(r.ok ? "Saved on this device" : "Unsaved changes");
       setError(r.ok ? "" : /quota/i.test(r.error||"") ? "Your latest changes couldn’t be saved because this browser is out of storage space. Download a copy so nothing is lost, then try removing some large pictures." : `Your latest changes couldn’t be saved (${r.error}). Download a copy so nothing is lost.`);
     });
@@ -265,14 +283,20 @@ export default function Studio({userId}:{userId:string}) {
         JSON.parse(localStorage.getItem(`bibliarch-page-templates:${userId}`) || "[]"),
       );
     } catch {}
-    const storage = (e: StorageEvent) => {
-      if (e.key === KEY) {
-        blocked.current = true;
-        setError(
-          "Your books were changed in another tab. To avoid overwriting that work, saving here is paused. Download a copy of this page’s work, then reload.",
-        );
-      }
+    const pauseForOtherTab = () => {
+      if (!latest.current || blocked.current) return;
+      blocked.current = true;
+      setStatus("Saving paused");
+      setError(otherTabMessage);
     };
+    const storage = (e: StorageEvent) => {
+      if (e.key === KEY) pauseForOtherTab();
+    };
+    try {
+      const channel = new BroadcastChannel(`bibliarch-books-tabs:${userId}`);
+      channel.onmessage = (e) => { if (e.data?.type === 'saved') pauseForOtherTab(); };
+      tabChannel.current = channel;
+    } catch { /* No BroadcastChannel: a save conflict still pauses saving (see persist). */ }
     // Leaving the page: start any pending save now and let the page go. Only warn when work could
     // really be lost: a save on this device failed, or saving is paused by another tab.
     const before = (e: BeforeUnloadEvent) => {
@@ -315,6 +339,8 @@ export default function Studio({userId}:{userId:string}) {
       cancelled=true;
       clearInterval(timer);
       window.removeEventListener("storage", storage);
+      try { tabChannel.current?.close(); } catch {}
+      tabChannel.current = null;
       window.removeEventListener("beforeunload", before);
       document.removeEventListener("click", leave, true);
     };
@@ -433,19 +459,25 @@ export default function Studio({userId}:{userId:string}) {
     setTimeout(() => select(s.id, true), 30);
   }
   async function removePage(id = scene.id) {
+    const bookId = book.id;
     if (
       pages.length === 1 ||
       !(await askConfirm({title: 'Delete this page?', message: 'Everything written on it will be removed. You can get it back from Review → Earlier versions.', confirmLabel: 'Delete page', danger: true}))
     )
       return;
-    const b = addRevision(book, "Before deleting page");
+    // The dialog may have been open for a while (and autosave or another edit may have run):
+    // work from the library as it is now, not as it was when Delete was pressed.
+    const now = latest.current!;
+    const currentBook = now.books.find((x) => x.id === bookId);
+    if (!currentBook || currentBook.chapters.reduce((n, c) => n + c.scenes.length, 0) <= 1 || !currentBook.chapters.some((c) => c.scenes.some((s) => s.id === id))) return;
+    const b = addDeletionRevision(currentBook);
     b.chapters = b.chapters
       .map((c) => ({ ...c, scenes: c.scenes.filter((s) => s.id !== id) }))
       .filter((c) => c.scenes.length);
     commit({
-      ...latest.current!,
-      books: lib!.books.map((x) => (x.id === b.id ? b : x)),
-      activeScene: b.chapters[0].scenes[0].id,
+      ...now,
+      books: now.books.map((x) => (x.id === b.id ? b : x)),
+      activeScene: now.activeScene === id || !b.chapters.some((c) => c.scenes.some((s) => s.id === now.activeScene)) ? b.chapters[0].scenes[0].id : now.activeScene,
     });
   }
   async function publish(kind: string) {
@@ -505,8 +537,8 @@ export default function Studio({userId}:{userId:string}) {
       }
       const warnings = p.validatePrint(payload);
       if (kind === "preview") {
-        const response = await fetch("/api/pdf", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-        if (!response.ok) throw Error(await response.text());
+        const response = await fetch("/api/pdf", {method:"POST",headers:{"Content-Type":"application/json",...await renderAuthHeaders()},body:JSON.stringify(payload)});
+        if (!response.ok) throw new PdfError(await pdfErrorText(response));
         if (preview) URL.revokeObjectURL(preview);
         setPreview(URL.createObjectURL(await response.blob()));
         if (warnings.length) setError(warnings.join(" "));
@@ -520,16 +552,16 @@ export default function Studio({userId}:{userId:string}) {
       } else {
         const response = await fetch("/api/pdf", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...await renderAuthHeaders() },
           body: JSON.stringify(payload),
         });
-        if (!response.ok) throw Error(await response.text());
+        if (!response.ok) throw new PdfError(await pdfErrorText(response));
         download(await response.blob(), "book.pdf", "application/pdf");
       }
       setStatus("Saved on this device");
     } catch (e) {
       setStatus(dirty.current?'Unsaved changes':'Saved on this device');
-      setError("Sorry, your book couldn’t be made into a file just now. Please try again. (" + friendlyError(e).slice(0,200) + ")");
+      setError(e instanceof PdfError ? e.message : "Sorry, your book couldn’t be made into a file just now. Please try again. (" + friendlyError(e).slice(0,200) + ")");
     } finally { setExporting(false); }
   }
   /** Adds a cover picture to the book's library; big photos are shrunk to fit the library limit. */
@@ -556,11 +588,11 @@ export default function Studio({userId}:{userId:string}) {
   async function downloadCover(cover: Cover) {
     setExporting(true);setStatus('Making your cover…');
     try{
-      const response=await fetch('/api/cover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(coverRender(book,sequence.total,cover))});
-      if(!response.ok)throw Error(await response.text());
+      const response=await fetch('/api/cover',{method:'POST',headers:{'Content-Type':'application/json',...await renderAuthHeaders()},body:JSON.stringify(coverRender(book,sequence.total,cover))});
+      if(!response.ok)throw new PdfError(await pdfErrorText(response));
       download(await response.blob(),'cover.pdf','application/pdf');
       setStatus('Saved on this device');
-    }catch(e){setStatus(dirty.current?'Unsaved changes':'Saved on this device');setError('Sorry, your cover couldn’t be made into a file just now. Please try again. ('+friendlyError(e).slice(0,200)+')');}
+    }catch(e){setStatus(dirty.current?'Unsaved changes':'Saved on this device');setError(e instanceof PdfError?e.message:'Sorry, your cover couldn’t be made into a file just now. Please try again. ('+friendlyError(e).slice(0,200)+')');}
     finally{setExporting(false);}
   }
   function choosePicture() { pictureTarget.current=scene.id; pictureLegacy.current=false; pictureInput.current?.click(); }
@@ -657,6 +689,7 @@ export default function Studio({userId}:{userId:string}) {
     try{
       const result=await store.current!.save(next);
       if(!result.ok)throw Error(result.error);
+      announceSaved();
       latest.current=next;setLib(next);dirty.current=false;setError('');setStatus('Saved on this device');setHome(true);setEpoch(x=>x+1);
     }catch(e){setStatus(dirty.current?'Unsaved changes':'Saved on this device');setError(`Book not deleted: ${(e as Error).message}. Your book has been kept.`);}
     finally{deleting.current=false;setDeleteBusy(false);}
@@ -699,7 +732,7 @@ export default function Studio({userId}:{userId:string}) {
   }
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
-  const cloud=hydrated&&<CloudPanel userId={userId} deviceFresh={deviceFresh} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
+  const cloud=hydrated&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
   if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<BugReport userId={userId}/>}/></fieldset></div>{importDialog}</>;
   return (
     <>{cloud}
@@ -1117,18 +1150,21 @@ export default function Studio({userId}:{userId:string}) {
                 <button onClick={() => update((b) => addRevision(b, "Manual review snapshot"))}>
                   Save a copy of this version
                 </button>
-                {!book.revisions.length&&<p className="muted">No earlier versions yet.</p>}
-                {book.revisions.slice().reverse().map((r) => (
+                {!allRevisions(book).length&&<p className="muted">No earlier versions yet.</p>}
+                {allRevisions(book).map((r) => (
                   <div className="review-card" key={r.id}>
                     <strong>{versionLabel(r.kind)}</strong>
                     <p>{new Date(r.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})} · {r.chapters.reduce((n,c)=>n+c.scenes.reduce((n,s)=>n+wordCount(s.content),0),0).toLocaleString()} words</p>
                     <button
                       onClick={async () => {
                         if (!(await askConfirm({title: 'Go back to this version?', message: 'A copy of your current book is saved first, so you can undo this.', confirmLabel: 'Restore version'}))) return;
-                        const b = restoreRevision(book, r.id);
+                        const now = latest.current!;
+                        const fresh = now.books.find((x) => x.id === book.id);
+                        if (!fresh) return;
+                        const b = restoreRevision(fresh, r.id);
                         commit({
-                          ...latest.current!,
-                          books: lib.books.map((x) => (x.id === b.id ? b : x)),
+                          ...now,
+                          books: now.books.map((x) => (x.id === b.id ? b : x)),
                           activeScene: b.chapters[0].scenes[0].id,
                         });
                         setEpoch((x) => x + 1);

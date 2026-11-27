@@ -25,20 +25,25 @@ export default function PublicBoard({ story }: { story: PublicStory }) {
   const [ready, setReady] = useState(false);
   const [crumbs, setCrumbs] = useState<Crumb[]>([{ canvasType: "main", label: story.title }]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const canvases = useMemo(() => Object.fromEntries(story.canvases.map((c) => [c.canvas_type, c])) as Record<string, CanvasRow>, [story]);
+  // Just a key for the in-memory store: public_story no longer returns the real story id.
+  const storyKey = story.id ?? "public-view";
+  const canvases = useMemo(
+    () => Object.fromEntries(story.canvases.map((c) => [c.canvas_type, { ...c, story_id: c.story_id ?? storyKey }])) as Record<string, CanvasRow>,
+    [story, storyKey]
+  );
 
   // Cards that read other boards (linked characters, shared relationships) read the store, so fill it.
   useEffect(() => {
-    useCanvasStore.setState({ storyId: story.id, canvases: { main: empty(story.id, "main"), ...canvases }, loading: false, loadError: null });
+    useCanvasStore.setState({ storyId: storyKey, canvases: { main: empty(storyKey, "main"), ...canvases }, loading: false, loadError: null });
     setReady(true);
-  }, [story.id, canvases]);
+  }, [storyKey, canvases]);
 
   useEffect(() => {
     applyPaletteToDOM(normalizePalette(canvases["main"]?.palette));
   }, [canvases]);
 
   const current = crumbs[crumbs.length - 1]!;
-  const canvas = canvases[current.canvasType] ?? empty(story.id, current.canvasType);
+  const canvas = canvases[current.canvasType] ?? empty(storyKey, current.canvasType);
   const allCharacters = useMemo(
     () =>
       story.canvases

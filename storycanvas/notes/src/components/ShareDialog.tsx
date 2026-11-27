@@ -14,6 +14,8 @@ export default function ShareDialog({
   onClose,
   onCollaboratorsChanged,
   onLeave,
+  onCollaboratorRemoved,
+  onRoleChanged,
 }: {
   storyId: string;
   storyTitle: string;
@@ -21,6 +23,9 @@ export default function ShareDialog({
   onClose: () => void;
   onCollaboratorsChanged?: () => void;
   onLeave?: () => void;
+  /** Tells that person's open board right away (story-coord broadcast), not on their next reload. */
+  onCollaboratorRemoved?: (userId: string) => void;
+  onRoleChanged?: (userId: string, role: "editor" | "viewer") => void;
 }) {
   useEscape(onClose);
   const [collaborators, setCollaborators] = useState<Collaborator[] | null>(null);
@@ -141,6 +146,7 @@ export default function ShareDialog({
     if (!confirm("Remove this collaborator? They will lose access to this project.")) return;
     try {
       await collab.removeCollaborator(c.id);
+      onCollaboratorRemoved?.(c.user_id);
       refreshCollaborators();
       onCollaboratorsChanged?.();
     } catch (e) {
@@ -151,6 +157,7 @@ export default function ShareDialog({
   async function handleRoleChange(c: Collaborator, newRole: "editor" | "viewer") {
     try {
       await collab.updateCollaboratorRole(c.id, newRole);
+      onRoleChanged?.(c.user_id, newRole);
       refreshCollaborators();
       onCollaboratorsChanged?.();
     } catch (e) {
@@ -309,6 +316,11 @@ They'll be able to share it, change who has access and delete it. You'll stay on
                 <div key={t.id} className="mt-1.5 flex items-center gap-2 rounded-lg bg-ink-900/3 px-2.5 py-1.5 text-[12px]">
                   <span className="flex-1 truncate font-mono text-ink-700">…/join/{t.token}</span>
                   <span className="flex-none text-ink-500">{t.role}</span>
+                  {t.expires_at && (
+                    <span className="flex-none text-ink-500" title={new Date(t.expires_at).toLocaleString()}>
+                      {new Date(t.expires_at).getTime() < Date.now() ? "expired" : `until ${new Date(t.expires_at).toLocaleDateString()}`}
+                    </span>
+                  )}
                   <button onClick={() => copyLink(t)} className="flex-none text-ink-500 hover:text-bibliarch-blue">
                     {copiedTokenId === t.id ? <Check size={13} className="text-bibliarch-blue" /> : <Copy size={13} />}
                   </button>

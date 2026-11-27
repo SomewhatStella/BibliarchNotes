@@ -33,7 +33,8 @@ export async function boardPicture(canvas: CanvasRow, title: string): Promise<Bl
 
   const page = getComputedStyle(scroller);
   const bg = page.backgroundColor && page.backgroundColor !== "rgba(0, 0, 0, 0)" ? page.backgroundColor : getComputedStyle(document.body).backgroundColor;
-  const ink = getComputedStyle(document.body).color || "#2b2416";
+  // The board's own ink (always the light-mode colour), not the page's, which follows dark mode.
+  const ink = page.color || "#2b2416";
   const ratio = Math.max(1, Math.min(2, MAX_SIDE / Math.max(box.w, box.h)));
 
   const options = {

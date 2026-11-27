@@ -32,7 +32,10 @@ import {
   emptyChangeSet,
   isEmptyChangeSet,
   mergeBoard,
+  noteDeltaOrigins,
+  originsOf,
   type BoardDelta,
+  type BoardOrigins,
   type BoardState,
   type ChangeSet,
 } from "@/lib/node-merge";
@@ -50,10 +53,16 @@ const saveChains = new Map<string, Promise<void>>();
 const dirty = new Map<string, ChangeSet>();
 const saving = new Map<string, ChangeSet>();
 const unbroadcast = new Map<string, ChangeSet>();
+// Per board: the server copy of each card my edits are based on (see node-merge "origins").
+const origins = new Map<string, BoardOrigins>();
 const history = new History();
 let historyPaused = 0;
 
-export type SaveStatus = "idle" | "saving" | "saved" | "error";
+// "denied": the database refused the write because this account can't edit the story (a viewer,
+// or access just removed). Not retried: retrying can't succeed and used to loop forever.
+export type SaveStatus = "idle" | "saving" | "saved" | "error" | "denied";
+
+class SaveDeniedError extends Error {}
 
 export interface RemoteCanvasChange {
   nodes: StoryNode[];
@@ -67,6 +76,13 @@ interface CanvasStore {
   saveStatus: Record<string, SaveStatus>;
   loading: boolean;
   loadError: string | null;
+  /**
+   * Per story id: whether this account may write it (absent until the role check returns).
+   * Saves only run when true, so nothing is written (or retried) for a viewer or before the role
+   * is known. Per story, so the previous story's last saves still run while switching.
+   */
+  editable: Record<string, boolean>;
+  setCanEdit: (storyId: string, canEdit: boolean) => void;
   canUndo: boolean;
   canRedo: boolean;
   undoTopId: number | null;
@@ -168,9 +184,17 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
   saveStatus: {},
   loading: false,
   loadError: null,
+  editable: {},
   canUndo: false,
   canRedo: false,
   undoTopId: null,
+
+  setCanEdit(storyId, canEdit) {
+    const was = get().editable[storyId];
+    set((s) => ({ editable: { ...s.editable, [storyId]: canEdit } }));
+    // Edits made while the role was still loading (template stamping, migrations) save now.
+    if (canEdit && !was && get().storyId === storyId) for (const ct of dirty.keys()) scheduleSave(ct, get);
+  },
 
   async loadStory(storyId) {
     // A reload of the story already open (realtime reconnect) must not blank
@@ -178,10 +202,23 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
     // and replaced unsaved local cards with the older server copy.
     const reload = get().storyId === storyId && !!get().canvases["main"];
     if (!reload) {
+      // Switching stories: the previous story's last edits (debounced, or mid-save) must land
+      // before its pending lists are cleared below, or they were silently dropped.
+      if (get().storyId && get().storyId !== storyId) {
+        try {
+          // Bounded, so a hung network can't keep the next story from opening.
+          await Promise.race([get().flushAll(), new Promise((done) => setTimeout(done, 10_000))]);
+        } catch (err) {
+          console.error("Saving the previous story before switching failed:", err);
+        }
+      }
+      for (const t of saveTimers.values()) clearTimeout(t);
+      saveTimers.clear();
       history.clear();
       dirty.clear();
       saving.clear();
       unbroadcast.clear();
+      origins.clear();
       set({ loading: true, loadError: null, storyId, canvases: {}, saveStatus: {}, ...historyFlags() });
     }
     const supabase = createClient();
@@ -202,11 +239,13 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       // Boards only I have (opened, not saved yet) stay; the rest are the server's plus my unsaved cards.
       const merged: Record<string, CanvasRow> = { ...local };
       for (const [ct, row] of Object.entries(fresh)) {
-        merged[ct] = local[ct] ? { ...row, ...mergeBoard(boardOf(row), boardOf(local[ct]), pendingOf(ct)) } : row;
+        merged[ct] = local[ct] ? { ...row, ...mergeBoard(boardOf(row), boardOf(local[ct]), pendingOf(ct), origins.get(ct)) } : row;
+        origins.set(ct, originsOf(row));
       }
       set({ canvases: merged });
       return;
     }
+    for (const [ct, row] of Object.entries(fresh)) origins.set(ct, originsOf(row));
     if (!fresh["main"]) fresh["main"] = emptyCanvas(storyId, "main");
     set({ canvases: fresh, loading: false });
   },
@@ -230,7 +269,8 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
     if (row) {
       const server = rowToCanvas(row);
       const local = get().canvases[canvasType];
-      const merged = local ? { ...server, ...mergeBoard(boardOf(server), boardOf(local), pendingOf(canvasType)) } : server;
+      const merged = local ? { ...server, ...mergeBoard(boardOf(server), boardOf(local), pendingOf(canvasType), origins.get(canvasType)) } : server;
+      origins.set(canvasType, originsOf(server));
       set((s) => ({ canvases: { ...s.canvases, [canvasType]: merged } }));
       return false;
     }
@@ -323,9 +363,13 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       if (d) dropChanges(d, theirs);
       const u = unbroadcast.get(canvasType);
       if (u) dropChanges(u, theirs);
+      const o = origins.get(canvasType);
+      if (o) noteDeltaOrigins(o, change.delta);
+      else origins.set(canvasType, originsOf(next));
     } else {
       // Whole-board broadcast (older clients): theirs, except the cards I still have unsaved.
-      next = mergeBoard({ nodes: change.nodes, connections: change.connections, palette: current.palette }, boardOf(current), pendingOf(canvasType));
+      next = mergeBoard({ nodes: change.nodes, connections: change.connections, palette: current.palette }, boardOf(current), pendingOf(canvasType), origins.get(canvasType));
+      origins.set(canvasType, originsOf({ nodes: change.nodes, connections: change.connections }));
     }
     set((s) => ({ canvases: { ...s.canvases, [canvasType]: { ...current, ...next } } }));
   },
@@ -422,10 +466,15 @@ async function saveBoard(canvasType: string, set: SetFn, get: () => CanvasStore)
   const storyId = get().storyId;
   const mine = dirty.get(canvasType);
   if (!storyId || !mine || isEmptyChangeSet(mine)) return;
+  // Unknown role or read-only: keep the changes in memory, write nothing (setCanEdit(true) resumes).
+  if (get().editable[storyId] !== true) return;
   dirty.delete(canvasType);
   saving.set(canvasType, mine);
   setStatus(set, canvasType, "saving");
   const supabase = createClient();
+  // updated_at of a row whose conditional update just matched 0 rows. If the next read shows the
+  // same updated_at, nobody else saved in between: RLS refused the write (0 rows, no error).
+  let refusedAt: { stamp: string | null } | null = null;
   try {
     for (let attempt = 0; attempt < SAVE_ATTEMPTS; attempt++) {
       const { data: row, error: readError } = await supabase
@@ -437,12 +486,14 @@ async function saveBoard(canvasType: string, set: SetFn, get: () => CanvasStore)
       if (readError) throw readError;
       const local = get().canvases[canvasType];
       if (!local || get().storyId !== storyId) return;
+      if (row && refusedAt && refusedAt.stamp === (row.updated_at ?? null)) throw new SaveDeniedError("No permission to write this board");
       const server: BoardState = row
         ? { nodes: (row.nodes as unknown as StoryNode[]) ?? [], connections: (row.connections as unknown as StoryConnection[]) ?? [], palette: row.palette }
         : { nodes: [], connections: [], palette: null };
       // Version history: the board as it was before this save, at most every 10 minutes.
       if (row && attempt === 0) void maybeSnapshot(storyId, canvasType, server);
-      const merged = mergeBoard(server, boardOf(local), mine);
+      const localBoard = boardOf(local);
+      const merged = mergeBoard(server, localBoard, mine, origins.get(canvasType));
       const values = {
         nodes: merged.nodes as unknown as Json,
         connections: merged.connections as unknown as Json,
@@ -454,23 +505,48 @@ async function saveBoard(canvasType: string, set: SetFn, get: () => CanvasStore)
         // Only if nobody saved since I read it; otherwise read again and re-merge.
         const unchanged = supabase.from("canvas_data").update(values).eq("id", row.id);
         const { data, error } = await (row.updated_at ? unchanged.eq("updated_at", row.updated_at) : unchanged.is("updated_at", null)).select("id, updated_at");
-        if (error) throw error;
+        if (error) {
+          if (error.code === "42501") throw new SaveDeniedError(error.message);
+          throw error;
+        }
         saved = data?.[0] ?? null;
+        if (!saved) refusedAt = { stamp: row.updated_at ?? null };
       } else {
         const { data, error } = await supabase.from("canvas_data").insert({ story_id: storyId, canvas_type: canvasType, ...values }).select("id, updated_at");
+        if (error?.code === "42501") throw new SaveDeniedError(error.message); // RLS: not allowed to create it
         if (error && error.code !== "23505") throw error; // 23505: a collaborator created the row first
         saved = data?.[0] ?? null;
       }
       if (!saved) continue;
       const done = saved;
-      set((s) => ({
-        saveStatus: { ...s.saveStatus, [canvasType]: dirty.has(canvasType) ? "saving" : "saved" },
-        canvases: s.canvases[canvasType] ? { ...s.canvases, [canvasType]: { ...s.canvases[canvasType]!, id: done.id, updated_at: done.updated_at } } : s.canvases,
-      }));
+      // What I just wrote is the server's copy now: the base for my next edits.
+      origins.set(canvasType, originsOf(merged));
+      // A card merged field by field also carries the other device's fields; show them, unless
+      // it was edited again meanwhile (that newer edit is still pending and wins).
+      const before = new Map(localBoard.nodes.map((n) => [n.id, n]));
+      const written = new Map(merged.nodes.map((n) => [n.id, n]));
+      set((s) => {
+        const cur = s.canvases[canvasType];
+        if (!cur) return { saveStatus: { ...s.saveStatus, [canvasType]: dirty.has(canvasType) ? "saving" : "saved" } };
+        const nodes = cur.nodes.map((n) => (mine.nodes.has(n.id) && before.get(n.id) === n && written.has(n.id) && written.get(n.id) !== n ? written.get(n.id)! : n));
+        const changedNodes = nodes.some((n, i) => n !== cur.nodes[i]);
+        return {
+          saveStatus: { ...s.saveStatus, [canvasType]: dirty.has(canvasType) ? "saving" : "saved" },
+          canvases: { ...s.canvases, [canvasType]: { ...cur, ...(changedNodes ? { nodes } : {}), id: done.id, updated_at: done.updated_at } },
+        };
+      });
       return;
     }
     throw new Error("The board kept changing underneath this save");
   } catch (error) {
+    if (error instanceof SaveDeniedError) {
+      // Keep the edits in memory (nothing is thrown away), but stop: retrying can't succeed.
+      console.warn("Canvas save refused (no edit permission):", error.message);
+      const later = dirty.get(canvasType);
+      dirty.set(canvasType, later ? addChanges(cloneChangeSet(mine), later) : mine);
+      set((s) => ({ editable: { ...s.editable, [storyId]: false }, saveStatus: { ...s.saveStatus, [canvasType]: "denied" } }));
+      return;
+    }
     console.error("Canvas save failed:", error);
     // Keep my changes for the next attempt (anything edited since still wins).
     const later = dirty.get(canvasType);

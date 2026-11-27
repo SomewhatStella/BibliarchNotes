@@ -7,8 +7,6 @@ export function generateId(prefix = "node"): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
-let z = 1;
-
 export function newNode(type: NodeType, overrides: Partial<StoryNode> = {}): StoryNode {
   const size = DEFAULT_SIZE[type];
   const base: StoryNode = {
@@ -20,7 +18,8 @@ export function newNode(type: NodeType, overrides: Partial<StoryNode> = {}): Sto
     text: type === "character" ? "New character" : type === "location" ? "New place" : "Untitled",
     content: "",
     type,
-    zIndex: z++,
+    // Callers placing a card on a board set it on top of that board (board-layout nextZIndex).
+    zIndex: 1,
   };
   if (type === "folder") {
     base.linkedCanvasId = generateId("canvas");

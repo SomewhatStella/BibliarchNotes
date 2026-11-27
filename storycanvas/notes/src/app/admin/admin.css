@@ -193,3 +193,43 @@ html[data-ui-theme='dark'] .admin-shell { --a-good: #7fd3a0; --a-bad: #f19aa6; -
 .admin-visitor-tables .admin-table-wrap { max-height: 360px; overflow-y: auto; }
 .admin-visitor-page { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
 @media (max-width: 760px) { .admin-visitor-tables { grid-template-columns: minmax(0, 1fr); } }
+
+/* Admin home layout: glance row → tabs + range → one panel */
+.admin-glance { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.admin-glance-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 14px 16px; border: 1px solid var(--ui-line); border-radius: 10px; background: var(--ui-raised); color: var(--ui-ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.admin-glance-card:hover { border-color: var(--ui-accent); box-shadow: 0 6px 18px -10px #0004; }
+.admin-glance-card[aria-pressed='true'] { border-color: var(--ui-accent); box-shadow: inset 0 -3px 0 var(--ui-accent); }
+.admin-glance-card .admin-muted { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.admin-glance-label { display: inline-flex; align-items: center; gap: 6px; color: var(--ui-muted); font-size: 12px; font-weight: 600; }
+.admin-glance-card.is-link .admin-glance-label { color: var(--ui-accent); }
+.admin-glance-value { font: 500 26px/1.15 var(--ui-serif, Georgia, serif); font-variant-numeric: tabular-nums; }
+
+.admin-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.admin-controls .admin-segment { margin: 0; }
+.admin-controls .admin-segment button { padding: 0 12px; }
+.admin-tabs { display: flex; gap: 4px; overflow-x: auto; }
+.admin-tabs button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ui-muted); font: 600 14px var(--ui-font); white-space: nowrap; cursor: pointer; }
+.admin-tabs button:hover { color: var(--ui-ink); }
+.admin-tabs button.is-on { border-bottom-color: var(--ui-accent); color: var(--ui-ink); }
+.admin-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Playtime */
+.admin-key-notes, .admin-notes-bar { background: var(--ui-accent); fill: var(--ui-accent); }
+.admin-key-books, .admin-books-bar { background: var(--a-warm); fill: var(--a-warm); }
+.admin-notes-bar, .admin-books-bar { transition: opacity .12s; }
+.admin-notes-bar.is-today, .admin-books-bar.is-today { opacity: .55; }
+.admin-notes-bar.is-dim, .admin-books-bar.is-dim { opacity: .4; }
+.admin-day-time { color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.admin-leaders { margin-top: 16px; }
+.admin-leaders .admin-h2 { margin: 0 0 8px; }
+.admin-leaders .admin-table-wrap { max-height: 420px; overflow-y: auto; }
+.admin-leader-tag { margin-left: 8px; }
+.admin-leaders-more { margin-top: 8px; }
+
+@media (max-width: 860px) { .admin-glance { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .admin-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .admin-glance-value { font-size: 22px; }
+  .admin-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-controls .admin-segment button { padding: 0 8px; font-size: 12px; }
+}

@@ -2,6 +2,7 @@ import {PDFDocument} from "pdf-lib";
 import type {Browser} from "playwright-core";
 import {launchBrowser} from "../../../src/server-browser";
 import {withServerFonts} from "../../../src/server-fonts";
+import {renderUser, takeRender} from "../../../src/render-auth";
 import {assertCoverRender, coverHtml, BLEED_MM} from "../../../src/cover";
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -16,6 +17,9 @@ export async function POST(request: Request): Promise<Response> {
   try { originHost = origin ? new URL(origin).host : ""; } catch { originHost = "invalid"; }
   if ((origin && originHost !== host) || request.headers.get("sec-fetch-site") === "cross-site")
     return Response.json({error: "Cross-origin requests are not allowed."}, {status: 403});
+  // Only signed-in writers may start a (slow, costly) Chromium render.
+  const user = await renderUser(request);
+  if (user instanceof Response) return user;
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES) return Response.json({error: "Cover is too large."}, {status: 413});
   let spec: unknown;
   try {
@@ -27,6 +31,8 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({error: "Invalid cover data."}, {status: 400});
   }
   if (active) return Response.json({error: "Another PDF is rendering; please retry."}, {status: 429});
+  const limited = takeRender("cover", user.userId);
+  if (limited) return limited;
   active = true;
   let browser: Browser | undefined;
   try {

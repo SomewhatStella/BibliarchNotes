@@ -3,57 +3,40 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { fetchAllRows } from "@/lib/admin";
+import { fetchAllRows, type AdminPerson } from "@/lib/admin";
 import { activityDay } from "@/lib/activity";
-import { Chip, Stat } from "@/components/AdminBits";
+import { FETCH_DAYS, dayLabel as label, fmtAvg, niceMax, pastLabel, rangeDays, shift, type Range } from "@/lib/admin-days";
+import { Stat } from "@/components/AdminBits";
 
 interface DayRow {
   day: string;
   user_id: string;
 }
-interface Person {
-  id: string;
-  username: string | null;
-  email: string | null;
-  classification: string | null;
-}
 
-const RANGES = [7, 14, 30, 90, 365] as const;
-type Range = (typeof RANGES)[number];
-const FETCH_DAYS = 366; // the longest range plus today, loaded once
-
-/** A "2026-11-13" calendar date at UTC midnight, so date maths never crosses a time zone. */
-function utc(day: string, minusDays = 0): Date {
-  const [y = 1970, m = 1, d = 1] = day.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d - minusDays));
-}
-/** "2026-11-13" minus n days. */
-function shift(day: string, n: number): string {
-  return utc(day, n).toISOString().slice(0, 10);
-}
-function label(day: string, style: "short" | "long" = "short"): string {
-  return utc(day).toLocaleDateString(undefined, {
-    timeZone: "UTC",
-    ...(style === "long" ? { weekday: "long", month: "long", day: "numeric" } : { month: "short", day: "numeric" }),
-  });
-}
 const people = (n: number) => `${n.toLocaleString()} ${n === 1 ? "person" : "people"}`;
-const fmtAvg = (n: number) => (n >= 10 ? Math.round(n).toLocaleString() : n.toFixed(1).replace(/\.0$/, ""));
+const pct = (part: number, whole: number) => (!whole ? "–" : `${Math.round((100 * part) / whole)}%`);
 
-export function ActivityPanel() {
+export interface PlayersSummary {
+  today: number;
+  yesterday: number;
+  signupsToday: number;
+}
+
+/** Daily active people. The range and the "leave out marked people" choice come from the admin page. */
+export function ActivityPanel({
+  range,
+  who,
+  hideMarked,
+  onSummary,
+}: {
+  range: Range;
+  who: Map<string, AdminPerson>;
+  hideMarked: boolean;
+  onSummary?: (s: PlayersSummary) => void;
+}) {
   const [rows, setRows] = useState<DayRow[] | null>(null);
   const [signups, setSignups] = useState<DayRow[]>([]);
-  const [who, setWho] = useState<Map<string, Person>>(new Map());
   const [missing, setMissing] = useState(false);
-  const [range, setRange] = useState<Range>(() => {
-    try {
-      const saved = Number(localStorage.getItem("bibliarch.admin.range"));
-      return (RANGES as readonly number[]).includes(saved) ? (saved as Range) : 30;
-    } catch {
-      return 30;
-    }
-  });
-  const [hideMarked, setHideMarked] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [asTable, setAsTable] = useState(false);
@@ -73,25 +56,11 @@ export function ActivityPanel() {
         setRows([]);
       });
     fetchAllRows<DayRow>(rpc("admin_daily_signups")).then(setSignups).catch(() => {});
-    fetchAllRows<Person>((from, to) =>
-      supabase.from("profiles").select("id, username, email, classification").order("id").range(from, to),
-    )
-      .then((list) => setWho(new Map(list.map((p) => [p.id, p]))))
-      .catch(() => {});
   }, []);
 
-  function pickRange(r: Range) {
-    setRange(r);
-    try {
-      localStorage.setItem("bibliarch.admin.range", String(r));
-    } catch {}
-  }
-
   const counted = (id: string) => !hideMarked || !who.get(id)?.classification;
-  const markedCount = useMemo(() => [...who.values()].filter((p) => p.classification).length, [who]);
 
-  // Oldest → newest: the `range` full days before today, then today (still going).
-  const days = useMemo(() => Array.from({ length: range + 1 }, (_, i) => shift(today, range - i)), [range, today]);
+  const days = useMemo(() => rangeDays(range, today), [range, today]);
 
   const byDay = useMemo(() => {
     const m = new Map<string, string[]>();
@@ -99,6 +68,13 @@ export function ActivityPanel() {
     return m;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, who, hideMarked]);
+
+  // Every day each person was on, for "did they come back?"
+  const lastDay = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const r of rows ?? []) if (r.day > (m.get(r.user_id) ?? "")) m.set(r.user_id, r.day);
+    return m;
+  }, [rows]);
 
   const stats = useMemo(() => {
     const past = days.slice(0, -1);
@@ -108,22 +84,32 @@ export function ActivityPanel() {
     for (const d of past) if ((byDay.get(d)?.length ?? 0) > (busiest ? byDay.get(busiest)!.length : 0)) busiest = d;
     const unique = new Set(past.flatMap((d) => byDay.get(d) ?? []));
     const first = past[0] ?? today;
-    const joined = signups.filter((s) => s.day >= first && s.day < today && counted(s.user_id)).length;
+    const joined = signups.filter((s) => s.day >= first && s.day < today && counted(s.user_id));
+    // Joined in the range (not today) and used Bibliarch again on a later day.
+    const cameBack = joined.filter((s) => (lastDay.get(s.user_id) ?? "") > s.day).length;
     return {
       today: byDay.get(today)?.length ?? 0,
       yesterday: byDay.get(shift(today, 1))?.length ?? 0,
       average: total / past.length,
       busiest,
       unique: unique.size,
-      joined,
+      daysEach: unique.size ? total / unique.size : 0,
+      joined: joined.length,
+      cameBack,
+      signupsToday: signups.filter((s) => s.day === today && counted(s.user_id)).length,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [days, byDay, signups, today, hideMarked, who]);
+  }, [days, byDay, signups, lastDay, today, hideMarked, who]);
+
+  useEffect(() => {
+    if (rows !== null && !missing) onSummary?.({ today: stats.today, yesterday: stats.yesterday, signupsToday: stats.signupsToday });
+  }, [rows, missing, stats, onSummary]);
 
   const shown = picked && days.includes(picked) ? picked : today;
   const shownPeople = (byDay.get(shown) ?? [])
     .map((id) => who.get(id) ?? { id, username: null, email: null, classification: null })
     .sort((a, b) => (a.username ?? a.email ?? "~").localeCompare(b.username ?? b.email ?? "~"));
+  const past = pastLabel(range);
 
   return (
     <section className="admin-activity" aria-labelledby="activity-title">
@@ -131,13 +117,7 @@ export function ActivityPanel() {
         <h2 id="activity-title" className="admin-section-title">
           Daily active people
         </h2>
-        <div className="admin-segment" role="group" aria-label="How many past days">
-          {RANGES.map((r) => (
-            <button key={r} type="button" className={range === r ? "is-on" : ""} aria-pressed={range === r} onClick={() => pickRange(r)}>
-              {r === 365 ? "1 year" : `${r} days`}
-            </button>
-          ))}
-        </div>
+        <span className="admin-muted">Signed-in people who used Notes or Books each day</span>
       </div>
 
       {missing ? (
@@ -151,23 +131,22 @@ export function ActivityPanel() {
         </div>
       ) : (
         <>
-          {markedCount > 0 && (
-            <div className="admin-chips">
-              <Chip on={!hideMarked} onClick={() => setHideMarked(false)} label="Everyone" />
-              <Chip on={hideMarked} onClick={() => setHideMarked(true)} label="Leave out people I’ve marked" n={markedCount} tag />
-            </div>
-          )}
-
-          <div className="admin-stats admin-activity-stats">
+          <div className="admin-stats admin-activity-stats admin-stats-4">
             <Stat value={stats.today} label="Today so far" tone="info" />
             <Stat value={stats.yesterday} label="Yesterday" />
-            <Stat value={fmtAvg(stats.average)} label={`Average a day, past ${range === 365 ? "year" : `${range} days`}`} tone="good" />
+            <Stat value={fmtAvg(stats.average)} label={`Average a day, ${past}`} tone="good" />
             <Stat
               value={stats.busiest ? (byDay.get(stats.busiest)?.length ?? 0) : 0}
               label={stats.busiest ? `Busiest day · ${label(stats.busiest)}` : "Busiest day"}
             />
-            <Stat value={stats.unique} label={`Different people, past ${range === 365 ? "year" : `${range} days`}`} />
-            <Stat value={stats.joined} label={`New sign-ups, past ${range === 365 ? "year" : `${range} days`}`} tone="warm" />
+            <Stat value={stats.unique} label={`Different people, ${past}`} />
+            <Stat value={fmtAvg(stats.daysEach)} label={`Days each person came, on average, ${past}`} />
+            <Stat value={stats.joined} label={`New sign-ups, ${past}`} tone="warm" />
+            <Stat
+              value={pct(stats.cameBack, stats.joined)}
+              label={stats.joined ? `Of them came back another day (${stats.cameBack.toLocaleString()})` : "New sign-ups who came back"}
+              tone="good"
+            />
           </div>
 
           <DayChart
@@ -241,13 +220,6 @@ export function ActivityPanel() {
   );
 }
 
-function niceMax(n: number): number {
-  if (n <= 4) return 4;
-  const step = 10 ** Math.floor(Math.log10(n));
-  for (const k of [1, 2, 2.5, 5, 10]) if (k * step >= n) return k * step;
-  return 10 * step;
-}
-
 function DayChart(props: {
   days: string[];
   counts: number[];
@@ -265,7 +237,7 @@ function DayChart(props: {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => e && setW(Math.max(260, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => e && e.contentRect.width > 0 && setW(Math.max(260, Math.round(e.contentRect.width))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

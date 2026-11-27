@@ -11,7 +11,7 @@ function load(path) {
 }
 test('Notes owns /notes and host proxies both root and nested paths', async () => {
   assert.equal(load('next.config.ts').default.basePath, '/notes');
-  const routes = await load('../bibliarch-books/next.config.ts').default.rewrites();
+  const routes = await load('../books/next.config.ts').default.rewrites();
   assert.ok(routes.some(r => r.source === '/notes' && r.destination.endsWith('/notes')));
   assert.ok(routes.some(r => r.source === '/notes/:path*' && r.destination.endsWith('/notes/:path*')));
 });

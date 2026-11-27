@@ -75,15 +75,19 @@ export async function getShareTokens(storyId: string): Promise<ShareToken[]> {
   return (data ?? []) as unknown as ShareToken[];
 }
 
+/** New join links stop working after this long unless a caller asks for something else. */
+export const DEFAULT_LINK_EXPIRY_HOURS = 30 * 24;
+
 export async function createShareToken(
   storyId: string,
   role: "editor" | "viewer" = "editor",
-  expiresInHours?: number,
+  expiresInHours: number | null = DEFAULT_LINK_EXPIRY_HOURS,
   maxUses?: number
 ): Promise<ShareToken> {
   const supabase = createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) throw new Error("Not authenticated");
+  // accept_share_invite refuses a token past expires_at (null = never expires).
   const expiresAt = expiresInHours ? new Date(Date.now() + expiresInHours * 3600_000).toISOString() : null;
   const { data, error } = await supabase
     .from("share_tokens")

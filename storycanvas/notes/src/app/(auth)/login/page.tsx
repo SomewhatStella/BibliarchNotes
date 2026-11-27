@@ -1,10 +1,13 @@
 import Link from "next/link";
 import AuthForm from "@/components/AuthForm";
 import ForgotPassword from "@/components/ForgotPassword";
+import { authSwitchHref } from "@/lib/paths";
 
 export const metadata = { title: "Log in" };
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ returnUrl?: string | string[] }> }) {
+  // An invite link's returnUrl must survive "New here?", or a newcomer loses the invite.
+  const { returnUrl } = await searchParams;
   return (
     <>
       <p className="eyebrow">BIBLIARCH · NOTES</p>
@@ -12,7 +15,7 @@ export default function LoginPage() {
       <p>One account for Notes and Books.</p>
       <AuthForm mode="login" />
       <ForgotPassword />
-      <Link href="/signup" className="switch-mode">New here? Create an account</Link>
+      <Link href={authSwitchHref("/signup", returnUrl)} className="switch-mode">New here? Create an account</Link>
     </>
   );
 }

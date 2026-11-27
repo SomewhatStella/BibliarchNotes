@@ -31,6 +31,63 @@ export interface PresenceState {
   lastSeen: number;
 }
 
+// ── Private channels ────────────────────────────────────────────────────
+// All three channels are Realtime *private* channels: the server checks RLS on
+// realtime.messages (supabase/migrations/20261127010000_private_realtime.sql) so only the
+// story's owner and accepted collaborators can join, and only owners/editors can send board
+// changes. Before that migration is applied every private join is refused — so a refused
+// join is logged once and the channel is dropped (status "disconnected"), instead of the
+// client rejoining over and over. Saving never depends on these channels.
+type SupabaseBrowserClient = ReturnType<typeof createClient>;
+const refusedTopics = new Set<string>();
+const MAX_JOIN_ERRORS_BEFORE_GIVING_UP = 3;
+
+function looksRefused(err: unknown): boolean {
+  const text = err instanceof Error ? `${err.message} ${String((err as { cause?: unknown }).cause ?? "")}` : String(err ?? "");
+  return /unauthori[sz]ed|permission|not allowed|forbidden|rls/i.test(text);
+}
+
+/** Realtime checks private channels against the signed-in user's JWT; make sure it has it. */
+async function authorizeRealtime(supabase: SupabaseBrowserClient): Promise<void> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.access_token) await supabase.realtime.setAuth(data.session.access_token);
+  } catch (err) {
+    console.warn("Couldn't pass the sign-in to Realtime:", err);
+  }
+}
+
+/**
+ * Wraps a private channel's subscribe callback: a join the server refuses (or that keeps
+ * erroring before it ever connected) removes the channel and reports "gave up" once.
+ */
+function guardPrivateJoin(supabase: SupabaseBrowserClient, channel: RealtimeChannel, topic: string, onGiveUp: () => void) {
+  let connected = false;
+  let errors = 0;
+  let gaveUp = false;
+  return (status: string, err?: unknown): boolean => {
+    if (gaveUp) return true;
+    if (status === "SUBSCRIBED") {
+      connected = true;
+      errors = 0;
+      return false;
+    }
+    if (status !== "CHANNEL_ERROR") return false;
+    errors++;
+    if (looksRefused(err) || (!connected && errors >= MAX_JOIN_ERRORS_BEFORE_GIVING_UP)) {
+      gaveUp = true;
+      if (!refusedTopics.has(topic)) {
+        refusedTopics.add(topic);
+        console.warn(`Live updates unavailable for ${topic.split(":")[0]} (private channel refused — has the private-realtime migration been applied?). Saving still works.`, err);
+      }
+      void supabase.removeChannel(channel);
+      onGiveUp();
+      return true;
+    }
+    return false;
+  };
+}
+
 const PRESENCE_COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#14b8a6", "#3b82f6", "#8b5cf6", "#ec4899", "#f43f5e", "#06b6d4"];
 function randomColor() {
   return PRESENCE_COLORS[Math.floor(Math.random() * PRESENCE_COLORS.length)]!;
@@ -89,7 +146,7 @@ export function useRealtimeCanvas(
       return;
     }
     if (channelRef.current) {
-      channelRef.current.unsubscribe();
+      void supabaseRef.current.removeChannel(channelRef.current);
       channelRef.current = null;
     }
     setConnectionStatus("connecting");
@@ -98,9 +155,12 @@ export function useRealtimeCanvas(
     // redundant with (and can race) the page's own initial load. Scoped to
     // this effect run, so switching canvasType resets it correctly too.
     let everConnected = false;
+    let cancelled = false;
+    const supabase = supabaseRef.current;
+    const topic = `canvas-collab:${storyId}:${canvasType}`;
 
-    const channel = supabaseRef.current
-      .channel(`canvas-collab:${storyId}:${canvasType}`)
+    const channel = supabase
+      .channel(topic, { config: { private: true } })
       .on("broadcast", { event: "canvas-update" }, (payload) => {
         if (payload.payload?.userId === userIdRef.current) return;
         onRemoteChangeRef.current({
@@ -123,8 +183,20 @@ export function useRealtimeCanvas(
       .on("broadcast", { event: "node-unlock" }, (payload) => {
         if (payload.payload?.odataUserId === userIdRef.current) return;
         onNodeUnlockRef.current?.({ nodeId: payload.payload?.nodeId, odataUserId: payload.payload?.odataUserId });
-      })
-      .subscribe((status) => {
+      });
+    const gaveUp = guardPrivateJoin(supabase, channel, topic, () => {
+      if (channelRef.current === channel) channelRef.current = null;
+    });
+
+    channelRef.current = channel;
+    void authorizeRealtime(supabase).then(() => {
+      if (cancelled) return;
+      channel.subscribe((status, err) => {
+        if (cancelled) return;
+        if (gaveUp(status, err)) {
+          setConnectionStatus("disconnected");
+          return;
+        }
         if (status === "SUBSCRIBED") {
           setConnectionStatus("connected");
           if (everConnected) onReconnectRef.current?.();
@@ -135,11 +207,11 @@ export function useRealtimeCanvas(
           setConnectionStatus("connecting");
         }
       });
-
-    channelRef.current = channel;
+    });
     return () => {
-      channel.unsubscribe();
-      channelRef.current = null;
+      cancelled = true;
+      void supabase.removeChannel(channel);
+      if (channelRef.current === channel) channelRef.current = null;
       setConnectionStatus("disconnected");
     };
   }, [storyId, canvasType, userIdLoaded]);
@@ -212,12 +284,15 @@ export function useStoryCoordination(
   useEffect(() => {
     if (!storyId || !userIdLoaded) return;
     if (channelRef.current) {
-      channelRef.current.unsubscribe();
+      void supabaseRef.current.removeChannel(channelRef.current);
       channelRef.current = null;
     }
 
-    const channel = supabaseRef.current
-      .channel(`story-coord:${storyId}`)
+    let cancelled = false;
+    const supabase = supabaseRef.current;
+    const topic = `story-coord:${storyId}`;
+    const channel = supabase
+      .channel(topic, { config: { private: true } })
       .on("broadcast", { event: "save-request" }, (payload) => {
         if (userIdRef.current && payload.payload?.userId === userIdRef.current) return;
         onSaveRequestRef.current?.();
@@ -234,13 +309,19 @@ export function useStoryCoordination(
       })
       .on("broadcast", { event: "collaborators-changed" }, () => {
         onCollaboratorsChangedRef.current?.();
-      })
-      .subscribe();
+      });
+    const gaveUp = guardPrivateJoin(supabase, channel, topic, () => {
+      if (channelRef.current === channel) channelRef.current = null;
+    });
 
     channelRef.current = channel;
+    void authorizeRealtime(supabase).then(() => {
+      if (!cancelled) channel.subscribe((status, err) => void gaveUp(status, err));
+    });
     return () => {
-      channel.unsubscribe();
-      channelRef.current = null;
+      cancelled = true;
+      void supabase.removeChannel(channel);
+      if (channelRef.current === channel) channelRef.current = null;
     };
   }, [storyId, userIdLoaded]);
 
@@ -273,7 +354,7 @@ export function usePresence(storyId: string | null, canvasType: string, username
   useEffect(() => {
     if (!storyId) return;
     if (channelRef.current) {
-      channelRef.current.unsubscribe();
+      void supabaseRef.current.removeChannel(channelRef.current);
       channelRef.current = null;
     }
     let channel: RealtimeChannel | null = null;
@@ -284,7 +365,15 @@ export function usePresence(storyId: string | null, canvasType: string, username
       if (!mounted) return;
       if (data.user) currentUserIdRef.current = data.user.id;
 
-      channel = supabaseRef.current.channel(`presence:${storyId}:${canvasType}`, { config: { presence: { key: "user" } } });
+      await authorizeRealtime(supabaseRef.current);
+      if (!mounted) return;
+      const topic = `presence:${storyId}:${canvasType}`;
+      channel = supabaseRef.current.channel(topic, { config: { private: true, presence: { key: "user" } } });
+      const joined = channel;
+      const gaveUp = guardPrivateJoin(supabaseRef.current, joined, topic, () => {
+        if (channelRef.current === joined) channelRef.current = null;
+        setPresenceState({});
+      });
 
       function resync() {
         const state = channel!.presenceState();
@@ -300,7 +389,8 @@ export function usePresence(storyId: string | null, canvasType: string, username
         .on("presence", { event: "sync" }, resync)
         .on("presence", { event: "join" }, resync)
         .on("presence", { event: "leave" }, resync)
-        .subscribe(async (status) => {
+        .subscribe(async (status, err) => {
+          if (gaveUp(status, err)) return;
           if (status === "SUBSCRIBED" && data.user) {
             await channel!.track({ odataUserId: data.user.id, username: username || "Anonymous", color: userColorRef.current, lastSeen: Date.now() });
           }
@@ -309,10 +399,11 @@ export function usePresence(storyId: string | null, canvasType: string, username
       channelRef.current = channel;
     })();
 
+    const supabase = supabaseRef.current;
     return () => {
       mounted = false;
       setPresenceState({});
-      channel?.unsubscribe();
+      if (channel) void supabase.removeChannel(channel);
       channelRef.current = null;
     };
   }, [storyId, canvasType, username]);

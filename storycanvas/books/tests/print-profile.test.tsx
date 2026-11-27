@@ -1,4 +1,6 @@
-import {it,expect} from 'vitest';
+import {it,expect,vi} from 'vitest';
+// Sign-in and the per-writer render limit are covered in render-auth.test.ts; these tests exercise rendering.
+vi.mock('../src/render-auth',()=>({renderUser:async()=>({userId:'test-writer'}),takeRender:()=>null}));
 import {buildPrintHtml,buildEpub,type PublishBook} from '../src/publishing';
 import {POST} from '../app/api/pdf/route';import {PDFDocument} from 'pdf-lib';import JSZip from 'jszip';
 const doc={root:{children:[{type:'paragraph',children:[{type:'text',text:'Lorem ipsum.'}]}]}};

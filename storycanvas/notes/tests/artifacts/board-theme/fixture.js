@@ -6,8 +6,18 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __commonJS = (cb, mod) => function __require() {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
+    get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  }) : x2)(function(x2) {
+    if (typeof require !== "undefined") return require.apply(this, arguments);
+    throw Error('Dynamic require of "' + x2 + '" is not supported');
+  });
+  var __commonJS = (cb, mod) => function __require2() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -409,7 +419,7 @@
                 type = type._init;
                 try {
                   return getComponentNameFromType(type(innerType));
-                } catch (x) {
+                } catch (x2) {
                 }
             }
           return null;
@@ -421,7 +431,7 @@
           try {
             var name = getComponentNameFromType(type);
             return name ? "<" + name + ">" : "<...>";
-          } catch (x) {
+          } catch (x2) {
             return "<...>";
           }
         }
@@ -1236,11 +1246,11 @@
         exports.useDeferredValue = function(value, initialValue) {
           return resolveDispatcher().useDeferredValue(value, initialValue);
         };
-        exports.useEffect = function(create2, deps) {
-          null == create2 && console.warn(
+        exports.useEffect = function(create3, deps) {
+          null == create3 && console.warn(
             "React Hook useEffect requires an effect callback. Did you forget to pass a callback to the hook?"
           );
-          return resolveDispatcher().useEffect(create2, deps);
+          return resolveDispatcher().useEffect(create3, deps);
         };
         exports.useEffectEvent = function(callback) {
           return resolveDispatcher().useEffectEvent(callback);
@@ -1248,23 +1258,23 @@
         exports.useId = function() {
           return resolveDispatcher().useId();
         };
-        exports.useImperativeHandle = function(ref, create2, deps) {
-          return resolveDispatcher().useImperativeHandle(ref, create2, deps);
+        exports.useImperativeHandle = function(ref, create3, deps) {
+          return resolveDispatcher().useImperativeHandle(ref, create3, deps);
         };
-        exports.useInsertionEffect = function(create2, deps) {
-          null == create2 && console.warn(
+        exports.useInsertionEffect = function(create3, deps) {
+          null == create3 && console.warn(
             "React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callback to the hook?"
           );
-          return resolveDispatcher().useInsertionEffect(create2, deps);
+          return resolveDispatcher().useInsertionEffect(create3, deps);
         };
-        exports.useLayoutEffect = function(create2, deps) {
-          null == create2 && console.warn(
+        exports.useLayoutEffect = function(create3, deps) {
+          null == create3 && console.warn(
             "React Hook useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"
           );
-          return resolveDispatcher().useLayoutEffect(create2, deps);
+          return resolveDispatcher().useLayoutEffect(create3, deps);
         };
-        exports.useMemo = function(create2, deps) {
-          return resolveDispatcher().useMemo(create2, deps);
+        exports.useMemo = function(create3, deps) {
+          return resolveDispatcher().useMemo(create3, deps);
         };
         exports.useOptimistic = function(passthrough, reducer) {
           return resolveDispatcher().useOptimistic(passthrough, reducer);
@@ -1360,7 +1370,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React2 = require_react(), Internals = {
+        var React3 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1378,7 +1388,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -1838,15 +1848,15 @@
           );
           return result;
         }
-        function findFragmentInstanceOrTextInstanceSiblings(result, self, child, state) {
+        function findFragmentInstanceOrTextInstanceSiblings(result, self2, child, state) {
           for (; null !== child; ) {
-            if (child === self) state.foundSelf = true;
+            if (child === self2) state.foundSelf = true;
             else if (5 === child.tag || 27 === child.tag || 6 === child.tag) {
               if (state.foundSelf) return result[1] = child, true;
               result[0] = child;
             } else if ((22 !== child.tag || null === child.memoizedState) && findFragmentInstanceOrTextInstanceSiblings(
               result,
-              self,
+              self2,
               child.child,
               state
             ))
@@ -1944,7 +1954,7 @@
                 type = type._init;
                 try {
                   return getComponentNameFromType(type(innerType));
-                } catch (x) {
+                } catch (x2) {
                 }
             }
           return null;
@@ -2165,10 +2175,10 @@
           if (void 0 === prefix)
             try {
               throw Error();
-            } catch (x) {
-              var match = x.stack.trim().match(/\n( *(at )?)/);
+            } catch (x2) {
+              var match = x2.stack.trim().match(/\n( *(at )?)/);
               prefix = match && match[1] || "";
-              suffix = -1 < x.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x.stack.indexOf("@") ? "@unknown:0:0" : "";
+              suffix = -1 < x2.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x2.stack.indexOf("@") ? "@unknown:0:0" : "";
             }
           return "\n" + prefix + name + suffix;
         }
@@ -2199,8 +2209,8 @@
                     if ("object" === typeof Reflect && Reflect.construct) {
                       try {
                         Reflect.construct(Fake, []);
-                      } catch (x) {
-                        var control = x;
+                      } catch (x2) {
+                        var control = x2;
                       }
                       Reflect.construct(fn, [], Fake);
                     } else {
@@ -2354,8 +2364,8 @@
               workInProgress2 = workInProgress2.return;
             } while (workInProgress2);
             return info;
-          } catch (x) {
-            return "\nError generating stack: " + x.message + "\n" + x.stack;
+          } catch (x2) {
+            return "\nError generating stack: " + x2.message + "\n" + x2.stack;
           }
         }
         function describeFunctionComponentFrameWithoutLineNumber(fn) {
@@ -2416,8 +2426,8 @@
                 (workInProgress2 = workInProgress2.owner) && ownerStack && (info += "\n" + formatOwnerStack(ownerStack));
               } else break;
             var JSCompiler_inline_result = info;
-          } catch (x) {
-            JSCompiler_inline_result = "\nError generating stack: " + x.message + "\n" + x.stack;
+          } catch (x2) {
+            JSCompiler_inline_result = "\nError generating stack: " + x2.message + "\n" + x2.stack;
           }
           return JSCompiler_inline_result;
         }
@@ -2503,9 +2513,9 @@
               ));
             }
         }
-        function clz32Fallback(x) {
-          x >>>= 0;
-          return 0 === x ? 32 : 31 - (log(x) / LN2 | 0) | 0;
+        function clz32Fallback(x2) {
+          x2 >>>= 0;
+          return 0 === x2 ? 32 : 31 - (log(x2) / LN2 | 0) | 0;
         }
         function getHighestPriorityLanes(lanes) {
           var pendingSyncLanes = lanes & 42;
@@ -2985,7 +2995,7 @@
             };
           }
         }
-        function track(node) {
+        function track2(node) {
           if (!node._valueTracker) {
             var valueField = isCheckable(node) ? "checked" : "value";
             node._valueTracker = trackValueOnNode(
@@ -3045,7 +3055,7 @@
           null != type && "function" !== typeof type && "symbol" !== typeof type && "boolean" !== typeof type && (checkAttributeStringCoercion(type, "type"), element.type = type);
           if (null != value || null != defaultValue) {
             if (!("submit" !== type && "reset" !== type || void 0 !== value && null !== value)) {
-              track(element);
+              track2(element);
               return;
             }
             defaultValue = null != defaultValue ? "" + getToStringValue(defaultValue) : "";
@@ -3058,13 +3068,13 @@
           element.checked = isHydrating2 ? element.checked : !!checked;
           element.defaultChecked = !!checked;
           null != name && "function" !== typeof name && "symbol" !== typeof name && "boolean" !== typeof name && (checkAttributeStringCoercion(name, "name"), element.name = name);
-          track(element);
+          track2(element);
         }
         function setDefaultValue(node, value) {
           node.defaultValue !== "" + value && (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React2.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -3158,7 +3168,7 @@
           element.defaultValue = defaultValue;
           children = element.textContent;
           children === defaultValue && "" !== children && null !== children && (element.value = children);
-          track(element);
+          track2(element);
         }
         function findNotableNode(node, indent) {
           return void 0 === node.serverProps && 0 === node.serverTail.length && 1 === node.children.length && 3 < node.distanceFromLeaf && node.distanceFromLeaf > 15 - indent ? findNotableNode(node.children[0], indent) : node;
@@ -3413,7 +3423,7 @@
         function describeDiff(rootNode) {
           try {
             return "\n\n" + describeNode(rootNode, 0);
-          } catch (x) {
+          } catch (x2) {
             return "";
           }
         }
@@ -4271,8 +4281,8 @@
           if ("input" === domEventName || "change" === domEventName)
             return getInstIfValueChanged(targetInst);
         }
-        function is(x, y) {
-          return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+        function is(x2, y) {
+          return x2 === y && (0 !== x2 || 1 / x2 === 1 / y) || x2 !== x2 && y !== y;
         }
         function shallowEqual(objA, objB) {
           if (objectIs(objA, objB)) return true;
@@ -5775,19 +5785,19 @@
             refCount: 0
           };
         }
-        function retainCache(cache) {
-          cache.controller.signal.aborted && console.warn(
+        function retainCache(cache2) {
+          cache2.controller.signal.aborted && console.warn(
             "A cache instance was retained after it was already freed. This likely indicates a bug in React."
           );
-          cache.refCount++;
+          cache2.refCount++;
         }
-        function releaseCache(cache) {
-          cache.refCount--;
-          0 > cache.refCount && console.warn(
+        function releaseCache(cache2) {
+          cache2.refCount--;
+          0 > cache2.refCount && console.warn(
             "A cache instance was released after it was already freed. This likely indicates a bug in React."
           );
-          0 === cache.refCount && scheduleCallback$2(NormalPriority, function() {
-            cache.controller.abort();
+          0 === cache2.refCount && scheduleCallback$2(NormalPriority, function() {
+            cache2.controller.abort();
           });
         }
         function queueTransitionTypes(root2, transitionTypes) {
@@ -6068,10 +6078,10 @@
         function resolveLazy(lazyType) {
           try {
             return callLazyInitInDEV(lazyType);
-          } catch (x) {
-            if (null !== x && "object" === typeof x && "function" === typeof x.then)
-              throw suspendedThenable = x, needsToResetSuspendedThenableDEV = true, SuspenseException;
-            throw x;
+          } catch (x2) {
+            if (null !== x2 && "object" === typeof x2 && "function" === typeof x2.then)
+              throw suspendedThenable = x2, needsToResetSuspendedThenableDEV = true, SuspenseException;
+            throw x2;
           }
         }
         function getSuspendedThenable() {
@@ -6788,9 +6798,9 @@
               );
               thenableState$1 = null;
               return firstChildFiber;
-            } catch (x) {
-              if (x === SuspenseException || x === SuspenseActionException) throw x;
-              var fiber = createFiber(29, x, null, returnFiber.mode);
+            } catch (x2) {
+              if (x2 === SuspenseException || x2 === SuspenseActionException) throw x2;
+              var fiber = createFiber(29, x2, null, returnFiber.mode);
               fiber.lanes = lanes;
               fiber.return = returnFiber;
               var debugInfo = fiber._debugInfo = currentDebugInfo;
@@ -7617,8 +7627,8 @@
           ))
             hook.memoizedState = getServerSnapshot, didReceiveUpdate = true;
           hook = hook.queue;
-          var create2 = subscribeToStore.bind(null, fiber, hook, subscribe2);
-          updateEffectImpl(2048, Passive, create2, [subscribe2]);
+          var create3 = subscribeToStore.bind(null, fiber, hook, subscribe2);
+          updateEffectImpl(2048, Passive, create3, [subscribe2]);
           subscribe2 = hook.getSnapshot !== getSnapshot || cachedSnapshot || null !== workInProgressHook && (workInProgressHook.memoizedState.tag & HasEffect) !== NoFlags;
           pushSimpleEffect(
             subscribe2 ? HasEffect | Passive : Passive,
@@ -7927,9 +7937,9 @@
           if ("object" === typeof currentStateHook && null !== currentStateHook && "function" === typeof currentStateHook.then)
             try {
               var state = useThenable(currentStateHook);
-            } catch (x) {
-              if (x === SuspenseException) throw SuspenseActionException;
-              throw x;
+            } catch (x2) {
+              if (x2 === SuspenseException) throw SuspenseActionException;
+              throw x2;
             }
           else state = currentStateHook;
           currentStateHook = updateWorkInProgressHook();
@@ -7956,12 +7966,12 @@
           currentStateHook.memoizedState = action;
           return [stateHook, dispatch, false];
         }
-        function pushSimpleEffect(tag, inst, create2, deps) {
-          tag = { tag, create: create2, deps, inst, next: null };
+        function pushSimpleEffect(tag, inst, create3, deps) {
+          tag = { tag, create: create3, deps, inst, next: null };
           inst = currentlyRenderingFiber.updateQueue;
           null === inst && (inst = createFunctionComponentUpdateQueue(), currentlyRenderingFiber.updateQueue = inst);
-          create2 = inst.lastEffect;
-          null === create2 ? inst.lastEffect = tag.next = tag : (deps = create2.next, create2.next = tag, tag.next = deps, inst.lastEffect = tag);
+          create3 = inst.lastEffect;
+          null === create3 ? inst.lastEffect = tag.next = tag : (deps = create3.next, create3.next = tag, tag.next = deps, inst.lastEffect = tag);
           return tag;
         }
         function mountRef(initialValue) {
@@ -7969,29 +7979,29 @@
           initialValue = { current: initialValue };
           return hook.memoizedState = initialValue;
         }
-        function mountEffectImpl(fiberFlags, hookFlags, create2, deps) {
+        function mountEffectImpl(fiberFlags, hookFlags, create3, deps) {
           var hook = mountWorkInProgressHook();
           currentlyRenderingFiber.flags |= fiberFlags;
           hook.memoizedState = pushSimpleEffect(
             HasEffect | hookFlags,
             { destroy: void 0 },
-            create2,
+            create3,
             void 0 === deps ? null : deps
           );
         }
-        function updateEffectImpl(fiberFlags, hookFlags, create2, deps) {
+        function updateEffectImpl(fiberFlags, hookFlags, create3, deps) {
           var hook = updateWorkInProgressHook();
           deps = void 0 === deps ? null : deps;
           var inst = hook.memoizedState.inst;
-          null !== currentHook && null !== deps && areHookInputsEqual(deps, currentHook.memoizedState.deps) ? hook.memoizedState = pushSimpleEffect(hookFlags, inst, create2, deps) : (currentlyRenderingFiber.flags |= fiberFlags, hook.memoizedState = pushSimpleEffect(
+          null !== currentHook && null !== deps && areHookInputsEqual(deps, currentHook.memoizedState.deps) ? hook.memoizedState = pushSimpleEffect(hookFlags, inst, create3, deps) : (currentlyRenderingFiber.flags |= fiberFlags, hook.memoizedState = pushSimpleEffect(
             HasEffect | hookFlags,
             inst,
-            create2,
+            create3,
             deps
           ));
         }
-        function mountEffect(create2, deps) {
-          (currentlyRenderingFiber.mode & StrictEffectsMode) !== NoMode ? mountEffectImpl(545261568, Passive, create2, deps) : mountEffectImpl(8390656, Passive, create2, deps);
+        function mountEffect(create3, deps) {
+          (currentlyRenderingFiber.mode & StrictEffectsMode) !== NoMode ? mountEffectImpl(545261568, Passive, create3, deps) : mountEffectImpl(8390656, Passive, create3, deps);
         }
         function useEffectEventImpl(payload) {
           currentlyRenderingFiber.flags |= 4;
@@ -8025,15 +8035,15 @@
             return ref.impl.apply(void 0, arguments);
           };
         }
-        function mountLayoutEffect(create2, deps) {
+        function mountLayoutEffect(create3, deps) {
           var fiberFlags = 4194308;
           (currentlyRenderingFiber.mode & StrictEffectsMode) !== NoMode && (fiberFlags |= 268435456);
-          return mountEffectImpl(fiberFlags, Layout, create2, deps);
+          return mountEffectImpl(fiberFlags, Layout, create3, deps);
         }
-        function imperativeHandleEffect(create2, ref) {
+        function imperativeHandleEffect(create3, ref) {
           if ("function" === typeof ref) {
-            create2 = create2();
-            var refCleanup = ref(create2);
+            create3 = create3();
+            var refCleanup = ref(create3);
             return function() {
               "function" === typeof refCleanup ? refCleanup() : ref(null);
             };
@@ -8042,14 +8052,14 @@
             return ref.hasOwnProperty("current") || console.error(
               "Expected useImperativeHandle() first argument to either be a ref callback or React.createRef() object. Instead received: %s.",
               "an object with keys {" + Object.keys(ref).join(", ") + "}"
-            ), create2 = create2(), ref.current = create2, function() {
+            ), create3 = create3(), ref.current = create3, function() {
               ref.current = null;
             };
         }
-        function mountImperativeHandle(ref, create2, deps) {
-          "function" !== typeof create2 && console.error(
+        function mountImperativeHandle(ref, create3, deps) {
+          "function" !== typeof create3 && console.error(
             "Expected useImperativeHandle() second argument to be a function that creates a handle. Instead received: %s.",
-            null !== create2 ? typeof create2 : "null"
+            null !== create3 ? typeof create3 : "null"
           );
           deps = null !== deps && void 0 !== deps ? deps.concat([ref]) : null;
           var fiberFlags = 4194308;
@@ -8057,20 +8067,20 @@
           mountEffectImpl(
             fiberFlags,
             Layout,
-            imperativeHandleEffect.bind(null, create2, ref),
+            imperativeHandleEffect.bind(null, create3, ref),
             deps
           );
         }
-        function updateImperativeHandle(ref, create2, deps) {
-          "function" !== typeof create2 && console.error(
+        function updateImperativeHandle(ref, create3, deps) {
+          "function" !== typeof create3 && console.error(
             "Expected useImperativeHandle() second argument to be a function that creates a handle. Instead received: %s.",
-            null !== create2 ? typeof create2 : "null"
+            null !== create3 ? typeof create3 : "null"
           );
           deps = null !== deps && void 0 !== deps ? deps.concat([ref]) : null;
           updateEffectImpl(
             4,
             Layout,
-            imperativeHandleEffect.bind(null, create2, ref),
+            imperativeHandleEffect.bind(null, create3, ref),
             deps
           );
         }
@@ -18671,7 +18681,7 @@
               passiveCallback();
             });
             return transition;
-          } catch (x) {
+          } catch (x2) {
             return mutationCallback(), layoutCallback(), finishedAnimation(), spawnedWorkCallback(), null;
           }
         }
@@ -19073,8 +19083,8 @@
         }
         function requestPostPaintCallback(callback) {
           localRequestAnimationFrame(function() {
-            localRequestAnimationFrame(function(time) {
-              return callback(time);
+            localRequestAnimationFrame(function(time2) {
+              return callback(time2);
             });
           });
         }
@@ -19287,7 +19297,7 @@
                 );
                 if (instance)
                   return resource.instance = instance, markNodeAsHoistable(instance), instance;
-                var styleProps = assign({}, props, {
+                var styleProps2 = assign({}, props, {
                   "data-href": props.href,
                   "data-precedence": props.precedence,
                   href: null,
@@ -19295,18 +19305,18 @@
                 });
                 instance = (hoistableRoot.ownerDocument || hoistableRoot).createElement("style");
                 markNodeAsHoistable(instance);
-                setInitialProperties(instance, "style", styleProps);
+                setInitialProperties(instance, "style", styleProps2);
                 insertStylesheet(instance, props.precedence, hoistableRoot);
                 return resource.instance = instance;
               case "stylesheet":
-                styleProps = getStyleKey(props.href);
+                styleProps2 = getStyleKey(props.href);
                 var _instance = hoistableRoot.querySelector(
-                  getStylesheetSelectorFromKey(styleProps)
+                  getStylesheetSelectorFromKey(styleProps2)
                 );
                 if (_instance)
                   return resource.state.loading |= Inserted, resource.instance = _instance, markNodeAsHoistable(_instance), _instance;
                 instance = stylesheetPropsFromRawProps(props);
-                (styleProps = preloadPropsMap.get(styleProps)) && adoptPreloadPropsForStylesheet(instance, styleProps);
+                (styleProps2 = preloadPropsMap.get(styleProps2)) && adoptPreloadPropsForStylesheet(instance, styleProps2);
                 _instance = (hoistableRoot.ownerDocument || hoistableRoot).createElement("link");
                 markNodeAsHoistable(_instance);
                 var linkInstance = _instance;
@@ -19320,19 +19330,19 @@
                 return resource.instance = _instance;
               case "script":
                 _instance = getScriptKey(props.src);
-                if (styleProps = hoistableRoot.querySelector(
+                if (styleProps2 = hoistableRoot.querySelector(
                   getScriptSelectorFromKey(_instance)
                 ))
-                  return resource.instance = styleProps, markNodeAsHoistable(styleProps), styleProps;
+                  return resource.instance = styleProps2, markNodeAsHoistable(styleProps2), styleProps2;
                 instance = props;
-                if (styleProps = preloadPropsMap.get(_instance))
-                  instance = assign({}, props), adoptPreloadPropsForScript(instance, styleProps);
+                if (styleProps2 = preloadPropsMap.get(_instance))
+                  instance = assign({}, props), adoptPreloadPropsForScript(instance, styleProps2);
                 hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
-                styleProps = hoistableRoot.createElement("script");
-                markNodeAsHoistable(styleProps);
-                setInitialProperties(styleProps, "link", instance);
-                hoistableRoot.head.appendChild(styleProps);
-                return resource.instance = styleProps;
+                styleProps2 = hoistableRoot.createElement("script");
+                markNodeAsHoistable(styleProps2);
+                setInitialProperties(styleProps2, "link", instance);
+                hoistableRoot.head.appendChild(styleProps2);
+                return resource.instance = styleProps2;
               case "void":
                 return null;
               default:
@@ -19366,24 +19376,24 @@
         }
         function getHydratableHoistableCache(type, keyAttribute, ownerDocument) {
           if (null === tagCaches) {
-            var cache = /* @__PURE__ */ new Map();
+            var cache2 = /* @__PURE__ */ new Map();
             var caches = tagCaches = /* @__PURE__ */ new Map();
-            caches.set(ownerDocument, cache);
+            caches.set(ownerDocument, cache2);
           } else
-            caches = tagCaches, cache = caches.get(ownerDocument), cache || (cache = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache));
-          if (cache.has(type)) return cache;
-          cache.set(type, null);
+            caches = tagCaches, cache2 = caches.get(ownerDocument), cache2 || (cache2 = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache2));
+          if (cache2.has(type)) return cache2;
+          cache2.set(type, null);
           ownerDocument = ownerDocument.getElementsByTagName(type);
           for (caches = 0; caches < ownerDocument.length; caches++) {
             var node = ownerDocument[caches];
             if (!(node[internalHoistableMarker] || node[internalInstanceKey] || "link" === type && "stylesheet" === node.getAttribute("rel")) && node.namespaceURI !== SVG_NAMESPACE) {
               var nodeKey = node.getAttribute(keyAttribute) || "";
               nodeKey = type + nodeKey;
-              var existing = cache.get(nodeKey);
-              existing ? existing.push(node) : cache.set(nodeKey, [node]);
+              var existing = cache2.get(nodeKey);
+              existing ? existing.push(node) : cache2.set(nodeKey, [node]);
             }
           }
-          return cache;
+          return cache2;
         }
         function mountHoistable(hoistableRoot, type, instance) {
           hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
@@ -20212,11 +20222,11 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React2 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React3 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
-        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -21588,9 +21598,9 @@
           callComponentDidUpdate
         ), callComponentDidCatch = {
           react_stack_bottom_frame: function(instance, errorInfo) {
-            var stack = errorInfo.stack;
+            var stack2 = errorInfo.stack;
             instance.componentDidCatch(errorInfo.value, {
-              componentStack: null !== stack ? stack : ""
+              componentStack: null !== stack2 ? stack2 : ""
             });
           }
         }, callComponentDidCatchInDEV = callComponentDidCatch.react_stack_bottom_frame.bind(
@@ -21607,10 +21617,10 @@
           callComponentWillUnmount
         ), callCreate = {
           react_stack_bottom_frame: function(effect) {
-            var create2 = effect.create;
+            var create3 = effect.create;
             effect = effect.inst;
-            create2 = create2();
-            return effect.destroy = create2;
+            create3 = create3();
+            return effect.destroy = create3;
           }
         }, callCreateInDEV = callCreate.react_stack_bottom_frame.bind(callCreate), callDestroy = {
           react_stack_bottom_frame: function(current2, nearestMountedAncestor, destroy) {
@@ -21719,38 +21729,38 @@
             mountHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             mountHookTypesDev();
             checkDepsAreArrayDev(deps);
-            return mountEffect(create2, deps);
+            return mountEffect(create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             mountHookTypesDev();
             checkDepsAreArrayDev(deps);
-            return mountImperativeHandle(ref, create2, deps);
+            return mountImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             mountHookTypesDev();
             checkDepsAreArrayDev(deps);
-            mountEffectImpl(4, Insertion, create2, deps);
+            mountEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             mountHookTypesDev();
             checkDepsAreArrayDev(deps);
-            return mountLayoutEffect(create2, deps);
+            return mountLayoutEffect(create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             mountHookTypesDev();
             checkDepsAreArrayDev(deps);
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
             try {
-              return mountMemo(create2, deps);
+              return mountMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -21854,33 +21864,33 @@
             updateHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             updateHookTypesDev();
-            return mountEffect(create2, deps);
+            return mountEffect(create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             updateHookTypesDev();
-            return mountImperativeHandle(ref, create2, deps);
+            return mountImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             updateHookTypesDev();
-            mountEffectImpl(4, Insertion, create2, deps);
+            mountEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             updateHookTypesDev();
-            return mountLayoutEffect(create2, deps);
+            return mountLayoutEffect(create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             updateHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
             try {
-              return mountMemo(create2, deps);
+              return mountMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -21984,33 +21994,33 @@
             updateHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             updateHookTypesDev();
-            updateEffectImpl(2048, Passive, create2, deps);
+            updateEffectImpl(2048, Passive, create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             updateHookTypesDev();
-            return updateImperativeHandle(ref, create2, deps);
+            return updateImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             updateHookTypesDev();
-            return updateEffectImpl(4, Insertion, create2, deps);
+            return updateEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             updateHookTypesDev();
-            return updateEffectImpl(4, Layout, create2, deps);
+            return updateEffectImpl(4, Layout, create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             updateHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
             try {
-              return updateMemo(create2, deps);
+              return updateMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -22114,33 +22124,33 @@
             updateHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             updateHookTypesDev();
-            updateEffectImpl(2048, Passive, create2, deps);
+            updateEffectImpl(2048, Passive, create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             updateHookTypesDev();
-            return updateImperativeHandle(ref, create2, deps);
+            return updateImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             updateHookTypesDev();
-            return updateEffectImpl(4, Insertion, create2, deps);
+            return updateEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             updateHookTypesDev();
-            return updateEffectImpl(4, Layout, create2, deps);
+            return updateEffectImpl(4, Layout, create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             updateHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnRerenderInDEV;
             try {
-              return updateMemo(create2, deps);
+              return updateMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -22250,38 +22260,38 @@
             mountHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             warnInvalidHookAccess();
             mountHookTypesDev();
-            return mountEffect(create2, deps);
+            return mountEffect(create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             warnInvalidHookAccess();
             mountHookTypesDev();
-            return mountImperativeHandle(ref, create2, deps);
+            return mountImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             warnInvalidHookAccess();
             mountHookTypesDev();
-            mountEffectImpl(4, Insertion, create2, deps);
+            mountEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             warnInvalidHookAccess();
             mountHookTypesDev();
-            return mountLayoutEffect(create2, deps);
+            return mountLayoutEffect(create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             warnInvalidHookAccess();
             mountHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
             try {
-              return mountMemo(create2, deps);
+              return mountMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -22405,38 +22415,38 @@
             updateHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            updateEffectImpl(2048, Passive, create2, deps);
+            updateEffectImpl(2048, Passive, create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateImperativeHandle(ref, create2, deps);
+            return updateImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateEffectImpl(4, Insertion, create2, deps);
+            return updateEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateEffectImpl(4, Layout, create2, deps);
+            return updateEffectImpl(4, Layout, create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             warnInvalidHookAccess();
             updateHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
             try {
-              return updateMemo(create2, deps);
+              return updateMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -22560,38 +22570,38 @@
             updateHookTypesDev();
             return readContext(context);
           },
-          useEffect: function(create2, deps) {
+          useEffect: function(create3, deps) {
             currentHookNameInDev = "useEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            updateEffectImpl(2048, Passive, create2, deps);
+            updateEffectImpl(2048, Passive, create3, deps);
           },
-          useImperativeHandle: function(ref, create2, deps) {
+          useImperativeHandle: function(ref, create3, deps) {
             currentHookNameInDev = "useImperativeHandle";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateImperativeHandle(ref, create2, deps);
+            return updateImperativeHandle(ref, create3, deps);
           },
-          useInsertionEffect: function(create2, deps) {
+          useInsertionEffect: function(create3, deps) {
             currentHookNameInDev = "useInsertionEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateEffectImpl(4, Insertion, create2, deps);
+            return updateEffectImpl(4, Insertion, create3, deps);
           },
-          useLayoutEffect: function(create2, deps) {
+          useLayoutEffect: function(create3, deps) {
             currentHookNameInDev = "useLayoutEffect";
             warnInvalidHookAccess();
             updateHookTypesDev();
-            return updateEffectImpl(4, Layout, create2, deps);
+            return updateEffectImpl(4, Layout, create3, deps);
           },
-          useMemo: function(create2, deps) {
+          useMemo: function(create3, deps) {
             currentHookNameInDev = "useMemo";
             warnInvalidHookAccess();
             updateHookTypesDev();
             var prevDispatcher = ReactSharedInternals.H;
             ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
             try {
-              return updateMemo(create2, deps);
+              return updateMemo(create3, deps);
             } finally {
               ReactSharedInternals.H = prevDispatcher;
             }
@@ -22752,8 +22762,8 @@
         didWarnAboutUndefinedSnapshotBeforeUpdate = /* @__PURE__ */ new Set();
         var shouldStartViewTransition = false, appearingViewTransitions = null, viewTransitionCancelableChildren = null, viewTransitionHostInstanceIdx = 0, mountedNamedViewTransitions = /* @__PURE__ */ new Map(), didWarnAboutName = {}, NoLayoutEffectTraversalFlags = 0, IncludeWorkInProgressEffects = 1, IncludeHostSingletons = 2, offscreenSubtreeIsHidden = false, offscreenSubtreeWasHidden = false, offscreenDirectParentIsHidden = false, needsFormReset = false, PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set, nextEffect = null, inProgressLanes = null, inProgressRoot = null, viewTransitionContextChanged = false, inUpdateViewTransition = false, rootViewTransitionAffected = false, rootViewTransitionNameCanceled = false, hostParent = null, hostParentIsContainer = false, currentHoistableRoot = null, inHydratedSubtree = false, suspenseyCommitFlag = 8192, DefaultAsyncDispatcher = {
           getCacheForType: function(resourceType) {
-            var cache = readContext(CacheContext), cacheForType = cache.data.get(resourceType);
-            void 0 === cacheForType && (cacheForType = resourceType(), cache.data.set(resourceType, cacheForType));
+            var cache2 = readContext(CacheContext), cacheForType = cache2.data.get(resourceType);
+            void 0 === cacheForType && (cacheForType = resourceType(), cache2.data.set(resourceType, cacheForType));
             return cacheForType;
           },
           cacheSignal: function() {
@@ -23408,7 +23418,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React2.version;
+          var isomorphicReactPackageVersion = React3.version;
           if ("19.3.1" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.3.1\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -23552,7 +23562,7 @@
   var require_vanilla = __commonJS({
     "node_modules/zustand/vanilla.js"(exports) {
       "use strict";
-      var createStoreImpl = (createState) => {
+      var createStoreImpl2 = (createState) => {
         let state;
         const listeners = /* @__PURE__ */ new Set();
         const setState = (partial, replace) => {
@@ -23573,8 +23583,8 @@
         const initialState = state = createState(setState, getState, api);
         return api;
       };
-      var createStore = ((createState) => createState ? createStoreImpl(createState) : createStoreImpl);
-      exports.createStore = createStore;
+      var createStore2 = ((createState) => createState ? createStoreImpl2(createState) : createStoreImpl2);
+      exports.createStore = createStore2;
     }
   });
 
@@ -23582,27 +23592,27 @@
   var require_react2 = __commonJS({
     "node_modules/zustand/react.js"(exports) {
       "use strict";
-      var React2 = require_react();
+      var React3 = require_react();
       var vanilla = require_vanilla();
-      var identity = (arg) => arg;
-      function useStore(api, selector = identity) {
-        const slice = React2.useSyncExternalStore(
+      var identity2 = (arg) => arg;
+      function useStore2(api, selector = identity2) {
+        const slice = React3.useSyncExternalStore(
           api.subscribe,
-          React2.useCallback(() => selector(api.getState()), [api, selector]),
-          React2.useCallback(() => selector(api.getInitialState()), [api, selector])
+          React3.useCallback(() => selector(api.getState()), [api, selector]),
+          React3.useCallback(() => selector(api.getInitialState()), [api, selector])
         );
-        React2.useDebugValue(slice);
+        React3.useDebugValue(slice);
         return slice;
       }
-      var createImpl = (createState) => {
+      var createImpl2 = (createState) => {
         const api = vanilla.createStore(createState);
-        const useBoundStore = (selector) => useStore(api, selector);
+        const useBoundStore = (selector) => useStore2(api, selector);
         Object.assign(useBoundStore, api);
         return useBoundStore;
       };
-      var create2 = ((createState) => createState ? createImpl(createState) : createImpl);
-      exports.create = create2;
-      exports.useStore = useStore;
+      var create3 = ((createState) => createState ? createImpl2(createState) : createImpl2);
+      exports.create = create3;
+      exports.useStore = useStore2;
     }
   });
 
@@ -23627,6 +23637,2374 @@
             return react[k];
           }
         });
+      });
+    }
+  });
+
+  // node_modules/jszip/dist/jszip.min.js
+  var require_jszip_min = __commonJS({
+    "node_modules/jszip/dist/jszip.min.js"(exports, module) {
+      !(function(e) {
+        if ("object" == typeof exports && "undefined" != typeof module) module.exports = e();
+        else if ("function" == typeof define && define.amd) define([], e);
+        else {
+          ("undefined" != typeof window ? window : "undefined" != typeof global ? global : "undefined" != typeof self ? self : this).JSZip = e();
+        }
+      })(function() {
+        return (function s(a, o, h) {
+          function u(r, e2) {
+            if (!o[r]) {
+              if (!a[r]) {
+                var t = "function" == typeof __require && __require;
+                if (!e2 && t) return t(r, true);
+                if (l) return l(r, true);
+                var n = new Error("Cannot find module '" + r + "'");
+                throw n.code = "MODULE_NOT_FOUND", n;
+              }
+              var i = o[r] = { exports: {} };
+              a[r][0].call(i.exports, function(e3) {
+                var t2 = a[r][1][e3];
+                return u(t2 || e3);
+              }, i, i.exports, s, a, o, h);
+            }
+            return o[r].exports;
+          }
+          for (var l = "function" == typeof __require && __require, e = 0; e < h.length; e++) u(h[e]);
+          return u;
+        })({ 1: [function(e, t, r) {
+          "use strict";
+          var d = e("./utils"), c = e("./support"), p = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+          r.encode = function(e2) {
+            for (var t2, r2, n, i, s, a, o, h = [], u = 0, l = e2.length, f = l, c2 = "string" !== d.getTypeOf(e2); u < e2.length; ) f = l - u, n = c2 ? (t2 = e2[u++], r2 = u < l ? e2[u++] : 0, u < l ? e2[u++] : 0) : (t2 = e2.charCodeAt(u++), r2 = u < l ? e2.charCodeAt(u++) : 0, u < l ? e2.charCodeAt(u++) : 0), i = t2 >> 2, s = (3 & t2) << 4 | r2 >> 4, a = 1 < f ? (15 & r2) << 2 | n >> 6 : 64, o = 2 < f ? 63 & n : 64, h.push(p.charAt(i) + p.charAt(s) + p.charAt(a) + p.charAt(o));
+            return h.join("");
+          }, r.decode = function(e2) {
+            var t2, r2, n, i, s, a, o = 0, h = 0, u = "data:";
+            if (e2.substr(0, u.length) === u) throw new Error("Invalid base64 input, it looks like a data url.");
+            var l, f = 3 * (e2 = e2.replace(/[^A-Za-z0-9+/=]/g, "")).length / 4;
+            if (e2.charAt(e2.length - 1) === p.charAt(64) && f--, e2.charAt(e2.length - 2) === p.charAt(64) && f--, f % 1 != 0) throw new Error("Invalid base64 input, bad content length.");
+            for (l = c.uint8array ? new Uint8Array(0 | f) : new Array(0 | f); o < e2.length; ) t2 = p.indexOf(e2.charAt(o++)) << 2 | (i = p.indexOf(e2.charAt(o++))) >> 4, r2 = (15 & i) << 4 | (s = p.indexOf(e2.charAt(o++))) >> 2, n = (3 & s) << 6 | (a = p.indexOf(e2.charAt(o++))), l[h++] = t2, 64 !== s && (l[h++] = r2), 64 !== a && (l[h++] = n);
+            return l;
+          };
+        }, { "./support": 30, "./utils": 32 }], 2: [function(e, t, r) {
+          "use strict";
+          var n = e("./external"), i = e("./stream/DataWorker"), s = e("./stream/Crc32Probe"), a = e("./stream/DataLengthProbe");
+          function o(e2, t2, r2, n2, i2) {
+            this.compressedSize = e2, this.uncompressedSize = t2, this.crc32 = r2, this.compression = n2, this.compressedContent = i2;
+          }
+          o.prototype = { getContentWorker: function() {
+            var e2 = new i(n.Promise.resolve(this.compressedContent)).pipe(this.compression.uncompressWorker()).pipe(new a("data_length")), t2 = this;
+            return e2.on("end", function() {
+              if (this.streamInfo.data_length !== t2.uncompressedSize) throw new Error("Bug : uncompressed data size mismatch");
+            }), e2;
+          }, getCompressedWorker: function() {
+            return new i(n.Promise.resolve(this.compressedContent)).withStreamInfo("compressedSize", this.compressedSize).withStreamInfo("uncompressedSize", this.uncompressedSize).withStreamInfo("crc32", this.crc32).withStreamInfo("compression", this.compression);
+          } }, o.createWorkerFrom = function(e2, t2, r2) {
+            return e2.pipe(new s()).pipe(new a("uncompressedSize")).pipe(t2.compressWorker(r2)).pipe(new a("compressedSize")).withStreamInfo("compression", t2);
+          }, t.exports = o;
+        }, { "./external": 6, "./stream/Crc32Probe": 25, "./stream/DataLengthProbe": 26, "./stream/DataWorker": 27 }], 3: [function(e, t, r) {
+          "use strict";
+          var n = e("./stream/GenericWorker");
+          r.STORE = { magic: "\0\0", compressWorker: function() {
+            return new n("STORE compression");
+          }, uncompressWorker: function() {
+            return new n("STORE decompression");
+          } }, r.DEFLATE = e("./flate");
+        }, { "./flate": 7, "./stream/GenericWorker": 28 }], 4: [function(e, t, r) {
+          "use strict";
+          var n = e("./utils");
+          var o = (function() {
+            for (var e2, t2 = [], r2 = 0; r2 < 256; r2++) {
+              e2 = r2;
+              for (var n2 = 0; n2 < 8; n2++) e2 = 1 & e2 ? 3988292384 ^ e2 >>> 1 : e2 >>> 1;
+              t2[r2] = e2;
+            }
+            return t2;
+          })();
+          t.exports = function(e2, t2) {
+            return void 0 !== e2 && e2.length ? "string" !== n.getTypeOf(e2) ? (function(e3, t3, r2, n2) {
+              var i = o, s = n2 + r2;
+              e3 ^= -1;
+              for (var a = n2; a < s; a++) e3 = e3 >>> 8 ^ i[255 & (e3 ^ t3[a])];
+              return -1 ^ e3;
+            })(0 | t2, e2, e2.length, 0) : (function(e3, t3, r2, n2) {
+              var i = o, s = n2 + r2;
+              e3 ^= -1;
+              for (var a = n2; a < s; a++) e3 = e3 >>> 8 ^ i[255 & (e3 ^ t3.charCodeAt(a))];
+              return -1 ^ e3;
+            })(0 | t2, e2, e2.length, 0) : 0;
+          };
+        }, { "./utils": 32 }], 5: [function(e, t, r) {
+          "use strict";
+          r.base64 = false, r.binary = false, r.dir = false, r.createFolders = true, r.date = null, r.compression = null, r.compressionOptions = null, r.comment = null, r.unixPermissions = null, r.dosPermissions = null;
+        }, {}], 6: [function(e, t, r) {
+          "use strict";
+          var n = null;
+          n = "undefined" != typeof Promise ? Promise : e("lie"), t.exports = { Promise: n };
+        }, { lie: 37 }], 7: [function(e, t, r) {
+          "use strict";
+          var n = "undefined" != typeof Uint8Array && "undefined" != typeof Uint16Array && "undefined" != typeof Uint32Array, i = e("pako"), s = e("./utils"), a = e("./stream/GenericWorker"), o = n ? "uint8array" : "array";
+          function h(e2, t2) {
+            a.call(this, "FlateWorker/" + e2), this._pako = null, this._pakoAction = e2, this._pakoOptions = t2, this.meta = {};
+          }
+          r.magic = "\b\0", s.inherits(h, a), h.prototype.processChunk = function(e2) {
+            this.meta = e2.meta, null === this._pako && this._createPako(), this._pako.push(s.transformTo(o, e2.data), false);
+          }, h.prototype.flush = function() {
+            a.prototype.flush.call(this), null === this._pako && this._createPako(), this._pako.push([], true);
+          }, h.prototype.cleanUp = function() {
+            a.prototype.cleanUp.call(this), this._pako = null;
+          }, h.prototype._createPako = function() {
+            this._pako = new i[this._pakoAction]({ raw: true, level: this._pakoOptions.level || -1 });
+            var t2 = this;
+            this._pako.onData = function(e2) {
+              t2.push({ data: e2, meta: t2.meta });
+            };
+          }, r.compressWorker = function(e2) {
+            return new h("Deflate", e2);
+          }, r.uncompressWorker = function() {
+            return new h("Inflate", {});
+          };
+        }, { "./stream/GenericWorker": 28, "./utils": 32, pako: 38 }], 8: [function(e, t, r) {
+          "use strict";
+          function A(e2, t2) {
+            var r2, n2 = "";
+            for (r2 = 0; r2 < t2; r2++) n2 += String.fromCharCode(255 & e2), e2 >>>= 8;
+            return n2;
+          }
+          function n(e2, t2, r2, n2, i2, s2) {
+            var a, o, h = e2.file, u = e2.compression, l = s2 !== O.utf8encode, f = I.transformTo("string", s2(h.name)), c = I.transformTo("string", O.utf8encode(h.name)), d = h.comment, p = I.transformTo("string", s2(d)), m = I.transformTo("string", O.utf8encode(d)), _ = c.length !== h.name.length, g = m.length !== d.length, b = "", v = "", y = "", w = h.dir, k = h.date, x2 = { crc32: 0, compressedSize: 0, uncompressedSize: 0 };
+            t2 && !r2 || (x2.crc32 = e2.crc32, x2.compressedSize = e2.compressedSize, x2.uncompressedSize = e2.uncompressedSize);
+            var S = 0;
+            t2 && (S |= 8), l || !_ && !g || (S |= 2048);
+            var z = 0, C = 0;
+            w && (z |= 16), "UNIX" === i2 ? (C = 798, z |= (function(e3, t3) {
+              var r3 = e3;
+              return e3 || (r3 = t3 ? 16893 : 33204), (65535 & r3) << 16;
+            })(h.unixPermissions, w)) : (C = 20, z |= (function(e3) {
+              return 63 & (e3 || 0);
+            })(h.dosPermissions)), a = k.getUTCHours(), a <<= 6, a |= k.getUTCMinutes(), a <<= 5, a |= k.getUTCSeconds() / 2, o = k.getUTCFullYear() - 1980, o <<= 4, o |= k.getUTCMonth() + 1, o <<= 5, o |= k.getUTCDate(), _ && (v = A(1, 1) + A(B(f), 4) + c, b += "up" + A(v.length, 2) + v), g && (y = A(1, 1) + A(B(p), 4) + m, b += "uc" + A(y.length, 2) + y);
+            var E = "";
+            return E += "\n\0", E += A(S, 2), E += u.magic, E += A(a, 2), E += A(o, 2), E += A(x2.crc32, 4), E += A(x2.compressedSize, 4), E += A(x2.uncompressedSize, 4), E += A(f.length, 2), E += A(b.length, 2), { fileRecord: R.LOCAL_FILE_HEADER + E + f + b, dirRecord: R.CENTRAL_FILE_HEADER + A(C, 2) + E + A(p.length, 2) + "\0\0\0\0" + A(z, 4) + A(n2, 4) + f + b + p };
+          }
+          var I = e("../utils"), i = e("../stream/GenericWorker"), O = e("../utf8"), B = e("../crc32"), R = e("../signature");
+          function s(e2, t2, r2, n2) {
+            i.call(this, "ZipFileWorker"), this.bytesWritten = 0, this.zipComment = t2, this.zipPlatform = r2, this.encodeFileName = n2, this.streamFiles = e2, this.accumulate = false, this.contentBuffer = [], this.dirRecords = [], this.currentSourceOffset = 0, this.entriesCount = 0, this.currentFile = null, this._sources = [];
+          }
+          I.inherits(s, i), s.prototype.push = function(e2) {
+            var t2 = e2.meta.percent || 0, r2 = this.entriesCount, n2 = this._sources.length;
+            this.accumulate ? this.contentBuffer.push(e2) : (this.bytesWritten += e2.data.length, i.prototype.push.call(this, { data: e2.data, meta: { currentFile: this.currentFile, percent: r2 ? (t2 + 100 * (r2 - n2 - 1)) / r2 : 100 } }));
+          }, s.prototype.openedSource = function(e2) {
+            this.currentSourceOffset = this.bytesWritten, this.currentFile = e2.file.name;
+            var t2 = this.streamFiles && !e2.file.dir;
+            if (t2) {
+              var r2 = n(e2, t2, false, this.currentSourceOffset, this.zipPlatform, this.encodeFileName);
+              this.push({ data: r2.fileRecord, meta: { percent: 0 } });
+            } else this.accumulate = true;
+          }, s.prototype.closedSource = function(e2) {
+            this.accumulate = false;
+            var t2 = this.streamFiles && !e2.file.dir, r2 = n(e2, t2, true, this.currentSourceOffset, this.zipPlatform, this.encodeFileName);
+            if (this.dirRecords.push(r2.dirRecord), t2) this.push({ data: (function(e3) {
+              return R.DATA_DESCRIPTOR + A(e3.crc32, 4) + A(e3.compressedSize, 4) + A(e3.uncompressedSize, 4);
+            })(e2), meta: { percent: 100 } });
+            else for (this.push({ data: r2.fileRecord, meta: { percent: 0 } }); this.contentBuffer.length; ) this.push(this.contentBuffer.shift());
+            this.currentFile = null;
+          }, s.prototype.flush = function() {
+            for (var e2 = this.bytesWritten, t2 = 0; t2 < this.dirRecords.length; t2++) this.push({ data: this.dirRecords[t2], meta: { percent: 100 } });
+            var r2 = this.bytesWritten - e2, n2 = (function(e3, t3, r3, n3, i2) {
+              var s2 = I.transformTo("string", i2(n3));
+              return R.CENTRAL_DIRECTORY_END + "\0\0\0\0" + A(e3, 2) + A(e3, 2) + A(t3, 4) + A(r3, 4) + A(s2.length, 2) + s2;
+            })(this.dirRecords.length, r2, e2, this.zipComment, this.encodeFileName);
+            this.push({ data: n2, meta: { percent: 100 } });
+          }, s.prototype.prepareNextSource = function() {
+            this.previous = this._sources.shift(), this.openedSource(this.previous.streamInfo), this.isPaused ? this.previous.pause() : this.previous.resume();
+          }, s.prototype.registerPrevious = function(e2) {
+            this._sources.push(e2);
+            var t2 = this;
+            return e2.on("data", function(e3) {
+              t2.processChunk(e3);
+            }), e2.on("end", function() {
+              t2.closedSource(t2.previous.streamInfo), t2._sources.length ? t2.prepareNextSource() : t2.end();
+            }), e2.on("error", function(e3) {
+              t2.error(e3);
+            }), this;
+          }, s.prototype.resume = function() {
+            return !!i.prototype.resume.call(this) && (!this.previous && this._sources.length ? (this.prepareNextSource(), true) : this.previous || this._sources.length || this.generatedError ? void 0 : (this.end(), true));
+          }, s.prototype.error = function(e2) {
+            var t2 = this._sources;
+            if (!i.prototype.error.call(this, e2)) return false;
+            for (var r2 = 0; r2 < t2.length; r2++) try {
+              t2[r2].error(e2);
+            } catch (e3) {
+            }
+            return true;
+          }, s.prototype.lock = function() {
+            i.prototype.lock.call(this);
+            for (var e2 = this._sources, t2 = 0; t2 < e2.length; t2++) e2[t2].lock();
+          }, t.exports = s;
+        }, { "../crc32": 4, "../signature": 23, "../stream/GenericWorker": 28, "../utf8": 31, "../utils": 32 }], 9: [function(e, t, r) {
+          "use strict";
+          var u = e("../compressions"), n = e("./ZipFileWorker");
+          r.generateWorker = function(e2, a, t2) {
+            var o = new n(a.streamFiles, t2, a.platform, a.encodeFileName), h = 0;
+            try {
+              e2.forEach(function(e3, t3) {
+                h++;
+                var r2 = (function(e4, t4) {
+                  var r3 = e4 || t4, n3 = u[r3];
+                  if (!n3) throw new Error(r3 + " is not a valid compression method !");
+                  return n3;
+                })(t3.options.compression, a.compression), n2 = t3.options.compressionOptions || a.compressionOptions || {}, i = t3.dir, s = t3.date;
+                t3._compressWorker(r2, n2).withStreamInfo("file", { name: e3, dir: i, date: s, comment: t3.comment || "", unixPermissions: t3.unixPermissions, dosPermissions: t3.dosPermissions }).pipe(o);
+              }), o.entriesCount = h;
+            } catch (e3) {
+              o.error(e3);
+            }
+            return o;
+          };
+        }, { "../compressions": 3, "./ZipFileWorker": 8 }], 10: [function(e, t, r) {
+          "use strict";
+          function n() {
+            if (!(this instanceof n)) return new n();
+            if (arguments.length) throw new Error("The constructor with parameters has been removed in JSZip 3.0, please check the upgrade guide.");
+            this.files = /* @__PURE__ */ Object.create(null), this.comment = null, this.root = "", this.clone = function() {
+              var e2 = new n();
+              for (var t2 in this) "function" != typeof this[t2] && (e2[t2] = this[t2]);
+              return e2;
+            };
+          }
+          (n.prototype = e("./object")).loadAsync = e("./load"), n.support = e("./support"), n.defaults = e("./defaults"), n.version = "3.10.2", n.loadAsync = function(e2, t2) {
+            return new n().loadAsync(e2, t2);
+          }, n.external = e("./external"), t.exports = n;
+        }, { "./defaults": 5, "./external": 6, "./load": 11, "./object": 15, "./support": 30 }], 11: [function(e, t, r) {
+          "use strict";
+          var u = e("./utils"), i = e("./external"), n = e("./utf8"), s = e("./zipEntries"), a = e("./stream/Crc32Probe"), l = e("./nodejsUtils");
+          function f(n2) {
+            return new i.Promise(function(e2, t2) {
+              var r2 = n2.decompressed.getContentWorker().pipe(new a());
+              r2.on("error", function(e3) {
+                t2(e3);
+              }).on("end", function() {
+                r2.streamInfo.crc32 !== n2.decompressed.crc32 ? t2(new Error("Corrupted zip : CRC32 mismatch")) : e2();
+              }).resume();
+            });
+          }
+          t.exports = function(e2, o) {
+            var h = this;
+            return o = u.extend(o || {}, { base64: false, checkCRC32: false, optimizedBinaryString: false, createFolders: false, decodeFileName: n.utf8decode }), l.isNode && l.isStream(e2) ? i.Promise.reject(new Error("JSZip can't accept a stream when loading a zip file.")) : u.prepareContent("the loaded zip file", e2, true, o.optimizedBinaryString, o.base64).then(function(e3) {
+              var t2 = new s(o);
+              return t2.load(e3), t2;
+            }).then(function(e3) {
+              var t2 = [i.Promise.resolve(e3)], r2 = e3.files;
+              if (o.checkCRC32) for (var n2 = 0; n2 < r2.length; n2++) t2.push(f(r2[n2]));
+              return i.Promise.all(t2);
+            }).then(function(e3) {
+              for (var t2 = e3.shift(), r2 = t2.files, n2 = 0; n2 < r2.length; n2++) {
+                var i2 = r2[n2], s2 = i2.fileNameStr, a2 = u.resolve(i2.fileNameStr);
+                h.file(a2, i2.decompressed, { binary: true, optimizedBinaryString: true, date: i2.date, dir: i2.dir, comment: i2.fileCommentStr.length ? i2.fileCommentStr : null, unixPermissions: i2.unixPermissions, dosPermissions: i2.dosPermissions, createFolders: o.createFolders }), i2.dir || (h.file(a2).unsafeOriginalName = s2);
+              }
+              return t2.zipComment.length && (h.comment = t2.zipComment), h;
+            });
+          };
+        }, { "./external": 6, "./nodejsUtils": 14, "./stream/Crc32Probe": 25, "./utf8": 31, "./utils": 32, "./zipEntries": 33 }], 12: [function(e, t, r) {
+          "use strict";
+          var n = e("../utils"), i = e("../stream/GenericWorker");
+          function s(e2, t2) {
+            i.call(this, "Nodejs stream input adapter for " + e2), this._upstreamEnded = false, this._bindStream(t2);
+          }
+          n.inherits(s, i), s.prototype._bindStream = function(e2) {
+            var t2 = this;
+            (this._stream = e2).pause(), e2.on("data", function(e3) {
+              t2.push({ data: e3, meta: { percent: 0 } });
+            }).on("error", function(e3) {
+              t2.isPaused ? this.generatedError = e3 : t2.error(e3);
+            }).on("end", function() {
+              t2.isPaused ? t2._upstreamEnded = true : t2.end();
+            });
+          }, s.prototype.pause = function() {
+            return !!i.prototype.pause.call(this) && (this._stream.pause(), true);
+          }, s.prototype.resume = function() {
+            return !!i.prototype.resume.call(this) && (this._upstreamEnded ? this.end() : this._stream.resume(), true);
+          }, t.exports = s;
+        }, { "../stream/GenericWorker": 28, "../utils": 32 }], 13: [function(e, t, r) {
+          "use strict";
+          var i = e("readable-stream").Readable;
+          function n(e2, t2, r2) {
+            i.call(this, t2), this._helper = e2;
+            var n2 = this;
+            e2.on("data", function(e3, t3) {
+              n2.push(e3) || n2._helper.pause(), r2 && r2(t3);
+            }).on("error", function(e3) {
+              n2.emit("error", e3);
+            }).on("end", function() {
+              n2.push(null);
+            });
+          }
+          e("../utils").inherits(n, i), n.prototype._read = function() {
+            this._helper.resume();
+          }, t.exports = n;
+        }, { "../utils": 32, "readable-stream": 16 }], 14: [function(e, t, r) {
+          "use strict";
+          t.exports = { isNode: "undefined" != typeof Buffer, newBufferFrom: function(e2, t2) {
+            if (Buffer.from && Buffer.from !== Uint8Array.from) return Buffer.from(e2, t2);
+            if ("number" == typeof e2) throw new Error('The "data" argument must not be a number');
+            return new Buffer(e2, t2);
+          }, allocBuffer: function(e2) {
+            if (Buffer.alloc) return Buffer.alloc(e2);
+            var t2 = new Buffer(e2);
+            return t2.fill(0), t2;
+          }, isBuffer: function(e2) {
+            return Buffer.isBuffer(e2);
+          }, isStream: function(e2) {
+            return e2 && "function" == typeof e2.on && "function" == typeof e2.pause && "function" == typeof e2.resume;
+          } };
+        }, {}], 15: [function(e, t, r) {
+          "use strict";
+          function s(e2, t2, r2) {
+            var n2, i2 = u.getTypeOf(t2), s2 = u.extend(r2 || {}, f);
+            s2.date = s2.date || /* @__PURE__ */ new Date(), null !== s2.compression && (s2.compression = s2.compression.toUpperCase()), "string" == typeof s2.unixPermissions && (s2.unixPermissions = parseInt(s2.unixPermissions, 8)), s2.unixPermissions && 16384 & s2.unixPermissions && (s2.dir = true), s2.dosPermissions && 16 & s2.dosPermissions && (s2.dir = true), s2.dir && (e2 = g(e2)), s2.createFolders && (n2 = _(e2)) && b.call(this, n2, true);
+            var a2 = "string" === i2 && false === s2.binary && false === s2.base64;
+            r2 && void 0 !== r2.binary || (s2.binary = !a2), (t2 instanceof c && 0 === t2.uncompressedSize || s2.dir || !t2 || 0 === t2.length) && (s2.base64 = false, s2.binary = true, t2 = "", s2.compression = "STORE", i2 = "string");
+            var o2 = null;
+            o2 = t2 instanceof c || t2 instanceof l ? t2 : p.isNode && p.isStream(t2) ? new m(e2, t2) : u.prepareContent(e2, t2, s2.binary, s2.optimizedBinaryString, s2.base64);
+            var h2 = new d(e2, o2, s2);
+            this.files[e2] = h2;
+          }
+          var i = e("./utf8"), u = e("./utils"), l = e("./stream/GenericWorker"), a = e("./stream/StreamHelper"), f = e("./defaults"), c = e("./compressedObject"), d = e("./zipObject"), o = e("./generate"), p = e("./nodejsUtils"), m = e("./nodejs/NodejsStreamInputAdapter"), _ = function(e2) {
+            "/" === e2.slice(-1) && (e2 = e2.substring(0, e2.length - 1));
+            var t2 = e2.lastIndexOf("/");
+            return 0 < t2 ? e2.substring(0, t2) : "";
+          }, g = function(e2) {
+            return "/" !== e2.slice(-1) && (e2 += "/"), e2;
+          }, b = function(e2, t2) {
+            return t2 = void 0 !== t2 ? t2 : f.createFolders, e2 = g(e2), this.files[e2] || s.call(this, e2, null, { dir: true, createFolders: t2 }), this.files[e2];
+          };
+          function h(e2) {
+            return "[object RegExp]" === Object.prototype.toString.call(e2);
+          }
+          var n = { load: function() {
+            throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.");
+          }, forEach: function(e2) {
+            var t2, r2, n2;
+            for (t2 in this.files) n2 = this.files[t2], (r2 = t2.slice(this.root.length, t2.length)) && t2.slice(0, this.root.length) === this.root && e2(r2, n2);
+          }, filter: function(r2) {
+            var n2 = [];
+            return this.forEach(function(e2, t2) {
+              r2(e2, t2) && n2.push(t2);
+            }), n2;
+          }, file: function(e2, t2, r2) {
+            if (1 !== arguments.length) return e2 = this.root + e2, s.call(this, e2, t2, r2), this;
+            if (h(e2)) {
+              var n2 = e2;
+              return this.filter(function(e3, t3) {
+                return !t3.dir && n2.test(e3);
+              });
+            }
+            var i2 = this.files[this.root + e2];
+            return i2 && !i2.dir ? i2 : null;
+          }, folder: function(r2) {
+            if (!r2) return this;
+            if (h(r2)) return this.filter(function(e3, t3) {
+              return t3.dir && r2.test(e3);
+            });
+            var e2 = this.root + r2, t2 = b.call(this, e2), n2 = this.clone();
+            return n2.root = t2.name, n2;
+          }, remove: function(r2) {
+            r2 = this.root + r2;
+            var e2 = this.files[r2];
+            if (e2 || ("/" !== r2.slice(-1) && (r2 += "/"), e2 = this.files[r2]), e2 && !e2.dir) delete this.files[r2];
+            else for (var t2 = this.filter(function(e3, t3) {
+              return t3.name.slice(0, r2.length) === r2;
+            }), n2 = 0; n2 < t2.length; n2++) delete this.files[t2[n2].name];
+            return this;
+          }, generate: function() {
+            throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.");
+          }, generateInternalStream: function(e2) {
+            var t2, r2 = {};
+            try {
+              if ((r2 = u.extend(e2 || {}, { streamFiles: false, compression: "STORE", compressionOptions: null, type: "", platform: "DOS", comment: null, mimeType: "application/zip", encodeFileName: i.utf8encode })).type = r2.type.toLowerCase(), r2.compression = r2.compression.toUpperCase(), "binarystring" === r2.type && (r2.type = "string"), !r2.type) throw new Error("No output type specified.");
+              u.checkSupport(r2.type), "darwin" !== r2.platform && "freebsd" !== r2.platform && "linux" !== r2.platform && "sunos" !== r2.platform || (r2.platform = "UNIX"), "win32" === r2.platform && (r2.platform = "DOS");
+              var n2 = r2.comment || this.comment || "";
+              t2 = o.generateWorker(this, r2, n2);
+            } catch (e3) {
+              (t2 = new l("error")).error(e3);
+            }
+            return new a(t2, r2.type || "string", r2.mimeType);
+          }, generateAsync: function(e2, t2) {
+            return this.generateInternalStream(e2).accumulate(t2);
+          }, generateNodeStream: function(e2, t2) {
+            return (e2 = e2 || {}).type || (e2.type = "nodebuffer"), this.generateInternalStream(e2).toNodejsStream(t2);
+          } };
+          t.exports = n;
+        }, { "./compressedObject": 2, "./defaults": 5, "./generate": 9, "./nodejs/NodejsStreamInputAdapter": 12, "./nodejsUtils": 14, "./stream/GenericWorker": 28, "./stream/StreamHelper": 29, "./utf8": 31, "./utils": 32, "./zipObject": 35 }], 16: [function(e, t, r) {
+          "use strict";
+          t.exports = e("stream");
+        }, { stream: void 0 }], 17: [function(e, t, r) {
+          "use strict";
+          var n = e("./DataReader");
+          function i(e2) {
+            n.call(this, e2);
+            for (var t2 = 0; t2 < this.data.length; t2++) e2[t2] = 255 & e2[t2];
+          }
+          e("../utils").inherits(i, n), i.prototype.byteAt = function(e2) {
+            return this.data[this.zero + e2];
+          }, i.prototype.lastIndexOfSignature = function(e2) {
+            for (var t2 = e2.charCodeAt(0), r2 = e2.charCodeAt(1), n2 = e2.charCodeAt(2), i2 = e2.charCodeAt(3), s = this.length - 4; 0 <= s; --s) if (this.data[s] === t2 && this.data[s + 1] === r2 && this.data[s + 2] === n2 && this.data[s + 3] === i2) return s - this.zero;
+            return -1;
+          }, i.prototype.readAndCheckSignature = function(e2) {
+            var t2 = e2.charCodeAt(0), r2 = e2.charCodeAt(1), n2 = e2.charCodeAt(2), i2 = e2.charCodeAt(3), s = this.readData(4);
+            return t2 === s[0] && r2 === s[1] && n2 === s[2] && i2 === s[3];
+          }, i.prototype.readData = function(e2) {
+            if (this.checkOffset(e2), 0 === e2) return [];
+            var t2 = this.data.slice(this.zero + this.index, this.zero + this.index + e2);
+            return this.index += e2, t2;
+          }, t.exports = i;
+        }, { "../utils": 32, "./DataReader": 18 }], 18: [function(e, t, r) {
+          "use strict";
+          var n = e("../utils");
+          function i(e2) {
+            this.data = e2, this.length = e2.length, this.index = 0, this.zero = 0;
+          }
+          i.prototype = { checkOffset: function(e2) {
+            this.checkIndex(this.index + e2);
+          }, checkIndex: function(e2) {
+            if (this.length < this.zero + e2 || e2 < 0) throw new Error("End of data reached (data length = " + this.length + ", asked index = " + e2 + "). Corrupted zip ?");
+          }, setIndex: function(e2) {
+            this.checkIndex(e2), this.index = e2;
+          }, skip: function(e2) {
+            this.setIndex(this.index + e2);
+          }, byteAt: function() {
+          }, readInt: function(e2) {
+            var t2, r2 = 0;
+            for (this.checkOffset(e2), t2 = this.index + e2 - 1; t2 >= this.index; t2--) r2 = (r2 << 8) + this.byteAt(t2);
+            return this.index += e2, r2;
+          }, readString: function(e2) {
+            return n.transformTo("string", this.readData(e2));
+          }, readData: function() {
+          }, lastIndexOfSignature: function() {
+          }, readAndCheckSignature: function() {
+          }, readDate: function() {
+            var e2 = this.readInt(4);
+            return new Date(Date.UTC(1980 + (e2 >> 25 & 127), (e2 >> 21 & 15) - 1, e2 >> 16 & 31, e2 >> 11 & 31, e2 >> 5 & 63, (31 & e2) << 1));
+          } }, t.exports = i;
+        }, { "../utils": 32 }], 19: [function(e, t, r) {
+          "use strict";
+          var n = e("./Uint8ArrayReader");
+          function i(e2) {
+            n.call(this, e2);
+          }
+          e("../utils").inherits(i, n), i.prototype.readData = function(e2) {
+            this.checkOffset(e2);
+            var t2 = this.data.slice(this.zero + this.index, this.zero + this.index + e2);
+            return this.index += e2, t2;
+          }, t.exports = i;
+        }, { "../utils": 32, "./Uint8ArrayReader": 21 }], 20: [function(e, t, r) {
+          "use strict";
+          var n = e("./DataReader");
+          function i(e2) {
+            n.call(this, e2);
+          }
+          e("../utils").inherits(i, n), i.prototype.byteAt = function(e2) {
+            return this.data.charCodeAt(this.zero + e2);
+          }, i.prototype.lastIndexOfSignature = function(e2) {
+            return this.data.lastIndexOf(e2) - this.zero;
+          }, i.prototype.readAndCheckSignature = function(e2) {
+            return e2 === this.readData(4);
+          }, i.prototype.readData = function(e2) {
+            this.checkOffset(e2);
+            var t2 = this.data.slice(this.zero + this.index, this.zero + this.index + e2);
+            return this.index += e2, t2;
+          }, t.exports = i;
+        }, { "../utils": 32, "./DataReader": 18 }], 21: [function(e, t, r) {
+          "use strict";
+          var n = e("./ArrayReader");
+          function i(e2) {
+            n.call(this, e2);
+          }
+          e("../utils").inherits(i, n), i.prototype.readData = function(e2) {
+            if (this.checkOffset(e2), 0 === e2) return new Uint8Array(0);
+            var t2 = this.data.subarray(this.zero + this.index, this.zero + this.index + e2);
+            return this.index += e2, t2;
+          }, t.exports = i;
+        }, { "../utils": 32, "./ArrayReader": 17 }], 22: [function(e, t, r) {
+          "use strict";
+          var n = e("../utils"), i = e("../support"), s = e("./ArrayReader"), a = e("./StringReader"), o = e("./NodeBufferReader"), h = e("./Uint8ArrayReader");
+          t.exports = function(e2) {
+            var t2 = n.getTypeOf(e2);
+            return n.checkSupport(t2), "string" !== t2 || i.uint8array ? "nodebuffer" === t2 ? new o(e2) : i.uint8array ? new h(n.transformTo("uint8array", e2)) : new s(n.transformTo("array", e2)) : new a(e2);
+          };
+        }, { "../support": 30, "../utils": 32, "./ArrayReader": 17, "./NodeBufferReader": 19, "./StringReader": 20, "./Uint8ArrayReader": 21 }], 23: [function(e, t, r) {
+          "use strict";
+          r.LOCAL_FILE_HEADER = "PK", r.CENTRAL_FILE_HEADER = "PK", r.CENTRAL_DIRECTORY_END = "PK", r.ZIP64_CENTRAL_DIRECTORY_LOCATOR = "PK\x07", r.ZIP64_CENTRAL_DIRECTORY_END = "PK", r.DATA_DESCRIPTOR = "PK\x07\b";
+        }, {}], 24: [function(e, t, r) {
+          "use strict";
+          var n = e("./GenericWorker"), i = e("../utils");
+          function s(e2) {
+            n.call(this, "ConvertWorker to " + e2), this.destType = e2;
+          }
+          i.inherits(s, n), s.prototype.processChunk = function(e2) {
+            this.push({ data: i.transformTo(this.destType, e2.data), meta: e2.meta });
+          }, t.exports = s;
+        }, { "../utils": 32, "./GenericWorker": 28 }], 25: [function(e, t, r) {
+          "use strict";
+          var n = e("./GenericWorker"), i = e("../crc32");
+          function s() {
+            n.call(this, "Crc32Probe"), this.withStreamInfo("crc32", 0);
+          }
+          e("../utils").inherits(s, n), s.prototype.processChunk = function(e2) {
+            this.streamInfo.crc32 = i(e2.data, this.streamInfo.crc32 || 0), this.push(e2);
+          }, t.exports = s;
+        }, { "../crc32": 4, "../utils": 32, "./GenericWorker": 28 }], 26: [function(e, t, r) {
+          "use strict";
+          var n = e("../utils"), i = e("./GenericWorker");
+          function s(e2) {
+            i.call(this, "DataLengthProbe for " + e2), this.propName = e2, this.withStreamInfo(e2, 0);
+          }
+          n.inherits(s, i), s.prototype.processChunk = function(e2) {
+            if (e2) {
+              var t2 = this.streamInfo[this.propName] || 0;
+              this.streamInfo[this.propName] = t2 + e2.data.length;
+            }
+            i.prototype.processChunk.call(this, e2);
+          }, t.exports = s;
+        }, { "../utils": 32, "./GenericWorker": 28 }], 27: [function(e, t, r) {
+          "use strict";
+          var n = e("../utils"), i = e("./GenericWorker");
+          function s(e2) {
+            i.call(this, "DataWorker");
+            var t2 = this;
+            this.dataIsReady = false, this.index = 0, this.max = 0, this.data = null, this.type = "", this._tickScheduled = false, e2.then(function(e3) {
+              t2.dataIsReady = true, t2.data = e3, t2.max = e3 && e3.length || 0, t2.type = n.getTypeOf(e3), t2.isPaused || t2._tickAndRepeat();
+            }, function(e3) {
+              t2.error(e3);
+            });
+          }
+          n.inherits(s, i), s.prototype.cleanUp = function() {
+            i.prototype.cleanUp.call(this), this.data = null;
+          }, s.prototype.resume = function() {
+            return !!i.prototype.resume.call(this) && (!this._tickScheduled && this.dataIsReady && (this._tickScheduled = true, n.delay(this._tickAndRepeat, [], this)), true);
+          }, s.prototype._tickAndRepeat = function() {
+            this._tickScheduled = false, this.isPaused || this.isFinished || (this._tick(), this.isFinished || (n.delay(this._tickAndRepeat, [], this), this._tickScheduled = true));
+          }, s.prototype._tick = function() {
+            if (this.isPaused || this.isFinished) return false;
+            var e2 = null, t2 = Math.min(this.max, this.index + 16384);
+            if (this.index >= this.max) return this.end();
+            switch (this.type) {
+              case "string":
+                e2 = this.data.substring(this.index, t2);
+                break;
+              case "uint8array":
+                e2 = this.data.subarray(this.index, t2);
+                break;
+              case "array":
+              case "nodebuffer":
+                e2 = this.data.slice(this.index, t2);
+            }
+            return this.index = t2, this.push({ data: e2, meta: { percent: this.max ? this.index / this.max * 100 : 0 } });
+          }, t.exports = s;
+        }, { "../utils": 32, "./GenericWorker": 28 }], 28: [function(e, t, r) {
+          "use strict";
+          function n(e2) {
+            this.name = e2 || "default", this.streamInfo = {}, this.generatedError = null, this.extraStreamInfo = {}, this.isPaused = true, this.isFinished = false, this.isLocked = false, this._listeners = { data: [], end: [], error: [] }, this.previous = null;
+          }
+          n.prototype = { push: function(e2) {
+            this.emit("data", e2);
+          }, end: function() {
+            if (this.isFinished) return false;
+            this.flush();
+            try {
+              this.emit("end"), this.cleanUp(), this.isFinished = true;
+            } catch (e2) {
+              this.emit("error", e2);
+            }
+            return true;
+          }, error: function(e2) {
+            return !this.isFinished && (this.isPaused ? this.generatedError = e2 : (this.isFinished = true, this.emit("error", e2), this.previous && this.previous.error(e2), this.cleanUp()), true);
+          }, on: function(e2, t2) {
+            return this._listeners[e2].push(t2), this;
+          }, cleanUp: function() {
+            this.streamInfo = this.generatedError = this.extraStreamInfo = null, this._listeners = [];
+          }, emit: function(e2, t2) {
+            if (this._listeners[e2]) for (var r2 = 0; r2 < this._listeners[e2].length; r2++) this._listeners[e2][r2].call(this, t2);
+          }, pipe: function(e2) {
+            return e2.registerPrevious(this);
+          }, registerPrevious: function(e2) {
+            if (this.isLocked) throw new Error("The stream '" + this + "' has already been used.");
+            this.streamInfo = e2.streamInfo, this.mergeStreamInfo(), this.previous = e2;
+            var t2 = this;
+            return e2.on("data", function(e3) {
+              t2.processChunk(e3);
+            }), e2.on("end", function() {
+              t2.end();
+            }), e2.on("error", function(e3) {
+              t2.error(e3);
+            }), this;
+          }, pause: function() {
+            return !this.isPaused && !this.isFinished && (this.isPaused = true, this.previous && this.previous.pause(), true);
+          }, resume: function() {
+            if (!this.isPaused || this.isFinished) return false;
+            var e2 = this.isPaused = false;
+            return this.generatedError && (this.error(this.generatedError), e2 = true), this.previous && this.previous.resume(), !e2;
+          }, flush: function() {
+          }, processChunk: function(e2) {
+            this.push(e2);
+          }, withStreamInfo: function(e2, t2) {
+            return this.extraStreamInfo[e2] = t2, this.mergeStreamInfo(), this;
+          }, mergeStreamInfo: function() {
+            for (var e2 in this.extraStreamInfo) Object.prototype.hasOwnProperty.call(this.extraStreamInfo, e2) && (this.streamInfo[e2] = this.extraStreamInfo[e2]);
+          }, lock: function() {
+            if (this.isLocked) throw new Error("The stream '" + this + "' has already been used.");
+            this.isLocked = true, this.previous && this.previous.lock();
+          }, toString: function() {
+            var e2 = "Worker " + this.name;
+            return this.previous ? this.previous + " -> " + e2 : e2;
+          } }, t.exports = n;
+        }, {}], 29: [function(e, t, r) {
+          "use strict";
+          var h = e("../utils"), i = e("./ConvertWorker"), s = e("./GenericWorker"), u = e("../base64"), n = e("../support"), a = e("../external"), o = null;
+          if (n.nodestream) try {
+            o = e("../nodejs/NodejsStreamOutputAdapter");
+          } catch (e2) {
+          }
+          function l(e2, o2) {
+            return new a.Promise(function(t2, r2) {
+              var n2 = [], i2 = e2._internalType, s2 = e2._outputType, a2 = e2._mimeType;
+              e2.on("data", function(e3, t3) {
+                n2.push(e3), o2 && o2(t3);
+              }).on("error", function(e3) {
+                n2 = [], r2(e3);
+              }).on("end", function() {
+                try {
+                  var e3 = (function(e4, t3, r3) {
+                    switch (e4) {
+                      case "blob":
+                        return h.newBlob(h.transformTo("arraybuffer", t3), r3);
+                      case "base64":
+                        return u.encode(t3);
+                      default:
+                        return h.transformTo(e4, t3);
+                    }
+                  })(s2, (function(e4, t3) {
+                    var r3, n3 = 0, i3 = null, s3 = 0;
+                    for (r3 = 0; r3 < t3.length; r3++) s3 += t3[r3].length;
+                    switch (e4) {
+                      case "string":
+                        return t3.join("");
+                      case "array":
+                        return Array.prototype.concat.apply([], t3);
+                      case "uint8array":
+                        for (i3 = new Uint8Array(s3), r3 = 0; r3 < t3.length; r3++) i3.set(t3[r3], n3), n3 += t3[r3].length;
+                        return i3;
+                      case "nodebuffer":
+                        return Buffer.concat(t3);
+                      default:
+                        throw new Error("concat : unsupported type '" + e4 + "'");
+                    }
+                  })(i2, n2), a2);
+                  t2(e3);
+                } catch (e4) {
+                  r2(e4);
+                }
+                n2 = [];
+              }).resume();
+            });
+          }
+          function f(e2, t2, r2) {
+            var n2 = t2;
+            switch (t2) {
+              case "blob":
+              case "arraybuffer":
+                n2 = "uint8array";
+                break;
+              case "base64":
+                n2 = "string";
+            }
+            try {
+              this._internalType = n2, this._outputType = t2, this._mimeType = r2, h.checkSupport(n2), this._worker = e2.pipe(new i(n2)), e2.lock();
+            } catch (e3) {
+              this._worker = new s("error"), this._worker.error(e3);
+            }
+          }
+          f.prototype = { accumulate: function(e2) {
+            return l(this, e2);
+          }, on: function(e2, t2) {
+            var r2 = this;
+            return "data" === e2 ? this._worker.on(e2, function(e3) {
+              t2.call(r2, e3.data, e3.meta);
+            }) : this._worker.on(e2, function() {
+              h.delay(t2, arguments, r2);
+            }), this;
+          }, resume: function() {
+            return h.delay(this._worker.resume, [], this._worker), this;
+          }, pause: function() {
+            return this._worker.pause(), this;
+          }, toNodejsStream: function(e2) {
+            if (h.checkSupport("nodestream"), "nodebuffer" !== this._outputType) throw new Error(this._outputType + " is not supported by this method");
+            return new o(this, { objectMode: "nodebuffer" !== this._outputType }, e2);
+          } }, t.exports = f;
+        }, { "../base64": 1, "../external": 6, "../nodejs/NodejsStreamOutputAdapter": 13, "../support": 30, "../utils": 32, "./ConvertWorker": 24, "./GenericWorker": 28 }], 30: [function(e, t, r) {
+          "use strict";
+          if (r.base64 = true, r.array = true, r.string = true, r.arraybuffer = "undefined" != typeof ArrayBuffer && "undefined" != typeof Uint8Array, r.nodebuffer = "undefined" != typeof Buffer, r.uint8array = "undefined" != typeof Uint8Array, "undefined" == typeof ArrayBuffer) r.blob = false;
+          else {
+            var n = new ArrayBuffer(0);
+            try {
+              r.blob = 0 === new Blob([n], { type: "application/zip" }).size;
+            } catch (e2) {
+              try {
+                var i = new (self.BlobBuilder || self.WebKitBlobBuilder || self.MozBlobBuilder || self.MSBlobBuilder)();
+                i.append(n), r.blob = 0 === i.getBlob("application/zip").size;
+              } catch (e3) {
+                r.blob = false;
+              }
+            }
+          }
+          try {
+            r.nodestream = !!e("readable-stream").Readable;
+          } catch (e2) {
+            r.nodestream = false;
+          }
+        }, { "readable-stream": 16 }], 31: [function(e, t, s) {
+          "use strict";
+          for (var o = e("./utils"), h = e("./support"), r = e("./nodejsUtils"), n = e("./stream/GenericWorker"), u = new Array(256), i = 0; i < 256; i++) u[i] = 252 <= i ? 6 : 248 <= i ? 5 : 240 <= i ? 4 : 224 <= i ? 3 : 192 <= i ? 2 : 1;
+          u[254] = u[254] = 1;
+          function a() {
+            n.call(this, "utf-8 decode"), this.leftOver = null;
+          }
+          function l() {
+            n.call(this, "utf-8 encode");
+          }
+          s.utf8encode = function(e2) {
+            return h.nodebuffer ? r.newBufferFrom(e2, "utf-8") : (function(e3) {
+              var t2, r2, n2, i2, s2, a2 = e3.length, o2 = 0;
+              for (i2 = 0; i2 < a2; i2++) 55296 == (64512 & (r2 = e3.charCodeAt(i2))) && i2 + 1 < a2 && 56320 == (64512 & (n2 = e3.charCodeAt(i2 + 1))) && (r2 = 65536 + (r2 - 55296 << 10) + (n2 - 56320), i2++), o2 += r2 < 128 ? 1 : r2 < 2048 ? 2 : r2 < 65536 ? 3 : 4;
+              for (t2 = h.uint8array ? new Uint8Array(o2) : new Array(o2), i2 = s2 = 0; s2 < o2; i2++) 55296 == (64512 & (r2 = e3.charCodeAt(i2))) && i2 + 1 < a2 && 56320 == (64512 & (n2 = e3.charCodeAt(i2 + 1))) && (r2 = 65536 + (r2 - 55296 << 10) + (n2 - 56320), i2++), r2 < 128 ? t2[s2++] = r2 : (r2 < 2048 ? t2[s2++] = 192 | r2 >>> 6 : (r2 < 65536 ? t2[s2++] = 224 | r2 >>> 12 : (t2[s2++] = 240 | r2 >>> 18, t2[s2++] = 128 | r2 >>> 12 & 63), t2[s2++] = 128 | r2 >>> 6 & 63), t2[s2++] = 128 | 63 & r2);
+              return t2;
+            })(e2);
+          }, s.utf8decode = function(e2) {
+            return h.nodebuffer ? o.transformTo("nodebuffer", e2).toString("utf-8") : (function(e3) {
+              var t2, r2, n2, i2, s2 = e3.length, a2 = new Array(2 * s2);
+              for (t2 = r2 = 0; t2 < s2; ) if ((n2 = e3[t2++]) < 128) a2[r2++] = n2;
+              else if (4 < (i2 = u[n2])) a2[r2++] = 65533, t2 += i2 - 1;
+              else {
+                for (n2 &= 2 === i2 ? 31 : 3 === i2 ? 15 : 7; 1 < i2 && t2 < s2; ) n2 = n2 << 6 | 63 & e3[t2++], i2--;
+                1 < i2 ? a2[r2++] = 65533 : n2 < 65536 ? a2[r2++] = n2 : (n2 -= 65536, a2[r2++] = 55296 | n2 >> 10 & 1023, a2[r2++] = 56320 | 1023 & n2);
+              }
+              return a2.length !== r2 && (a2.subarray ? a2 = a2.subarray(0, r2) : a2.length = r2), o.applyFromCharCode(a2);
+            })(e2 = o.transformTo(h.uint8array ? "uint8array" : "array", e2));
+          }, o.inherits(a, n), a.prototype.processChunk = function(e2) {
+            var t2 = o.transformTo(h.uint8array ? "uint8array" : "array", e2.data);
+            if (this.leftOver && this.leftOver.length) {
+              if (h.uint8array) {
+                var r2 = t2;
+                (t2 = new Uint8Array(r2.length + this.leftOver.length)).set(this.leftOver, 0), t2.set(r2, this.leftOver.length);
+              } else t2 = this.leftOver.concat(t2);
+              this.leftOver = null;
+            }
+            var n2 = (function(e3, t3) {
+              var r3;
+              for ((t3 = t3 || e3.length) > e3.length && (t3 = e3.length), r3 = t3 - 1; 0 <= r3 && 128 == (192 & e3[r3]); ) r3--;
+              return r3 < 0 ? t3 : 0 === r3 ? t3 : r3 + u[e3[r3]] > t3 ? r3 : t3;
+            })(t2), i2 = t2;
+            n2 !== t2.length && (h.uint8array ? (i2 = t2.subarray(0, n2), this.leftOver = t2.subarray(n2, t2.length)) : (i2 = t2.slice(0, n2), this.leftOver = t2.slice(n2, t2.length))), this.push({ data: s.utf8decode(i2), meta: e2.meta });
+          }, a.prototype.flush = function() {
+            this.leftOver && this.leftOver.length && (this.push({ data: s.utf8decode(this.leftOver), meta: {} }), this.leftOver = null);
+          }, s.Utf8DecodeWorker = a, o.inherits(l, n), l.prototype.processChunk = function(e2) {
+            this.push({ data: s.utf8encode(e2.data), meta: e2.meta });
+          }, s.Utf8EncodeWorker = l;
+        }, { "./nodejsUtils": 14, "./stream/GenericWorker": 28, "./support": 30, "./utils": 32 }], 32: [function(e, t, a) {
+          "use strict";
+          var o = e("./support"), h = e("./base64"), r = e("./nodejsUtils"), u = e("./external");
+          function n(e2) {
+            return e2;
+          }
+          function l(e2, t2) {
+            for (var r2 = 0; r2 < e2.length; ++r2) t2[r2] = 255 & e2.charCodeAt(r2);
+            return t2;
+          }
+          e("setimmediate"), a.newBlob = function(t2, r2) {
+            a.checkSupport("blob");
+            try {
+              return new Blob([t2], { type: r2 });
+            } catch (e2) {
+              try {
+                var n2 = new (self.BlobBuilder || self.WebKitBlobBuilder || self.MozBlobBuilder || self.MSBlobBuilder)();
+                return n2.append(t2), n2.getBlob(r2);
+              } catch (e3) {
+                throw new Error("Bug : can't construct the Blob.");
+              }
+            }
+          };
+          var i = { stringifyByChunk: function(e2, t2, r2) {
+            var n2 = [], i2 = 0, s2 = e2.length;
+            if (s2 <= r2) return String.fromCharCode.apply(null, e2);
+            for (; i2 < s2; ) "array" === t2 || "nodebuffer" === t2 ? n2.push(String.fromCharCode.apply(null, e2.slice(i2, Math.min(i2 + r2, s2)))) : n2.push(String.fromCharCode.apply(null, e2.subarray(i2, Math.min(i2 + r2, s2)))), i2 += r2;
+            return n2.join("");
+          }, stringifyByChar: function(e2) {
+            for (var t2 = "", r2 = 0; r2 < e2.length; r2++) t2 += String.fromCharCode(e2[r2]);
+            return t2;
+          }, applyCanBeUsed: { uint8array: (function() {
+            try {
+              return o.uint8array && 1 === String.fromCharCode.apply(null, new Uint8Array(1)).length;
+            } catch (e2) {
+              return false;
+            }
+          })(), nodebuffer: (function() {
+            try {
+              return o.nodebuffer && 1 === String.fromCharCode.apply(null, r.allocBuffer(1)).length;
+            } catch (e2) {
+              return false;
+            }
+          })() } };
+          function s(e2) {
+            var t2 = 65536, r2 = a.getTypeOf(e2), n2 = true;
+            if ("uint8array" === r2 ? n2 = i.applyCanBeUsed.uint8array : "nodebuffer" === r2 && (n2 = i.applyCanBeUsed.nodebuffer), n2) for (; 1 < t2; ) try {
+              return i.stringifyByChunk(e2, r2, t2);
+            } catch (e3) {
+              t2 = Math.floor(t2 / 2);
+            }
+            return i.stringifyByChar(e2);
+          }
+          function f(e2, t2) {
+            for (var r2 = 0; r2 < e2.length; r2++) t2[r2] = e2[r2];
+            return t2;
+          }
+          a.applyFromCharCode = s;
+          var c = {};
+          c.string = { string: n, array: function(e2) {
+            return l(e2, new Array(e2.length));
+          }, arraybuffer: function(e2) {
+            return c.string.uint8array(e2).buffer;
+          }, uint8array: function(e2) {
+            return l(e2, new Uint8Array(e2.length));
+          }, nodebuffer: function(e2) {
+            return l(e2, r.allocBuffer(e2.length));
+          } }, c.array = { string: s, array: n, arraybuffer: function(e2) {
+            return new Uint8Array(e2).buffer;
+          }, uint8array: function(e2) {
+            return new Uint8Array(e2);
+          }, nodebuffer: function(e2) {
+            return r.newBufferFrom(e2);
+          } }, c.arraybuffer = { string: function(e2) {
+            return s(new Uint8Array(e2));
+          }, array: function(e2) {
+            return f(new Uint8Array(e2), new Array(e2.byteLength));
+          }, arraybuffer: n, uint8array: function(e2) {
+            return new Uint8Array(e2);
+          }, nodebuffer: function(e2) {
+            return r.newBufferFrom(new Uint8Array(e2));
+          } }, c.uint8array = { string: s, array: function(e2) {
+            return f(e2, new Array(e2.length));
+          }, arraybuffer: function(e2) {
+            return e2.buffer;
+          }, uint8array: n, nodebuffer: function(e2) {
+            return r.newBufferFrom(e2);
+          } }, c.nodebuffer = { string: s, array: function(e2) {
+            return f(e2, new Array(e2.length));
+          }, arraybuffer: function(e2) {
+            return c.nodebuffer.uint8array(e2).buffer;
+          }, uint8array: function(e2) {
+            return f(e2, new Uint8Array(e2.length));
+          }, nodebuffer: n }, a.transformTo = function(e2, t2) {
+            if (t2 = t2 || "", !e2) return t2;
+            a.checkSupport(e2);
+            var r2 = a.getTypeOf(t2);
+            return c[r2][e2](t2);
+          }, a.resolve = function(e2) {
+            for (var t2 = e2.split("/"), r2 = [], n2 = 0; n2 < t2.length; n2++) {
+              var i2 = t2[n2];
+              "." === i2 || "" === i2 && 0 !== n2 && n2 !== t2.length - 1 || (".." === i2 ? r2.pop() : r2.push(i2));
+            }
+            return r2.join("/");
+          }, a.getTypeOf = function(e2) {
+            if ("string" == typeof e2) return "string";
+            var t2 = Object.prototype.toString.call(e2);
+            return "[object Array]" === t2 ? "array" : o.nodebuffer && r.isBuffer(e2) ? "nodebuffer" : o.uint8array && "[object Uint8Array]" === t2 ? "uint8array" : o.arraybuffer && "[object ArrayBuffer]" === t2 ? "arraybuffer" : void 0;
+          }, a.checkSupport = function(e2) {
+            if (!o[e2.toLowerCase()]) throw new Error(e2 + " is not supported by this platform");
+          }, a.MAX_VALUE_16BITS = 65535, a.MAX_VALUE_32BITS = -1, a.pretty = function(e2) {
+            var t2, r2, n2 = "";
+            for (r2 = 0; r2 < (e2 || "").length; r2++) n2 += "\\x" + ((t2 = e2.charCodeAt(r2)) < 16 ? "0" : "") + t2.toString(16).toUpperCase();
+            return n2;
+          }, a.delay = function(e2, t2, r2) {
+            setImmediate(function() {
+              e2.apply(r2 || null, t2 || []);
+            });
+          }, a.inherits = function(e2, t2) {
+            function r2() {
+            }
+            r2.prototype = t2.prototype, e2.prototype = new r2();
+          }, a.extend = function() {
+            var e2, t2, r2 = {};
+            for (e2 = 0; e2 < arguments.length; e2++) for (t2 in arguments[e2]) Object.prototype.hasOwnProperty.call(arguments[e2], t2) && void 0 === r2[t2] && (r2[t2] = arguments[e2][t2]);
+            return r2;
+          }, a.prepareContent = function(r2, e2, n2, i2, s2) {
+            return u.Promise.resolve(e2).then(function(n3) {
+              return o.blob && (n3 instanceof Blob || -1 !== ["[object File]", "[object Blob]"].indexOf(Object.prototype.toString.call(n3))) ? void 0 !== Blob.prototype.arrayBuffer ? n3.arrayBuffer() : "undefined" != typeof FileReader ? new u.Promise(function(t2, r3) {
+                var e3 = new FileReader();
+                e3.onload = function(e4) {
+                  t2(e4.target.result);
+                }, e3.onerror = function(e4) {
+                  r3(e4.target.error);
+                }, e3.readAsArrayBuffer(n3);
+              }) : u.Promise.reject(new Error(r2 + " is a Blob, but we have no way of reading it.")) : n3;
+            }).then(function(e3) {
+              var t2 = a.getTypeOf(e3);
+              return t2 ? ("arraybuffer" === t2 ? e3 = a.transformTo("uint8array", e3) : "string" === t2 && (s2 ? e3 = h.decode(e3) : n2 && true !== i2 && (e3 = (function(e4) {
+                return l(e4, o.uint8array ? new Uint8Array(e4.length) : new Array(e4.length));
+              })(e3))), e3) : u.Promise.reject(new Error("Can't read the data of '" + r2 + "'. Is it in a supported JavaScript type (String, Blob, ArrayBuffer, etc) ?"));
+            });
+          };
+        }, { "./base64": 1, "./external": 6, "./nodejsUtils": 14, "./support": 30, setimmediate: 54 }], 33: [function(e, t, r) {
+          "use strict";
+          var n = e("./reader/readerFor"), i = e("./utils"), s = e("./signature"), a = e("./zipEntry"), o = e("./support");
+          function h(e2) {
+            this.files = [], this.loadOptions = e2;
+          }
+          h.prototype = { checkSignature: function(e2) {
+            if (!this.reader.readAndCheckSignature(e2)) {
+              this.reader.index -= 4;
+              var t2 = this.reader.readString(4);
+              throw new Error("Corrupted zip or bug: unexpected signature (" + i.pretty(t2) + ", expected " + i.pretty(e2) + ")");
+            }
+          }, isSignature: function(e2, t2) {
+            var r2 = this.reader.index;
+            this.reader.setIndex(e2);
+            var n2 = this.reader.readString(4) === t2;
+            return this.reader.setIndex(r2), n2;
+          }, readBlockEndOfCentral: function() {
+            this.diskNumber = this.reader.readInt(2), this.diskWithCentralDirStart = this.reader.readInt(2), this.centralDirRecordsOnThisDisk = this.reader.readInt(2), this.centralDirRecords = this.reader.readInt(2), this.centralDirSize = this.reader.readInt(4), this.centralDirOffset = this.reader.readInt(4), this.zipCommentLength = this.reader.readInt(2);
+            var e2 = this.reader.readData(this.zipCommentLength), t2 = o.uint8array ? "uint8array" : "array", r2 = i.transformTo(t2, e2);
+            this.zipComment = this.loadOptions.decodeFileName(r2);
+          }, readBlockZip64EndOfCentral: function() {
+            this.zip64EndOfCentralSize = this.reader.readInt(8), this.reader.skip(4), this.diskNumber = this.reader.readInt(4), this.diskWithCentralDirStart = this.reader.readInt(4), this.centralDirRecordsOnThisDisk = this.reader.readInt(8), this.centralDirRecords = this.reader.readInt(8), this.centralDirSize = this.reader.readInt(8), this.centralDirOffset = this.reader.readInt(8), this.zip64ExtensibleData = {};
+            for (var e2, t2, r2, n2 = this.zip64EndOfCentralSize - 44; 0 < n2; ) e2 = this.reader.readInt(2), t2 = this.reader.readInt(4), r2 = this.reader.readData(t2), this.zip64ExtensibleData[e2] = { id: e2, length: t2, value: r2 };
+          }, readBlockZip64EndOfCentralLocator: function() {
+            if (this.diskWithZip64CentralDirStart = this.reader.readInt(4), this.relativeOffsetEndOfZip64CentralDir = this.reader.readInt(8), this.disksCount = this.reader.readInt(4), 1 < this.disksCount) throw new Error("Multi-volumes zip are not supported");
+          }, readLocalFiles: function() {
+            var e2, t2;
+            for (e2 = 0; e2 < this.files.length; e2++) t2 = this.files[e2], this.reader.setIndex(t2.localHeaderOffset), this.checkSignature(s.LOCAL_FILE_HEADER), t2.readLocalPart(this.reader), t2.handleUTF8(), t2.processAttributes();
+          }, readCentralDir: function() {
+            var e2;
+            for (this.reader.setIndex(this.centralDirOffset); this.reader.readAndCheckSignature(s.CENTRAL_FILE_HEADER); ) (e2 = new a({ zip64: this.zip64 }, this.loadOptions)).readCentralPart(this.reader), this.files.push(e2);
+            if (this.centralDirRecords !== this.files.length && 0 !== this.centralDirRecords && 0 === this.files.length) throw new Error("Corrupted zip or bug: expected " + this.centralDirRecords + " records in central dir, got " + this.files.length);
+          }, readEndOfCentral: function() {
+            var e2 = this.reader.lastIndexOfSignature(s.CENTRAL_DIRECTORY_END);
+            if (e2 < 0) throw !this.isSignature(0, s.LOCAL_FILE_HEADER) ? new Error("Can't find end of central directory : is this a zip file ? If it is, see https://stuk.github.io/jszip/documentation/howto/read_zip.html") : new Error("Corrupted zip: can't find end of central directory");
+            this.reader.setIndex(e2);
+            var t2 = e2;
+            if (this.checkSignature(s.CENTRAL_DIRECTORY_END), this.readBlockEndOfCentral(), this.diskNumber === i.MAX_VALUE_16BITS || this.diskWithCentralDirStart === i.MAX_VALUE_16BITS || this.centralDirRecordsOnThisDisk === i.MAX_VALUE_16BITS || this.centralDirRecords === i.MAX_VALUE_16BITS || this.centralDirSize === i.MAX_VALUE_32BITS || this.centralDirOffset === i.MAX_VALUE_32BITS) {
+              if (this.zip64 = true, (e2 = this.reader.lastIndexOfSignature(s.ZIP64_CENTRAL_DIRECTORY_LOCATOR)) < 0) throw new Error("Corrupted zip: can't find the ZIP64 end of central directory locator");
+              if (this.reader.setIndex(e2), this.checkSignature(s.ZIP64_CENTRAL_DIRECTORY_LOCATOR), this.readBlockZip64EndOfCentralLocator(), !this.isSignature(this.relativeOffsetEndOfZip64CentralDir, s.ZIP64_CENTRAL_DIRECTORY_END) && (this.relativeOffsetEndOfZip64CentralDir = this.reader.lastIndexOfSignature(s.ZIP64_CENTRAL_DIRECTORY_END), this.relativeOffsetEndOfZip64CentralDir < 0)) throw new Error("Corrupted zip: can't find the ZIP64 end of central directory");
+              this.reader.setIndex(this.relativeOffsetEndOfZip64CentralDir), this.checkSignature(s.ZIP64_CENTRAL_DIRECTORY_END), this.readBlockZip64EndOfCentral();
+            }
+            var r2 = this.centralDirOffset + this.centralDirSize;
+            this.zip64 && (r2 += 20, r2 += 12 + this.zip64EndOfCentralSize);
+            var n2 = t2 - r2;
+            if (0 < n2) this.isSignature(t2, s.CENTRAL_FILE_HEADER) || (this.reader.zero = n2);
+            else if (n2 < 0) throw new Error("Corrupted zip: missing " + Math.abs(n2) + " bytes.");
+          }, prepareReader: function(e2) {
+            this.reader = n(e2);
+          }, load: function(e2) {
+            this.prepareReader(e2), this.readEndOfCentral(), this.readCentralDir(), this.readLocalFiles();
+          } }, t.exports = h;
+        }, { "./reader/readerFor": 22, "./signature": 23, "./support": 30, "./utils": 32, "./zipEntry": 34 }], 34: [function(e, t, r) {
+          "use strict";
+          var n = e("./reader/readerFor"), s = e("./utils"), i = e("./compressedObject"), a = e("./crc32"), o = e("./utf8"), h = e("./compressions"), u = e("./support");
+          function l(e2, t2) {
+            this.options = e2, this.loadOptions = t2;
+          }
+          l.prototype = { isEncrypted: function() {
+            return 1 == (1 & this.bitFlag);
+          }, useUTF8: function() {
+            return 2048 == (2048 & this.bitFlag);
+          }, readLocalPart: function(e2) {
+            var t2, r2;
+            if (e2.skip(22), this.fileNameLength = e2.readInt(2), r2 = e2.readInt(2), this.fileName = e2.readData(this.fileNameLength), e2.skip(r2), -1 === this.compressedSize || -1 === this.uncompressedSize) throw new Error("Bug or corrupted zip : didn't get enough information from the central directory (compressedSize === -1 || uncompressedSize === -1)");
+            if (null === (t2 = (function(e3) {
+              for (var t3 in h) if (Object.prototype.hasOwnProperty.call(h, t3) && h[t3].magic === e3) return h[t3];
+              return null;
+            })(this.compressionMethod))) throw new Error("Corrupted zip : compression " + s.pretty(this.compressionMethod) + " unknown (inner file : " + s.transformTo("string", this.fileName) + ")");
+            this.decompressed = new i(this.compressedSize, this.uncompressedSize, this.crc32, t2, e2.readData(this.compressedSize));
+          }, readCentralPart: function(e2) {
+            this.versionMadeBy = e2.readInt(2), e2.skip(2), this.bitFlag = e2.readInt(2), this.compressionMethod = e2.readString(2), this.date = e2.readDate(), this.crc32 = e2.readInt(4), this.compressedSize = e2.readInt(4), this.uncompressedSize = e2.readInt(4);
+            var t2 = e2.readInt(2);
+            if (this.extraFieldsLength = e2.readInt(2), this.fileCommentLength = e2.readInt(2), this.diskNumberStart = e2.readInt(2), this.internalFileAttributes = e2.readInt(2), this.externalFileAttributes = e2.readInt(4), this.localHeaderOffset = e2.readInt(4), this.isEncrypted()) throw new Error("Encrypted zip are not supported");
+            e2.skip(t2), this.readExtraFields(e2), this.parseZIP64ExtraField(e2), this.fileComment = e2.readData(this.fileCommentLength);
+          }, processAttributes: function() {
+            this.unixPermissions = null, this.dosPermissions = null;
+            var e2 = this.versionMadeBy >> 8;
+            this.dir = !!(16 & this.externalFileAttributes), 0 == e2 && (this.dosPermissions = 63 & this.externalFileAttributes), 3 == e2 && (this.unixPermissions = this.externalFileAttributes >> 16 & 65535), this.dir || "/" !== this.fileNameStr.slice(-1) || (this.dir = true);
+          }, parseZIP64ExtraField: function() {
+            if (this.extraFields[1]) {
+              var e2 = n(this.extraFields[1].value);
+              this.uncompressedSize === s.MAX_VALUE_32BITS && (this.uncompressedSize = e2.readInt(8)), this.compressedSize === s.MAX_VALUE_32BITS && (this.compressedSize = e2.readInt(8)), this.localHeaderOffset === s.MAX_VALUE_32BITS && (this.localHeaderOffset = e2.readInt(8)), this.diskNumberStart === s.MAX_VALUE_32BITS && (this.diskNumberStart = e2.readInt(4));
+            }
+          }, readExtraFields: function(e2) {
+            var t2, r2, n2, i2 = e2.index + this.extraFieldsLength;
+            for (this.extraFields || (this.extraFields = {}); e2.index + 4 < i2; ) t2 = e2.readInt(2), r2 = e2.readInt(2), n2 = e2.readData(r2), this.extraFields[t2] = { id: t2, length: r2, value: n2 };
+            e2.setIndex(i2);
+          }, handleUTF8: function() {
+            var e2 = u.uint8array ? "uint8array" : "array";
+            if (this.useUTF8()) this.fileNameStr = o.utf8decode(this.fileName), this.fileCommentStr = o.utf8decode(this.fileComment);
+            else {
+              var t2 = this.findExtraFieldUnicodePath();
+              if (null !== t2) this.fileNameStr = t2;
+              else {
+                var r2 = s.transformTo(e2, this.fileName);
+                this.fileNameStr = this.loadOptions.decodeFileName(r2);
+              }
+              var n2 = this.findExtraFieldUnicodeComment();
+              if (null !== n2) this.fileCommentStr = n2;
+              else {
+                var i2 = s.transformTo(e2, this.fileComment);
+                this.fileCommentStr = this.loadOptions.decodeFileName(i2);
+              }
+            }
+          }, findExtraFieldUnicodePath: function() {
+            var e2 = this.extraFields[28789];
+            if (e2) {
+              var t2 = n(e2.value);
+              return 1 !== t2.readInt(1) ? null : a(this.fileName) !== t2.readInt(4) ? null : o.utf8decode(t2.readData(e2.length - 5));
+            }
+            return null;
+          }, findExtraFieldUnicodeComment: function() {
+            var e2 = this.extraFields[25461];
+            if (e2) {
+              var t2 = n(e2.value);
+              return 1 !== t2.readInt(1) ? null : a(this.fileComment) !== t2.readInt(4) ? null : o.utf8decode(t2.readData(e2.length - 5));
+            }
+            return null;
+          } }, t.exports = l;
+        }, { "./compressedObject": 2, "./compressions": 3, "./crc32": 4, "./reader/readerFor": 22, "./support": 30, "./utf8": 31, "./utils": 32 }], 35: [function(e, t, r) {
+          "use strict";
+          function n(e2, t2, r2) {
+            this.name = e2, this.dir = r2.dir, this.date = r2.date, this.comment = r2.comment, this.unixPermissions = r2.unixPermissions, this.dosPermissions = r2.dosPermissions, this._data = t2, this._dataBinary = r2.binary, this.options = { compression: r2.compression, compressionOptions: r2.compressionOptions };
+          }
+          var s = e("./stream/StreamHelper"), i = e("./stream/DataWorker"), a = e("./utf8"), o = e("./compressedObject"), h = e("./stream/GenericWorker");
+          n.prototype = { internalStream: function(e2) {
+            var t2 = null, r2 = "string";
+            try {
+              if (!e2) throw new Error("No output type specified.");
+              var n2 = "string" === (r2 = e2.toLowerCase()) || "text" === r2;
+              "binarystring" !== r2 && "text" !== r2 || (r2 = "string"), t2 = this._decompressWorker();
+              var i2 = !this._dataBinary;
+              i2 && !n2 && (t2 = t2.pipe(new a.Utf8EncodeWorker())), !i2 && n2 && (t2 = t2.pipe(new a.Utf8DecodeWorker()));
+            } catch (e3) {
+              (t2 = new h("error")).error(e3);
+            }
+            return new s(t2, r2, "");
+          }, async: function(e2, t2) {
+            return this.internalStream(e2).accumulate(t2);
+          }, nodeStream: function(e2, t2) {
+            return this.internalStream(e2 || "nodebuffer").toNodejsStream(t2);
+          }, _compressWorker: function(e2, t2) {
+            if (this._data instanceof o && this._data.compression.magic === e2.magic) return this._data.getCompressedWorker();
+            var r2 = this._decompressWorker();
+            return this._dataBinary || (r2 = r2.pipe(new a.Utf8EncodeWorker())), o.createWorkerFrom(r2, e2, t2);
+          }, _decompressWorker: function() {
+            return this._data instanceof o ? this._data.getContentWorker() : this._data instanceof h ? this._data : new i(this._data);
+          } };
+          for (var u = ["asText", "asBinary", "asNodeBuffer", "asUint8Array", "asArrayBuffer"], l = function() {
+            throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.");
+          }, f = 0; f < u.length; f++) n.prototype[u[f]] = l;
+          t.exports = n;
+        }, { "./compressedObject": 2, "./stream/DataWorker": 27, "./stream/GenericWorker": 28, "./stream/StreamHelper": 29, "./utf8": 31 }], 36: [function(e, l, t) {
+          (function(t2) {
+            "use strict";
+            var r, n, e2 = t2.MutationObserver || t2.WebKitMutationObserver;
+            if (e2) {
+              var i = 0, s = new e2(u), a = t2.document.createTextNode("");
+              s.observe(a, { characterData: true }), r = function() {
+                a.data = i = ++i % 2;
+              };
+            } else if (t2.setImmediate || void 0 === t2.MessageChannel) r = "document" in t2 && "onreadystatechange" in t2.document.createElement("script") ? function() {
+              var e3 = t2.document.createElement("script");
+              e3.onreadystatechange = function() {
+                u(), e3.onreadystatechange = null, e3.parentNode.removeChild(e3), e3 = null;
+              }, t2.document.documentElement.appendChild(e3);
+            } : function() {
+              setTimeout(u, 0);
+            };
+            else {
+              var o = new t2.MessageChannel();
+              o.port1.onmessage = u, r = function() {
+                o.port2.postMessage(0);
+              };
+            }
+            var h = [];
+            function u() {
+              var e3, t3;
+              n = true;
+              for (var r2 = h.length; r2; ) {
+                for (t3 = h, h = [], e3 = -1; ++e3 < r2; ) t3[e3]();
+                r2 = h.length;
+              }
+              n = false;
+            }
+            l.exports = function(e3) {
+              1 !== h.push(e3) || n || r();
+            };
+          }).call(this, "undefined" != typeof global ? global : "undefined" != typeof self ? self : "undefined" != typeof window ? window : {});
+        }, {}], 37: [function(e, t, r) {
+          "use strict";
+          var i = e("immediate");
+          function u() {
+          }
+          var l = {}, s = ["REJECTED"], a = ["FULFILLED"], n = ["PENDING"];
+          function o(e2) {
+            if ("function" != typeof e2) throw new TypeError("resolver must be a function");
+            this.state = n, this.queue = [], this.outcome = void 0, e2 !== u && d(this, e2);
+          }
+          function h(e2, t2, r2) {
+            this.promise = e2, "function" == typeof t2 && (this.onFulfilled = t2, this.callFulfilled = this.otherCallFulfilled), "function" == typeof r2 && (this.onRejected = r2, this.callRejected = this.otherCallRejected);
+          }
+          function f(t2, r2, n2) {
+            i(function() {
+              var e2;
+              try {
+                e2 = r2(n2);
+              } catch (e3) {
+                return l.reject(t2, e3);
+              }
+              e2 === t2 ? l.reject(t2, new TypeError("Cannot resolve promise with itself")) : l.resolve(t2, e2);
+            });
+          }
+          function c(e2) {
+            var t2 = e2 && e2.then;
+            if (e2 && ("object" == typeof e2 || "function" == typeof e2) && "function" == typeof t2) return function() {
+              t2.apply(e2, arguments);
+            };
+          }
+          function d(t2, e2) {
+            var r2 = false;
+            function n2(e3) {
+              r2 || (r2 = true, l.reject(t2, e3));
+            }
+            function i2(e3) {
+              r2 || (r2 = true, l.resolve(t2, e3));
+            }
+            var s2 = p(function() {
+              e2(i2, n2);
+            });
+            "error" === s2.status && n2(s2.value);
+          }
+          function p(e2, t2) {
+            var r2 = {};
+            try {
+              r2.value = e2(t2), r2.status = "success";
+            } catch (e3) {
+              r2.status = "error", r2.value = e3;
+            }
+            return r2;
+          }
+          (t.exports = o).prototype.finally = function(t2) {
+            if ("function" != typeof t2) return this;
+            var r2 = this.constructor;
+            return this.then(function(e2) {
+              return r2.resolve(t2()).then(function() {
+                return e2;
+              });
+            }, function(e2) {
+              return r2.resolve(t2()).then(function() {
+                throw e2;
+              });
+            });
+          }, o.prototype.catch = function(e2) {
+            return this.then(null, e2);
+          }, o.prototype.then = function(e2, t2) {
+            if ("function" != typeof e2 && this.state === a || "function" != typeof t2 && this.state === s) return this;
+            var r2 = new this.constructor(u);
+            this.state !== n ? f(r2, this.state === a ? e2 : t2, this.outcome) : this.queue.push(new h(r2, e2, t2));
+            return r2;
+          }, h.prototype.callFulfilled = function(e2) {
+            l.resolve(this.promise, e2);
+          }, h.prototype.otherCallFulfilled = function(e2) {
+            f(this.promise, this.onFulfilled, e2);
+          }, h.prototype.callRejected = function(e2) {
+            l.reject(this.promise, e2);
+          }, h.prototype.otherCallRejected = function(e2) {
+            f(this.promise, this.onRejected, e2);
+          }, l.resolve = function(e2, t2) {
+            var r2 = p(c, t2);
+            if ("error" === r2.status) return l.reject(e2, r2.value);
+            var n2 = r2.value;
+            if (n2) d(e2, n2);
+            else {
+              e2.state = a, e2.outcome = t2;
+              for (var i2 = -1, s2 = e2.queue.length; ++i2 < s2; ) e2.queue[i2].callFulfilled(t2);
+            }
+            return e2;
+          }, l.reject = function(e2, t2) {
+            e2.state = s, e2.outcome = t2;
+            for (var r2 = -1, n2 = e2.queue.length; ++r2 < n2; ) e2.queue[r2].callRejected(t2);
+            return e2;
+          }, o.resolve = function(e2) {
+            if (e2 instanceof this) return e2;
+            return l.resolve(new this(u), e2);
+          }, o.reject = function(e2) {
+            var t2 = new this(u);
+            return l.reject(t2, e2);
+          }, o.all = function(e2) {
+            var r2 = this;
+            if ("[object Array]" !== Object.prototype.toString.call(e2)) return this.reject(new TypeError("must be an array"));
+            var n2 = e2.length, i2 = false;
+            if (!n2) return this.resolve([]);
+            var s2 = new Array(n2), a2 = 0, t2 = -1, o2 = new this(u);
+            for (; ++t2 < n2; ) h2(e2[t2], t2);
+            return o2;
+            function h2(e3, t3) {
+              r2.resolve(e3).then(function(e4) {
+                s2[t3] = e4, ++a2 !== n2 || i2 || (i2 = true, l.resolve(o2, s2));
+              }, function(e4) {
+                i2 || (i2 = true, l.reject(o2, e4));
+              });
+            }
+          }, o.race = function(e2) {
+            var t2 = this;
+            if ("[object Array]" !== Object.prototype.toString.call(e2)) return this.reject(new TypeError("must be an array"));
+            var r2 = e2.length, n2 = false;
+            if (!r2) return this.resolve([]);
+            var i2 = -1, s2 = new this(u);
+            for (; ++i2 < r2; ) a2 = e2[i2], t2.resolve(a2).then(function(e3) {
+              n2 || (n2 = true, l.resolve(s2, e3));
+            }, function(e3) {
+              n2 || (n2 = true, l.reject(s2, e3));
+            });
+            var a2;
+            return s2;
+          };
+        }, { immediate: 36 }], 38: [function(e, t, r) {
+          "use strict";
+          var n = {};
+          (0, e("./lib/utils/common").assign)(n, e("./lib/deflate"), e("./lib/inflate"), e("./lib/zlib/constants")), t.exports = n;
+        }, { "./lib/deflate": 39, "./lib/inflate": 40, "./lib/utils/common": 41, "./lib/zlib/constants": 44 }], 39: [function(e, t, r) {
+          "use strict";
+          var a = e("./zlib/deflate"), o = e("./utils/common"), h = e("./utils/strings"), i = e("./zlib/messages"), s = e("./zlib/zstream"), u = Object.prototype.toString, l = 0, f = -1, c = 0, d = 8;
+          function p(e2) {
+            if (!(this instanceof p)) return new p(e2);
+            this.options = o.assign({ level: f, method: d, chunkSize: 16384, windowBits: 15, memLevel: 8, strategy: c, to: "" }, e2 || {});
+            var t2 = this.options;
+            t2.raw && 0 < t2.windowBits ? t2.windowBits = -t2.windowBits : t2.gzip && 0 < t2.windowBits && t2.windowBits < 16 && (t2.windowBits += 16), this.err = 0, this.msg = "", this.ended = false, this.chunks = [], this.strm = new s(), this.strm.avail_out = 0;
+            var r2 = a.deflateInit2(this.strm, t2.level, t2.method, t2.windowBits, t2.memLevel, t2.strategy);
+            if (r2 !== l) throw new Error(i[r2]);
+            if (t2.header && a.deflateSetHeader(this.strm, t2.header), t2.dictionary) {
+              var n2;
+              if (n2 = "string" == typeof t2.dictionary ? h.string2buf(t2.dictionary) : "[object ArrayBuffer]" === u.call(t2.dictionary) ? new Uint8Array(t2.dictionary) : t2.dictionary, (r2 = a.deflateSetDictionary(this.strm, n2)) !== l) throw new Error(i[r2]);
+              this._dict_set = true;
+            }
+          }
+          function n(e2, t2) {
+            var r2 = new p(t2);
+            if (r2.push(e2, true), r2.err) throw r2.msg || i[r2.err];
+            return r2.result;
+          }
+          p.prototype.push = function(e2, t2) {
+            var r2, n2, i2 = this.strm, s2 = this.options.chunkSize;
+            if (this.ended) return false;
+            n2 = t2 === ~~t2 ? t2 : true === t2 ? 4 : 0, "string" == typeof e2 ? i2.input = h.string2buf(e2) : "[object ArrayBuffer]" === u.call(e2) ? i2.input = new Uint8Array(e2) : i2.input = e2, i2.next_in = 0, i2.avail_in = i2.input.length;
+            do {
+              if (0 === i2.avail_out && (i2.output = new o.Buf8(s2), i2.next_out = 0, i2.avail_out = s2), 1 !== (r2 = a.deflate(i2, n2)) && r2 !== l) return this.onEnd(r2), !(this.ended = true);
+              0 !== i2.avail_out && (0 !== i2.avail_in || 4 !== n2 && 2 !== n2) || ("string" === this.options.to ? this.onData(h.buf2binstring(o.shrinkBuf(i2.output, i2.next_out))) : this.onData(o.shrinkBuf(i2.output, i2.next_out)));
+            } while ((0 < i2.avail_in || 0 === i2.avail_out) && 1 !== r2);
+            return 4 === n2 ? (r2 = a.deflateEnd(this.strm), this.onEnd(r2), this.ended = true, r2 === l) : 2 !== n2 || (this.onEnd(l), !(i2.avail_out = 0));
+          }, p.prototype.onData = function(e2) {
+            this.chunks.push(e2);
+          }, p.prototype.onEnd = function(e2) {
+            e2 === l && ("string" === this.options.to ? this.result = this.chunks.join("") : this.result = o.flattenChunks(this.chunks)), this.chunks = [], this.err = e2, this.msg = this.strm.msg;
+          }, r.Deflate = p, r.deflate = n, r.deflateRaw = function(e2, t2) {
+            return (t2 = t2 || {}).raw = true, n(e2, t2);
+          }, r.gzip = function(e2, t2) {
+            return (t2 = t2 || {}).gzip = true, n(e2, t2);
+          };
+        }, { "./utils/common": 41, "./utils/strings": 42, "./zlib/deflate": 46, "./zlib/messages": 51, "./zlib/zstream": 53 }], 40: [function(e, t, r) {
+          "use strict";
+          var c = e("./zlib/inflate"), d = e("./utils/common"), p = e("./utils/strings"), m = e("./zlib/constants"), n = e("./zlib/messages"), i = e("./zlib/zstream"), s = e("./zlib/gzheader"), _ = Object.prototype.toString;
+          function a(e2) {
+            if (!(this instanceof a)) return new a(e2);
+            this.options = d.assign({ chunkSize: 16384, windowBits: 0, to: "" }, e2 || {});
+            var t2 = this.options;
+            t2.raw && 0 <= t2.windowBits && t2.windowBits < 16 && (t2.windowBits = -t2.windowBits, 0 === t2.windowBits && (t2.windowBits = -15)), !(0 <= t2.windowBits && t2.windowBits < 16) || e2 && e2.windowBits || (t2.windowBits += 32), 15 < t2.windowBits && t2.windowBits < 48 && 0 == (15 & t2.windowBits) && (t2.windowBits |= 15), this.err = 0, this.msg = "", this.ended = false, this.chunks = [], this.strm = new i(), this.strm.avail_out = 0;
+            var r2 = c.inflateInit2(this.strm, t2.windowBits);
+            if (r2 !== m.Z_OK) throw new Error(n[r2]);
+            this.header = new s(), c.inflateGetHeader(this.strm, this.header);
+          }
+          function o(e2, t2) {
+            var r2 = new a(t2);
+            if (r2.push(e2, true), r2.err) throw r2.msg || n[r2.err];
+            return r2.result;
+          }
+          a.prototype.push = function(e2, t2) {
+            var r2, n2, i2, s2, a2, o2, h = this.strm, u = this.options.chunkSize, l = this.options.dictionary, f = false;
+            if (this.ended) return false;
+            n2 = t2 === ~~t2 ? t2 : true === t2 ? m.Z_FINISH : m.Z_NO_FLUSH, "string" == typeof e2 ? h.input = p.binstring2buf(e2) : "[object ArrayBuffer]" === _.call(e2) ? h.input = new Uint8Array(e2) : h.input = e2, h.next_in = 0, h.avail_in = h.input.length;
+            do {
+              if (0 === h.avail_out && (h.output = new d.Buf8(u), h.next_out = 0, h.avail_out = u), (r2 = c.inflate(h, m.Z_NO_FLUSH)) === m.Z_NEED_DICT && l && (o2 = "string" == typeof l ? p.string2buf(l) : "[object ArrayBuffer]" === _.call(l) ? new Uint8Array(l) : l, r2 = c.inflateSetDictionary(this.strm, o2)), r2 === m.Z_BUF_ERROR && true === f && (r2 = m.Z_OK, f = false), r2 !== m.Z_STREAM_END && r2 !== m.Z_OK) return this.onEnd(r2), !(this.ended = true);
+              h.next_out && (0 !== h.avail_out && r2 !== m.Z_STREAM_END && (0 !== h.avail_in || n2 !== m.Z_FINISH && n2 !== m.Z_SYNC_FLUSH) || ("string" === this.options.to ? (i2 = p.utf8border(h.output, h.next_out), s2 = h.next_out - i2, a2 = p.buf2string(h.output, i2), h.next_out = s2, h.avail_out = u - s2, s2 && d.arraySet(h.output, h.output, i2, s2, 0), this.onData(a2)) : this.onData(d.shrinkBuf(h.output, h.next_out)))), 0 === h.avail_in && 0 === h.avail_out && (f = true);
+            } while ((0 < h.avail_in || 0 === h.avail_out) && r2 !== m.Z_STREAM_END);
+            return r2 === m.Z_STREAM_END && (n2 = m.Z_FINISH), n2 === m.Z_FINISH ? (r2 = c.inflateEnd(this.strm), this.onEnd(r2), this.ended = true, r2 === m.Z_OK) : n2 !== m.Z_SYNC_FLUSH || (this.onEnd(m.Z_OK), !(h.avail_out = 0));
+          }, a.prototype.onData = function(e2) {
+            this.chunks.push(e2);
+          }, a.prototype.onEnd = function(e2) {
+            e2 === m.Z_OK && ("string" === this.options.to ? this.result = this.chunks.join("") : this.result = d.flattenChunks(this.chunks)), this.chunks = [], this.err = e2, this.msg = this.strm.msg;
+          }, r.Inflate = a, r.inflate = o, r.inflateRaw = function(e2, t2) {
+            return (t2 = t2 || {}).raw = true, o(e2, t2);
+          }, r.ungzip = o;
+        }, { "./utils/common": 41, "./utils/strings": 42, "./zlib/constants": 44, "./zlib/gzheader": 47, "./zlib/inflate": 49, "./zlib/messages": 51, "./zlib/zstream": 53 }], 41: [function(e, t, r) {
+          "use strict";
+          var n = "undefined" != typeof Uint8Array && "undefined" != typeof Uint16Array && "undefined" != typeof Int32Array;
+          r.assign = function(e2) {
+            for (var t2 = Array.prototype.slice.call(arguments, 1); t2.length; ) {
+              var r2 = t2.shift();
+              if (r2) {
+                if ("object" != typeof r2) throw new TypeError(r2 + "must be non-object");
+                for (var n2 in r2) r2.hasOwnProperty(n2) && (e2[n2] = r2[n2]);
+              }
+            }
+            return e2;
+          }, r.shrinkBuf = function(e2, t2) {
+            return e2.length === t2 ? e2 : e2.subarray ? e2.subarray(0, t2) : (e2.length = t2, e2);
+          };
+          var i = { arraySet: function(e2, t2, r2, n2, i2) {
+            if (t2.subarray && e2.subarray) e2.set(t2.subarray(r2, r2 + n2), i2);
+            else for (var s2 = 0; s2 < n2; s2++) e2[i2 + s2] = t2[r2 + s2];
+          }, flattenChunks: function(e2) {
+            var t2, r2, n2, i2, s2, a;
+            for (t2 = n2 = 0, r2 = e2.length; t2 < r2; t2++) n2 += e2[t2].length;
+            for (a = new Uint8Array(n2), t2 = i2 = 0, r2 = e2.length; t2 < r2; t2++) s2 = e2[t2], a.set(s2, i2), i2 += s2.length;
+            return a;
+          } }, s = { arraySet: function(e2, t2, r2, n2, i2) {
+            for (var s2 = 0; s2 < n2; s2++) e2[i2 + s2] = t2[r2 + s2];
+          }, flattenChunks: function(e2) {
+            return [].concat.apply([], e2);
+          } };
+          r.setTyped = function(e2) {
+            e2 ? (r.Buf8 = Uint8Array, r.Buf16 = Uint16Array, r.Buf32 = Int32Array, r.assign(r, i)) : (r.Buf8 = Array, r.Buf16 = Array, r.Buf32 = Array, r.assign(r, s));
+          }, r.setTyped(n);
+        }, {}], 42: [function(e, t, r) {
+          "use strict";
+          var h = e("./common"), i = true, s = true;
+          try {
+            String.fromCharCode.apply(null, [0]);
+          } catch (e2) {
+            i = false;
+          }
+          try {
+            String.fromCharCode.apply(null, new Uint8Array(1));
+          } catch (e2) {
+            s = false;
+          }
+          for (var u = new h.Buf8(256), n = 0; n < 256; n++) u[n] = 252 <= n ? 6 : 248 <= n ? 5 : 240 <= n ? 4 : 224 <= n ? 3 : 192 <= n ? 2 : 1;
+          function l(e2, t2) {
+            if (t2 < 65537 && (e2.subarray && s || !e2.subarray && i)) return String.fromCharCode.apply(null, h.shrinkBuf(e2, t2));
+            for (var r2 = "", n2 = 0; n2 < t2; n2++) r2 += String.fromCharCode(e2[n2]);
+            return r2;
+          }
+          u[254] = u[254] = 1, r.string2buf = function(e2) {
+            var t2, r2, n2, i2, s2, a = e2.length, o = 0;
+            for (i2 = 0; i2 < a; i2++) 55296 == (64512 & (r2 = e2.charCodeAt(i2))) && i2 + 1 < a && 56320 == (64512 & (n2 = e2.charCodeAt(i2 + 1))) && (r2 = 65536 + (r2 - 55296 << 10) + (n2 - 56320), i2++), o += r2 < 128 ? 1 : r2 < 2048 ? 2 : r2 < 65536 ? 3 : 4;
+            for (t2 = new h.Buf8(o), i2 = s2 = 0; s2 < o; i2++) 55296 == (64512 & (r2 = e2.charCodeAt(i2))) && i2 + 1 < a && 56320 == (64512 & (n2 = e2.charCodeAt(i2 + 1))) && (r2 = 65536 + (r2 - 55296 << 10) + (n2 - 56320), i2++), r2 < 128 ? t2[s2++] = r2 : (r2 < 2048 ? t2[s2++] = 192 | r2 >>> 6 : (r2 < 65536 ? t2[s2++] = 224 | r2 >>> 12 : (t2[s2++] = 240 | r2 >>> 18, t2[s2++] = 128 | r2 >>> 12 & 63), t2[s2++] = 128 | r2 >>> 6 & 63), t2[s2++] = 128 | 63 & r2);
+            return t2;
+          }, r.buf2binstring = function(e2) {
+            return l(e2, e2.length);
+          }, r.binstring2buf = function(e2) {
+            for (var t2 = new h.Buf8(e2.length), r2 = 0, n2 = t2.length; r2 < n2; r2++) t2[r2] = e2.charCodeAt(r2);
+            return t2;
+          }, r.buf2string = function(e2, t2) {
+            var r2, n2, i2, s2, a = t2 || e2.length, o = new Array(2 * a);
+            for (r2 = n2 = 0; r2 < a; ) if ((i2 = e2[r2++]) < 128) o[n2++] = i2;
+            else if (4 < (s2 = u[i2])) o[n2++] = 65533, r2 += s2 - 1;
+            else {
+              for (i2 &= 2 === s2 ? 31 : 3 === s2 ? 15 : 7; 1 < s2 && r2 < a; ) i2 = i2 << 6 | 63 & e2[r2++], s2--;
+              1 < s2 ? o[n2++] = 65533 : i2 < 65536 ? o[n2++] = i2 : (i2 -= 65536, o[n2++] = 55296 | i2 >> 10 & 1023, o[n2++] = 56320 | 1023 & i2);
+            }
+            return l(o, n2);
+          }, r.utf8border = function(e2, t2) {
+            var r2;
+            for ((t2 = t2 || e2.length) > e2.length && (t2 = e2.length), r2 = t2 - 1; 0 <= r2 && 128 == (192 & e2[r2]); ) r2--;
+            return r2 < 0 ? t2 : 0 === r2 ? t2 : r2 + u[e2[r2]] > t2 ? r2 : t2;
+          };
+        }, { "./common": 41 }], 43: [function(e, t, r) {
+          "use strict";
+          t.exports = function(e2, t2, r2, n) {
+            for (var i = 65535 & e2 | 0, s = e2 >>> 16 & 65535 | 0, a = 0; 0 !== r2; ) {
+              for (r2 -= a = 2e3 < r2 ? 2e3 : r2; s = s + (i = i + t2[n++] | 0) | 0, --a; ) ;
+              i %= 65521, s %= 65521;
+            }
+            return i | s << 16 | 0;
+          };
+        }, {}], 44: [function(e, t, r) {
+          "use strict";
+          t.exports = { Z_NO_FLUSH: 0, Z_PARTIAL_FLUSH: 1, Z_SYNC_FLUSH: 2, Z_FULL_FLUSH: 3, Z_FINISH: 4, Z_BLOCK: 5, Z_TREES: 6, Z_OK: 0, Z_STREAM_END: 1, Z_NEED_DICT: 2, Z_ERRNO: -1, Z_STREAM_ERROR: -2, Z_DATA_ERROR: -3, Z_BUF_ERROR: -5, Z_NO_COMPRESSION: 0, Z_BEST_SPEED: 1, Z_BEST_COMPRESSION: 9, Z_DEFAULT_COMPRESSION: -1, Z_FILTERED: 1, Z_HUFFMAN_ONLY: 2, Z_RLE: 3, Z_FIXED: 4, Z_DEFAULT_STRATEGY: 0, Z_BINARY: 0, Z_TEXT: 1, Z_UNKNOWN: 2, Z_DEFLATED: 8 };
+        }, {}], 45: [function(e, t, r) {
+          "use strict";
+          var o = (function() {
+            for (var e2, t2 = [], r2 = 0; r2 < 256; r2++) {
+              e2 = r2;
+              for (var n = 0; n < 8; n++) e2 = 1 & e2 ? 3988292384 ^ e2 >>> 1 : e2 >>> 1;
+              t2[r2] = e2;
+            }
+            return t2;
+          })();
+          t.exports = function(e2, t2, r2, n) {
+            var i = o, s = n + r2;
+            e2 ^= -1;
+            for (var a = n; a < s; a++) e2 = e2 >>> 8 ^ i[255 & (e2 ^ t2[a])];
+            return -1 ^ e2;
+          };
+        }, {}], 46: [function(e, t, r) {
+          "use strict";
+          var h, c = e("../utils/common"), u = e("./trees"), d = e("./adler32"), p = e("./crc32"), n = e("./messages"), l = 0, f = 4, m = 0, _ = -2, g = -1, b = 4, i = 2, v = 8, y = 9, s = 286, a = 30, o = 19, w = 2 * s + 1, k = 15, x2 = 3, S = 258, z = S + x2 + 1, C = 42, E = 113, A = 1, I = 2, O = 3, B = 4;
+          function R(e2, t2) {
+            return e2.msg = n[t2], t2;
+          }
+          function T(e2) {
+            return (e2 << 1) - (4 < e2 ? 9 : 0);
+          }
+          function D(e2) {
+            for (var t2 = e2.length; 0 <= --t2; ) e2[t2] = 0;
+          }
+          function F(e2) {
+            var t2 = e2.state, r2 = t2.pending;
+            r2 > e2.avail_out && (r2 = e2.avail_out), 0 !== r2 && (c.arraySet(e2.output, t2.pending_buf, t2.pending_out, r2, e2.next_out), e2.next_out += r2, t2.pending_out += r2, e2.total_out += r2, e2.avail_out -= r2, t2.pending -= r2, 0 === t2.pending && (t2.pending_out = 0));
+          }
+          function N(e2, t2) {
+            u._tr_flush_block(e2, 0 <= e2.block_start ? e2.block_start : -1, e2.strstart - e2.block_start, t2), e2.block_start = e2.strstart, F(e2.strm);
+          }
+          function U(e2, t2) {
+            e2.pending_buf[e2.pending++] = t2;
+          }
+          function P(e2, t2) {
+            e2.pending_buf[e2.pending++] = t2 >>> 8 & 255, e2.pending_buf[e2.pending++] = 255 & t2;
+          }
+          function L(e2, t2) {
+            var r2, n2, i2 = e2.max_chain_length, s2 = e2.strstart, a2 = e2.prev_length, o2 = e2.nice_match, h2 = e2.strstart > e2.w_size - z ? e2.strstart - (e2.w_size - z) : 0, u2 = e2.window, l2 = e2.w_mask, f2 = e2.prev, c2 = e2.strstart + S, d2 = u2[s2 + a2 - 1], p2 = u2[s2 + a2];
+            e2.prev_length >= e2.good_match && (i2 >>= 2), o2 > e2.lookahead && (o2 = e2.lookahead);
+            do {
+              if (u2[(r2 = t2) + a2] === p2 && u2[r2 + a2 - 1] === d2 && u2[r2] === u2[s2] && u2[++r2] === u2[s2 + 1]) {
+                s2 += 2, r2++;
+                do {
+                } while (u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && u2[++s2] === u2[++r2] && s2 < c2);
+                if (n2 = S - (c2 - s2), s2 = c2 - S, a2 < n2) {
+                  if (e2.match_start = t2, o2 <= (a2 = n2)) break;
+                  d2 = u2[s2 + a2 - 1], p2 = u2[s2 + a2];
+                }
+              }
+            } while ((t2 = f2[t2 & l2]) > h2 && 0 != --i2);
+            return a2 <= e2.lookahead ? a2 : e2.lookahead;
+          }
+          function j(e2) {
+            var t2, r2, n2, i2, s2, a2, o2, h2, u2, l2, f2 = e2.w_size;
+            do {
+              if (i2 = e2.window_size - e2.lookahead - e2.strstart, e2.strstart >= f2 + (f2 - z)) {
+                for (c.arraySet(e2.window, e2.window, f2, f2, 0), e2.match_start -= f2, e2.strstart -= f2, e2.block_start -= f2, t2 = r2 = e2.hash_size; n2 = e2.head[--t2], e2.head[t2] = f2 <= n2 ? n2 - f2 : 0, --r2; ) ;
+                for (t2 = r2 = f2; n2 = e2.prev[--t2], e2.prev[t2] = f2 <= n2 ? n2 - f2 : 0, --r2; ) ;
+                i2 += f2;
+              }
+              if (0 === e2.strm.avail_in) break;
+              if (a2 = e2.strm, o2 = e2.window, h2 = e2.strstart + e2.lookahead, u2 = i2, l2 = void 0, l2 = a2.avail_in, u2 < l2 && (l2 = u2), r2 = 0 === l2 ? 0 : (a2.avail_in -= l2, c.arraySet(o2, a2.input, a2.next_in, l2, h2), 1 === a2.state.wrap ? a2.adler = d(a2.adler, o2, l2, h2) : 2 === a2.state.wrap && (a2.adler = p(a2.adler, o2, l2, h2)), a2.next_in += l2, a2.total_in += l2, l2), e2.lookahead += r2, e2.lookahead + e2.insert >= x2) for (s2 = e2.strstart - e2.insert, e2.ins_h = e2.window[s2], e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[s2 + 1]) & e2.hash_mask; e2.insert && (e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[s2 + x2 - 1]) & e2.hash_mask, e2.prev[s2 & e2.w_mask] = e2.head[e2.ins_h], e2.head[e2.ins_h] = s2, s2++, e2.insert--, !(e2.lookahead + e2.insert < x2)); ) ;
+            } while (e2.lookahead < z && 0 !== e2.strm.avail_in);
+          }
+          function Z(e2, t2) {
+            for (var r2, n2; ; ) {
+              if (e2.lookahead < z) {
+                if (j(e2), e2.lookahead < z && t2 === l) return A;
+                if (0 === e2.lookahead) break;
+              }
+              if (r2 = 0, e2.lookahead >= x2 && (e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[e2.strstart + x2 - 1]) & e2.hash_mask, r2 = e2.prev[e2.strstart & e2.w_mask] = e2.head[e2.ins_h], e2.head[e2.ins_h] = e2.strstart), 0 !== r2 && e2.strstart - r2 <= e2.w_size - z && (e2.match_length = L(e2, r2)), e2.match_length >= x2) if (n2 = u._tr_tally(e2, e2.strstart - e2.match_start, e2.match_length - x2), e2.lookahead -= e2.match_length, e2.match_length <= e2.max_lazy_match && e2.lookahead >= x2) {
+                for (e2.match_length--; e2.strstart++, e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[e2.strstart + x2 - 1]) & e2.hash_mask, r2 = e2.prev[e2.strstart & e2.w_mask] = e2.head[e2.ins_h], e2.head[e2.ins_h] = e2.strstart, 0 != --e2.match_length; ) ;
+                e2.strstart++;
+              } else e2.strstart += e2.match_length, e2.match_length = 0, e2.ins_h = e2.window[e2.strstart], e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[e2.strstart + 1]) & e2.hash_mask;
+              else n2 = u._tr_tally(e2, 0, e2.window[e2.strstart]), e2.lookahead--, e2.strstart++;
+              if (n2 && (N(e2, false), 0 === e2.strm.avail_out)) return A;
+            }
+            return e2.insert = e2.strstart < x2 - 1 ? e2.strstart : x2 - 1, t2 === f ? (N(e2, true), 0 === e2.strm.avail_out ? O : B) : e2.last_lit && (N(e2, false), 0 === e2.strm.avail_out) ? A : I;
+          }
+          function W2(e2, t2) {
+            for (var r2, n2, i2; ; ) {
+              if (e2.lookahead < z) {
+                if (j(e2), e2.lookahead < z && t2 === l) return A;
+                if (0 === e2.lookahead) break;
+              }
+              if (r2 = 0, e2.lookahead >= x2 && (e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[e2.strstart + x2 - 1]) & e2.hash_mask, r2 = e2.prev[e2.strstart & e2.w_mask] = e2.head[e2.ins_h], e2.head[e2.ins_h] = e2.strstart), e2.prev_length = e2.match_length, e2.prev_match = e2.match_start, e2.match_length = x2 - 1, 0 !== r2 && e2.prev_length < e2.max_lazy_match && e2.strstart - r2 <= e2.w_size - z && (e2.match_length = L(e2, r2), e2.match_length <= 5 && (1 === e2.strategy || e2.match_length === x2 && 4096 < e2.strstart - e2.match_start) && (e2.match_length = x2 - 1)), e2.prev_length >= x2 && e2.match_length <= e2.prev_length) {
+                for (i2 = e2.strstart + e2.lookahead - x2, n2 = u._tr_tally(e2, e2.strstart - 1 - e2.prev_match, e2.prev_length - x2), e2.lookahead -= e2.prev_length - 1, e2.prev_length -= 2; ++e2.strstart <= i2 && (e2.ins_h = (e2.ins_h << e2.hash_shift ^ e2.window[e2.strstart + x2 - 1]) & e2.hash_mask, r2 = e2.prev[e2.strstart & e2.w_mask] = e2.head[e2.ins_h], e2.head[e2.ins_h] = e2.strstart), 0 != --e2.prev_length; ) ;
+                if (e2.match_available = 0, e2.match_length = x2 - 1, e2.strstart++, n2 && (N(e2, false), 0 === e2.strm.avail_out)) return A;
+              } else if (e2.match_available) {
+                if ((n2 = u._tr_tally(e2, 0, e2.window[e2.strstart - 1])) && N(e2, false), e2.strstart++, e2.lookahead--, 0 === e2.strm.avail_out) return A;
+              } else e2.match_available = 1, e2.strstart++, e2.lookahead--;
+            }
+            return e2.match_available && (n2 = u._tr_tally(e2, 0, e2.window[e2.strstart - 1]), e2.match_available = 0), e2.insert = e2.strstart < x2 - 1 ? e2.strstart : x2 - 1, t2 === f ? (N(e2, true), 0 === e2.strm.avail_out ? O : B) : e2.last_lit && (N(e2, false), 0 === e2.strm.avail_out) ? A : I;
+          }
+          function M(e2, t2, r2, n2, i2) {
+            this.good_length = e2, this.max_lazy = t2, this.nice_length = r2, this.max_chain = n2, this.func = i2;
+          }
+          function H() {
+            this.strm = null, this.status = 0, this.pending_buf = null, this.pending_buf_size = 0, this.pending_out = 0, this.pending = 0, this.wrap = 0, this.gzhead = null, this.gzindex = 0, this.method = v, this.last_flush = -1, this.w_size = 0, this.w_bits = 0, this.w_mask = 0, this.window = null, this.window_size = 0, this.prev = null, this.head = null, this.ins_h = 0, this.hash_size = 0, this.hash_bits = 0, this.hash_mask = 0, this.hash_shift = 0, this.block_start = 0, this.match_length = 0, this.prev_match = 0, this.match_available = 0, this.strstart = 0, this.match_start = 0, this.lookahead = 0, this.prev_length = 0, this.max_chain_length = 0, this.max_lazy_match = 0, this.level = 0, this.strategy = 0, this.good_match = 0, this.nice_match = 0, this.dyn_ltree = new c.Buf16(2 * w), this.dyn_dtree = new c.Buf16(2 * (2 * a + 1)), this.bl_tree = new c.Buf16(2 * (2 * o + 1)), D(this.dyn_ltree), D(this.dyn_dtree), D(this.bl_tree), this.l_desc = null, this.d_desc = null, this.bl_desc = null, this.bl_count = new c.Buf16(k + 1), this.heap = new c.Buf16(2 * s + 1), D(this.heap), this.heap_len = 0, this.heap_max = 0, this.depth = new c.Buf16(2 * s + 1), D(this.depth), this.l_buf = 0, this.lit_bufsize = 0, this.last_lit = 0, this.d_buf = 0, this.opt_len = 0, this.static_len = 0, this.matches = 0, this.insert = 0, this.bi_buf = 0, this.bi_valid = 0;
+          }
+          function G(e2) {
+            var t2;
+            return e2 && e2.state ? (e2.total_in = e2.total_out = 0, e2.data_type = i, (t2 = e2.state).pending = 0, t2.pending_out = 0, t2.wrap < 0 && (t2.wrap = -t2.wrap), t2.status = t2.wrap ? C : E, e2.adler = 2 === t2.wrap ? 0 : 1, t2.last_flush = l, u._tr_init(t2), m) : R(e2, _);
+          }
+          function K(e2) {
+            var t2 = G(e2);
+            return t2 === m && (function(e3) {
+              e3.window_size = 2 * e3.w_size, D(e3.head), e3.max_lazy_match = h[e3.level].max_lazy, e3.good_match = h[e3.level].good_length, e3.nice_match = h[e3.level].nice_length, e3.max_chain_length = h[e3.level].max_chain, e3.strstart = 0, e3.block_start = 0, e3.lookahead = 0, e3.insert = 0, e3.match_length = e3.prev_length = x2 - 1, e3.match_available = 0, e3.ins_h = 0;
+            })(e2.state), t2;
+          }
+          function Y(e2, t2, r2, n2, i2, s2) {
+            if (!e2) return _;
+            var a2 = 1;
+            if (t2 === g && (t2 = 6), n2 < 0 ? (a2 = 0, n2 = -n2) : 15 < n2 && (a2 = 2, n2 -= 16), i2 < 1 || y < i2 || r2 !== v || n2 < 8 || 15 < n2 || t2 < 0 || 9 < t2 || s2 < 0 || b < s2) return R(e2, _);
+            8 === n2 && (n2 = 9);
+            var o2 = new H();
+            return (e2.state = o2).strm = e2, o2.wrap = a2, o2.gzhead = null, o2.w_bits = n2, o2.w_size = 1 << o2.w_bits, o2.w_mask = o2.w_size - 1, o2.hash_bits = i2 + 7, o2.hash_size = 1 << o2.hash_bits, o2.hash_mask = o2.hash_size - 1, o2.hash_shift = ~~((o2.hash_bits + x2 - 1) / x2), o2.window = new c.Buf8(2 * o2.w_size), o2.head = new c.Buf16(o2.hash_size), o2.prev = new c.Buf16(o2.w_size), o2.lit_bufsize = 1 << i2 + 6, o2.pending_buf_size = 4 * o2.lit_bufsize, o2.pending_buf = new c.Buf8(o2.pending_buf_size), o2.d_buf = 1 * o2.lit_bufsize, o2.l_buf = 3 * o2.lit_bufsize, o2.level = t2, o2.strategy = s2, o2.method = r2, K(e2);
+          }
+          h = [new M(0, 0, 0, 0, function(e2, t2) {
+            var r2 = 65535;
+            for (r2 > e2.pending_buf_size - 5 && (r2 = e2.pending_buf_size - 5); ; ) {
+              if (e2.lookahead <= 1) {
+                if (j(e2), 0 === e2.lookahead && t2 === l) return A;
+                if (0 === e2.lookahead) break;
+              }
+              e2.strstart += e2.lookahead, e2.lookahead = 0;
+              var n2 = e2.block_start + r2;
+              if ((0 === e2.strstart || e2.strstart >= n2) && (e2.lookahead = e2.strstart - n2, e2.strstart = n2, N(e2, false), 0 === e2.strm.avail_out)) return A;
+              if (e2.strstart - e2.block_start >= e2.w_size - z && (N(e2, false), 0 === e2.strm.avail_out)) return A;
+            }
+            return e2.insert = 0, t2 === f ? (N(e2, true), 0 === e2.strm.avail_out ? O : B) : (e2.strstart > e2.block_start && (N(e2, false), e2.strm.avail_out), A);
+          }), new M(4, 4, 8, 4, Z), new M(4, 5, 16, 8, Z), new M(4, 6, 32, 32, Z), new M(4, 4, 16, 16, W2), new M(8, 16, 32, 32, W2), new M(8, 16, 128, 128, W2), new M(8, 32, 128, 256, W2), new M(32, 128, 258, 1024, W2), new M(32, 258, 258, 4096, W2)], r.deflateInit = function(e2, t2) {
+            return Y(e2, t2, v, 15, 8, 0);
+          }, r.deflateInit2 = Y, r.deflateReset = K, r.deflateResetKeep = G, r.deflateSetHeader = function(e2, t2) {
+            return e2 && e2.state ? 2 !== e2.state.wrap ? _ : (e2.state.gzhead = t2, m) : _;
+          }, r.deflate = function(e2, t2) {
+            var r2, n2, i2, s2;
+            if (!e2 || !e2.state || 5 < t2 || t2 < 0) return e2 ? R(e2, _) : _;
+            if (n2 = e2.state, !e2.output || !e2.input && 0 !== e2.avail_in || 666 === n2.status && t2 !== f) return R(e2, 0 === e2.avail_out ? -5 : _);
+            if (n2.strm = e2, r2 = n2.last_flush, n2.last_flush = t2, n2.status === C) if (2 === n2.wrap) e2.adler = 0, U(n2, 31), U(n2, 139), U(n2, 8), n2.gzhead ? (U(n2, (n2.gzhead.text ? 1 : 0) + (n2.gzhead.hcrc ? 2 : 0) + (n2.gzhead.extra ? 4 : 0) + (n2.gzhead.name ? 8 : 0) + (n2.gzhead.comment ? 16 : 0)), U(n2, 255 & n2.gzhead.time), U(n2, n2.gzhead.time >> 8 & 255), U(n2, n2.gzhead.time >> 16 & 255), U(n2, n2.gzhead.time >> 24 & 255), U(n2, 9 === n2.level ? 2 : 2 <= n2.strategy || n2.level < 2 ? 4 : 0), U(n2, 255 & n2.gzhead.os), n2.gzhead.extra && n2.gzhead.extra.length && (U(n2, 255 & n2.gzhead.extra.length), U(n2, n2.gzhead.extra.length >> 8 & 255)), n2.gzhead.hcrc && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending, 0)), n2.gzindex = 0, n2.status = 69) : (U(n2, 0), U(n2, 0), U(n2, 0), U(n2, 0), U(n2, 0), U(n2, 9 === n2.level ? 2 : 2 <= n2.strategy || n2.level < 2 ? 4 : 0), U(n2, 3), n2.status = E);
+            else {
+              var a2 = v + (n2.w_bits - 8 << 4) << 8;
+              a2 |= (2 <= n2.strategy || n2.level < 2 ? 0 : n2.level < 6 ? 1 : 6 === n2.level ? 2 : 3) << 6, 0 !== n2.strstart && (a2 |= 32), a2 += 31 - a2 % 31, n2.status = E, P(n2, a2), 0 !== n2.strstart && (P(n2, e2.adler >>> 16), P(n2, 65535 & e2.adler)), e2.adler = 1;
+            }
+            if (69 === n2.status) if (n2.gzhead.extra) {
+              for (i2 = n2.pending; n2.gzindex < (65535 & n2.gzhead.extra.length) && (n2.pending !== n2.pending_buf_size || (n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), F(e2), i2 = n2.pending, n2.pending !== n2.pending_buf_size)); ) U(n2, 255 & n2.gzhead.extra[n2.gzindex]), n2.gzindex++;
+              n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), n2.gzindex === n2.gzhead.extra.length && (n2.gzindex = 0, n2.status = 73);
+            } else n2.status = 73;
+            if (73 === n2.status) if (n2.gzhead.name) {
+              i2 = n2.pending;
+              do {
+                if (n2.pending === n2.pending_buf_size && (n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), F(e2), i2 = n2.pending, n2.pending === n2.pending_buf_size)) {
+                  s2 = 1;
+                  break;
+                }
+                s2 = n2.gzindex < n2.gzhead.name.length ? 255 & n2.gzhead.name.charCodeAt(n2.gzindex++) : 0, U(n2, s2);
+              } while (0 !== s2);
+              n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), 0 === s2 && (n2.gzindex = 0, n2.status = 91);
+            } else n2.status = 91;
+            if (91 === n2.status) if (n2.gzhead.comment) {
+              i2 = n2.pending;
+              do {
+                if (n2.pending === n2.pending_buf_size && (n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), F(e2), i2 = n2.pending, n2.pending === n2.pending_buf_size)) {
+                  s2 = 1;
+                  break;
+                }
+                s2 = n2.gzindex < n2.gzhead.comment.length ? 255 & n2.gzhead.comment.charCodeAt(n2.gzindex++) : 0, U(n2, s2);
+              } while (0 !== s2);
+              n2.gzhead.hcrc && n2.pending > i2 && (e2.adler = p(e2.adler, n2.pending_buf, n2.pending - i2, i2)), 0 === s2 && (n2.status = 103);
+            } else n2.status = 103;
+            if (103 === n2.status && (n2.gzhead.hcrc ? (n2.pending + 2 > n2.pending_buf_size && F(e2), n2.pending + 2 <= n2.pending_buf_size && (U(n2, 255 & e2.adler), U(n2, e2.adler >> 8 & 255), e2.adler = 0, n2.status = E)) : n2.status = E), 0 !== n2.pending) {
+              if (F(e2), 0 === e2.avail_out) return n2.last_flush = -1, m;
+            } else if (0 === e2.avail_in && T(t2) <= T(r2) && t2 !== f) return R(e2, -5);
+            if (666 === n2.status && 0 !== e2.avail_in) return R(e2, -5);
+            if (0 !== e2.avail_in || 0 !== n2.lookahead || t2 !== l && 666 !== n2.status) {
+              var o2 = 2 === n2.strategy ? (function(e3, t3) {
+                for (var r3; ; ) {
+                  if (0 === e3.lookahead && (j(e3), 0 === e3.lookahead)) {
+                    if (t3 === l) return A;
+                    break;
+                  }
+                  if (e3.match_length = 0, r3 = u._tr_tally(e3, 0, e3.window[e3.strstart]), e3.lookahead--, e3.strstart++, r3 && (N(e3, false), 0 === e3.strm.avail_out)) return A;
+                }
+                return e3.insert = 0, t3 === f ? (N(e3, true), 0 === e3.strm.avail_out ? O : B) : e3.last_lit && (N(e3, false), 0 === e3.strm.avail_out) ? A : I;
+              })(n2, t2) : 3 === n2.strategy ? (function(e3, t3) {
+                for (var r3, n3, i3, s3, a3 = e3.window; ; ) {
+                  if (e3.lookahead <= S) {
+                    if (j(e3), e3.lookahead <= S && t3 === l) return A;
+                    if (0 === e3.lookahead) break;
+                  }
+                  if (e3.match_length = 0, e3.lookahead >= x2 && 0 < e3.strstart && (n3 = a3[i3 = e3.strstart - 1]) === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3]) {
+                    s3 = e3.strstart + S;
+                    do {
+                    } while (n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && n3 === a3[++i3] && i3 < s3);
+                    e3.match_length = S - (s3 - i3), e3.match_length > e3.lookahead && (e3.match_length = e3.lookahead);
+                  }
+                  if (e3.match_length >= x2 ? (r3 = u._tr_tally(e3, 1, e3.match_length - x2), e3.lookahead -= e3.match_length, e3.strstart += e3.match_length, e3.match_length = 0) : (r3 = u._tr_tally(e3, 0, e3.window[e3.strstart]), e3.lookahead--, e3.strstart++), r3 && (N(e3, false), 0 === e3.strm.avail_out)) return A;
+                }
+                return e3.insert = 0, t3 === f ? (N(e3, true), 0 === e3.strm.avail_out ? O : B) : e3.last_lit && (N(e3, false), 0 === e3.strm.avail_out) ? A : I;
+              })(n2, t2) : h[n2.level].func(n2, t2);
+              if (o2 !== O && o2 !== B || (n2.status = 666), o2 === A || o2 === O) return 0 === e2.avail_out && (n2.last_flush = -1), m;
+              if (o2 === I && (1 === t2 ? u._tr_align(n2) : 5 !== t2 && (u._tr_stored_block(n2, 0, 0, false), 3 === t2 && (D(n2.head), 0 === n2.lookahead && (n2.strstart = 0, n2.block_start = 0, n2.insert = 0))), F(e2), 0 === e2.avail_out)) return n2.last_flush = -1, m;
+            }
+            return t2 !== f ? m : n2.wrap <= 0 ? 1 : (2 === n2.wrap ? (U(n2, 255 & e2.adler), U(n2, e2.adler >> 8 & 255), U(n2, e2.adler >> 16 & 255), U(n2, e2.adler >> 24 & 255), U(n2, 255 & e2.total_in), U(n2, e2.total_in >> 8 & 255), U(n2, e2.total_in >> 16 & 255), U(n2, e2.total_in >> 24 & 255)) : (P(n2, e2.adler >>> 16), P(n2, 65535 & e2.adler)), F(e2), 0 < n2.wrap && (n2.wrap = -n2.wrap), 0 !== n2.pending ? m : 1);
+          }, r.deflateEnd = function(e2) {
+            var t2;
+            return e2 && e2.state ? (t2 = e2.state.status) !== C && 69 !== t2 && 73 !== t2 && 91 !== t2 && 103 !== t2 && t2 !== E && 666 !== t2 ? R(e2, _) : (e2.state = null, t2 === E ? R(e2, -3) : m) : _;
+          }, r.deflateSetDictionary = function(e2, t2) {
+            var r2, n2, i2, s2, a2, o2, h2, u2, l2 = t2.length;
+            if (!e2 || !e2.state) return _;
+            if (2 === (s2 = (r2 = e2.state).wrap) || 1 === s2 && r2.status !== C || r2.lookahead) return _;
+            for (1 === s2 && (e2.adler = d(e2.adler, t2, l2, 0)), r2.wrap = 0, l2 >= r2.w_size && (0 === s2 && (D(r2.head), r2.strstart = 0, r2.block_start = 0, r2.insert = 0), u2 = new c.Buf8(r2.w_size), c.arraySet(u2, t2, l2 - r2.w_size, r2.w_size, 0), t2 = u2, l2 = r2.w_size), a2 = e2.avail_in, o2 = e2.next_in, h2 = e2.input, e2.avail_in = l2, e2.next_in = 0, e2.input = t2, j(r2); r2.lookahead >= x2; ) {
+              for (n2 = r2.strstart, i2 = r2.lookahead - (x2 - 1); r2.ins_h = (r2.ins_h << r2.hash_shift ^ r2.window[n2 + x2 - 1]) & r2.hash_mask, r2.prev[n2 & r2.w_mask] = r2.head[r2.ins_h], r2.head[r2.ins_h] = n2, n2++, --i2; ) ;
+              r2.strstart = n2, r2.lookahead = x2 - 1, j(r2);
+            }
+            return r2.strstart += r2.lookahead, r2.block_start = r2.strstart, r2.insert = r2.lookahead, r2.lookahead = 0, r2.match_length = r2.prev_length = x2 - 1, r2.match_available = 0, e2.next_in = o2, e2.input = h2, e2.avail_in = a2, r2.wrap = s2, m;
+          }, r.deflateInfo = "pako deflate (from Nodeca project)";
+        }, { "../utils/common": 41, "./adler32": 43, "./crc32": 45, "./messages": 51, "./trees": 52 }], 47: [function(e, t, r) {
+          "use strict";
+          t.exports = function() {
+            this.text = 0, this.time = 0, this.xflags = 0, this.os = 0, this.extra = null, this.extra_len = 0, this.name = "", this.comment = "", this.hcrc = 0, this.done = false;
+          };
+        }, {}], 48: [function(e, t, r) {
+          "use strict";
+          t.exports = function(e2, t2) {
+            var r2, n, i, s, a, o, h, u, l, f, c, d, p, m, _, g, b, v, y, w, k, x2, S, z, C;
+            r2 = e2.state, n = e2.next_in, z = e2.input, i = n + (e2.avail_in - 5), s = e2.next_out, C = e2.output, a = s - (t2 - e2.avail_out), o = s + (e2.avail_out - 257), h = r2.dmax, u = r2.wsize, l = r2.whave, f = r2.wnext, c = r2.window, d = r2.hold, p = r2.bits, m = r2.lencode, _ = r2.distcode, g = (1 << r2.lenbits) - 1, b = (1 << r2.distbits) - 1;
+            e: do {
+              p < 15 && (d += z[n++] << p, p += 8, d += z[n++] << p, p += 8), v = m[d & g];
+              t: for (; ; ) {
+                if (d >>>= y = v >>> 24, p -= y, 0 === (y = v >>> 16 & 255)) C[s++] = 65535 & v;
+                else {
+                  if (!(16 & y)) {
+                    if (0 == (64 & y)) {
+                      v = m[(65535 & v) + (d & (1 << y) - 1)];
+                      continue t;
+                    }
+                    if (32 & y) {
+                      r2.mode = 12;
+                      break e;
+                    }
+                    e2.msg = "invalid literal/length code", r2.mode = 30;
+                    break e;
+                  }
+                  w = 65535 & v, (y &= 15) && (p < y && (d += z[n++] << p, p += 8), w += d & (1 << y) - 1, d >>>= y, p -= y), p < 15 && (d += z[n++] << p, p += 8, d += z[n++] << p, p += 8), v = _[d & b];
+                  r: for (; ; ) {
+                    if (d >>>= y = v >>> 24, p -= y, !(16 & (y = v >>> 16 & 255))) {
+                      if (0 == (64 & y)) {
+                        v = _[(65535 & v) + (d & (1 << y) - 1)];
+                        continue r;
+                      }
+                      e2.msg = "invalid distance code", r2.mode = 30;
+                      break e;
+                    }
+                    if (k = 65535 & v, p < (y &= 15) && (d += z[n++] << p, (p += 8) < y && (d += z[n++] << p, p += 8)), h < (k += d & (1 << y) - 1)) {
+                      e2.msg = "invalid distance too far back", r2.mode = 30;
+                      break e;
+                    }
+                    if (d >>>= y, p -= y, (y = s - a) < k) {
+                      if (l < (y = k - y) && r2.sane) {
+                        e2.msg = "invalid distance too far back", r2.mode = 30;
+                        break e;
+                      }
+                      if (S = c, (x2 = 0) === f) {
+                        if (x2 += u - y, y < w) {
+                          for (w -= y; C[s++] = c[x2++], --y; ) ;
+                          x2 = s - k, S = C;
+                        }
+                      } else if (f < y) {
+                        if (x2 += u + f - y, (y -= f) < w) {
+                          for (w -= y; C[s++] = c[x2++], --y; ) ;
+                          if (x2 = 0, f < w) {
+                            for (w -= y = f; C[s++] = c[x2++], --y; ) ;
+                            x2 = s - k, S = C;
+                          }
+                        }
+                      } else if (x2 += f - y, y < w) {
+                        for (w -= y; C[s++] = c[x2++], --y; ) ;
+                        x2 = s - k, S = C;
+                      }
+                      for (; 2 < w; ) C[s++] = S[x2++], C[s++] = S[x2++], C[s++] = S[x2++], w -= 3;
+                      w && (C[s++] = S[x2++], 1 < w && (C[s++] = S[x2++]));
+                    } else {
+                      for (x2 = s - k; C[s++] = C[x2++], C[s++] = C[x2++], C[s++] = C[x2++], 2 < (w -= 3); ) ;
+                      w && (C[s++] = C[x2++], 1 < w && (C[s++] = C[x2++]));
+                    }
+                    break;
+                  }
+                }
+                break;
+              }
+            } while (n < i && s < o);
+            n -= w = p >> 3, d &= (1 << (p -= w << 3)) - 1, e2.next_in = n, e2.next_out = s, e2.avail_in = n < i ? i - n + 5 : 5 - (n - i), e2.avail_out = s < o ? o - s + 257 : 257 - (s - o), r2.hold = d, r2.bits = p;
+          };
+        }, {}], 49: [function(e, t, r) {
+          "use strict";
+          var I = e("../utils/common"), O = e("./adler32"), B = e("./crc32"), R = e("./inffast"), T = e("./inftrees"), D = 1, F = 2, N = 0, U = -2, P = 1, n = 852, i = 592;
+          function L(e2) {
+            return (e2 >>> 24 & 255) + (e2 >>> 8 & 65280) + ((65280 & e2) << 8) + ((255 & e2) << 24);
+          }
+          function s() {
+            this.mode = 0, this.last = false, this.wrap = 0, this.havedict = false, this.flags = 0, this.dmax = 0, this.check = 0, this.total = 0, this.head = null, this.wbits = 0, this.wsize = 0, this.whave = 0, this.wnext = 0, this.window = null, this.hold = 0, this.bits = 0, this.length = 0, this.offset = 0, this.extra = 0, this.lencode = null, this.distcode = null, this.lenbits = 0, this.distbits = 0, this.ncode = 0, this.nlen = 0, this.ndist = 0, this.have = 0, this.next = null, this.lens = new I.Buf16(320), this.work = new I.Buf16(288), this.lendyn = null, this.distdyn = null, this.sane = 0, this.back = 0, this.was = 0;
+          }
+          function a(e2) {
+            var t2;
+            return e2 && e2.state ? (t2 = e2.state, e2.total_in = e2.total_out = t2.total = 0, e2.msg = "", t2.wrap && (e2.adler = 1 & t2.wrap), t2.mode = P, t2.last = 0, t2.havedict = 0, t2.dmax = 32768, t2.head = null, t2.hold = 0, t2.bits = 0, t2.lencode = t2.lendyn = new I.Buf32(n), t2.distcode = t2.distdyn = new I.Buf32(i), t2.sane = 1, t2.back = -1, N) : U;
+          }
+          function o(e2) {
+            var t2;
+            return e2 && e2.state ? ((t2 = e2.state).wsize = 0, t2.whave = 0, t2.wnext = 0, a(e2)) : U;
+          }
+          function h(e2, t2) {
+            var r2, n2;
+            return e2 && e2.state ? (n2 = e2.state, t2 < 0 ? (r2 = 0, t2 = -t2) : (r2 = 1 + (t2 >> 4), t2 < 48 && (t2 &= 15)), t2 && (t2 < 8 || 15 < t2) ? U : (null !== n2.window && n2.wbits !== t2 && (n2.window = null), n2.wrap = r2, n2.wbits = t2, o(e2))) : U;
+          }
+          function u(e2, t2) {
+            var r2, n2;
+            return e2 ? (n2 = new s(), (e2.state = n2).window = null, (r2 = h(e2, t2)) !== N && (e2.state = null), r2) : U;
+          }
+          var l, f, c = true;
+          function j(e2) {
+            if (c) {
+              var t2;
+              for (l = new I.Buf32(512), f = new I.Buf32(32), t2 = 0; t2 < 144; ) e2.lens[t2++] = 8;
+              for (; t2 < 256; ) e2.lens[t2++] = 9;
+              for (; t2 < 280; ) e2.lens[t2++] = 7;
+              for (; t2 < 288; ) e2.lens[t2++] = 8;
+              for (T(D, e2.lens, 0, 288, l, 0, e2.work, { bits: 9 }), t2 = 0; t2 < 32; ) e2.lens[t2++] = 5;
+              T(F, e2.lens, 0, 32, f, 0, e2.work, { bits: 5 }), c = false;
+            }
+            e2.lencode = l, e2.lenbits = 9, e2.distcode = f, e2.distbits = 5;
+          }
+          function Z(e2, t2, r2, n2) {
+            var i2, s2 = e2.state;
+            return null === s2.window && (s2.wsize = 1 << s2.wbits, s2.wnext = 0, s2.whave = 0, s2.window = new I.Buf8(s2.wsize)), n2 >= s2.wsize ? (I.arraySet(s2.window, t2, r2 - s2.wsize, s2.wsize, 0), s2.wnext = 0, s2.whave = s2.wsize) : (n2 < (i2 = s2.wsize - s2.wnext) && (i2 = n2), I.arraySet(s2.window, t2, r2 - n2, i2, s2.wnext), (n2 -= i2) ? (I.arraySet(s2.window, t2, r2 - n2, n2, 0), s2.wnext = n2, s2.whave = s2.wsize) : (s2.wnext += i2, s2.wnext === s2.wsize && (s2.wnext = 0), s2.whave < s2.wsize && (s2.whave += i2))), 0;
+          }
+          r.inflateReset = o, r.inflateReset2 = h, r.inflateResetKeep = a, r.inflateInit = function(e2) {
+            return u(e2, 15);
+          }, r.inflateInit2 = u, r.inflate = function(e2, t2) {
+            var r2, n2, i2, s2, a2, o2, h2, u2, l2, f2, c2, d, p, m, _, g, b, v, y, w, k, x2, S, z, C = 0, E = new I.Buf8(4), A = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+            if (!e2 || !e2.state || !e2.output || !e2.input && 0 !== e2.avail_in) return U;
+            12 === (r2 = e2.state).mode && (r2.mode = 13), a2 = e2.next_out, i2 = e2.output, h2 = e2.avail_out, s2 = e2.next_in, n2 = e2.input, o2 = e2.avail_in, u2 = r2.hold, l2 = r2.bits, f2 = o2, c2 = h2, x2 = N;
+            e: for (; ; ) switch (r2.mode) {
+              case P:
+                if (0 === r2.wrap) {
+                  r2.mode = 13;
+                  break;
+                }
+                for (; l2 < 16; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if (2 & r2.wrap && 35615 === u2) {
+                  E[r2.check = 0] = 255 & u2, E[1] = u2 >>> 8 & 255, r2.check = B(r2.check, E, 2, 0), l2 = u2 = 0, r2.mode = 2;
+                  break;
+                }
+                if (r2.flags = 0, r2.head && (r2.head.done = false), !(1 & r2.wrap) || (((255 & u2) << 8) + (u2 >> 8)) % 31) {
+                  e2.msg = "incorrect header check", r2.mode = 30;
+                  break;
+                }
+                if (8 != (15 & u2)) {
+                  e2.msg = "unknown compression method", r2.mode = 30;
+                  break;
+                }
+                if (l2 -= 4, k = 8 + (15 & (u2 >>>= 4)), 0 === r2.wbits) r2.wbits = k;
+                else if (k > r2.wbits) {
+                  e2.msg = "invalid window size", r2.mode = 30;
+                  break;
+                }
+                r2.dmax = 1 << k, e2.adler = r2.check = 1, r2.mode = 512 & u2 ? 10 : 12, l2 = u2 = 0;
+                break;
+              case 2:
+                for (; l2 < 16; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if (r2.flags = u2, 8 != (255 & r2.flags)) {
+                  e2.msg = "unknown compression method", r2.mode = 30;
+                  break;
+                }
+                if (57344 & r2.flags) {
+                  e2.msg = "unknown header flags set", r2.mode = 30;
+                  break;
+                }
+                r2.head && (r2.head.text = u2 >> 8 & 1), 512 & r2.flags && (E[0] = 255 & u2, E[1] = u2 >>> 8 & 255, r2.check = B(r2.check, E, 2, 0)), l2 = u2 = 0, r2.mode = 3;
+              case 3:
+                for (; l2 < 32; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                r2.head && (r2.head.time = u2), 512 & r2.flags && (E[0] = 255 & u2, E[1] = u2 >>> 8 & 255, E[2] = u2 >>> 16 & 255, E[3] = u2 >>> 24 & 255, r2.check = B(r2.check, E, 4, 0)), l2 = u2 = 0, r2.mode = 4;
+              case 4:
+                for (; l2 < 16; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                r2.head && (r2.head.xflags = 255 & u2, r2.head.os = u2 >> 8), 512 & r2.flags && (E[0] = 255 & u2, E[1] = u2 >>> 8 & 255, r2.check = B(r2.check, E, 2, 0)), l2 = u2 = 0, r2.mode = 5;
+              case 5:
+                if (1024 & r2.flags) {
+                  for (; l2 < 16; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  r2.length = u2, r2.head && (r2.head.extra_len = u2), 512 & r2.flags && (E[0] = 255 & u2, E[1] = u2 >>> 8 & 255, r2.check = B(r2.check, E, 2, 0)), l2 = u2 = 0;
+                } else r2.head && (r2.head.extra = null);
+                r2.mode = 6;
+              case 6:
+                if (1024 & r2.flags && (o2 < (d = r2.length) && (d = o2), d && (r2.head && (k = r2.head.extra_len - r2.length, r2.head.extra || (r2.head.extra = new Array(r2.head.extra_len)), I.arraySet(r2.head.extra, n2, s2, d, k)), 512 & r2.flags && (r2.check = B(r2.check, n2, d, s2)), o2 -= d, s2 += d, r2.length -= d), r2.length)) break e;
+                r2.length = 0, r2.mode = 7;
+              case 7:
+                if (2048 & r2.flags) {
+                  if (0 === o2) break e;
+                  for (d = 0; k = n2[s2 + d++], r2.head && k && r2.length < 65536 && (r2.head.name += String.fromCharCode(k)), k && d < o2; ) ;
+                  if (512 & r2.flags && (r2.check = B(r2.check, n2, d, s2)), o2 -= d, s2 += d, k) break e;
+                } else r2.head && (r2.head.name = null);
+                r2.length = 0, r2.mode = 8;
+              case 8:
+                if (4096 & r2.flags) {
+                  if (0 === o2) break e;
+                  for (d = 0; k = n2[s2 + d++], r2.head && k && r2.length < 65536 && (r2.head.comment += String.fromCharCode(k)), k && d < o2; ) ;
+                  if (512 & r2.flags && (r2.check = B(r2.check, n2, d, s2)), o2 -= d, s2 += d, k) break e;
+                } else r2.head && (r2.head.comment = null);
+                r2.mode = 9;
+              case 9:
+                if (512 & r2.flags) {
+                  for (; l2 < 16; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  if (u2 !== (65535 & r2.check)) {
+                    e2.msg = "header crc mismatch", r2.mode = 30;
+                    break;
+                  }
+                  l2 = u2 = 0;
+                }
+                r2.head && (r2.head.hcrc = r2.flags >> 9 & 1, r2.head.done = true), e2.adler = r2.check = 0, r2.mode = 12;
+                break;
+              case 10:
+                for (; l2 < 32; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                e2.adler = r2.check = L(u2), l2 = u2 = 0, r2.mode = 11;
+              case 11:
+                if (0 === r2.havedict) return e2.next_out = a2, e2.avail_out = h2, e2.next_in = s2, e2.avail_in = o2, r2.hold = u2, r2.bits = l2, 2;
+                e2.adler = r2.check = 1, r2.mode = 12;
+              case 12:
+                if (5 === t2 || 6 === t2) break e;
+              case 13:
+                if (r2.last) {
+                  u2 >>>= 7 & l2, l2 -= 7 & l2, r2.mode = 27;
+                  break;
+                }
+                for (; l2 < 3; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                switch (r2.last = 1 & u2, l2 -= 1, 3 & (u2 >>>= 1)) {
+                  case 0:
+                    r2.mode = 14;
+                    break;
+                  case 1:
+                    if (j(r2), r2.mode = 20, 6 !== t2) break;
+                    u2 >>>= 2, l2 -= 2;
+                    break e;
+                  case 2:
+                    r2.mode = 17;
+                    break;
+                  case 3:
+                    e2.msg = "invalid block type", r2.mode = 30;
+                }
+                u2 >>>= 2, l2 -= 2;
+                break;
+              case 14:
+                for (u2 >>>= 7 & l2, l2 -= 7 & l2; l2 < 32; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if ((65535 & u2) != (u2 >>> 16 ^ 65535)) {
+                  e2.msg = "invalid stored block lengths", r2.mode = 30;
+                  break;
+                }
+                if (r2.length = 65535 & u2, l2 = u2 = 0, r2.mode = 15, 6 === t2) break e;
+              case 15:
+                r2.mode = 16;
+              case 16:
+                if (d = r2.length) {
+                  if (o2 < d && (d = o2), h2 < d && (d = h2), 0 === d) break e;
+                  I.arraySet(i2, n2, s2, d, a2), o2 -= d, s2 += d, h2 -= d, a2 += d, r2.length -= d;
+                  break;
+                }
+                r2.mode = 12;
+                break;
+              case 17:
+                for (; l2 < 14; ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if (r2.nlen = 257 + (31 & u2), u2 >>>= 5, l2 -= 5, r2.ndist = 1 + (31 & u2), u2 >>>= 5, l2 -= 5, r2.ncode = 4 + (15 & u2), u2 >>>= 4, l2 -= 4, 286 < r2.nlen || 30 < r2.ndist) {
+                  e2.msg = "too many length or distance symbols", r2.mode = 30;
+                  break;
+                }
+                r2.have = 0, r2.mode = 18;
+              case 18:
+                for (; r2.have < r2.ncode; ) {
+                  for (; l2 < 3; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  r2.lens[A[r2.have++]] = 7 & u2, u2 >>>= 3, l2 -= 3;
+                }
+                for (; r2.have < 19; ) r2.lens[A[r2.have++]] = 0;
+                if (r2.lencode = r2.lendyn, r2.lenbits = 7, S = { bits: r2.lenbits }, x2 = T(0, r2.lens, 0, 19, r2.lencode, 0, r2.work, S), r2.lenbits = S.bits, x2) {
+                  e2.msg = "invalid code lengths set", r2.mode = 30;
+                  break;
+                }
+                r2.have = 0, r2.mode = 19;
+              case 19:
+                for (; r2.have < r2.nlen + r2.ndist; ) {
+                  for (; g = (C = r2.lencode[u2 & (1 << r2.lenbits) - 1]) >>> 16 & 255, b = 65535 & C, !((_ = C >>> 24) <= l2); ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  if (b < 16) u2 >>>= _, l2 -= _, r2.lens[r2.have++] = b;
+                  else {
+                    if (16 === b) {
+                      for (z = _ + 2; l2 < z; ) {
+                        if (0 === o2) break e;
+                        o2--, u2 += n2[s2++] << l2, l2 += 8;
+                      }
+                      if (u2 >>>= _, l2 -= _, 0 === r2.have) {
+                        e2.msg = "invalid bit length repeat", r2.mode = 30;
+                        break;
+                      }
+                      k = r2.lens[r2.have - 1], d = 3 + (3 & u2), u2 >>>= 2, l2 -= 2;
+                    } else if (17 === b) {
+                      for (z = _ + 3; l2 < z; ) {
+                        if (0 === o2) break e;
+                        o2--, u2 += n2[s2++] << l2, l2 += 8;
+                      }
+                      l2 -= _, k = 0, d = 3 + (7 & (u2 >>>= _)), u2 >>>= 3, l2 -= 3;
+                    } else {
+                      for (z = _ + 7; l2 < z; ) {
+                        if (0 === o2) break e;
+                        o2--, u2 += n2[s2++] << l2, l2 += 8;
+                      }
+                      l2 -= _, k = 0, d = 11 + (127 & (u2 >>>= _)), u2 >>>= 7, l2 -= 7;
+                    }
+                    if (r2.have + d > r2.nlen + r2.ndist) {
+                      e2.msg = "invalid bit length repeat", r2.mode = 30;
+                      break;
+                    }
+                    for (; d--; ) r2.lens[r2.have++] = k;
+                  }
+                }
+                if (30 === r2.mode) break;
+                if (0 === r2.lens[256]) {
+                  e2.msg = "invalid code -- missing end-of-block", r2.mode = 30;
+                  break;
+                }
+                if (r2.lenbits = 9, S = { bits: r2.lenbits }, x2 = T(D, r2.lens, 0, r2.nlen, r2.lencode, 0, r2.work, S), r2.lenbits = S.bits, x2) {
+                  e2.msg = "invalid literal/lengths set", r2.mode = 30;
+                  break;
+                }
+                if (r2.distbits = 6, r2.distcode = r2.distdyn, S = { bits: r2.distbits }, x2 = T(F, r2.lens, r2.nlen, r2.ndist, r2.distcode, 0, r2.work, S), r2.distbits = S.bits, x2) {
+                  e2.msg = "invalid distances set", r2.mode = 30;
+                  break;
+                }
+                if (r2.mode = 20, 6 === t2) break e;
+              case 20:
+                r2.mode = 21;
+              case 21:
+                if (6 <= o2 && 258 <= h2) {
+                  e2.next_out = a2, e2.avail_out = h2, e2.next_in = s2, e2.avail_in = o2, r2.hold = u2, r2.bits = l2, R(e2, c2), a2 = e2.next_out, i2 = e2.output, h2 = e2.avail_out, s2 = e2.next_in, n2 = e2.input, o2 = e2.avail_in, u2 = r2.hold, l2 = r2.bits, 12 === r2.mode && (r2.back = -1);
+                  break;
+                }
+                for (r2.back = 0; g = (C = r2.lencode[u2 & (1 << r2.lenbits) - 1]) >>> 16 & 255, b = 65535 & C, !((_ = C >>> 24) <= l2); ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if (g && 0 == (240 & g)) {
+                  for (v = _, y = g, w = b; g = (C = r2.lencode[w + ((u2 & (1 << v + y) - 1) >> v)]) >>> 16 & 255, b = 65535 & C, !(v + (_ = C >>> 24) <= l2); ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  u2 >>>= v, l2 -= v, r2.back += v;
+                }
+                if (u2 >>>= _, l2 -= _, r2.back += _, r2.length = b, 0 === g) {
+                  r2.mode = 26;
+                  break;
+                }
+                if (32 & g) {
+                  r2.back = -1, r2.mode = 12;
+                  break;
+                }
+                if (64 & g) {
+                  e2.msg = "invalid literal/length code", r2.mode = 30;
+                  break;
+                }
+                r2.extra = 15 & g, r2.mode = 22;
+              case 22:
+                if (r2.extra) {
+                  for (z = r2.extra; l2 < z; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  r2.length += u2 & (1 << r2.extra) - 1, u2 >>>= r2.extra, l2 -= r2.extra, r2.back += r2.extra;
+                }
+                r2.was = r2.length, r2.mode = 23;
+              case 23:
+                for (; g = (C = r2.distcode[u2 & (1 << r2.distbits) - 1]) >>> 16 & 255, b = 65535 & C, !((_ = C >>> 24) <= l2); ) {
+                  if (0 === o2) break e;
+                  o2--, u2 += n2[s2++] << l2, l2 += 8;
+                }
+                if (0 == (240 & g)) {
+                  for (v = _, y = g, w = b; g = (C = r2.distcode[w + ((u2 & (1 << v + y) - 1) >> v)]) >>> 16 & 255, b = 65535 & C, !(v + (_ = C >>> 24) <= l2); ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  u2 >>>= v, l2 -= v, r2.back += v;
+                }
+                if (u2 >>>= _, l2 -= _, r2.back += _, 64 & g) {
+                  e2.msg = "invalid distance code", r2.mode = 30;
+                  break;
+                }
+                r2.offset = b, r2.extra = 15 & g, r2.mode = 24;
+              case 24:
+                if (r2.extra) {
+                  for (z = r2.extra; l2 < z; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  r2.offset += u2 & (1 << r2.extra) - 1, u2 >>>= r2.extra, l2 -= r2.extra, r2.back += r2.extra;
+                }
+                if (r2.offset > r2.dmax) {
+                  e2.msg = "invalid distance too far back", r2.mode = 30;
+                  break;
+                }
+                r2.mode = 25;
+              case 25:
+                if (0 === h2) break e;
+                if (d = c2 - h2, r2.offset > d) {
+                  if ((d = r2.offset - d) > r2.whave && r2.sane) {
+                    e2.msg = "invalid distance too far back", r2.mode = 30;
+                    break;
+                  }
+                  p = d > r2.wnext ? (d -= r2.wnext, r2.wsize - d) : r2.wnext - d, d > r2.length && (d = r2.length), m = r2.window;
+                } else m = i2, p = a2 - r2.offset, d = r2.length;
+                for (h2 < d && (d = h2), h2 -= d, r2.length -= d; i2[a2++] = m[p++], --d; ) ;
+                0 === r2.length && (r2.mode = 21);
+                break;
+              case 26:
+                if (0 === h2) break e;
+                i2[a2++] = r2.length, h2--, r2.mode = 21;
+                break;
+              case 27:
+                if (r2.wrap) {
+                  for (; l2 < 32; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 |= n2[s2++] << l2, l2 += 8;
+                  }
+                  if (c2 -= h2, e2.total_out += c2, r2.total += c2, c2 && (e2.adler = r2.check = r2.flags ? B(r2.check, i2, c2, a2 - c2) : O(r2.check, i2, c2, a2 - c2)), c2 = h2, (r2.flags ? u2 : L(u2)) !== r2.check) {
+                    e2.msg = "incorrect data check", r2.mode = 30;
+                    break;
+                  }
+                  l2 = u2 = 0;
+                }
+                r2.mode = 28;
+              case 28:
+                if (r2.wrap && r2.flags) {
+                  for (; l2 < 32; ) {
+                    if (0 === o2) break e;
+                    o2--, u2 += n2[s2++] << l2, l2 += 8;
+                  }
+                  if (u2 !== (4294967295 & r2.total)) {
+                    e2.msg = "incorrect length check", r2.mode = 30;
+                    break;
+                  }
+                  l2 = u2 = 0;
+                }
+                r2.mode = 29;
+              case 29:
+                x2 = 1;
+                break e;
+              case 30:
+                x2 = -3;
+                break e;
+              case 31:
+                return -4;
+              case 32:
+              default:
+                return U;
+            }
+            return e2.next_out = a2, e2.avail_out = h2, e2.next_in = s2, e2.avail_in = o2, r2.hold = u2, r2.bits = l2, (r2.wsize || c2 !== e2.avail_out && r2.mode < 30 && (r2.mode < 27 || 4 !== t2)) && Z(e2, e2.output, e2.next_out, c2 - e2.avail_out) ? (r2.mode = 31, -4) : (f2 -= e2.avail_in, c2 -= e2.avail_out, e2.total_in += f2, e2.total_out += c2, r2.total += c2, r2.wrap && c2 && (e2.adler = r2.check = r2.flags ? B(r2.check, i2, c2, e2.next_out - c2) : O(r2.check, i2, c2, e2.next_out - c2)), e2.data_type = r2.bits + (r2.last ? 64 : 0) + (12 === r2.mode ? 128 : 0) + (20 === r2.mode || 15 === r2.mode ? 256 : 0), (0 == f2 && 0 === c2 || 4 === t2) && x2 === N && (x2 = -5), x2);
+          }, r.inflateEnd = function(e2) {
+            if (!e2 || !e2.state) return U;
+            var t2 = e2.state;
+            return t2.window && (t2.window = null), e2.state = null, N;
+          }, r.inflateGetHeader = function(e2, t2) {
+            var r2;
+            return e2 && e2.state ? 0 == (2 & (r2 = e2.state).wrap) ? U : ((r2.head = t2).done = false, N) : U;
+          }, r.inflateSetDictionary = function(e2, t2) {
+            var r2, n2 = t2.length;
+            return e2 && e2.state ? 0 !== (r2 = e2.state).wrap && 11 !== r2.mode ? U : 11 === r2.mode && O(1, t2, n2, 0) !== r2.check ? -3 : Z(e2, t2, n2, n2) ? (r2.mode = 31, -4) : (r2.havedict = 1, N) : U;
+          }, r.inflateInfo = "pako inflate (from Nodeca project)";
+        }, { "../utils/common": 41, "./adler32": 43, "./crc32": 45, "./inffast": 48, "./inftrees": 50 }], 50: [function(e, t, r) {
+          "use strict";
+          var D = e("../utils/common"), F = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0], N = [16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 16, 72, 78], U = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 0, 0], P = [16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 64, 64];
+          t.exports = function(e2, t2, r2, n, i, s, a, o) {
+            var h, u, l, f, c, d, p, m, _, g = o.bits, b = 0, v = 0, y = 0, w = 0, k = 0, x2 = 0, S = 0, z = 0, C = 0, E = 0, A = null, I = 0, O = new D.Buf16(16), B = new D.Buf16(16), R = null, T = 0;
+            for (b = 0; b <= 15; b++) O[b] = 0;
+            for (v = 0; v < n; v++) O[t2[r2 + v]]++;
+            for (k = g, w = 15; 1 <= w && 0 === O[w]; w--) ;
+            if (w < k && (k = w), 0 === w) return i[s++] = 20971520, i[s++] = 20971520, o.bits = 1, 0;
+            for (y = 1; y < w && 0 === O[y]; y++) ;
+            for (k < y && (k = y), b = z = 1; b <= 15; b++) if (z <<= 1, (z -= O[b]) < 0) return -1;
+            if (0 < z && (0 === e2 || 1 !== w)) return -1;
+            for (B[1] = 0, b = 1; b < 15; b++) B[b + 1] = B[b] + O[b];
+            for (v = 0; v < n; v++) 0 !== t2[r2 + v] && (a[B[t2[r2 + v]]++] = v);
+            if (d = 0 === e2 ? (A = R = a, 19) : 1 === e2 ? (A = F, I -= 257, R = N, T -= 257, 256) : (A = U, R = P, -1), b = y, c = s, S = v = E = 0, l = -1, f = (C = 1 << (x2 = k)) - 1, 1 === e2 && 852 < C || 2 === e2 && 592 < C) return 1;
+            for (; ; ) {
+              for (p = b - S, _ = a[v] < d ? (m = 0, a[v]) : a[v] > d ? (m = R[T + a[v]], A[I + a[v]]) : (m = 96, 0), h = 1 << b - S, y = u = 1 << x2; i[c + (E >> S) + (u -= h)] = p << 24 | m << 16 | _ | 0, 0 !== u; ) ;
+              for (h = 1 << b - 1; E & h; ) h >>= 1;
+              if (0 !== h ? (E &= h - 1, E += h) : E = 0, v++, 0 == --O[b]) {
+                if (b === w) break;
+                b = t2[r2 + a[v]];
+              }
+              if (k < b && (E & f) !== l) {
+                for (0 === S && (S = k), c += y, z = 1 << (x2 = b - S); x2 + S < w && !((z -= O[x2 + S]) <= 0); ) x2++, z <<= 1;
+                if (C += 1 << x2, 1 === e2 && 852 < C || 2 === e2 && 592 < C) return 1;
+                i[l = E & f] = k << 24 | x2 << 16 | c - s | 0;
+              }
+            }
+            return 0 !== E && (i[c + E] = b - S << 24 | 64 << 16 | 0), o.bits = k, 0;
+          };
+        }, { "../utils/common": 41 }], 51: [function(e, t, r) {
+          "use strict";
+          t.exports = { 2: "need dictionary", 1: "stream end", 0: "", "-1": "file error", "-2": "stream error", "-3": "data error", "-4": "insufficient memory", "-5": "buffer error", "-6": "incompatible version" };
+        }, {}], 52: [function(e, t, r) {
+          "use strict";
+          var i = e("../utils/common"), o = 0, h = 1;
+          function n(e2) {
+            for (var t2 = e2.length; 0 <= --t2; ) e2[t2] = 0;
+          }
+          var s = 0, a = 29, u = 256, l = u + 1 + a, f = 30, c = 19, _ = 2 * l + 1, g = 15, d = 16, p = 7, m = 256, b = 16, v = 17, y = 18, w = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0], k = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13], x2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 7], S = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], z = new Array(2 * (l + 2));
+          n(z);
+          var C = new Array(2 * f);
+          n(C);
+          var E = new Array(512);
+          n(E);
+          var A = new Array(256);
+          n(A);
+          var I = new Array(a);
+          n(I);
+          var O, B, R, T = new Array(f);
+          function D(e2, t2, r2, n2, i2) {
+            this.static_tree = e2, this.extra_bits = t2, this.extra_base = r2, this.elems = n2, this.max_length = i2, this.has_stree = e2 && e2.length;
+          }
+          function F(e2, t2) {
+            this.dyn_tree = e2, this.max_code = 0, this.stat_desc = t2;
+          }
+          function N(e2) {
+            return e2 < 256 ? E[e2] : E[256 + (e2 >>> 7)];
+          }
+          function U(e2, t2) {
+            e2.pending_buf[e2.pending++] = 255 & t2, e2.pending_buf[e2.pending++] = t2 >>> 8 & 255;
+          }
+          function P(e2, t2, r2) {
+            e2.bi_valid > d - r2 ? (e2.bi_buf |= t2 << e2.bi_valid & 65535, U(e2, e2.bi_buf), e2.bi_buf = t2 >> d - e2.bi_valid, e2.bi_valid += r2 - d) : (e2.bi_buf |= t2 << e2.bi_valid & 65535, e2.bi_valid += r2);
+          }
+          function L(e2, t2, r2) {
+            P(e2, r2[2 * t2], r2[2 * t2 + 1]);
+          }
+          function j(e2, t2) {
+            for (var r2 = 0; r2 |= 1 & e2, e2 >>>= 1, r2 <<= 1, 0 < --t2; ) ;
+            return r2 >>> 1;
+          }
+          function Z(e2, t2, r2) {
+            var n2, i2, s2 = new Array(g + 1), a2 = 0;
+            for (n2 = 1; n2 <= g; n2++) s2[n2] = a2 = a2 + r2[n2 - 1] << 1;
+            for (i2 = 0; i2 <= t2; i2++) {
+              var o2 = e2[2 * i2 + 1];
+              0 !== o2 && (e2[2 * i2] = j(s2[o2]++, o2));
+            }
+          }
+          function W2(e2) {
+            var t2;
+            for (t2 = 0; t2 < l; t2++) e2.dyn_ltree[2 * t2] = 0;
+            for (t2 = 0; t2 < f; t2++) e2.dyn_dtree[2 * t2] = 0;
+            for (t2 = 0; t2 < c; t2++) e2.bl_tree[2 * t2] = 0;
+            e2.dyn_ltree[2 * m] = 1, e2.opt_len = e2.static_len = 0, e2.last_lit = e2.matches = 0;
+          }
+          function M(e2) {
+            8 < e2.bi_valid ? U(e2, e2.bi_buf) : 0 < e2.bi_valid && (e2.pending_buf[e2.pending++] = e2.bi_buf), e2.bi_buf = 0, e2.bi_valid = 0;
+          }
+          function H(e2, t2, r2, n2) {
+            var i2 = 2 * t2, s2 = 2 * r2;
+            return e2[i2] < e2[s2] || e2[i2] === e2[s2] && n2[t2] <= n2[r2];
+          }
+          function G(e2, t2, r2) {
+            for (var n2 = e2.heap[r2], i2 = r2 << 1; i2 <= e2.heap_len && (i2 < e2.heap_len && H(t2, e2.heap[i2 + 1], e2.heap[i2], e2.depth) && i2++, !H(t2, n2, e2.heap[i2], e2.depth)); ) e2.heap[r2] = e2.heap[i2], r2 = i2, i2 <<= 1;
+            e2.heap[r2] = n2;
+          }
+          function K(e2, t2, r2) {
+            var n2, i2, s2, a2, o2 = 0;
+            if (0 !== e2.last_lit) for (; n2 = e2.pending_buf[e2.d_buf + 2 * o2] << 8 | e2.pending_buf[e2.d_buf + 2 * o2 + 1], i2 = e2.pending_buf[e2.l_buf + o2], o2++, 0 === n2 ? L(e2, i2, t2) : (L(e2, (s2 = A[i2]) + u + 1, t2), 0 !== (a2 = w[s2]) && P(e2, i2 -= I[s2], a2), L(e2, s2 = N(--n2), r2), 0 !== (a2 = k[s2]) && P(e2, n2 -= T[s2], a2)), o2 < e2.last_lit; ) ;
+            L(e2, m, t2);
+          }
+          function Y(e2, t2) {
+            var r2, n2, i2, s2 = t2.dyn_tree, a2 = t2.stat_desc.static_tree, o2 = t2.stat_desc.has_stree, h2 = t2.stat_desc.elems, u2 = -1;
+            for (e2.heap_len = 0, e2.heap_max = _, r2 = 0; r2 < h2; r2++) 0 !== s2[2 * r2] ? (e2.heap[++e2.heap_len] = u2 = r2, e2.depth[r2] = 0) : s2[2 * r2 + 1] = 0;
+            for (; e2.heap_len < 2; ) s2[2 * (i2 = e2.heap[++e2.heap_len] = u2 < 2 ? ++u2 : 0)] = 1, e2.depth[i2] = 0, e2.opt_len--, o2 && (e2.static_len -= a2[2 * i2 + 1]);
+            for (t2.max_code = u2, r2 = e2.heap_len >> 1; 1 <= r2; r2--) G(e2, s2, r2);
+            for (i2 = h2; r2 = e2.heap[1], e2.heap[1] = e2.heap[e2.heap_len--], G(e2, s2, 1), n2 = e2.heap[1], e2.heap[--e2.heap_max] = r2, e2.heap[--e2.heap_max] = n2, s2[2 * i2] = s2[2 * r2] + s2[2 * n2], e2.depth[i2] = (e2.depth[r2] >= e2.depth[n2] ? e2.depth[r2] : e2.depth[n2]) + 1, s2[2 * r2 + 1] = s2[2 * n2 + 1] = i2, e2.heap[1] = i2++, G(e2, s2, 1), 2 <= e2.heap_len; ) ;
+            e2.heap[--e2.heap_max] = e2.heap[1], (function(e3, t3) {
+              var r3, n3, i3, s3, a3, o3, h3 = t3.dyn_tree, u3 = t3.max_code, l2 = t3.stat_desc.static_tree, f2 = t3.stat_desc.has_stree, c2 = t3.stat_desc.extra_bits, d2 = t3.stat_desc.extra_base, p2 = t3.stat_desc.max_length, m2 = 0;
+              for (s3 = 0; s3 <= g; s3++) e3.bl_count[s3] = 0;
+              for (h3[2 * e3.heap[e3.heap_max] + 1] = 0, r3 = e3.heap_max + 1; r3 < _; r3++) p2 < (s3 = h3[2 * h3[2 * (n3 = e3.heap[r3]) + 1] + 1] + 1) && (s3 = p2, m2++), h3[2 * n3 + 1] = s3, u3 < n3 || (e3.bl_count[s3]++, a3 = 0, d2 <= n3 && (a3 = c2[n3 - d2]), o3 = h3[2 * n3], e3.opt_len += o3 * (s3 + a3), f2 && (e3.static_len += o3 * (l2[2 * n3 + 1] + a3)));
+              if (0 !== m2) {
+                do {
+                  for (s3 = p2 - 1; 0 === e3.bl_count[s3]; ) s3--;
+                  e3.bl_count[s3]--, e3.bl_count[s3 + 1] += 2, e3.bl_count[p2]--, m2 -= 2;
+                } while (0 < m2);
+                for (s3 = p2; 0 !== s3; s3--) for (n3 = e3.bl_count[s3]; 0 !== n3; ) u3 < (i3 = e3.heap[--r3]) || (h3[2 * i3 + 1] !== s3 && (e3.opt_len += (s3 - h3[2 * i3 + 1]) * h3[2 * i3], h3[2 * i3 + 1] = s3), n3--);
+              }
+            })(e2, t2), Z(s2, u2, e2.bl_count);
+          }
+          function X2(e2, t2, r2) {
+            var n2, i2, s2 = -1, a2 = t2[1], o2 = 0, h2 = 7, u2 = 4;
+            for (0 === a2 && (h2 = 138, u2 = 3), t2[2 * (r2 + 1) + 1] = 65535, n2 = 0; n2 <= r2; n2++) i2 = a2, a2 = t2[2 * (n2 + 1) + 1], ++o2 < h2 && i2 === a2 || (o2 < u2 ? e2.bl_tree[2 * i2] += o2 : 0 !== i2 ? (i2 !== s2 && e2.bl_tree[2 * i2]++, e2.bl_tree[2 * b]++) : o2 <= 10 ? e2.bl_tree[2 * v]++ : e2.bl_tree[2 * y]++, s2 = i2, u2 = (o2 = 0) === a2 ? (h2 = 138, 3) : i2 === a2 ? (h2 = 6, 3) : (h2 = 7, 4));
+          }
+          function V(e2, t2, r2) {
+            var n2, i2, s2 = -1, a2 = t2[1], o2 = 0, h2 = 7, u2 = 4;
+            for (0 === a2 && (h2 = 138, u2 = 3), n2 = 0; n2 <= r2; n2++) if (i2 = a2, a2 = t2[2 * (n2 + 1) + 1], !(++o2 < h2 && i2 === a2)) {
+              if (o2 < u2) for (; L(e2, i2, e2.bl_tree), 0 != --o2; ) ;
+              else 0 !== i2 ? (i2 !== s2 && (L(e2, i2, e2.bl_tree), o2--), L(e2, b, e2.bl_tree), P(e2, o2 - 3, 2)) : o2 <= 10 ? (L(e2, v, e2.bl_tree), P(e2, o2 - 3, 3)) : (L(e2, y, e2.bl_tree), P(e2, o2 - 11, 7));
+              s2 = i2, u2 = (o2 = 0) === a2 ? (h2 = 138, 3) : i2 === a2 ? (h2 = 6, 3) : (h2 = 7, 4);
+            }
+          }
+          n(T);
+          var q = false;
+          function J(e2, t2, r2, n2) {
+            P(e2, (s << 1) + (n2 ? 1 : 0), 3), (function(e3, t3, r3, n3) {
+              M(e3), n3 && (U(e3, r3), U(e3, ~r3)), i.arraySet(e3.pending_buf, e3.window, t3, r3, e3.pending), e3.pending += r3;
+            })(e2, t2, r2, true);
+          }
+          r._tr_init = function(e2) {
+            q || ((function() {
+              var e3, t2, r2, n2, i2, s2 = new Array(g + 1);
+              for (n2 = r2 = 0; n2 < a - 1; n2++) for (I[n2] = r2, e3 = 0; e3 < 1 << w[n2]; e3++) A[r2++] = n2;
+              for (A[r2 - 1] = n2, n2 = i2 = 0; n2 < 16; n2++) for (T[n2] = i2, e3 = 0; e3 < 1 << k[n2]; e3++) E[i2++] = n2;
+              for (i2 >>= 7; n2 < f; n2++) for (T[n2] = i2 << 7, e3 = 0; e3 < 1 << k[n2] - 7; e3++) E[256 + i2++] = n2;
+              for (t2 = 0; t2 <= g; t2++) s2[t2] = 0;
+              for (e3 = 0; e3 <= 143; ) z[2 * e3 + 1] = 8, e3++, s2[8]++;
+              for (; e3 <= 255; ) z[2 * e3 + 1] = 9, e3++, s2[9]++;
+              for (; e3 <= 279; ) z[2 * e3 + 1] = 7, e3++, s2[7]++;
+              for (; e3 <= 287; ) z[2 * e3 + 1] = 8, e3++, s2[8]++;
+              for (Z(z, l + 1, s2), e3 = 0; e3 < f; e3++) C[2 * e3 + 1] = 5, C[2 * e3] = j(e3, 5);
+              O = new D(z, w, u + 1, l, g), B = new D(C, k, 0, f, g), R = new D(new Array(0), x2, 0, c, p);
+            })(), q = true), e2.l_desc = new F(e2.dyn_ltree, O), e2.d_desc = new F(e2.dyn_dtree, B), e2.bl_desc = new F(e2.bl_tree, R), e2.bi_buf = 0, e2.bi_valid = 0, W2(e2);
+          }, r._tr_stored_block = J, r._tr_flush_block = function(e2, t2, r2, n2) {
+            var i2, s2, a2 = 0;
+            0 < e2.level ? (2 === e2.strm.data_type && (e2.strm.data_type = (function(e3) {
+              var t3, r3 = 4093624447;
+              for (t3 = 0; t3 <= 31; t3++, r3 >>>= 1) if (1 & r3 && 0 !== e3.dyn_ltree[2 * t3]) return o;
+              if (0 !== e3.dyn_ltree[18] || 0 !== e3.dyn_ltree[20] || 0 !== e3.dyn_ltree[26]) return h;
+              for (t3 = 32; t3 < u; t3++) if (0 !== e3.dyn_ltree[2 * t3]) return h;
+              return o;
+            })(e2)), Y(e2, e2.l_desc), Y(e2, e2.d_desc), a2 = (function(e3) {
+              var t3;
+              for (X2(e3, e3.dyn_ltree, e3.l_desc.max_code), X2(e3, e3.dyn_dtree, e3.d_desc.max_code), Y(e3, e3.bl_desc), t3 = c - 1; 3 <= t3 && 0 === e3.bl_tree[2 * S[t3] + 1]; t3--) ;
+              return e3.opt_len += 3 * (t3 + 1) + 5 + 5 + 4, t3;
+            })(e2), i2 = e2.opt_len + 3 + 7 >>> 3, (s2 = e2.static_len + 3 + 7 >>> 3) <= i2 && (i2 = s2)) : i2 = s2 = r2 + 5, r2 + 4 <= i2 && -1 !== t2 ? J(e2, t2, r2, n2) : 4 === e2.strategy || s2 === i2 ? (P(e2, 2 + (n2 ? 1 : 0), 3), K(e2, z, C)) : (P(e2, 4 + (n2 ? 1 : 0), 3), (function(e3, t3, r3, n3) {
+              var i3;
+              for (P(e3, t3 - 257, 5), P(e3, r3 - 1, 5), P(e3, n3 - 4, 4), i3 = 0; i3 < n3; i3++) P(e3, e3.bl_tree[2 * S[i3] + 1], 3);
+              V(e3, e3.dyn_ltree, t3 - 1), V(e3, e3.dyn_dtree, r3 - 1);
+            })(e2, e2.l_desc.max_code + 1, e2.d_desc.max_code + 1, a2 + 1), K(e2, e2.dyn_ltree, e2.dyn_dtree)), W2(e2), n2 && M(e2);
+          }, r._tr_tally = function(e2, t2, r2) {
+            return e2.pending_buf[e2.d_buf + 2 * e2.last_lit] = t2 >>> 8 & 255, e2.pending_buf[e2.d_buf + 2 * e2.last_lit + 1] = 255 & t2, e2.pending_buf[e2.l_buf + e2.last_lit] = 255 & r2, e2.last_lit++, 0 === t2 ? e2.dyn_ltree[2 * r2]++ : (e2.matches++, t2--, e2.dyn_ltree[2 * (A[r2] + u + 1)]++, e2.dyn_dtree[2 * N(t2)]++), e2.last_lit === e2.lit_bufsize - 1;
+          }, r._tr_align = function(e2) {
+            P(e2, 2, 3), L(e2, m, z), (function(e3) {
+              16 === e3.bi_valid ? (U(e3, e3.bi_buf), e3.bi_buf = 0, e3.bi_valid = 0) : 8 <= e3.bi_valid && (e3.pending_buf[e3.pending++] = 255 & e3.bi_buf, e3.bi_buf >>= 8, e3.bi_valid -= 8);
+            })(e2);
+          };
+        }, { "../utils/common": 41 }], 53: [function(e, t, r) {
+          "use strict";
+          t.exports = function() {
+            this.input = null, this.next_in = 0, this.avail_in = 0, this.total_in = 0, this.output = null, this.next_out = 0, this.avail_out = 0, this.total_out = 0, this.msg = "", this.state = null, this.data_type = 2, this.adler = 0;
+          };
+        }, {}], 54: [function(e, t, r) {
+          (function(e2) {
+            !(function(r2, n) {
+              "use strict";
+              if (!r2.setImmediate) {
+                var i, s, t2, a, o = 1, h = {}, u = false, l = r2.document, e3 = Object.getPrototypeOf && Object.getPrototypeOf(r2);
+                e3 = e3 && e3.setTimeout ? e3 : r2, i = "[object process]" === {}.toString.call(r2.process) ? function(e4) {
+                  process.nextTick(function() {
+                    c(e4);
+                  });
+                } : (function() {
+                  if (r2.postMessage && !r2.importScripts) {
+                    var e4 = true, t3 = r2.onmessage;
+                    return r2.onmessage = function() {
+                      e4 = false;
+                    }, r2.postMessage("", "*"), r2.onmessage = t3, e4;
+                  }
+                })() ? (a = "setImmediate$" + Math.random() + "$", r2.addEventListener ? r2.addEventListener("message", d, false) : r2.attachEvent("onmessage", d), function(e4) {
+                  r2.postMessage(a + e4, "*");
+                }) : r2.MessageChannel ? ((t2 = new MessageChannel()).port1.onmessage = function(e4) {
+                  c(e4.data);
+                }, function(e4) {
+                  t2.port2.postMessage(e4);
+                }) : l && "onreadystatechange" in l.createElement("script") ? (s = l.documentElement, function(e4) {
+                  var t3 = l.createElement("script");
+                  t3.onreadystatechange = function() {
+                    c(e4), t3.onreadystatechange = null, s.removeChild(t3), t3 = null;
+                  }, s.appendChild(t3);
+                }) : function(e4) {
+                  setTimeout(c, 0, e4);
+                }, e3.setImmediate = function(e4) {
+                  "function" != typeof e4 && (e4 = new Function("" + e4));
+                  for (var t3 = new Array(arguments.length - 1), r3 = 0; r3 < t3.length; r3++) t3[r3] = arguments[r3 + 1];
+                  var n2 = { callback: e4, args: t3 };
+                  return h[o] = n2, i(o), o++;
+                }, e3.clearImmediate = f;
+              }
+              function f(e4) {
+                delete h[e4];
+              }
+              function c(e4) {
+                if (u) setTimeout(c, 0, e4);
+                else {
+                  var t3 = h[e4];
+                  if (t3) {
+                    u = true;
+                    try {
+                      !(function(e5) {
+                        var t4 = e5.callback, r3 = e5.args;
+                        switch (r3.length) {
+                          case 0:
+                            t4();
+                            break;
+                          case 1:
+                            t4(r3[0]);
+                            break;
+                          case 2:
+                            t4(r3[0], r3[1]);
+                            break;
+                          case 3:
+                            t4(r3[0], r3[1], r3[2]);
+                            break;
+                          default:
+                            t4.apply(n, r3);
+                        }
+                      })(t3);
+                    } finally {
+                      f(e4), u = false;
+                    }
+                  }
+                }
+              }
+              function d(e4) {
+                e4.source === r2 && "string" == typeof e4.data && 0 === e4.data.indexOf(a) && c(+e4.data.slice(a.length));
+              }
+            })("undefined" == typeof self ? void 0 === e2 ? this : e2 : self);
+          }).call(this, "undefined" != typeof global ? global : "undefined" != typeof self ? self : "undefined" != typeof window ? window : {});
+        }, {}] }, {}, [10])(10);
       });
     }
   });
@@ -23679,7 +26057,7 @@
                 type = type._init;
                 try {
                   return getComponentNameFromType(type(innerType));
-                } catch (x) {
+                } catch (x2) {
                 }
             }
           return null;
@@ -23713,7 +26091,7 @@
           try {
             var name = getComponentNameFromType(type);
             return name ? "<" + name + ">" : "<...>";
-          } catch (x) {
+          } catch (x2) {
             return "<...>";
           }
         }
@@ -23847,18 +26225,18 @@
         function isValidElement(object) {
           return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
         }
-        var React2 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+        var React3 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
           return null;
         };
-        React2 = {
+        React3 = {
           react_stack_bottom_frame: function(callStackForError) {
             return callStackForError();
           }
         };
         var specialPropKeyWarningShown;
         var didWarnAboutElementRef = {};
-        var unknownOwnerDebugStack = React2.react_stack_bottom_frame.bind(
-          React2,
+        var unknownOwnerDebugStack = React3.react_stack_bottom_frame.bind(
+          React3,
           UnknownOwner
         )();
         var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -23915,10 +26293,10 @@
   });
 
   // tests/board-insertion-fixture.tsx
-  var import_client4 = __toESM(require_client());
+  var import_client7 = __toESM(require_client());
 
   // src/components/StoryBoard.tsx
-  var import_react14 = __toESM(require_react());
+  var import_react29 = __toESM(require_react());
 
   // mock:next/navigation
   var useRouter = () => ({ push: () => {
@@ -23934,6 +26312,10 @@
     window.paletteWrites++;
   }, ensureCanvas: () => {
   }, updateNode: () => {
+  }, withoutHistory: (fn) => fn(), sealHistory: () => {
+  }, syncBoard: () => {
+  }, takeBroadcastDelta: () => null, beginGesture: () => {
+  }, endGesture: () => {
   } }));
   window.testStore = useCanvasStore;
 
@@ -23949,7 +26331,10 @@
     "compact-text": { w: 160, h: 48 },
     event: { w: 300, h: 139 },
     image: { w: 240, h: 180 },
-    line: { w: 0, h: 0 }
+    line: { w: 0, h: 0 },
+    drawing: { w: 0, h: 0 },
+    shape: { w: 240, h: 160 },
+    chart: { w: 300, h: 320 }
   };
   var CONNECTION_TYPES = ["leads-to", "conflicts-with", "relates-to"];
   var RELATIONSHIP_TYPES = [
@@ -23969,12 +26354,157 @@
     other: "#8B8B8B"
   };
 
+  // src/lib/charts.ts
+  var RADAR_MIN_AXES = 3;
+  var RADAR_MAX_AXES = 8;
+  var SERIES_MAX = 10;
+  var STAT_MAX = 10;
+  var CHART_COLORS = [
+    "var(--color-node-default, #2E5AAC)",
+    "var(--color-accent, #C76A82)",
+    "var(--color-success, #3E9B5C)",
+    "var(--color-warning, #E8A61C)",
+    "var(--color-secondary, #8A5BB8)",
+    "var(--color-info, #3B82C4)",
+    "var(--color-error, #C0504D)",
+    "var(--color-primary, #1F2633)"
+  ];
+  function defaultChart() {
+    return {
+      kind: "radar",
+      data: [
+        { label: "Strength", value: 6 },
+        { label: "Agility", value: 7 },
+        { label: "Intellect", value: 5 },
+        { label: "Charisma", value: 8 },
+        { label: "Endurance", value: 4 }
+      ]
+    };
+  }
+  function limitsFor(kind) {
+    if (kind === "radar") return { min: RADAR_MIN_AXES, max: RADAR_MAX_AXES, valueMax: STAT_MAX };
+    if (kind === "bar") return { min: 1, max: SERIES_MAX, valueMax: STAT_MAX };
+    return { min: 1, max: RADAR_MAX_AXES, valueMax: 999 };
+  }
+  function clampValue(kind, v) {
+    if (!Number.isFinite(v)) return 0;
+    const { valueMax } = limitsFor(kind);
+    return Math.max(0, Math.min(valueMax, Math.round(v * 10) / 10));
+  }
+  function normalizeChart(input) {
+    const kind = input?.kind === "bar" || input?.kind === "pie" ? input.kind : "radar";
+    const { min, max } = limitsFor(kind);
+    let data = Array.isArray(input?.data) ? input.data.map((d) => ({ label: String(d?.label ?? ""), value: clampValue(kind, Number(d?.value)) })) : defaultChart().data;
+    data = data.slice(0, max);
+    while (data.length < min) data.push({ label: `Stat ${data.length + 1}`, value: kind === "radar" ? 5 : 1 });
+    return { kind, data };
+  }
+  function radarPoint(i, n, value, max, cx, cy, r) {
+    const angle = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const k = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+    return { x: cx + Math.cos(angle) * r * k, y: cy + Math.sin(angle) * r * k };
+  }
+  function radarPolygon(values, max, cx, cy, r) {
+    return values.map((v, i) => {
+      const p = radarPoint(i, values.length, v, max, cx, cy, r);
+      return `${round(p.x)},${round(p.y)}`;
+    }).join(" ");
+  }
+  function pieSlices(values) {
+    const total = values.reduce((a2, v) => a2 + Math.max(0, v), 0);
+    if (total <= 0) return [];
+    const out = [];
+    let a = 0;
+    values.forEach((v, index) => {
+      if (v <= 0) return;
+      const fraction = v / total;
+      out.push({ index, start: a, end: a + fraction * Math.PI * 2, fraction });
+      a += fraction * Math.PI * 2;
+    });
+    return out;
+  }
+  function arcPath(cx, cy, r, start, end) {
+    const pt = (a) => `${round(cx + Math.sin(a) * r)} ${round(cy - Math.cos(a) * r)}`;
+    if (end - start >= Math.PI * 2 - 1e-6) {
+      return `M ${pt(0)} A ${r} ${r} 0 1 1 ${pt(Math.PI)} A ${r} ${r} 0 1 1 ${pt(0)} Z`;
+    }
+    const large = end - start > Math.PI ? 1 : 0;
+    return `M ${cx} ${cy} L ${pt(start)} A ${r} ${r} 0 ${large} 1 ${pt(end)} Z`;
+  }
+  function chartSummary(chart) {
+    const c = normalizeChart(chart);
+    if (c.kind === "pie") {
+      const total = c.data.reduce((a, d) => a + d.value, 0);
+      return `pie chart \u2014 ${c.data.map((d) => `${d.label || "?"} ${total > 0 ? Math.round(d.value / total * 100) : 0}%`).join(", ")}`;
+    }
+    return `${c.kind} chart \u2014 ${c.data.map((d) => `${d.label || "?"} ${d.value}/${STAT_MAX}`).join(", ")}`;
+  }
+  function round(v) {
+    return Math.round(v * 100) / 100;
+  }
+
+  // src/lib/shapes.ts
+  var DIVIDER_THICKNESS = 16;
+  var SHAPE_LABELS = {
+    rect: "Rectangle",
+    rounded: "Rounded rectangle",
+    ellipse: "Ellipse",
+    divider: "Divider line",
+    frame: "Section frame"
+  };
+  function shapeDefaults(kind, orientation = "horizontal") {
+    switch (kind) {
+      case "frame":
+        return { width: 640, height: 400, text: "Section", shape: { kind, strokeStyle: "dashed", strokeWidth: 2 } };
+      case "divider":
+        return orientation === "vertical" ? { width: DIVIDER_THICKNESS, height: 360, text: "", shape: { kind, orientation, strokeWidth: 2 } } : { width: 480, height: DIVIDER_THICKNESS, text: "", shape: { kind, orientation, strokeWidth: 2 } };
+      case "ellipse":
+        return { width: 220, height: 160, text: "", shape: { kind, strokeWidth: 2 } };
+      default:
+        return { width: 240, height: 160, text: "", shape: { kind, strokeWidth: 2 } };
+    }
+  }
+  function isBehindCards(node) {
+    if (node.type !== "shape") return false;
+    return node.shape?.kind === "frame" || node.shape?.layer !== "front";
+  }
+  function shapeZIndex(node) {
+    if (node.shape?.kind === "frame") return -2;
+    if (isBehindCards(node)) return -1;
+    return Math.min(node.zIndex ?? 1, 40);
+  }
+  function clampResize(node, w, h) {
+    if (node.type === "shape" && node.shape?.kind === "divider") {
+      return node.shape.orientation === "vertical" ? { w: DIVIDER_THICKNESS, h: Math.max(40, h) } : { w: Math.max(40, w), h: DIVIDER_THICKNESS };
+    }
+    if (node.type === "shape" || node.type === "drawing") return { w: Math.max(24, w), h: Math.max(24, h) };
+    if (node.type === "chart") return { w: Math.max(200, w), h: Math.max(200, h) };
+    return { w: Math.max(120, w), h: Math.max(40, h) };
+  }
+  function withOrientation(node, orientation) {
+    const long = Math.max(node.width, node.height);
+    const shape = { ...node.shape ?? { kind: "divider" }, orientation };
+    return orientation === "vertical" ? { width: DIVIDER_THICKNESS, height: long, shape } : { width: long, height: DIVIDER_THICKNESS, shape };
+  }
+  function framePassengers(frame, nodes2) {
+    if (frame.type !== "shape" || frame.shape?.kind !== "frame") return [];
+    const inside = (x2, y) => x2 >= frame.x && x2 <= frame.x + frame.width && y >= frame.y && y <= frame.y + frame.height;
+    return nodes2.filter((n) => {
+      if (n.id === frame.id || n.parentId || n.type === "shape" && n.shape?.kind === "frame") return false;
+      if (n.type === "line") return !!n.linePoints && [n.linePoints.start, n.linePoints.middle, n.linePoints.end].every((p) => inside(p.x, p.y));
+      return inside(n.x, n.y) && inside(n.x + n.width, n.y + n.height);
+    });
+  }
+  function shiftNodes(nodes2, dx, dy) {
+    const at = (p) => ({ x: p.x + dx, y: p.y + dy });
+    return nodes2.map((n) => n.type === "line" && n.linePoints ? { id: n.id, x: n.x + dx, y: n.y + dy, linePoints: { start: at(n.linePoints.start), middle: at(n.linePoints.middle), end: at(n.linePoints.end) } } : { id: n.id, x: n.x + dx, y: n.y + dy });
+  }
+
   // src/lib/node-factory.ts
   function generateId(prefix = "node") {
     if (typeof crypto !== "undefined" && crypto.randomUUID) return `${prefix}-${crypto.randomUUID()}`;
     return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   }
-  var z = 1;
   function newNode(type, overrides = {}) {
     const size = DEFAULT_SIZE[type];
     const base = {
@@ -23986,7 +26516,8 @@
       text: type === "character" ? "New character" : type === "location" ? "New place" : "Untitled",
       content: "",
       type,
-      zIndex: z++
+      // Callers placing a card on a board set it on top of that board (board-layout nextZIndex).
+      zIndex: 1
     };
     if (type === "folder") {
       base.linkedCanvasId = generateId("canvas");
@@ -24008,6 +26539,15 @@
     if (type === "list") {
       base.childIds = [];
       base.layoutMode = "single-column";
+    }
+    if (type === "chart") {
+      base.text = "Stats";
+      base.chart = defaultChart();
+    }
+    if (type === "shape") Object.assign(base, shapeDefaults("rect"));
+    if (type === "drawing") {
+      base.text = "Drawing";
+      base.drawing = { w: 0, h: 0, strokes: [] };
     }
     return { ...base, ...overrides };
   }
@@ -24047,6 +26587,282 @@
   };
   var usePresence = () => ({ presenceState: {} });
 
+  // src/lib/relationship-registry.ts
+  var REGISTRY_CANVAS = "story-relationships";
+  var REGISTRY_NODE_ID = "story-relationship-registry";
+  function pairKey(a, b) {
+    return a < b ? `${a}|${b}` : `${b}|${a}`;
+  }
+  var keyOf = (r) => pairKey(r.fromCharacterId, r.toCharacterId);
+  function valid(r) {
+    const t = r;
+    return !!t && typeof t.id === "string" && typeof t.fromCharacterId === "string" && typeof t.toCharacterId === "string" && !!t.fromCharacterId && !!t.toCharacterId && t.fromCharacterId !== t.toCharacterId;
+  }
+  function emptyRegistry() {
+    return { version: 1, relationships: [], importedIds: [] };
+  }
+  function readRegistry(canvases) {
+    const reg = canvases[REGISTRY_CANVAS]?.nodes.find((n) => n.id === REGISTRY_NODE_ID)?.relationshipRegistry;
+    if (!reg || !Array.isArray(reg.relationships)) return null;
+    return {
+      version: 1,
+      relationships: reg.relationships.filter(valid),
+      importedIds: Array.isArray(reg.importedIds) ? reg.importedIds.filter((id) => typeof id === "string") : []
+    };
+  }
+  function findMaps(canvases) {
+    const out = [];
+    for (const ct of Object.keys(canvases).sort()) {
+      if (ct === REGISTRY_CANVAS) continue;
+      for (const node of canvases[ct].nodes) if (node.type === "relationship-canvas") out.push({ canvasType: ct, node });
+    }
+    return out;
+  }
+  function memberIdsOf(node) {
+    const ids = new Set((node.relationshipData?.selectedCharacters ?? []).map((c) => c.id));
+    for (const r of node.relationshipData?.relationships ?? []) {
+      if (!valid(r)) continue;
+      ids.add(r.fromCharacterId);
+      ids.add(r.toCharacterId);
+    }
+    return ids;
+  }
+  var time = (r) => r.updatedAt ? Date.parse(r.updatedAt) : NaN;
+  var sameText = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  function combine(a, b, sep) {
+    if (!b?.trim()) return a;
+    if (!a?.trim()) return b;
+    return a.split(sep).some((part) => sameText(part, b)) ? a : `${a}${sep}${b}`;
+  }
+  function mergeTie(existing, incoming) {
+    const te = time(existing), ti = time(incoming);
+    if (!Number.isNaN(ti) && (Number.isNaN(te) || ti > te)) return { ...incoming, id: existing.id };
+    if (!Number.isNaN(te)) return existing;
+    const merged = { ...existing, label: combine(existing.label, incoming.label, " / ") ?? existing.label };
+    const notes = combine(existing.notes, incoming.notes, "\n\n");
+    if (notes) merged.notes = notes;
+    return merged;
+  }
+  function migrateLegacy(registry, maps) {
+    const reg = registry ? { version: 1, relationships: [...registry.relationships], importedIds: [...registry.importedIds] } : emptyRegistry();
+    const imported = new Set(reg.importedIds);
+    let changed = false;
+    for (const map of maps) {
+      for (const r of map.relationshipData?.relationships ?? []) {
+        if (!valid(r) || imported.has(r.id)) continue;
+        imported.add(r.id);
+        changed = true;
+        const i = reg.relationships.findIndex((x2) => keyOf(x2) === keyOf(r));
+        if (i < 0) reg.relationships.push({ ...r });
+        else reg.relationships[i] = mergeTie(reg.relationships[i], r);
+      }
+    }
+    reg.importedIds = Array.from(imported);
+    return { registry: reg, changed };
+  }
+  function tiesAmong(registry, memberIds) {
+    return registry.relationships.filter((r) => memberIds.has(r.fromCharacterId) && memberIds.has(r.toCharacterId));
+  }
+  function sameTie(a, b) {
+    const strip = (r) => {
+      const rest = { ...r };
+      delete rest.updatedAt;
+      return JSON.stringify(rest, Object.keys(rest).sort());
+    };
+    return strip(a) === strip(b);
+  }
+  function applyMapEdit(registry, prev, next, now) {
+    const nextIds = new Set(next.map((r) => r.id));
+    const removed = new Set(prev.filter((r) => !nextIds.has(r.id)).map((r) => r.id));
+    let rels = registry.relationships.filter((r) => !removed.has(r.id));
+    for (const t of next) {
+      if (!valid(t)) continue;
+      const before = prev.find((p) => p.id === t.id);
+      if (before && sameTie(before, t)) continue;
+      rels = rels.filter((r) => r.id !== t.id && keyOf(r) !== keyOf(t));
+      rels.push({ ...t, updatedAt: now });
+    }
+    const imported = new Set(registry.importedIds);
+    next.forEach((t) => imported.add(t.id));
+    return { version: 1, relationships: rels, importedIds: Array.from(imported) };
+  }
+  function mapsShowingTie(maps, selfId, tie) {
+    return maps.filter((m) => {
+      if (m.node.id === selfId) return false;
+      const ids = memberIdsOf(m.node);
+      return ids.has(tie.fromCharacterId) && ids.has(tie.toCharacterId);
+    });
+  }
+  function mapsSharingTies(maps, selfId, ties) {
+    return maps.filter((m) => m.node.id !== selfId && ties.some((t) => mapsShowingTie([m], selfId, t).length > 0));
+  }
+  function registryNode(registry) {
+    return {
+      id: REGISTRY_NODE_ID,
+      type: "text",
+      text: "Story relationships (shared by every relationship map)",
+      x: 0,
+      y: 0,
+      width: 0,
+      height: 0,
+      relationshipRegistry: registry
+    };
+  }
+
+  // src/lib/story-doc.ts
+  var OPENABLE = /* @__PURE__ */ new Set(["folder", "character", "location"]);
+  var KIND_NAME = { folder: "Folder", character: "Character", location: "Location", event: "Event" };
+  var MAX_LEVEL = 6;
+  function boardKeyOf(n) {
+    if (n.linkedCanvasId) return n.linkedCanvasId;
+    if (n.type && OPENABLE.has(n.type)) return `${n.type}-canvas-${n.id}`;
+    return null;
+  }
+  function plain(s) {
+    if (!s) return "";
+    let t = String(s).replace(/\r\n?/g, "\n");
+    if (/<\/?(p|div|br|span|strong|em|b|i|u|ul|ol|li|h[1-6])[\s>/]/i.test(t)) {
+      t = t.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6])>/gi, "\n").replace(/<li[^>]*>/gi, "\u2022 ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    }
+    return t.replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function readingOrder(a, b) {
+    if (a.type === "event" && b.type === "event" && a.sequenceOrder != null && b.sequenceOrder != null && a.sequenceOrder !== b.sequenceOrder) {
+      return a.sequenceOrder - b.sequenceOrder;
+    }
+    const row = (n) => Math.round((n.y ?? 0) / 80);
+    return row(a) - row(b) || (a.x ?? 0) - (b.x ?? 0);
+  }
+  function titleOf(n) {
+    return plain(n.type === "event" ? n.title || n.text : n.text) || `Untitled ${(KIND_NAME[n.type ?? ""] ?? "card").toLowerCase()}`;
+  }
+  function buildStoryDoc(title, canvases, registry) {
+    const blocks = [];
+    const seen = /* @__PURE__ */ new Set();
+    function board(key, level, depth) {
+      seen.add(key);
+      const canvas = canvases.get(key);
+      if (!canvas) return;
+      const ids = new Set(canvas.nodes.map((n) => n.id));
+      const top = canvas.nodes.filter((n) => !n.parentId || !ids.has(n.parentId)).sort(readingOrder);
+      for (const n of top) card(n, canvas.nodes, level, depth);
+    }
+    function section(n, level, depth) {
+      const key = boardKeyOf(n);
+      blocks.push({ kind: "heading", level: Math.min(level, MAX_LEVEL), text: titleOf(n), depth });
+      if (n.type === "event" && plain(n.durationText)) blocks.push({ kind: "note", text: plain(n.durationText), depth: depth + 1 });
+      const body = plain(n.type === "event" ? n.summary : n.content);
+      if (body) blocks.push({ kind: "para", text: body, depth: depth + 1 });
+      if (!key || !canvases.has(key)) return;
+      if (seen.has(key)) {
+        blocks.push({ kind: "note", text: "Same board as written out above.", depth: depth + 1 });
+        return;
+      }
+      board(key, level + 1, depth + 1);
+    }
+    function opensBoard(n) {
+      if (n.refNodeId) return false;
+      if (n.type && OPENABLE.has(n.type)) return true;
+      const key = boardKeyOf(n);
+      return !!key && canvases.has(key);
+    }
+    function card(n, all, level, depth) {
+      if (n.relationshipRegistry) return;
+      const type = n.type ?? "text";
+      if (n.refNodeId) {
+        blocks.push({ kind: "note", text: `${titleOf(n)} (linked card; written out where the original lives)`, depth });
+        return;
+      }
+      if (opensBoard(n)) {
+        section(n, level, depth);
+        return;
+      }
+      switch (type) {
+        case "list": {
+          const children = (n.childIds ?? []).map((id) => all.find((c) => c.id === id)).filter((c) => !!c);
+          if (plain(n.text)) blocks.push({ kind: "label", text: plain(n.text), depth });
+          let run = [];
+          const flush = () => {
+            if (run.length) blocks.push({ kind: "bullets", items: run, depth: depth + 1 });
+            run = [];
+          };
+          for (const c of children) {
+            if (opensBoard(c) || c.type === "list" || c.type === "table" || c.type === "relationship-canvas") {
+              flush();
+              card(c, all, level + 1, depth + 1);
+            } else {
+              const item2 = simple(c);
+              if (item2) run.push(item2);
+            }
+          }
+          flush();
+          return;
+        }
+        case "table": {
+          const rows = n.tableData ?? [];
+          const columns = Object.keys(rows[0] ?? {});
+          const body = rows.map((r) => columns.map((c) => plain(r[c]))).filter((r) => r.some(Boolean));
+          if (!columns.length) return;
+          blocks.push({ kind: "label", text: plain(n.text) || "Table", depth });
+          blocks.push({ kind: "table", columns, rows: body, depth });
+          return;
+        }
+        case "relationship-canvas": {
+          const rel = n.relationshipData;
+          const ties = rel ? registry ? tiesAmong(registry, memberIdsOf(n)) : rel.relationships : [];
+          if (!rel || !ties.length) return;
+          const name = (id) => rel.selectedCharacters.find((c) => c.id === id)?.name ?? "?";
+          blocks.push({ kind: "label", text: plain(n.text) || "Relationships", depth });
+          blocks.push({
+            kind: "bullets",
+            items: ties.map((r) => ({ label: `${name(r.fromCharacterId)} & ${name(r.toCharacterId)}`, text: `${r.relationshipType}${r.label ? ` (${r.label})` : ""}` })),
+            depth: depth + 1
+          });
+          return;
+        }
+        case "chart":
+          blocks.push({ kind: "para", label: plain(n.text) || "Chart", text: chartSummary(n.chart), depth });
+          return;
+        case "shape":
+          if (n.shape?.kind === "frame" && plain(n.text)) blocks.push({ kind: "label", text: plain(n.text), depth });
+          return;
+        case "image":
+          if (plain(n.text)) blocks.push({ kind: "note", text: `Picture: ${plain(n.text)}`, depth });
+          return;
+        case "line":
+        case "drawing":
+          return;
+      }
+      const item = simple(n);
+      if (item) blocks.push({ kind: "para", ...item, depth });
+    }
+    function simple(n) {
+      if (n.type === "event") {
+        const head2 = [plain(n.title || n.text), plain(n.durationText)].filter(Boolean).join(" \xB7 ");
+        const body2 = plain(n.summary);
+        return body2 ? { label: head2 || void 0, text: body2 } : head2 ? { text: head2 } : null;
+      }
+      if (n.type === "line" || n.type === "drawing" || n.type === "shape") return null;
+      if (n.type === "image") return plain(n.text) ? { text: `Picture: ${plain(n.text)}` } : null;
+      if (n.type === "chart") return { label: plain(n.text) || "Chart", text: chartSummary(n.chart) };
+      const head = plain(n.text), body = plain(n.content);
+      if (head && body) return { label: head, text: body };
+      return head || body ? { text: head || body } : null;
+    }
+    board("main", 1, 0);
+    const owners = /* @__PURE__ */ new Map();
+    for (const c of canvases.values()) for (const n of c.nodes) {
+      const key = boardKeyOf(n);
+      if (key && !owners.has(key)) owners.set(key, n);
+    }
+    const strays = [...canvases.keys()].filter((k) => !seen.has(k) && owners.has(k) && (canvases.get(k)?.nodes.length ?? 0) > 0);
+    if (strays.length) {
+      blocks.push({ kind: "heading", level: 1, text: "Other boards", depth: 0 });
+      for (const k of strays) if (!seen.has(k)) section(owners.get(k), 2, 1);
+    }
+    return { title: plain(title) || "Untitled story", blocks };
+  }
+
   // src/lib/export.ts
   async function loadAllCanvases(storyId) {
     const supabase = createClient();
@@ -24066,58 +26882,234 @@
     }
     return map;
   }
-  function nodeText(n) {
-    if (n.type === "event") return [n.title, n.durationText, n.summary].filter(Boolean).join(" \u2014 ");
-    const parts = [n.text];
-    if (n.content) parts.push(n.content);
-    return parts.filter(Boolean).join(": ");
+  async function loadStoryDoc(storyId, title, live) {
+    const canvases = await loadAllCanvases(storyId);
+    for (const [key, board] of Object.entries(live ?? {})) {
+      if (!board) continue;
+      const saved = canvases.get(key);
+      canvases.set(key, { ...saved ?? { id: "", story_id: storyId, canvas_type: key, connections: [], palette: null, updated_at: "" }, nodes: board.nodes });
+    }
+    const all = Object.fromEntries(canvases);
+    const { registry } = migrateLegacy(readRegistry(all), findMaps(all).map((m) => m.node));
+    return buildStoryDoc(title, canvases, registry);
   }
-  function walk(canvasType, canvases, depth, out, seen) {
-    if (seen.has(canvasType)) return;
-    seen.add(canvasType);
-    const canvas = canvases.get(canvasType);
-    if (!canvas) return;
-    const indent = "  ".repeat(depth);
-    const topLevel = canvas.nodes.filter((n) => !n.parentId);
-    for (const n of topLevel) {
-      if (n.type === "list") {
-        out.push(`${indent}${n.text}`);
-        const children = (n.childIds ?? []).map((id) => canvas.nodes.find((c) => c.id === id)).filter((c) => !!c);
-        for (const child of children) out.push(`${indent}  - ${nodeText(child)}`);
-        continue;
-      }
-      if (n.type === "relationship-canvas") {
-        const rel = n.relationshipData;
-        if (rel && rel.relationships.length > 0) {
-          out.push(`${indent}${n.text || "Relationships"}:`);
-          for (const r of rel.relationships) {
-            const a = rel.selectedCharacters.find((c) => c.id === r.fromCharacterId)?.name ?? "?";
-            const b = rel.selectedCharacters.find((c) => c.id === r.toCharacterId)?.name ?? "?";
-            out.push(`${indent}  - ${a} & ${b}: ${r.relationshipType}${r.label ? ` (${r.label})` : ""}`);
-          }
+  function docToText(doc) {
+    const out = [doc.title, "=".repeat(Math.max(3, doc.title.length)), ""];
+    const pad = (b) => "  ".repeat(b.depth);
+    const indent = (text, p) => text.split("\n").map((l) => p + l).join("\n");
+    for (const b of doc.blocks) {
+      const p = pad(b);
+      switch (b.kind) {
+        case "heading":
+          if (out[out.length - 1] !== "") out.push("");
+          out.push(p + b.text, p + (b.level === 1 ? "=" : "-").repeat(Math.max(3, b.text.length)));
+          break;
+        case "label":
+          out.push(`${p}${b.text}:`);
+          break;
+        case "para":
+          out.push(b.label ? `${p}${b.label}:
+${indent(b.text, p + "  ")}` : indent(b.text, p));
+          break;
+        case "bullets":
+          for (const i of b.items) out.push(indent(`- ${i.label ? `${i.label}: ` : ""}${i.text}`, p).replace(/\n/g, "\n  "));
+          break;
+        case "table": {
+          const widths = b.columns.map((c, i) => Math.min(40, Math.max(c.length, ...b.rows.map((r) => (r[i] ?? "").replace(/\n/g, " ").length))));
+          const line = (cells) => p + cells.map((c, i) => c.replace(/\n/g, " ").padEnd(widths[i])).join(" | ").trimEnd();
+          out.push(line(b.columns), p + widths.map((w) => "-".repeat(w)).join("-+-"), ...b.rows.map(line));
+          break;
         }
-        continue;
+        case "note":
+          out.push(indent(`(${b.text})`, p));
+          break;
       }
-      if (n.type === "table") {
-        out.push(`${indent}${n.text}:`);
-        for (const row of n.tableData ?? []) out.push(`${indent}  - ${Object.values(row).join(" | ")}`);
-        continue;
+      if (b.kind !== "heading") out.push("");
+    }
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+  var md = (s) => s.replace(/([\\`*_[\]#|<>])/g, "\\$1");
+  var mdLines = (s) => md(s).replace(/\n/g, "  \n");
+  function docToMarkdown(doc) {
+    const out = [`# ${md(doc.title)}`, ""];
+    for (const b of doc.blocks) {
+      switch (b.kind) {
+        case "heading":
+          out.push(`${"#".repeat(Math.min(6, b.level + 1))} ${md(b.text)}`);
+          break;
+        case "label":
+          out.push(`**${md(b.text)}**`);
+          break;
+        case "para":
+          out.push(b.label ? `**${md(b.label)}**  
+${mdLines(b.text)}` : mdLines(b.text));
+          break;
+        case "bullets":
+          out.push(b.items.map((i) => `- ${i.label ? `**${md(i.label)}:** ` : ""}${md(i.text).replace(/\n/g, "  \n  ")}`).join("\n"));
+          break;
+        case "table": {
+          const cell = (s) => md(s).replace(/\n/g, "<br>") || " ";
+          out.push(`| ${b.columns.map(cell).join(" | ")} |`, `| ${b.columns.map(() => "---").join(" | ")} |`, ...b.rows.map((r) => `| ${b.columns.map((_, i) => cell(r[i] ?? "")).join(" | ")} |`));
+          break;
+        }
+        case "note":
+          out.push(`*${mdLines(b.text)}*`);
+          break;
       }
-      if (n.type === "image" || n.type === "line") continue;
-      out.push(`${indent}${nodeText(n)}`);
-      if (n.linkedCanvasId && canvases.has(n.linkedCanvasId)) {
-        walk(n.linkedCanvasId, canvases, depth + 1, out, seen);
+      out.push("");
+    }
+    return out.join("\n").trim() + "\n";
+  }
+  var esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  var escLines = (s) => esc(s).replace(/\n/g, "<br>");
+  function docToHtml(doc) {
+    const body = [`<h1 class="title">${esc(doc.title)}</h1>`];
+    for (const b of doc.blocks) {
+      switch (b.kind) {
+        case "heading": {
+          const h = Math.min(6, b.level + 1);
+          body.push(`<h${h}>${esc(b.text)}</h${h}>`);
+          break;
+        }
+        case "label":
+          body.push(`<p class="label">${esc(b.text)}</p>`);
+          break;
+        case "para":
+          body.push(b.label ? `<p><strong>${esc(b.label)}</strong><br>${escLines(b.text)}</p>` : `<p>${escLines(b.text)}</p>`);
+          break;
+        case "bullets":
+          body.push(`<ul>${b.items.map((i) => `<li>${i.label ? `<strong>${esc(i.label)}:</strong> ` : ""}${escLines(i.text)}</li>`).join("")}</ul>`);
+          break;
+        case "table":
+          body.push(
+            `<table><thead><tr>${b.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${b.columns.map((_, i) => `<td>${escLines(r[i] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+          );
+          break;
+        case "note":
+          body.push(`<p class="note">${escLines(b.text)}</p>`);
+          break;
       }
     }
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(doc.title)}</title><style>
+@page { margin: 2.2cm 2cm; }
+body { margin: 0; color: #1f1b16; font: 11.5pt/1.55 Georgia, "Times New Roman", serif; }
+h1.title { margin: 0 0 1.2em; padding-bottom: .3em; border-bottom: 2px solid #1f1b16; font-size: 26pt; line-height: 1.15; }
+h2, h3, h4, h5, h6 { margin: 1.4em 0 .4em; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 18pt; border-bottom: 1px solid #d6cfc2; padding-bottom: .15em; }
+h3 { font-size: 14.5pt; } h4 { font-size: 12.5pt; } h5 { font-size: 11.5pt; } h6 { font-size: 11pt; color: #5c544a; }
+p { margin: 0 0 .7em; orphans: 3; widows: 3; }
+p.label { margin: 1em 0 .3em; font-weight: bold; letter-spacing: .02em; }
+p.note { color: #6f675c; font-style: italic; font-size: 10.5pt; }
+ul { margin: 0 0 .8em; padding-left: 1.4em; } li { margin: 0 0 .25em; }
+table { width: 100%; margin: 0 0 1em; border-collapse: collapse; font-size: 10.5pt; break-inside: auto; }
+th, td { padding: 4px 8px; border: 1px solid #c9c1b3; text-align: left; vertical-align: top; }
+th { background: #efe9de; } tr { break-inside: avoid; }
+</style></head><body>${body.join("\n")}</body></html>`;
   }
-  async function exportStoryAsText(storyId, storyTitle) {
-    const canvases = await loadAllCanvases(storyId);
-    const out = [storyTitle, "=".repeat(storyTitle.length), ""];
-    walk("main", canvases, 0, out, /* @__PURE__ */ new Set());
-    return out.join("\n");
+  function printAsPdf(doc) {
+    return new Promise((resolve, reject) => {
+      const frame = document.createElement("iframe");
+      frame.setAttribute("aria-hidden", "true");
+      frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+      frame.onload = () => {
+        const win = frame.contentWindow;
+        if (!win) return reject(new Error("no print window"));
+        const done = () => setTimeout(() => frame.remove(), 1e3);
+        win.addEventListener("afterprint", done, { once: true });
+        setTimeout(done, 6e4);
+        win.focus();
+        win.print();
+        resolve();
+      };
+      frame.srcdoc = docToHtml(doc);
+      document.body.appendChild(frame);
+    });
   }
-  function downloadText(filename, content) {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  var x = (s) => esc(s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, ""));
+  function runs(text, props = "") {
+    const rPr = props ? `<w:rPr>${props}</w:rPr>` : "";
+    return text.split("\n").map((line, i) => `${i ? `<w:r>${rPr}<w:br/></w:r>` : ""}${line.split("	").map((part, j) => `${j ? `<w:r>${rPr}<w:tab/></w:r>` : ""}<w:r>${rPr}<w:t xml:space="preserve">${x(part)}</w:t></w:r>`).join("")}`).join("");
+  }
+  var para = (style, content, extra = "") => `<w:p><w:pPr><w:pStyle w:val="${style}"/>${extra}</w:pPr>${content}</w:p>`;
+  function docxBody(doc) {
+    const out = [para("Title", runs(doc.title))];
+    for (const b of doc.blocks) {
+      switch (b.kind) {
+        case "heading":
+          out.push(para(`Heading${Math.min(6, b.level)}`, runs(b.text)));
+          break;
+        case "label":
+          out.push(para("Label", runs(b.text)));
+          break;
+        case "para":
+          out.push(b.label ? para("Normal", runs(b.label, "<w:b/>") + `<w:r><w:br/></w:r>` + runs(b.text)) : para("Normal", runs(b.text)));
+          break;
+        case "bullets":
+          for (const i of b.items) {
+            out.push(para("ListBullet", (i.label ? runs(`${i.label}: `, "<w:b/>") : "") + runs(i.text), `<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>`));
+          }
+          break;
+        case "table": {
+          const cell = (text, head) => `<w:tc><w:tcPr>${head ? `<w:shd w:val="clear" w:color="auto" w:fill="EFE9DE"/>` : ""}</w:tcPr>${para("TableText", runs(text, head ? "<w:b/>" : ""))}</w:tc>`;
+          const row = (cells, head) => `<w:tr>${head ? `<w:trPr><w:tblHeader/></w:trPr>` : ""}${cells.map((c) => cell(c, head)).join("")}</w:tr>`;
+          const border = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="C9C1B3"/>`;
+          out.push(
+            `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(border).join("")}</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.columns.map(() => "<w:gridCol/>").join("")}</w:tblGrid>${row(b.columns, true)}${b.rows.map((r) => row(b.columns.map((_, i) => r[i] ?? ""), false)).join("")}</w:tbl>`,
+            para("Normal", "")
+          );
+          break;
+        }
+        case "note":
+          out.push(para("Note", runs(b.text)));
+          break;
+      }
+    }
+    return out.join("");
+  }
+  var W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  var heading = (n, size) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="${n === 1 ? 360 : 240}" w:after="80"/><w:outlineLvl w:val="${n - 1}"/>${n === 1 ? `<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="2" w:color="D6CFC2"/></w:pBdr>` : ""}</w:pPr><w:rPr><w:b/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/>${n === 6 ? `<w:color w:val="5C544A"/>` : ""}</w:rPr></w:style>`;
+  var STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/><w:sz w:val="23"/><w:szCs w:val="23"/><w:color w:val="1F1B16"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="360"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="1F1B16"/></w:pBdr></w:pPr><w:rPr><w:sz w:val="52"/><w:szCs w:val="52"/></w:rPr></w:style>
+${heading(1, 36)}${heading(2, 29)}${heading(3, 25)}${heading(4, 23)}${heading(5, 23)}${heading(6, 22)}
+<w:style w:type="paragraph" w:styleId="Label"><w:name w:val="Card group"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Note"><w:name w:val="Note"/><w:basedOn w:val="Normal"/><w:qFormat/><w:rPr><w:i/><w:color w:val="6F675C"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="60"/><w:ind w:left="720" w:hanging="360"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="TableText"><w:name w:val="Table text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="40" w:after="40" w:line="260" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>
+</w:styles>`;
+  var NUMBERING = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="\u2022"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
+  async function docToDocx(doc) {
+    const mod = await Promise.resolve().then(() => __toESM(require_jszip_min()));
+    const JSZip = mod.default ?? mod;
+    const zip = new JSZip();
+    zip.file(
+      "[Content_Types].xml",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`
+    );
+    zip.file(
+      "_rels/.rels",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`
+    );
+    zip.file(
+      "docProps/core.xml",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(doc.title)}</dc:title><dc:creator>Bibliarch Notes</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${(/* @__PURE__ */ new Date()).toISOString().replace(/\.\d+Z$/, "Z")}</dcterms:created></cp:coreProperties>`
+    );
+    zip.file(
+      "word/_rels/document.xml.rels",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>`
+    );
+    zip.file("word/styles.xml", STYLES);
+    zip.file("word/numbering.xml", NUMBERING);
+    zip.file(
+      "word/document.xml",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${docxBody(doc)}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1300" w:right="1200" w:bottom="1300" w:left="1200" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`
+    );
+    return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", compression: "DEFLATE" });
+  }
+  function downloadFile(filename, content, type = "text/plain;charset=utf-8") {
+    const blob = typeof content === "string" ? new Blob([content], { type }) : content;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -24125,7 +27117,24 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+  async function exportStory(doc, format, baseName) {
+    const name = baseName || "Story";
+    switch (format) {
+      case "docx":
+        downloadFile(`${name}.docx`, await docToDocx(doc));
+        return `Saved \u201C${name}.docx\u201D to your downloads.`;
+      case "md":
+        downloadFile(`${name}.md`, docToMarkdown(doc), "text/markdown;charset=utf-8");
+        return `Saved \u201C${name}.md\u201D to your downloads.`;
+      case "txt":
+        downloadFile(`${name}.txt`, docToText(doc));
+        return `Saved \u201C${name}.txt\u201D to your downloads.`;
+      case "pdf":
+        await printAsPdf(doc);
+        return "In the print window, choose \u201CSave as PDF\u201D.";
+    }
   }
 
   // mock:@/lib/migrate-images
@@ -24139,33 +27148,33 @@
       s /= 100;
       l /= 100;
       const c = (1 - Math.abs(2 * l - 1)) * s;
-      const x = c * (1 - Math.abs(h * 6 % 2 - 1));
+      const x2 = c * (1 - Math.abs(h * 6 % 2 - 1));
       const m = l - c / 2;
       let r = 0, g = 0, b = 0;
       if (h < 1 / 6) {
         r = c;
-        g = x;
+        g = x2;
         b = 0;
       } else if (h < 2 / 6) {
-        r = x;
+        r = x2;
         g = c;
         b = 0;
       } else if (h < 3 / 6) {
         r = 0;
         g = c;
-        b = x;
+        b = x2;
       } else if (h < 4 / 6) {
         r = 0;
-        g = x;
+        g = x2;
         b = c;
       } else if (h < 5 / 6) {
-        r = x;
+        r = x2;
         g = 0;
         b = c;
       } else {
         r = c;
         g = 0;
-        b = x;
+        b = x2;
       }
       return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
     },
@@ -24310,15 +27319,95 @@
   function normalizePalette(value) {
     if (!value || typeof value !== "object") return DEFAULT_PALETTE;
     const v = value;
-    if (v.colors && typeof v.colors === "object") return value;
+    if (v.colors && typeof v.colors === "object") {
+      const given = v.colors;
+      const colors = { ...DEFAULT_PALETTE.colors };
+      for (const key of Object.keys(colors)) {
+        const c = given[key];
+        if (typeof c === "string" && isCssColor(c)) colors[key] = c.trim();
+      }
+      return {
+        ...value,
+        id: typeof v.id === "string" ? v.id : "custom",
+        name: typeof v.name === "string" ? v.name : "Custom Color Palette",
+        colors
+      };
+    }
     if (typeof v.main === "string" && typeof v.complementary === "string" && typeof v.accent === "string") {
-      return { ...generateFromCustomColors(v.main, v.complementary, v.accent), id: typeof v.id === "string" ? v.id : `custom-${Date.now()}` };
+      const d = DEFAULT_PALETTE.colors;
+      const pick = (c, fallback) => isCssColor(c) ? c : fallback;
+      return {
+        ...generateFromCustomColors(pick(v.main, d.nodeDefault), pick(v.complementary, d.nodeText), pick(v.accent, d.canvasBackground)),
+        id: typeof v.id === "string" ? v.id : "custom-legacy"
+      };
     }
     return DEFAULT_PALETTE;
   }
+  var HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+  function isHexColor(value) {
+    return HEX.test(value.trim());
+  }
+  function isCssColor(value) {
+    const v = value.trim();
+    return HEX.test(v) || /^(rgb|rgba|hsl|hsla)\([^()]*\)$/i.test(v);
+  }
+  function isDefaultPalette(p) {
+    return p.id === "default" && JSON.stringify(p.colors) === JSON.stringify(DEFAULT_PALETTE.colors);
+  }
+  function hexToHsl(hex) {
+    if (!isHexColor(hex)) return null;
+    let h = hex.trim().slice(1);
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+    if (max === min) return [0, 0, l * 100];
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const hue = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [hue * 60, s * 100, l * 100];
+  }
+  function luminance(hex) {
+    const hsl = hexToHsl(hex);
+    if (!hsl) return 1;
+    const [r, g, b] = ColorUtils.hslToRgb(...hsl).map((c) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrastRatio(a, b) {
+    const [x2, y] = [luminance(a), luminance(b)].sort((m, n) => n - m);
+    return (x2 + 0.05) / (y + 0.05);
+  }
+  var clampN = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  var INK = "#2b2416";
+  function derivePaletteVars(colors) {
+    const [h, s, l] = hexToHsl(colors.nodeDefault) ?? hexToHsl(DEFAULT_PALETTE.colors.nodeDefault);
+    const fillLight = ColorUtils.hslToHex(h, Math.min(s, 65), 93);
+    const text = isHexColor(colors.nodeText) && contrastRatio(colors.nodeText, fillLight) >= 4.5 ? colors.nodeText : INK;
+    return {
+      "--pal-accent-light": ColorUtils.hslToHex(h, s < 8 ? s : clampN(s, 35, 85), clampN(l, 28, 50)),
+      "--pal-accent-dark": ColorUtils.hslToHex(h, s < 8 ? s : clampN(s, 40, 85), clampN(l, 62, 76)),
+      "--pal-fill-light": fillLight,
+      "--pal-fill-dark": ColorUtils.hslToHex(h, Math.min(s, 35), 22),
+      "--pal-text-light": text
+    };
+  }
+  var PALETTE_PRESETS = [
+    DEFAULT_PALETTE,
+    { ...generateFromCustomColors("#C76A82", "#3A1F2B", "#FBEFF2"), id: "preset-rose", name: "Rose garden", description: "Dusty rose cards on a blush board" },
+    { ...generateFromCustomColors("#3E9B5C", "#1E3326", "#EEF5EC"), id: "preset-forest", name: "Forest", description: "Leaf green on a pale moss board" },
+    { ...generateFromCustomColors("#8A5BB8", "#2A1E3A", "#F3EEF9"), id: "preset-lavender", name: "Lavender", description: "Soft violet with ink text" },
+    { ...generateFromCustomColors("#E8A61C", "#3B2A08", "#FDF6E3"), id: "preset-marigold", name: "Marigold", description: "Warm gold on parchment" },
+    { ...generateFromCustomColors("#1F8A9E", "#12323A", "#EAF5F7"), id: "preset-ocean", name: "Ocean", description: "Teal on a sea-glass board" },
+    { ...generateFromCustomColors("#C0552F", "#3A1A0E", "#FBEFE8"), id: "preset-terracotta", name: "Terracotta", description: "Clay orange, warm and earthy" },
+    { ...generateFromCustomColors("#5B6372", "#1F2329", "#F2F3F5"), id: "preset-slate", name: "Slate", description: "Quiet greys, for when colour distracts" }
+  ];
   function applyPaletteToDOM(palette) {
     const root = document.documentElement;
-    const c = palette.colors ?? normalizePalette(palette).colors;
+    const c = normalizePalette(palette).colors;
+    for (const [name, value] of Object.entries(derivePaletteVars(c))) root.style.setProperty(name, value);
+    document.querySelector(".notes-board-shell")?.setAttribute("data-default-palette", String(isDefaultPalette(normalizePalette(palette))));
     root.style.setProperty("--color-primary", c.primary);
     root.style.setProperty("--color-primary-text", c.primaryText);
     root.style.setProperty("--color-secondary", c.secondary);
@@ -24340,7 +27429,7 @@
   }
 
   // src/components/CanvasView.tsx
-  var import_react5 = __toESM(require_react());
+  var import_react13 = __toESM(require_react());
 
   // node_modules/lucide-react/dist/esm/createLucideIcon.js
   var import_react2 = __toESM(require_react());
@@ -24431,30 +27520,40 @@
     return Component;
   };
 
-  // node_modules/lucide-react/dist/esm/icons/archive.js
+  // node_modules/lucide-react/dist/esm/icons/archive-restore.js
   var __iconNode = [
+    ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
+    ["path", { d: "M4 8v11a2 2 0 0 0 2 2h2", key: "tvwodi" }],
+    ["path", { d: "M20 8v11a2 2 0 0 1-2 2h-2", key: "1gkqxj" }],
+    ["path", { d: "m9 15 3-3 3 3", key: "1pd0qc" }],
+    ["path", { d: "M12 12v9", key: "192myk" }]
+  ];
+  var ArchiveRestore = createLucideIcon("archive-restore", __iconNode);
+
+  // node_modules/lucide-react/dist/esm/icons/archive.js
+  var __iconNode2 = [
     ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
     ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
     ["path", { d: "M10 12h4", key: "a56b0p" }]
   ];
-  var Archive = createLucideIcon("archive", __iconNode);
+  var Archive = createLucideIcon("archive", __iconNode2);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-left.js
-  var __iconNode2 = [
+  var __iconNode3 = [
     ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ];
-  var ArrowLeft = createLucideIcon("arrow-left", __iconNode2);
+  var ArrowLeft = createLucideIcon("arrow-left", __iconNode3);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-right.js
-  var __iconNode3 = [
+  var __iconNode4 = [
     ["path", { d: "M5 12h14", key: "1ays0h" }],
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ];
-  var ArrowRight = createLucideIcon("arrow-right", __iconNode3);
+  var ArrowRight = createLucideIcon("arrow-right", __iconNode4);
 
   // node_modules/lucide-react/dist/esm/icons/book-open.js
-  var __iconNode4 = [
+  var __iconNode5 = [
     ["path", { d: "M12 7v14", key: "1akyts" }],
     [
       "path",
@@ -24464,10 +27563,10 @@
       }
     ]
   ];
-  var BookOpen = createLucideIcon("book-open", __iconNode4);
+  var BookOpen = createLucideIcon("book-open", __iconNode5);
 
   // node_modules/lucide-react/dist/esm/icons/box.js
-  var __iconNode5 = [
+  var __iconNode6 = [
     [
       "path",
       {
@@ -24478,10 +27577,10 @@
     ["path", { d: "m3.3 7 8.7 5 8.7-5", key: "g66t2b" }],
     ["path", { d: "M12 22V12", key: "d0xqtd" }]
   ];
-  var Box = createLucideIcon("box", __iconNode5);
+  var Box = createLucideIcon("box", __iconNode6);
 
   // node_modules/lucide-react/dist/esm/icons/bug.js
-  var __iconNode6 = [
+  var __iconNode7 = [
     ["path", { d: "m8 2 1.88 1.88", key: "fmnt4t" }],
     ["path", { d: "M14.12 3.88 16 2", key: "qol33r" }],
     ["path", { d: "M9 7.13v-1a3.003 3.003 0 1 1 6 0v1", key: "d7y7pr" }],
@@ -24500,55 +27599,98 @@
     ["path", { d: "M22 13h-4", key: "1jl80f" }],
     ["path", { d: "M17.2 17c2.1.1 3.8 1.9 3.8 4", key: "k3fwyw" }]
   ];
-  var Bug = createLucideIcon("bug", __iconNode6);
+  var Bug = createLucideIcon("bug", __iconNode7);
+
+  // node_modules/lucide-react/dist/esm/icons/chart-pie.js
+  var __iconNode8 = [
+    [
+      "path",
+      {
+        d: "M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z",
+        key: "pzmjnu"
+      }
+    ],
+    ["path", { d: "M21.21 15.89A10 10 0 1 1 8 2.83", key: "k2fpak" }]
+  ];
+  var ChartPie = createLucideIcon("chart-pie", __iconNode8);
 
   // node_modules/lucide-react/dist/esm/icons/check.js
-  var __iconNode7 = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-  var Check = createLucideIcon("check", __iconNode7);
+  var __iconNode9 = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
+  var Check = createLucideIcon("check", __iconNode9);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.js
-  var __iconNode8 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-  var ChevronRight = createLucideIcon("chevron-right", __iconNode8);
+  var __iconNode10 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+  var ChevronRight = createLucideIcon("chevron-right", __iconNode10);
 
   // node_modules/lucide-react/dist/esm/icons/circle-question-mark.js
-  var __iconNode9 = [
+  var __iconNode11 = [
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
     ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
     ["path", { d: "M12 17h.01", key: "p32p05" }]
   ];
-  var CircleQuestionMark = createLucideIcon("circle-question-mark", __iconNode9);
+  var CircleQuestionMark = createLucideIcon("circle-question-mark", __iconNode11);
+
+  // node_modules/lucide-react/dist/esm/icons/circle.js
+  var __iconNode12 = [["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]];
+  var Circle = createLucideIcon("circle", __iconNode12);
 
   // node_modules/lucide-react/dist/esm/icons/clock.js
-  var __iconNode10 = [
+  var __iconNode13 = [
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }],
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
   ];
-  var Clock = createLucideIcon("clock", __iconNode10);
+  var Clock = createLucideIcon("clock", __iconNode13);
 
   // node_modules/lucide-react/dist/esm/icons/copy.js
-  var __iconNode11 = [
+  var __iconNode14 = [
     ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
   ];
-  var Copy = createLucideIcon("copy", __iconNode11);
+  var Copy = createLucideIcon("copy", __iconNode14);
 
   // node_modules/lucide-react/dist/esm/icons/corner-right-down.js
-  var __iconNode12 = [
+  var __iconNode15 = [
     ["path", { d: "m10 15 5 5 5-5", key: "1hpjnr" }],
     ["path", { d: "M4 4h7a4 4 0 0 1 4 4v12", key: "wcbgct" }]
   ];
-  var CornerRightDown = createLucideIcon("corner-right-down", __iconNode12);
+  var CornerRightDown = createLucideIcon("corner-right-down", __iconNode15);
+
+  // node_modules/lucide-react/dist/esm/icons/crown.js
+  var __iconNode16 = [
+    [
+      "path",
+      {
+        d: "M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z",
+        key: "1vdc57"
+      }
+    ],
+    ["path", { d: "M5 21h14", key: "11awu3" }]
+  ];
+  var Crown = createLucideIcon("crown", __iconNode16);
 
   // node_modules/lucide-react/dist/esm/icons/download.js
-  var __iconNode13 = [
+  var __iconNode17 = [
     ["path", { d: "M12 15V3", key: "m9g1x1" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ];
-  var Download = createLucideIcon("download", __iconNode13);
+  var Download = createLucideIcon("download", __iconNode17);
+
+  // node_modules/lucide-react/dist/esm/icons/eraser.js
+  var __iconNode18 = [
+    [
+      "path",
+      {
+        d: "M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21",
+        key: "g5wo59"
+      }
+    ],
+    ["path", { d: "m5.082 11.09 8.828 8.828", key: "1wx5vj" }]
+  ];
+  var Eraser = createLucideIcon("eraser", __iconNode18);
 
   // node_modules/lucide-react/dist/esm/icons/eye.js
-  var __iconNode14 = [
+  var __iconNode19 = [
     [
       "path",
       {
@@ -24558,20 +27700,30 @@
     ],
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ];
-  var Eye = createLucideIcon("eye", __iconNode14);
+  var Eye = createLucideIcon("eye", __iconNode19);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.js
-  var __iconNode15 = [
+  var __iconNode20 = [
     ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
     ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
     ["path", { d: "M10 9H8", key: "b1mrlr" }],
     ["path", { d: "M16 13H8", key: "t4e002" }],
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ];
-  var FileText = createLucideIcon("file-text", __iconNode15);
+  var FileText = createLucideIcon("file-text", __iconNode20);
+
+  // node_modules/lucide-react/dist/esm/icons/file-type-2.js
+  var __iconNode21 = [
+    ["path", { d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4", key: "1pf5j1" }],
+    ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+    ["path", { d: "M2 13v-1h6v1", key: "1dh9dg" }],
+    ["path", { d: "M5 12v6", key: "150t9c" }],
+    ["path", { d: "M4 18h2", key: "1xrofg" }]
+  ];
+  var FileType2 = createLucideIcon("file-type-2", __iconNode21);
 
   // node_modules/lucide-react/dist/esm/icons/flag.js
-  var __iconNode16 = [
+  var __iconNode22 = [
     [
       "path",
       {
@@ -24580,10 +27732,31 @@
       }
     ]
   ];
-  var Flag = createLucideIcon("flag", __iconNode16);
+  var Flag = createLucideIcon("flag", __iconNode22);
+
+  // node_modules/lucide-react/dist/esm/icons/folder-cog.js
+  var __iconNode23 = [
+    [
+      "path",
+      {
+        d: "M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3",
+        key: "128dxu"
+      }
+    ],
+    ["path", { d: "m14.305 19.53.923-.382", key: "3m78fa" }],
+    ["path", { d: "m15.228 16.852-.923-.383", key: "npixar" }],
+    ["path", { d: "m16.852 15.228-.383-.923", key: "5xggr7" }],
+    ["path", { d: "m16.852 20.772-.383.924", key: "dpfhf9" }],
+    ["path", { d: "m19.148 15.228.383-.923", key: "1reyyz" }],
+    ["path", { d: "m19.53 21.696-.382-.924", key: "1goivc" }],
+    ["path", { d: "m20.772 16.852.924-.383", key: "htqkph" }],
+    ["path", { d: "m20.772 19.148.924.383", key: "9w9pjp" }],
+    ["circle", { cx: "18", cy: "18", r: "3", key: "1xkwt0" }]
+  ];
+  var FolderCog = createLucideIcon("folder-cog", __iconNode23);
 
   // node_modules/lucide-react/dist/esm/icons/folder-kanban.js
-  var __iconNode17 = [
+  var __iconNode24 = [
     [
       "path",
       {
@@ -24595,10 +27768,10 @@
     ["path", { d: "M12 10v2", key: "hh53o1" }],
     ["path", { d: "M16 10v6", key: "1d6xys" }]
   ];
-  var FolderKanban = createLucideIcon("folder-kanban", __iconNode17);
+  var FolderKanban = createLucideIcon("folder-kanban", __iconNode24);
 
   // node_modules/lucide-react/dist/esm/icons/folder.js
-  var __iconNode18 = [
+  var __iconNode25 = [
     [
       "path",
       {
@@ -24607,10 +27780,56 @@
       }
     ]
   ];
-  var Folder = createLucideIcon("folder", __iconNode18);
+  var Folder = createLucideIcon("folder", __iconNode25);
+
+  // node_modules/lucide-react/dist/esm/icons/frame.js
+  var __iconNode26 = [
+    ["line", { x1: "22", x2: "2", y1: "6", y2: "6", key: "15w7dq" }],
+    ["line", { x1: "22", x2: "2", y1: "18", y2: "18", key: "1ip48p" }],
+    ["line", { x1: "6", x2: "6", y1: "2", y2: "22", key: "a2lnyx" }],
+    ["line", { x1: "18", x2: "18", y1: "2", y2: "22", key: "8vb6jd" }]
+  ];
+  var Frame = createLucideIcon("frame", __iconNode26);
+
+  // node_modules/lucide-react/dist/esm/icons/globe.js
+  var __iconNode27 = [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
+    ["path", { d: "M2 12h20", key: "9i4pu4" }]
+  ];
+  var Globe = createLucideIcon("globe", __iconNode27);
+
+  // node_modules/lucide-react/dist/esm/icons/hash.js
+  var __iconNode28 = [
+    ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+    ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+    ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+    ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+  ];
+  var Hash = createLucideIcon("hash", __iconNode28);
+
+  // node_modules/lucide-react/dist/esm/icons/heart-handshake.js
+  var __iconNode29 = [
+    [
+      "path",
+      {
+        d: "M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762",
+        key: "17lmqv"
+      }
+    ]
+  ];
+  var HeartHandshake = createLucideIcon("heart-handshake", __iconNode29);
+
+  // node_modules/lucide-react/dist/esm/icons/history.js
+  var __iconNode30 = [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+    ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+    ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+  ];
+  var History = createLucideIcon("history", __iconNode30);
 
   // node_modules/lucide-react/dist/esm/icons/house.js
-  var __iconNode19 = [
+  var __iconNode31 = [
     ["path", { d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", key: "5wwlr5" }],
     [
       "path",
@@ -24620,26 +27839,50 @@
       }
     ]
   ];
-  var House = createLucideIcon("house", __iconNode19);
+  var House = createLucideIcon("house", __iconNode31);
+
+  // node_modules/lucide-react/dist/esm/icons/image-down.js
+  var __iconNode32 = [
+    [
+      "path",
+      {
+        d: "M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21",
+        key: "9csbqa"
+      }
+    ],
+    ["path", { d: "m14 19 3 3v-5.5", key: "9ldu5r" }],
+    ["path", { d: "m17 22 3-3", key: "1nkfve" }],
+    ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }]
+  ];
+  var ImageDown = createLucideIcon("image-down", __iconNode32);
 
   // node_modules/lucide-react/dist/esm/icons/image.js
-  var __iconNode20 = [
+  var __iconNode33 = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
     ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
     ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
   ];
-  var Image = createLucideIcon("image", __iconNode20);
+  var Image2 = createLucideIcon("image", __iconNode33);
+
+  // node_modules/lucide-react/dist/esm/icons/layout-dashboard.js
+  var __iconNode34 = [
+    ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1", key: "10lvy0" }],
+    ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1", key: "16une8" }],
+    ["rect", { width: "7", height: "9", x: "14", y: "12", rx: "1", key: "1hutg5" }],
+    ["rect", { width: "7", height: "5", x: "3", y: "16", rx: "1", key: "ldoo1y" }]
+  ];
+  var LayoutDashboard = createLucideIcon("layout-dashboard", __iconNode34);
 
   // node_modules/lucide-react/dist/esm/icons/layout-template.js
-  var __iconNode21 = [
+  var __iconNode35 = [
     ["rect", { width: "18", height: "7", x: "3", y: "3", rx: "1", key: "f1a2em" }],
     ["rect", { width: "9", height: "7", x: "3", y: "14", rx: "1", key: "jqznyg" }],
     ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
   ];
-  var LayoutTemplate = createLucideIcon("layout-template", __iconNode21);
+  var LayoutTemplate = createLucideIcon("layout-template", __iconNode35);
 
   // node_modules/lucide-react/dist/esm/icons/lightbulb.js
-  var __iconNode22 = [
+  var __iconNode36 = [
     [
       "path",
       {
@@ -24650,17 +27893,25 @@
     ["path", { d: "M9 18h6", key: "x1upvd" }],
     ["path", { d: "M10 22h4", key: "ceow96" }]
   ];
-  var Lightbulb = createLucideIcon("lightbulb", __iconNode22);
+  var Lightbulb = createLucideIcon("lightbulb", __iconNode36);
+
+  // node_modules/lucide-react/dist/esm/icons/link-2.js
+  var __iconNode37 = [
+    ["path", { d: "M9 17H7A5 5 0 0 1 7 7h2", key: "8i5ue5" }],
+    ["path", { d: "M15 7h2a5 5 0 1 1 0 10h-2", key: "1b9ql8" }],
+    ["line", { x1: "8", x2: "16", y1: "12", y2: "12", key: "1jonct" }]
+  ];
+  var Link2 = createLucideIcon("link-2", __iconNode37);
 
   // node_modules/lucide-react/dist/esm/icons/link.js
-  var __iconNode23 = [
+  var __iconNode38 = [
     ["path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71", key: "1cjeqo" }],
     ["path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", key: "19qd67" }]
   ];
-  var Link = createLucideIcon("link", __iconNode23);
+  var Link = createLucideIcon("link", __iconNode38);
 
   // node_modules/lucide-react/dist/esm/icons/list.js
-  var __iconNode24 = [
+  var __iconNode39 = [
     ["path", { d: "M3 12h.01", key: "nlz23k" }],
     ["path", { d: "M3 18h.01", key: "1tta3j" }],
     ["path", { d: "M3 6h.01", key: "1rqtza" }],
@@ -24668,32 +27919,50 @@
     ["path", { d: "M8 18h13", key: "1lx6n3" }],
     ["path", { d: "M8 6h13", key: "ik3vkj" }]
   ];
-  var List = createLucideIcon("list", __iconNode24);
+  var List = createLucideIcon("list", __iconNode39);
+
+  // node_modules/lucide-react/dist/esm/icons/loader-circle.js
+  var __iconNode40 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+  var LoaderCircle = createLucideIcon("loader-circle", __iconNode40);
 
   // node_modules/lucide-react/dist/esm/icons/lock.js
-  var __iconNode25 = [
+  var __iconNode41 = [
     ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
   ];
-  var Lock = createLucideIcon("lock", __iconNode25);
+  var Lock = createLucideIcon("lock", __iconNode41);
 
   // node_modules/lucide-react/dist/esm/icons/lock-open.js
-  var __iconNode26 = [
+  var __iconNode42 = [
     ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
     ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
   ];
-  var LockOpen = createLucideIcon("lock-open", __iconNode26);
+  var LockOpen = createLucideIcon("lock-open", __iconNode42);
 
   // node_modules/lucide-react/dist/esm/icons/log-out.js
-  var __iconNode27 = [
+  var __iconNode43 = [
     ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
     ["path", { d: "M21 12H9", key: "dn1m92" }],
     ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
   ];
-  var LogOut = createLucideIcon("log-out", __iconNode27);
+  var LogOut = createLucideIcon("log-out", __iconNode43);
+
+  // node_modules/lucide-react/dist/esm/icons/magnet.js
+  var __iconNode44 = [
+    ["path", { d: "m12 15 4 4", key: "lnac28" }],
+    [
+      "path",
+      {
+        d: "M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z",
+        key: "nlhkjb"
+      }
+    ],
+    ["path", { d: "m5 8 4 4", key: "j6kj7e" }]
+  ];
+  var Magnet = createLucideIcon("magnet", __iconNode44);
 
   // node_modules/lucide-react/dist/esm/icons/map-pin.js
-  var __iconNode28 = [
+  var __iconNode45 = [
     [
       "path",
       {
@@ -24703,10 +27972,10 @@
     ],
     ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
   ];
-  var MapPin = createLucideIcon("map-pin", __iconNode28);
+  var MapPin = createLucideIcon("map-pin", __iconNode45);
 
   // node_modules/lucide-react/dist/esm/icons/message-circle.js
-  var __iconNode29 = [
+  var __iconNode46 = [
     [
       "path",
       {
@@ -24715,10 +27984,10 @@
       }
     ]
   ];
-  var MessageCircle = createLucideIcon("message-circle", __iconNode29);
+  var MessageCircle = createLucideIcon("message-circle", __iconNode46);
 
   // node_modules/lucide-react/dist/esm/icons/message-square.js
-  var __iconNode30 = [
+  var __iconNode47 = [
     [
       "path",
       {
@@ -24727,10 +27996,24 @@
       }
     ]
   ];
-  var MessageSquare = createLucideIcon("message-square", __iconNode30);
+  var MessageSquare = createLucideIcon("message-square", __iconNode47);
+
+  // node_modules/lucide-react/dist/esm/icons/minus.js
+  var __iconNode48 = [["path", { d: "M5 12h14", key: "1ays0h" }]];
+  var Minus = createLucideIcon("minus", __iconNode48);
+
+  // node_modules/lucide-react/dist/esm/icons/network.js
+  var __iconNode49 = [
+    ["rect", { x: "16", y: "16", width: "6", height: "6", rx: "1", key: "4q2zg0" }],
+    ["rect", { x: "2", y: "16", width: "6", height: "6", rx: "1", key: "8cvhb9" }],
+    ["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1", key: "1egb70" }],
+    ["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3", key: "1jsf9p" }],
+    ["path", { d: "M12 12V8", key: "2874zd" }]
+  ];
+  var Network = createLucideIcon("network", __iconNode49);
 
   // node_modules/lucide-react/dist/esm/icons/palette.js
-  var __iconNode31 = [
+  var __iconNode50 = [
     [
       "path",
       {
@@ -24743,18 +28026,18 @@
     ["circle", { cx: "6.5", cy: "12.5", r: ".5", fill: "currentColor", key: "qy21gx" }],
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
   ];
-  var Palette = createLucideIcon("palette", __iconNode31);
+  var Palette = createLucideIcon("palette", __iconNode50);
 
   // node_modules/lucide-react/dist/esm/icons/panel-left-open.js
-  var __iconNode32 = [
+  var __iconNode51 = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
     ["path", { d: "M9 3v18", key: "fh3hqa" }],
     ["path", { d: "m14 9 3 3-3 3", key: "8010ee" }]
   ];
-  var PanelLeftOpen = createLucideIcon("panel-left-open", __iconNode32);
+  var PanelLeftOpen = createLucideIcon("panel-left-open", __iconNode51);
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.js
-  var __iconNode33 = [
+  var __iconNode52 = [
     ["path", { d: "M13 21h8", key: "1jsn5i" }],
     [
       "path",
@@ -24764,10 +28047,10 @@
       }
     ]
   ];
-  var PenLine = createLucideIcon("pen-line", __iconNode33);
+  var PenLine = createLucideIcon("pen-line", __iconNode52);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.js
-  var __iconNode34 = [
+  var __iconNode53 = [
     [
       "path",
       {
@@ -24777,24 +28060,66 @@
     ],
     ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
   ];
-  var Pencil = createLucideIcon("pencil", __iconNode34);
+  var Pencil = createLucideIcon("pencil", __iconNode53);
 
   // node_modules/lucide-react/dist/esm/icons/plus.js
-  var __iconNode35 = [
+  var __iconNode54 = [
     ["path", { d: "M5 12h14", key: "1ays0h" }],
     ["path", { d: "M12 5v14", key: "s699le" }]
   ];
-  var Plus = createLucideIcon("plus", __iconNode35);
+  var Plus = createLucideIcon("plus", __iconNode54);
+
+  // node_modules/lucide-react/dist/esm/icons/printer.js
+  var __iconNode55 = [
+    [
+      "path",
+      {
+        d: "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",
+        key: "143wyd"
+      }
+    ],
+    ["path", { d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6", key: "1itne7" }],
+    ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
+  ];
+  var Printer = createLucideIcon("printer", __iconNode55);
+
+  // node_modules/lucide-react/dist/esm/icons/rectangle-horizontal.js
+  var __iconNode56 = [
+    ["rect", { width: "20", height: "12", x: "2", y: "6", rx: "2", key: "9lu3g6" }]
+  ];
+  var RectangleHorizontal = createLucideIcon("rectangle-horizontal", __iconNode56);
+
+  // node_modules/lucide-react/dist/esm/icons/redo-2.js
+  var __iconNode57 = [
+    ["path", { d: "m15 14 5-5-5-5", key: "12vg1m" }],
+    ["path", { d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13", key: "6uklza" }]
+  ];
+  var Redo2 = createLucideIcon("redo-2", __iconNode57);
+
+  // node_modules/lucide-react/dist/esm/icons/rotate-ccw.js
+  var __iconNode58 = [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+    ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
+  ];
+  var RotateCcw = createLucideIcon("rotate-ccw", __iconNode58);
 
   // node_modules/lucide-react/dist/esm/icons/search.js
-  var __iconNode36 = [
+  var __iconNode59 = [
     ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ];
-  var Search = createLucideIcon("search", __iconNode36);
+  var Search = createLucideIcon("search", __iconNode59);
+
+  // node_modules/lucide-react/dist/esm/icons/separator-vertical.js
+  var __iconNode60 = [
+    ["path", { d: "M12 3v18", key: "108xh3" }],
+    ["path", { d: "m16 16 4-4-4-4", key: "1js579" }],
+    ["path", { d: "m8 8-4 4 4 4", key: "1whems" }]
+  ];
+  var SeparatorVertical = createLucideIcon("separator-vertical", __iconNode60);
 
   // node_modules/lucide-react/dist/esm/icons/settings.js
-  var __iconNode37 = [
+  var __iconNode61 = [
     [
       "path",
       {
@@ -24804,10 +28129,24 @@
     ],
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ];
-  var Settings = createLucideIcon("settings", __iconNode37);
+  var Settings = createLucideIcon("settings", __iconNode61);
+
+  // node_modules/lucide-react/dist/esm/icons/shapes.js
+  var __iconNode62 = [
+    [
+      "path",
+      {
+        d: "M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z",
+        key: "1bo67w"
+      }
+    ],
+    ["rect", { x: "3", y: "14", width: "7", height: "7", rx: "1", key: "1bkyp8" }],
+    ["circle", { cx: "17.5", cy: "17.5", r: "3.5", key: "w3z12y" }]
+  ];
+  var Shapes = createLucideIcon("shapes", __iconNode62);
 
   // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.js
-  var __iconNode38 = [
+  var __iconNode63 = [
     ["line", { x1: "21", x2: "14", y1: "4", y2: "4", key: "obuewd" }],
     ["line", { x1: "10", x2: "3", y1: "4", y2: "4", key: "1q6298" }],
     ["line", { x1: "21", x2: "12", y1: "12", y2: "12", key: "1iu8h1" }],
@@ -24818,10 +28157,10 @@
     ["line", { x1: "8", x2: "8", y1: "10", y2: "14", key: "1i6ji0" }],
     ["line", { x1: "16", x2: "16", y1: "18", y2: "22", key: "1lctlv" }]
   ];
-  var SlidersHorizontal = createLucideIcon("sliders-horizontal", __iconNode38);
+  var SlidersHorizontal = createLucideIcon("sliders-horizontal", __iconNode63);
 
   // node_modules/lucide-react/dist/esm/icons/sliders-vertical.js
-  var __iconNode39 = [
+  var __iconNode64 = [
     ["line", { x1: "4", x2: "4", y1: "21", y2: "14", key: "1p332r" }],
     ["line", { x1: "4", x2: "4", y1: "10", y2: "3", key: "gb41h5" }],
     ["line", { x1: "12", x2: "12", y1: "21", y2: "12", key: "hf2csr" }],
@@ -24832,17 +28171,31 @@
     ["line", { x1: "10", x2: "14", y1: "8", y2: "8", key: "1yglbp" }],
     ["line", { x1: "18", x2: "22", y1: "16", y2: "16", key: "1jxqpz" }]
   ];
-  var SlidersVertical = createLucideIcon("sliders-vertical", __iconNode39);
+  var SlidersVertical = createLucideIcon("sliders-vertical", __iconNode64);
+
+  // node_modules/lucide-react/dist/esm/icons/spline.js
+  var __iconNode65 = [
+    ["circle", { cx: "19", cy: "5", r: "2", key: "mhkx31" }],
+    ["circle", { cx: "5", cy: "19", r: "2", key: "v8kfzx" }],
+    ["path", { d: "M5 17A12 12 0 0 1 17 5", key: "1okkup" }]
+  ];
+  var Spline = createLucideIcon("spline", __iconNode65);
+
+  // node_modules/lucide-react/dist/esm/icons/square.js
+  var __iconNode66 = [
+    ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]
+  ];
+  var Square = createLucideIcon("square", __iconNode66);
 
   // node_modules/lucide-react/dist/esm/icons/sticky-note.js
-  var __iconNode40 = [
+  var __iconNode67 = [
     ["path", { d: "M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z", key: "qazsjp" }],
     ["path", { d: "M15 3v4a2 2 0 0 0 2 2h4", key: "40519r" }]
   ];
-  var StickyNote = createLucideIcon("sticky-note", __iconNode40);
+  var StickyNote = createLucideIcon("sticky-note", __iconNode67);
 
   // node_modules/lucide-react/dist/esm/icons/sun.js
-  var __iconNode41 = [
+  var __iconNode68 = [
     ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }],
     ["path", { d: "M12 2v2", key: "tus03m" }],
     ["path", { d: "M12 20v2", key: "1lh1kg" }],
@@ -24853,10 +28206,25 @@
     ["path", { d: "m6.34 17.66-1.41 1.41", key: "1m8zz5" }],
     ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
   ];
-  var Sun = createLucideIcon("sun", __iconNode41);
+  var Sun = createLucideIcon("sun", __iconNode68);
+
+  // node_modules/lucide-react/dist/esm/icons/swatch-book.js
+  var __iconNode69 = [
+    ["path", { d: "M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z", key: "1ldrpk" }],
+    ["path", { d: "M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7", key: "11i5po" }],
+    ["path", { d: "M 7 17h.01", key: "1euzgo" }],
+    [
+      "path",
+      {
+        d: "m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8",
+        key: "o2gii7"
+      }
+    ]
+  ];
+  var SwatchBook = createLucideIcon("swatch-book", __iconNode69);
 
   // node_modules/lucide-react/dist/esm/icons/table-2.js
-  var __iconNode42 = [
+  var __iconNode70 = [
     [
       "path",
       {
@@ -24865,20 +28233,41 @@
       }
     ]
   ];
-  var Table2 = createLucideIcon("table-2", __iconNode42);
+  var Table2 = createLucideIcon("table-2", __iconNode70);
 
   // node_modules/lucide-react/dist/esm/icons/trash-2.js
-  var __iconNode43 = [
+  var __iconNode71 = [
     ["path", { d: "M10 11v6", key: "nco0om" }],
     ["path", { d: "M14 11v6", key: "outv1u" }],
     ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
     ["path", { d: "M3 6h18", key: "d0wm0j" }],
     ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
   ];
-  var Trash2 = createLucideIcon("trash-2", __iconNode43);
+  var Trash2 = createLucideIcon("trash-2", __iconNode71);
+
+  // node_modules/lucide-react/dist/esm/icons/type.js
+  var __iconNode72 = [
+    ["path", { d: "M12 4v16", key: "1654pz" }],
+    ["path", { d: "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2", key: "e0r10z" }],
+    ["path", { d: "M9 20h6", key: "s66wpe" }]
+  ];
+  var Type = createLucideIcon("type", __iconNode72);
+
+  // node_modules/lucide-react/dist/esm/icons/undo-2.js
+  var __iconNode73 = [
+    ["path", { d: "M9 14 4 9l5-5", key: "102s5s" }],
+    ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11", key: "f3b9sd" }]
+  ];
+  var Undo2 = createLucideIcon("undo-2", __iconNode73);
+
+  // node_modules/lucide-react/dist/esm/icons/unlink-2.js
+  var __iconNode74 = [
+    ["path", { d: "M15 7h2a5 5 0 0 1 0 10h-2m-6 0H7A5 5 0 0 1 7 7h2", key: "1re2ne" }]
+  ];
+  var Unlink2 = createLucideIcon("unlink-2", __iconNode74);
 
   // node_modules/lucide-react/dist/esm/icons/unlink.js
-  var __iconNode44 = [
+  var __iconNode75 = [
     [
       "path",
       {
@@ -24898,81 +28287,969 @@
     ["line", { x1: "16", x2: "16", y1: "19", y2: "22", key: "rzdirn" }],
     ["line", { x1: "19", x2: "22", y1: "16", y2: "16", key: "ox905f" }]
   ];
-  var Unlink = createLucideIcon("unlink", __iconNode44);
+  var Unlink = createLucideIcon("unlink", __iconNode75);
 
   // node_modules/lucide-react/dist/esm/icons/upload.js
-  var __iconNode45 = [
+  var __iconNode76 = [
     ["path", { d: "M12 3v12", key: "1x0j5s" }],
     ["path", { d: "m17 8-5-5-5 5", key: "7q97r8" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
   ];
-  var Upload = createLucideIcon("upload", __iconNode45);
+  var Upload = createLucideIcon("upload", __iconNode76);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.js
-  var __iconNode46 = [
+  var __iconNode77 = [
     ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
     ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }],
     ["line", { x1: "19", x2: "19", y1: "8", y2: "14", key: "1bvyxn" }],
     ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
   ];
-  var UserPlus = createLucideIcon("user-plus", __iconNode46);
+  var UserPlus = createLucideIcon("user-plus", __iconNode77);
 
   // node_modules/lucide-react/dist/esm/icons/user-round.js
-  var __iconNode47 = [
+  var __iconNode78 = [
     ["circle", { cx: "12", cy: "8", r: "5", key: "1hypcn" }],
     ["path", { d: "M20 21a8 8 0 0 0-16 0", key: "rfgkzh" }]
   ];
-  var UserRound = createLucideIcon("user-round", __iconNode47);
+  var UserRound = createLucideIcon("user-round", __iconNode78);
 
   // node_modules/lucide-react/dist/esm/icons/user.js
-  var __iconNode48 = [
+  var __iconNode79 = [
     ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
     ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
   ];
-  var User = createLucideIcon("user", __iconNode48);
+  var User = createLucideIcon("user", __iconNode79);
 
   // node_modules/lucide-react/dist/esm/icons/users.js
-  var __iconNode49 = [
+  var __iconNode80 = [
     ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
     ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744", key: "16gr8j" }],
     ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87", key: "kshegd" }],
     ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
   ];
-  var Users = createLucideIcon("users", __iconNode49);
+  var Users = createLucideIcon("users", __iconNode80);
+
+  // node_modules/lucide-react/dist/esm/icons/workflow.js
+  var __iconNode81 = [
+    ["rect", { width: "8", height: "8", x: "3", y: "3", rx: "2", key: "by2w9f" }],
+    ["path", { d: "M7 11v4a2 2 0 0 0 2 2h4", key: "xkn7yn" }],
+    ["rect", { width: "8", height: "8", x: "13", y: "13", rx: "2", key: "1cgmvn" }]
+  ];
+  var Workflow = createLucideIcon("workflow", __iconNode81);
 
   // node_modules/lucide-react/dist/esm/icons/x.js
-  var __iconNode50 = [
+  var __iconNode82 = [
     ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ];
-  var X = createLucideIcon("x", __iconNode50);
+  var X = createLucideIcon("x", __iconNode82);
 
   // src/components/NodeCard.tsx
-  var import_react4 = __toESM(require_react());
+  var import_react11 = __toESM(require_react());
 
   // src/components/RelationshipEditor.tsx
-  var import_react3 = __toESM(require_react());
+  var import_react6 = __toESM(require_react());
   var import_react_dom = __toESM(require_react_dom());
+
+  // src/lib/use-shared-relationships.ts
+  var import_react4 = __toESM(require_react());
+
+  // node_modules/zustand/esm/vanilla.mjs
+  var createStoreImpl = (createState) => {
+    let state;
+    const listeners = /* @__PURE__ */ new Set();
+    const setState = (partial, replace) => {
+      const nextState = typeof partial === "function" ? partial(state) : partial;
+      if (!Object.is(nextState, state)) {
+        const previousState = state;
+        state = (replace != null ? replace : typeof nextState !== "object" || nextState === null) ? nextState : Object.assign({}, state, nextState);
+        listeners.forEach((listener) => listener(state, previousState));
+      }
+    };
+    const getState = () => state;
+    const getInitialState = () => initialState;
+    const subscribe2 = (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    };
+    const api = { setState, getState, getInitialState, subscribe: subscribe2 };
+    const initialState = state = createState(setState, getState, api);
+    return api;
+  };
+  var createStore = ((createState) => createState ? createStoreImpl(createState) : createStoreImpl);
+
+  // node_modules/zustand/esm/react.mjs
+  var import_react3 = __toESM(require_react(), 1);
+  var identity = (arg) => arg;
+  function useStore(api, selector = identity) {
+    const slice = import_react3.default.useSyncExternalStore(
+      api.subscribe,
+      import_react3.default.useCallback(() => selector(api.getState()), [api, selector]),
+      import_react3.default.useCallback(() => selector(api.getInitialState()), [api, selector])
+    );
+    import_react3.default.useDebugValue(slice);
+    return slice;
+  }
+  var createImpl = (createState) => {
+    const api = createStore(createState);
+    const useBoundStore = (selector) => useStore(api, selector);
+    Object.assign(useBoundStore, api);
+    return useBoundStore;
+  };
+  var create2 = ((createState) => createState ? createImpl(createState) : createImpl);
+
+  // src/lib/node-merge.ts
+  function emptyChangeSet() {
+    return { nodes: /* @__PURE__ */ new Set(), deletedNodes: /* @__PURE__ */ new Set(), conns: /* @__PURE__ */ new Set(), deletedConns: /* @__PURE__ */ new Set(), palette: false };
+  }
+  function isEmptyChangeSet(cs) {
+    return !cs.palette && !cs.nodes.size && !cs.deletedNodes.size && !cs.conns.size && !cs.deletedConns.size;
+  }
+  function diffList(prev, next, changed, deleted) {
+    const before = new Map(prev.map((x2) => [x2.id, x2]));
+    const seen = /* @__PURE__ */ new Set();
+    for (const x2 of next) {
+      seen.add(x2.id);
+      if (before.get(x2.id) !== x2) changed.add(x2.id);
+    }
+    for (const id of before.keys()) if (!seen.has(id)) deleted.add(id);
+  }
+  function diffBoards(prev, next) {
+    const cs = emptyChangeSet();
+    if (prev.nodes !== next.nodes) diffList(prev.nodes, next.nodes, cs.nodes, cs.deletedNodes);
+    if (prev.connections !== next.connections) diffList(prev.connections, next.connections, cs.conns, cs.deletedConns);
+    cs.palette = prev.palette !== next.palette;
+    return cs;
+  }
+  function addChanges(into, later) {
+    for (const id of later.nodes) {
+      into.nodes.add(id);
+      into.deletedNodes.delete(id);
+    }
+    for (const id of later.deletedNodes) {
+      into.deletedNodes.add(id);
+      into.nodes.delete(id);
+    }
+    for (const id of later.conns) {
+      into.conns.add(id);
+      into.deletedConns.delete(id);
+    }
+    for (const id of later.deletedConns) {
+      into.deletedConns.add(id);
+      into.conns.delete(id);
+    }
+    into.palette = into.palette || later.palette;
+    return into;
+  }
+  function cloneChangeSet(cs) {
+    return addChanges(emptyChangeSet(), cs);
+  }
+  function fingerprint(value) {
+    return JSON.stringify(
+      value,
+      (_k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v
+    );
+  }
+  function isPlainObject(v) {
+    return !!v && typeof v === "object" && !Array.isArray(v);
+  }
+  function mergeFields(server, local, origin) {
+    const out = { ...server };
+    for (const key of /* @__PURE__ */ new Set([...Object.keys(local), ...Object.keys(origin)])) {
+      const l = local[key];
+      const o = origin[key];
+      if (fingerprint(l) === fingerprint(o)) continue;
+      const sv = server[key];
+      if (isPlainObject(l) && isPlainObject(o) && isPlainObject(sv)) out[key] = mergeFields(sv, l, o);
+      else if (l === void 0) delete out[key];
+      else out[key] = l;
+    }
+    return out;
+  }
+  function mergeCard(server, local, origin) {
+    if (!origin || server === origin || fingerprint(server) === fingerprint(origin)) return local;
+    return mergeFields(server, local, origin);
+  }
+  function mergeById(base, local, changed, deleted, origins2) {
+    if (!changed.size && !deleted.size) return base;
+    const mine = new Map(local.map((x2) => [x2.id, x2]));
+    const out = [];
+    const placed = /* @__PURE__ */ new Set();
+    for (const x2 of base) {
+      if (deleted.has(x2.id)) continue;
+      const m = changed.has(x2.id) ? mine.get(x2.id) : void 0;
+      const replacement = m && origins2 ? mergeCard(x2, m, origins2.get(x2.id)) : m;
+      out.push(replacement ?? x2);
+      placed.add(x2.id);
+    }
+    for (const x2 of local) if (changed.has(x2.id) && !placed.has(x2.id) && !deleted.has(x2.id)) out.push(x2);
+    return out;
+  }
+  function mergeBoard(base, local, mine, origins2) {
+    return {
+      nodes: mergeById(base.nodes, local.nodes, mine.nodes, mine.deletedNodes, origins2?.nodes),
+      connections: mergeById(base.connections, local.connections, mine.conns, mine.deletedConns, origins2?.conns),
+      palette: mine.palette ? local.palette : base.palette
+    };
+  }
+  function deltaFrom(board, cs) {
+    const nodes2 = new Map(board.nodes.map((n) => [n.id, n]));
+    const conns = new Map(board.connections.map((c) => [c.id, c]));
+    return {
+      upserts: [...cs.nodes].map((id) => nodes2.get(id)).filter(Boolean),
+      deletedNodes: [...cs.deletedNodes],
+      connUpserts: [...cs.conns].map((id) => conns.get(id)).filter(Boolean),
+      deletedConns: [...cs.deletedConns],
+      ...cs.palette ? { palette: { value: board.palette } } : {}
+    };
+  }
+  function changeSetOfDelta(d) {
+    return {
+      nodes: new Set(d.upserts.map((n) => n.id)),
+      deletedNodes: new Set(d.deletedNodes),
+      conns: new Set(d.connUpserts.map((c) => c.id)),
+      deletedConns: new Set(d.deletedConns),
+      palette: !!d.palette
+    };
+  }
+  function applyDelta(board, d) {
+    const remote = {
+      nodes: d.upserts,
+      connections: d.connUpserts,
+      palette: d.palette ? d.palette.value : board.palette
+    };
+    return mergeBoard(board, remote, changeSetOfDelta(d));
+  }
+  function dropChanges(mine, theirs) {
+    for (const id of [...theirs.nodes, ...theirs.deletedNodes]) {
+      mine.nodes.delete(id);
+      mine.deletedNodes.delete(id);
+    }
+    for (const id of [...theirs.conns, ...theirs.deletedConns]) {
+      mine.conns.delete(id);
+      mine.deletedConns.delete(id);
+    }
+    if (theirs.palette) mine.palette = false;
+  }
+  function originsOf(board) {
+    return { nodes: new Map(board.nodes.map((n) => [n.id, n])), conns: new Map(board.connections.map((c) => [c.id, c])) };
+  }
+  function noteDeltaOrigins(origins2, d) {
+    for (const n of d.upserts) origins2.nodes.set(n.id, n);
+    for (const id of d.deletedNodes) origins2.nodes.delete(id);
+    for (const c of d.connUpserts) origins2.conns.set(c.id, c);
+    for (const id of d.deletedConns) origins2.conns.delete(id);
+  }
+
+  // src/lib/history.ts
+  var COALESCE_MS = 3e3;
+  var MAX_STEPS = 200;
+  var History2 = class {
+    constructor() {
+      this.undoStack = [];
+      this.redoStack = [];
+      this.nextId = 1;
+      this.gesture = null;
+      this.gestureCount = 0;
+    }
+    get canUndo() {
+      return this.undoStack.length > 0;
+    }
+    get canRedo() {
+      return this.redoStack.length > 0;
+    }
+    get topId() {
+      return this.undoStack[this.undoStack.length - 1]?.id ?? null;
+    }
+    clear() {
+      this.undoStack = [];
+      this.redoStack = [];
+      this.gesture = null;
+    }
+    /** Pointer went down: whatever comes next starts a fresh step and stays one step until the pointer is released. */
+    beginGesture() {
+      this.seal();
+      this.gesture = ++this.gestureCount;
+    }
+    endGesture() {
+      const top = this.undoStack[this.undoStack.length - 1];
+      if (top && this.gesture !== null && top.gesture === this.gesture) top.sealed = true;
+      this.gesture = null;
+    }
+    /** Ends coalescing (an input lost focus, a dialog closed…). */
+    seal() {
+      const top = this.undoStack[this.undoStack.length - 1];
+      if (top) top.sealed = true;
+    }
+    record(canvasType, before, after, key, now) {
+      const top = this.undoStack[this.undoStack.length - 1];
+      const sameGesture = this.gesture !== null && top?.gesture === this.gesture;
+      const sameRun = !!top && top.key === key && now - top.at < COALESCE_MS && top.gesture === null && this.gesture === null;
+      if (top && !top.sealed && (sameGesture || sameRun)) {
+        const board = top.boards[canvasType];
+        if (board) board.after = after;
+        else top.boards[canvasType] = { before, after };
+        top.at = now;
+      } else {
+        this.undoStack.push({ id: this.nextId++, key, at: now, gesture: this.gesture, sealed: false, boards: { [canvasType]: { before, after } } });
+        if (this.undoStack.length > MAX_STEPS) this.undoStack.shift();
+      }
+      this.redoStack = [];
+    }
+    popUndo() {
+      const step = this.undoStack.pop() ?? null;
+      if (step) {
+        step.sealed = true;
+        this.redoStack.push(step);
+      }
+      return step;
+    }
+    popRedo() {
+      const step = this.redoStack.pop() ?? null;
+      if (step) this.undoStack.push(step);
+      return step;
+    }
+  };
+  function revertList(current, from, to) {
+    if (from === to) return current;
+    const fromMap = new Map(from.map((x2) => [x2.id, x2]));
+    const toMap = new Map(to.map((x2) => [x2.id, x2]));
+    const touched = /* @__PURE__ */ new Set();
+    for (const [id, x2] of fromMap) if (toMap.get(id) !== x2) touched.add(id);
+    for (const [id, x2] of toMap) if (fromMap.get(id) !== x2) touched.add(id);
+    if (!touched.size) return current;
+    const out = [];
+    const present = /* @__PURE__ */ new Set();
+    for (const x2 of current) {
+      if (!touched.has(x2.id)) {
+        out.push(x2);
+        present.add(x2.id);
+        continue;
+      }
+      const target = toMap.get(x2.id);
+      if (target) {
+        out.push(target);
+        present.add(x2.id);
+      }
+    }
+    to.forEach((x2, i) => {
+      if (!touched.has(x2.id) || present.has(x2.id)) return;
+      let at = 0;
+      for (let j = i - 1; j >= 0; j--) {
+        const k = out.findIndex((y) => y.id === to[j].id);
+        if (k >= 0) {
+          at = k + 1;
+          break;
+        }
+      }
+      out.splice(at, 0, x2);
+      present.add(x2.id);
+    });
+    return out;
+  }
+  function revertStep(current, from, to) {
+    return {
+      nodes: revertList(current.nodes, from.nodes, to.nodes),
+      connections: revertList(current.connections, from.connections, to.connections),
+      palette: from.palette !== to.palette ? to.palette : current.palette
+    };
+  }
+
+  // src/lib/safety-net.ts
+  var SNAPSHOT_EVERY_MS = 10 * 60 * 1e3;
+  var DELETED_KEEP_DAYS = 30;
+  var db = () => createClient();
+  var available = null;
+  function missingTable(error) {
+    if (!error) return false;
+    return error.code === "42P01" || error.code === "PGRST205" || /does not exist|could not find the table/i.test(error.message ?? "");
+  }
+  function note(error) {
+    if (missingTable(error)) available = false;
+    else if (!error) available = true;
+    else console.warn("Safety net:", error.message);
+  }
+  async function recordDeletedNode(storyId, canvasType, node, members, connections) {
+    if (available === false) return;
+    const { error } = await db().from("deleted_nodes").insert({ story_id: storyId, canvas_type: canvasType, node, members, connections });
+    note(error);
+  }
+  async function listDeletedNodes(storyId) {
+    const since = new Date(Date.now() - DELETED_KEEP_DAYS * 864e5).toISOString();
+    const { data, error } = await db().from("deleted_nodes").select("id, story_id, canvas_type, node, members, connections, deleted_at").eq("story_id", storyId).is("restored_at", null).gte("deleted_at", since).order("deleted_at", { ascending: false }).limit(200);
+    note(error);
+    return error ? null : data;
+  }
+  async function markRestored(id) {
+    const { error } = await db().from("deleted_nodes").update({ restored_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", id);
+    note(error);
+  }
+  var lastSnapshot = /* @__PURE__ */ new Map();
+  async function maybeSnapshot(storyId, canvasType, board, opts = {}) {
+    if (available === false || !board.nodes.length) return;
+    const key = `${storyId}:${canvasType}`;
+    const now = Date.now();
+    if (!opts.force) {
+      let last = lastSnapshot.get(key);
+      if (last === void 0) {
+        lastSnapshot.set(key, now);
+        const { data, error: error2 } = await db().from("canvas_snapshots").select("created_at").eq("story_id", storyId).eq("canvas_type", canvasType).order("created_at", { ascending: false }).limit(1);
+        note(error2);
+        if (error2) return;
+        last = data?.[0] ? new Date(data[0].created_at).getTime() : 0;
+      }
+      if (now - last < SNAPSHOT_EVERY_MS) {
+        lastSnapshot.set(key, last);
+        return;
+      }
+    }
+    lastSnapshot.set(key, now);
+    const { error } = await db().from("canvas_snapshots").insert({
+      story_id: storyId,
+      canvas_type: canvasType,
+      nodes: board.nodes,
+      connections: board.connections,
+      palette: board.palette ?? null,
+      reason: opts.reason ?? "autosave"
+    });
+    note(error);
+  }
+  async function listSnapshots(storyId, canvasType) {
+    const { data, error } = await db().from("canvas_snapshots").select("id, canvas_type, nodes, connections, palette, created_at, reason").eq("story_id", storyId).eq("canvas_type", canvasType).order("created_at", { ascending: false }).limit(20);
+    note(error);
+    return error ? null : data;
+  }
+  function boardOf(row) {
+    return { nodes: row.nodes, connections: row.connections, palette: row.palette };
+  }
+
+  // src/lib/restore.ts
+  function captureDeleted(board, nodeId) {
+    const node = board.nodes.find((n) => n.id === nodeId);
+    if (!node) return null;
+    const members = (node.childIds ?? []).map((id) => board.nodes.find((n) => n.id === id)).filter(Boolean);
+    const connections = board.connections.filter((c) => c.from === nodeId || c.to === nodeId);
+    return { node, members, connections };
+  }
+  function restoreDeleted(board, rec) {
+    const byId = new Map(board.nodes.map((n) => [n.id, n]));
+    if (byId.has(rec.node.id)) return null;
+    const node = { ...rec.node };
+    let nodes2 = [...board.nodes];
+    if (node.childIds?.length) {
+      const kept = [];
+      for (const id of node.childIds) {
+        const live = byId.get(id);
+        if (live) {
+          if (live.parentId && live.parentId !== node.id && byId.has(live.parentId)) continue;
+          nodes2 = nodes2.map((n) => n.id === id ? { ...n, parentId: node.id } : n);
+          kept.push(id);
+        } else {
+          const saved = rec.members.find((m) => m.id === id);
+          if (saved) {
+            nodes2.push({ ...saved, parentId: node.id });
+            kept.push(id);
+          }
+        }
+      }
+      node.childIds = kept;
+    }
+    if (node.parentId) {
+      const parent = byId.get(node.parentId);
+      if (parent) nodes2 = nodes2.map((n) => n.id === parent.id ? { ...n, childIds: [...(n.childIds ?? []).filter((c) => c !== node.id), node.id] } : n);
+      else node.parentId = void 0;
+    }
+    nodes2.push(node);
+    const present = new Set(nodes2.map((n) => n.id));
+    const connIds = new Set(board.connections.map((c) => c.id));
+    const connections = [...board.connections, ...rec.connections.filter((c) => !connIds.has(c.id) && present.has(c.from) && present.has(c.to))];
+    return { nodes: nodes2, connections, palette: board.palette };
+  }
+
+  // src/lib/store.ts
+  var SAVE_DEBOUNCE_MS = 600;
+  var SAVE_RETRY_MS = 4e3;
+  var SAVE_ATTEMPTS = 5;
+  var saveTimers = /* @__PURE__ */ new Map();
+  var saveChains = /* @__PURE__ */ new Map();
+  var dirty = /* @__PURE__ */ new Map();
+  var saving = /* @__PURE__ */ new Map();
+  var unbroadcast = /* @__PURE__ */ new Map();
+  var origins = /* @__PURE__ */ new Map();
+  var history = new History2();
+  var historyPaused = 0;
+  var SaveDeniedError = class extends Error {
+  };
+  function emptyCanvas(storyId, canvasType) {
+    return {
+      id: canvasType,
+      // real id arrives from the server on first save; harmless placeholder until then
+      story_id: storyId,
+      canvas_type: canvasType,
+      nodes: [],
+      connections: [],
+      palette: null,
+      updated_at: (/* @__PURE__ */ new Date()).toISOString()
+    };
+  }
+  function rowToCanvas(row) {
+    return {
+      id: row.id,
+      story_id: row.story_id,
+      canvas_type: row.canvas_type,
+      nodes: row.nodes ?? [],
+      connections: row.connections ?? [],
+      palette: row.palette,
+      updated_at: row.updated_at
+    };
+  }
+  function pendingOf(canvasType) {
+    const out = emptyChangeSet();
+    const s = saving.get(canvasType);
+    const d = dirty.get(canvasType);
+    if (s) addChanges(out, s);
+    if (d) addChanges(out, d);
+    return out;
+  }
+  function historyFlags() {
+    return { canUndo: history.canUndo, canRedo: history.canRedo, undoTopId: history.topId };
+  }
+  var useCanvasStore2 = create2((set, get) => ({
+    storyId: null,
+    canvases: {},
+    saveStatus: {},
+    loading: false,
+    loadError: null,
+    editable: {},
+    canUndo: false,
+    canRedo: false,
+    undoTopId: null,
+    setCanEdit(storyId, canEdit) {
+      const was = get().editable[storyId];
+      set((s) => ({ editable: { ...s.editable, [storyId]: canEdit } }));
+      if (canEdit && !was && get().storyId === storyId) for (const ct of dirty.keys()) scheduleSave(ct, get);
+    },
+    async loadStory(storyId) {
+      const reload = get().storyId === storyId && !!get().canvases["main"];
+      if (!reload) {
+        if (get().storyId && get().storyId !== storyId) {
+          try {
+            await Promise.race([get().flushAll(), new Promise((done) => setTimeout(done, 1e4))]);
+          } catch (err) {
+            console.error("Saving the previous story before switching failed:", err);
+          }
+        }
+        for (const t of saveTimers.values()) clearTimeout(t);
+        saveTimers.clear();
+        history.clear();
+        dirty.clear();
+        saving.clear();
+        unbroadcast.clear();
+        origins.clear();
+        set({ loading: true, loadError: null, storyId, canvases: {}, saveStatus: {}, ...historyFlags() });
+      }
+      const supabase = createClient();
+      const { data, error } = await supabase.from("canvas_data").select("*").eq("story_id", storyId);
+      if (get().storyId !== storyId) return;
+      if (error) {
+        if (reload) console.error("Story reload failed:", error);
+        else set({ loading: false, loadError: error.message });
+        return;
+      }
+      const fresh = {};
+      for (const row of data ?? []) fresh[row.canvas_type] = rowToCanvas(row);
+      if (reload) {
+        const local = get().canvases;
+        const merged = { ...local };
+        for (const [ct, row] of Object.entries(fresh)) {
+          merged[ct] = local[ct] ? { ...row, ...mergeBoard(boardOf(row), boardOf(local[ct]), pendingOf(ct), origins.get(ct)) } : row;
+          origins.set(ct, originsOf(row));
+        }
+        set({ canvases: merged });
+        return;
+      }
+      for (const [ct, row] of Object.entries(fresh)) origins.set(ct, originsOf(row));
+      if (!fresh["main"]) fresh["main"] = emptyCanvas(storyId, "main");
+      set({ canvases: fresh, loading: false });
+    },
+    ensureCanvas(canvasType) {
+      const existing = get().canvases[canvasType];
+      if (existing) return existing;
+      const storyId = get().storyId;
+      const fresh = emptyCanvas(storyId ?? "", canvasType);
+      set((s) => ({ canvases: { ...s.canvases, [canvasType]: fresh } }));
+      return fresh;
+    },
+    async syncBoard(canvasType, template) {
+      const storyId = get().storyId;
+      if (!storyId) return false;
+      const { data: row, error } = await createClient().from("canvas_data").select("*").eq("story_id", storyId).eq("canvas_type", canvasType).maybeSingle();
+      if (error || get().storyId !== storyId) return false;
+      if (row) {
+        const server = rowToCanvas(row);
+        const local = get().canvases[canvasType];
+        const merged = local ? { ...server, ...mergeBoard(boardOf(server), boardOf(local), pendingOf(canvasType), origins.get(canvasType)) } : server;
+        origins.set(canvasType, originsOf(server));
+        set((s) => ({ canvases: { ...s.canvases, [canvasType]: merged } }));
+        return false;
+      }
+      const filled = template?.();
+      if (!filled) return false;
+      get().ensureCanvas(canvasType);
+      get().withoutHistory(
+        () => mutate(set, get, canvasType, (c) => {
+          const haveNodes = new Set(c.nodes.map((n) => n.id));
+          const haveConns = new Set(c.connections.map((x2) => x2.id));
+          return {
+            ...c,
+            nodes: [...c.nodes, ...filled.nodes.filter((n) => !haveNodes.has(n.id))],
+            connections: [...c.connections, ...filled.connections.filter((x2) => !haveConns.has(x2.id))]
+          };
+        })
+      );
+      return true;
+    },
+    addNode(canvasType, node) {
+      mutate(set, get, canvasType, (c) => ({ ...c, nodes: [...c.nodes, node] }));
+    },
+    updateNode(canvasType, nodeId, patch) {
+      mutate(set, get, canvasType, (c) => ({
+        ...c,
+        nodes: c.nodes.map((n) => n.id === nodeId ? { ...n, ...patch } : n)
+      }));
+    },
+    deleteNode(canvasType, nodeId) {
+      mutate(set, get, canvasType, (c) => ({
+        ...c,
+        nodes: c.nodes.filter((n) => n.id !== nodeId).map((n) => n.childIds?.includes(nodeId) ? { ...n, childIds: n.childIds.filter((id) => id !== nodeId) } : n).map((n) => n.parentId === nodeId ? { ...n, parentId: void 0 } : n),
+        connections: c.connections.filter((conn) => conn.from !== nodeId && conn.to !== nodeId)
+      }));
+    },
+    addConnection(canvasType, conn) {
+      mutate(set, get, canvasType, (c) => ({ ...c, connections: [...c.connections, conn] }));
+    },
+    updateConnection(canvasType, connId, patch) {
+      mutate(set, get, canvasType, (c) => ({
+        ...c,
+        connections: c.connections.map((cn) => cn.id === connId ? { ...cn, ...patch } : cn)
+      }));
+    },
+    deleteConnection(canvasType, connId) {
+      mutate(set, get, canvasType, (c) => ({ ...c, connections: c.connections.filter((cn) => cn.id !== connId) }));
+    },
+    setPalette(palette) {
+      mutate(set, get, "main", (c) => ({ ...c, palette }));
+    },
+    replaceBoard(canvasType, board) {
+      history.seal();
+      mutate(set, get, canvasType, (c) => ({ ...c, nodes: board.nodes, connections: board.connections }));
+      history.seal();
+    },
+    async restoreCard(canvasType, card) {
+      if (!get().canvases[canvasType]) {
+        get().ensureCanvas(canvasType);
+        await get().syncBoard(canvasType);
+      }
+      const current = get().canvases[canvasType];
+      const next = restoreDeleted(boardOf(current), card);
+      if (!next) return false;
+      history.seal();
+      mutate(set, get, canvasType, (c) => ({ ...c, nodes: next.nodes, connections: next.connections }));
+      history.seal();
+      return true;
+    },
+    applyRemoteChange(canvasType, change) {
+      const current = get().canvases[canvasType];
+      if (!current) return;
+      let next;
+      if (change.delta) {
+        next = applyDelta(boardOf(current), change.delta);
+        const theirs = changeSetOfDelta(change.delta);
+        const d = dirty.get(canvasType);
+        if (d) dropChanges(d, theirs);
+        const u = unbroadcast.get(canvasType);
+        if (u) dropChanges(u, theirs);
+        const o = origins.get(canvasType);
+        if (o) noteDeltaOrigins(o, change.delta);
+        else origins.set(canvasType, originsOf(next));
+      } else {
+        next = mergeBoard({ nodes: change.nodes, connections: change.connections, palette: current.palette }, boardOf(current), pendingOf(canvasType), origins.get(canvasType));
+        origins.set(canvasType, originsOf({ nodes: change.nodes, connections: change.connections }));
+      }
+      set((s) => ({ canvases: { ...s.canvases, [canvasType]: { ...current, ...next } } }));
+    },
+    applyRemoteCanvas(canvasType, nodes2, connections) {
+      get().applyRemoteChange(canvasType, { nodes: nodes2, connections });
+    },
+    takeBroadcastDelta(canvasType) {
+      const cs = unbroadcast.get(canvasType);
+      const canvas = get().canvases[canvasType];
+      unbroadcast.delete(canvasType);
+      if (!cs || !canvas || isEmptyChangeSet(cs)) return null;
+      return deltaFrom(boardOf(canvas), cs);
+    },
+    undo() {
+      const step = history.popUndo();
+      if (!step) return [];
+      historyPaused++;
+      try {
+        for (const [ct, b] of Object.entries(step.boards)) mutate(set, get, ct, (c) => ({ ...c, ...revertStep(boardOf(c), b.after, b.before) }));
+      } finally {
+        historyPaused--;
+      }
+      set(historyFlags());
+      return Object.keys(step.boards);
+    },
+    redo() {
+      const step = history.popRedo();
+      if (!step) return [];
+      historyPaused++;
+      try {
+        for (const [ct, b] of Object.entries(step.boards)) mutate(set, get, ct, (c) => ({ ...c, ...revertStep(boardOf(c), b.before, b.after) }));
+      } finally {
+        historyPaused--;
+      }
+      set(historyFlags());
+      return Object.keys(step.boards);
+    },
+    beginGesture() {
+      history.beginGesture();
+    },
+    endGesture() {
+      history.endGesture();
+    },
+    sealHistory() {
+      history.seal();
+    },
+    withoutHistory(fn) {
+      historyPaused++;
+      try {
+        fn();
+      } finally {
+        historyPaused--;
+      }
+    },
+    getAllCharacters() {
+      const seen = /* @__PURE__ */ new Map();
+      for (const canvas of Object.values(get().canvases)) {
+        for (const n of canvas.nodes) {
+          if (n.type === "character" && !n.refNodeId) seen.set(n.id, { id: n.id, name: n.text || "Unnamed", profileImageUrl: n.profileImageUrl });
+        }
+      }
+      return Array.from(seen.values());
+    },
+    flushSave(canvasType) {
+      const timer = saveTimers.get(canvasType);
+      if (timer) {
+        clearTimeout(timer);
+        saveTimers.delete(canvasType);
+      }
+      const run = (saveChains.get(canvasType) ?? Promise.resolve()).then(() => saveBoard(canvasType, set, get));
+      saveChains.set(canvasType, run);
+      return run;
+    },
+    async flushAll() {
+      await Promise.all(Object.keys(get().canvases).map((ct) => get().flushSave(ct)));
+    }
+  }));
+  function setStatus(set, canvasType, status) {
+    set((s) => ({ saveStatus: { ...s.saveStatus, [canvasType]: status } }));
+  }
+  async function saveBoard(canvasType, set, get) {
+    const storyId = get().storyId;
+    const mine = dirty.get(canvasType);
+    if (!storyId || !mine || isEmptyChangeSet(mine)) return;
+    if (get().editable[storyId] !== true) return;
+    dirty.delete(canvasType);
+    saving.set(canvasType, mine);
+    setStatus(set, canvasType, "saving");
+    const supabase = createClient();
+    let refusedAt = null;
+    try {
+      for (let attempt = 0; attempt < SAVE_ATTEMPTS; attempt++) {
+        const { data: row, error: readError } = await supabase.from("canvas_data").select("id, nodes, connections, palette, updated_at").eq("story_id", storyId).eq("canvas_type", canvasType).maybeSingle();
+        if (readError) throw readError;
+        const local = get().canvases[canvasType];
+        if (!local || get().storyId !== storyId) return;
+        if (row && refusedAt && refusedAt.stamp === (row.updated_at ?? null)) throw new SaveDeniedError("No permission to write this board");
+        const server = row ? { nodes: row.nodes ?? [], connections: row.connections ?? [], palette: row.palette } : { nodes: [], connections: [], palette: null };
+        if (row && attempt === 0) void maybeSnapshot(storyId, canvasType, server);
+        const localBoard = boardOf(local);
+        const merged = mergeBoard(server, localBoard, mine, origins.get(canvasType));
+        const values = {
+          nodes: merged.nodes,
+          connections: merged.connections,
+          palette: merged.palette ?? null,
+          updated_at: (/* @__PURE__ */ new Date()).toISOString()
+        };
+        let saved = null;
+        if (row) {
+          const unchanged = supabase.from("canvas_data").update(values).eq("id", row.id);
+          const { data, error } = await (row.updated_at ? unchanged.eq("updated_at", row.updated_at) : unchanged.is("updated_at", null)).select("id, updated_at");
+          if (error) {
+            if (error.code === "42501") throw new SaveDeniedError(error.message);
+            throw error;
+          }
+          saved = data?.[0] ?? null;
+          if (!saved) refusedAt = { stamp: row.updated_at ?? null };
+        } else {
+          const { data, error } = await supabase.from("canvas_data").insert({ story_id: storyId, canvas_type: canvasType, ...values }).select("id, updated_at");
+          if (error?.code === "42501") throw new SaveDeniedError(error.message);
+          if (error && error.code !== "23505") throw error;
+          saved = data?.[0] ?? null;
+        }
+        if (!saved) continue;
+        const done = saved;
+        origins.set(canvasType, originsOf(merged));
+        const before = new Map(localBoard.nodes.map((n) => [n.id, n]));
+        const written = new Map(merged.nodes.map((n) => [n.id, n]));
+        set((s) => {
+          const cur = s.canvases[canvasType];
+          if (!cur) return { saveStatus: { ...s.saveStatus, [canvasType]: dirty.has(canvasType) ? "saving" : "saved" } };
+          const nodes2 = cur.nodes.map((n) => mine.nodes.has(n.id) && before.get(n.id) === n && written.has(n.id) && written.get(n.id) !== n ? written.get(n.id) : n);
+          const changedNodes = nodes2.some((n, i) => n !== cur.nodes[i]);
+          return {
+            saveStatus: { ...s.saveStatus, [canvasType]: dirty.has(canvasType) ? "saving" : "saved" },
+            canvases: { ...s.canvases, [canvasType]: { ...cur, ...changedNodes ? { nodes: nodes2 } : {}, id: done.id, updated_at: done.updated_at } }
+          };
+        });
+        return;
+      }
+      throw new Error("The board kept changing underneath this save");
+    } catch (error) {
+      if (error instanceof SaveDeniedError) {
+        console.warn("Canvas save refused (no edit permission):", error.message);
+        const later2 = dirty.get(canvasType);
+        dirty.set(canvasType, later2 ? addChanges(cloneChangeSet(mine), later2) : mine);
+        set((s) => ({ editable: { ...s.editable, [storyId]: false }, saveStatus: { ...s.saveStatus, [canvasType]: "denied" } }));
+        return;
+      }
+      console.error("Canvas save failed:", error);
+      const later = dirty.get(canvasType);
+      dirty.set(canvasType, later ? addChanges(cloneChangeSet(mine), later) : mine);
+      setStatus(set, canvasType, "error");
+      scheduleSave(canvasType, get, SAVE_RETRY_MS);
+    } finally {
+      saving.delete(canvasType);
+    }
+  }
+  function track(map, canvasType, cs) {
+    const existing = map.get(canvasType);
+    map.set(canvasType, existing ? addChanges(existing, cs) : cloneChangeSet(cs));
+  }
+  function mutate(set, get, canvasType, updater) {
+    const current = get().canvases[canvasType] ?? emptyCanvas(get().storyId ?? "", canvasType);
+    const next = updater(current);
+    const before = boardOf(current);
+    const after = boardOf(next);
+    const cs = diffBoards(before, after);
+    if (isEmptyChangeSet(cs)) return;
+    track(dirty, canvasType, cs);
+    track(unbroadcast, canvasType, cs);
+    if (!historyPaused) {
+      const added = [...cs.nodes].some((id) => !current.nodes.some((n) => n.id === id)) || [...cs.conns].some((id) => !current.connections.some((c) => c.id === id));
+      const structural = added || cs.deletedNodes.size > 0 || cs.deletedConns.size > 0;
+      const ids = [...cs.nodes, ...cs.conns].sort().join(",");
+      const key = structural ? `structural:${Math.random()}` : `${canvasType}|${ids}|${cs.palette ? "palette" : ""}`;
+      history.record(canvasType, before, after, key, Date.now());
+    }
+    set((s) => ({ canvases: { ...s.canvases, [canvasType]: next }, ...historyPaused ? {} : historyFlags() }));
+    scheduleSave(canvasType, get);
+  }
+  function scheduleSave(canvasType, get, delay = SAVE_DEBOUNCE_MS) {
+    const existing = saveTimers.get(canvasType);
+    if (existing) clearTimeout(existing);
+    saveTimers.set(
+      canvasType,
+      setTimeout(() => {
+        saveTimers.delete(canvasType);
+        get().flushSave(canvasType);
+      }, delay)
+    );
+  }
+
+  // src/lib/use-shared-relationships.ts
+  function effectiveRegistry(canvases) {
+    const maps = findMaps(canvases);
+    const { registry, changed } = migrateLegacy(readRegistry(canvases), maps.map((m) => m.node));
+    return { registry, changed, maps };
+  }
+  function writeRegistry(registry) {
+    const store = useCanvasStore2.getState();
+    const exists = store.canvases[REGISTRY_CANVAS]?.nodes.some((n) => n.id === REGISTRY_NODE_ID);
+    if (exists) store.updateNode(REGISTRY_CANVAS, REGISTRY_NODE_ID, { relationshipRegistry: registry });
+    else store.addNode(REGISTRY_CANVAS, registryNode(registry));
+  }
+  function persistRegistryMigration() {
+    const { registry, changed } = effectiveRegistry(useCanvasStore2.getState().canvases);
+    if (changed) writeRegistry(registry);
+  }
+  function mapLabel(m) {
+    return m.node.text?.trim() || "Relationship map";
+  }
+  function useSharedRelationships(node, readOnly) {
+    const canvases = useCanvasStore2((s) => s.canvases);
+    const { registry, maps } = (0, import_react4.useMemo)(() => effectiveRegistry(canvases), [canvases]);
+    return {
+      tiesAmong: (memberIds) => tiesAmong(registry, memberIds),
+      otherMaps: (ties) => mapsSharingTies(maps, node.id, ties),
+      otherMapsForTie: (tie) => mapsShowingTie(maps, node.id, tie),
+      /** Records a map's change (prev -> next visible ties) story-wide. Returns false if not allowed. */
+      commit(prev, next) {
+        if (readOnly) return false;
+        writeRegistry(applyMapEdit(registry, prev, next, (/* @__PURE__ */ new Date()).toISOString()));
+        return true;
+      }
+    };
+  }
+
+  // src/lib/use-escape.ts
+  var import_react5 = __toESM(require_react());
+  var stack = [];
+  function useEscape(onEscape, active = true) {
+    const handler = (0, import_react5.useRef)(onEscape);
+    handler.current = onEscape;
+    (0, import_react5.useEffect)(() => {
+      if (!active) return;
+      const id = /* @__PURE__ */ Symbol("escape");
+      stack.push(id);
+      const onKey = (e) => {
+        if (e.key !== "Escape" || e.defaultPrevented || stack[stack.length - 1] !== id) return;
+        e.preventDefault();
+        handler.current();
+      };
+      window.addEventListener("keydown", onKey);
+      return () => {
+        window.removeEventListener("keydown", onKey);
+        const i = stack.indexOf(id);
+        if (i >= 0) stack.splice(i, 1);
+      };
+    }, [active]);
+  }
+
+  // src/components/RelationshipEditor.tsx
   var import_jsx_runtime = __toESM(require_jsx_runtime());
   var STRENGTH_WIDTH = { 1: 1, 2: 2, 3: 3.5 };
   var STRENGTH_LABEL = { 1: "weak", 2: "medium", 3: "strong" };
   function RelationshipEditor({
     node,
     allCharacters,
-    onChange
+    onChange,
+    readOnly = false
   }) {
-    const [adding, setAdding] = (0, import_react3.useState)(void 0);
-    const [formA, setFormA] = (0, import_react3.useState)("");
-    const [formB, setFormB] = (0, import_react3.useState)("");
-    const [formType, setFormType] = (0, import_react3.useState)("friends");
-    const [formStrength, setFormStrength] = (0, import_react3.useState)(2);
-    const [formLabel, setFormLabel] = (0, import_react3.useState)("");
-    const [formNotes, setFormNotes] = (0, import_react3.useState)("");
-    const [mutual, setMutual] = (0, import_react3.useState)(true);
-    const [reverseType, setReverseType] = (0, import_react3.useState)("rivals");
-    const [reverseStrength, setReverseStrength] = (0, import_react3.useState)(2);
-    const [reverseLabel, setReverseLabel] = (0, import_react3.useState)("");
-    const [peopleAnchor, setPeopleAnchor] = (0, import_react3.useState)(null);
+    const [adding, setAdding] = (0, import_react6.useState)(void 0);
+    useEscape(() => setAdding(void 0), adding !== void 0);
+    const [formA, setFormA] = (0, import_react6.useState)("");
+    const [formB, setFormB] = (0, import_react6.useState)("");
+    const [formType, setFormType] = (0, import_react6.useState)("friends");
+    const [formStrength, setFormStrength] = (0, import_react6.useState)(2);
+    const [formLabel, setFormLabel] = (0, import_react6.useState)("");
+    const [formNotes, setFormNotes] = (0, import_react6.useState)("");
+    const [mutual, setMutual] = (0, import_react6.useState)(true);
+    const [reverseType, setReverseType] = (0, import_react6.useState)("rivals");
+    const [reverseStrength, setReverseStrength] = (0, import_react6.useState)(2);
+    const [reverseLabel, setReverseLabel] = (0, import_react6.useState)("");
+    const [peopleAnchor, setPeopleAnchor] = (0, import_react6.useState)(null);
     const data = node.relationshipData ?? { selectedCharacters: [], relationships: [] };
     const OUTER_PAD = 10;
     const w = Math.max(200, node.width - 24 - OUTER_PAD * 2);
@@ -24989,27 +29266,30 @@
         position: randomPosition(w, h)
       }))
     ];
+    const shared = useSharedRelationships(node, readOnly);
+    const memberIds = new Set(members.map((m) => m.id));
+    const ties = shared.tiesAmong(memberIds);
+    const otherMaps = shared.otherMaps(ties);
     const nameOf = (id) => allCharacters.find((c) => c.id === id)?.name ?? members.find((c) => c.id === id)?.name ?? "?";
     const portraitOf = (id) => allCharacters.find((c) => c.id === id)?.profileImageUrl ?? members.find((c) => c.id === id)?.profileImageUrl;
-    const dragRef = (0, import_react3.useRef)(null);
-    const [livePos, setLivePos] = (0, import_react3.useState)(null);
+    const dragRef = (0, import_react6.useRef)(null);
+    const [livePos, setLivePos] = (0, import_react6.useState)(null);
     function commitMembers(nextMembers) {
-      onChange({ relationshipData: { selectedCharacters: nextMembers, relationships: data.relationships } });
+      onChange({ relationshipData: { selectedCharacters: nextMembers, relationships: shared.tiesAmong(new Set(nextMembers.map((m) => m.id))) } });
     }
     function commitRelationships(next) {
+      if (!shared.commit(ties, next)) return;
       onChange({ relationshipData: { selectedCharacters: members, relationships: next } });
     }
-    function beginDrag(id, clientX, clientY, startPos, offsetLeft, offsetTop) {
-      const dx = clientX - offsetLeft - startPos.x;
-      const dy = clientY - offsetTop - startPos.y;
-      dragRef.current = { id, dx, dy };
+    function beginDrag(id, clientX, clientY, startPos, zoom) {
+      dragRef.current = { id, dx: clientX, dy: clientY };
       setLivePos({ id, ...startPos });
       const onMove = (ev) => {
         const d = dragRef.current;
         if (!d) return;
-        const x = clamp(ev.clientX - offsetLeft - d.dx, 0, w);
-        const y = clamp(ev.clientY - offsetTop - d.dy, 0, h);
-        setLivePos({ id: d.id, x, y });
+        const x2 = clamp(startPos.x + (ev.clientX - d.dx) / zoom, 0, w);
+        const y = clamp(startPos.y + (ev.clientY - d.dy) / zoom, 0, h);
+        setLivePos({ id: d.id, x: x2, y });
       };
       const onUp = () => {
         const d = dragRef.current;
@@ -25036,7 +29316,7 @@
       onChange({
         relationshipData: {
           selectedCharacters: members.filter((m) => m.id !== id),
-          relationships: data.relationships.filter((r) => r.fromCharacterId !== id && r.toCharacterId !== id)
+          relationships: ties.filter((r) => r.fromCharacterId !== id && r.toCharacterId !== id)
         }
       });
     }
@@ -25069,7 +29349,7 @@
     function saveTie() {
       if (!formA || !formB || formA === formB) return;
       const editingId = adding?.id;
-      const next = data.relationships.filter((r) => r.id !== editingId && !samePair(r, formA, formB));
+      const next = ties.filter((r) => r.id !== editingId && !samePair(r, formA, formB));
       next.push({
         id: editingId ?? `rel-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         fromCharacterId: formA,
@@ -25085,9 +29365,9 @@
       setAdding(void 0);
     }
     function removeTie(id) {
-      commitRelationships(data.relationships.filter((r) => r.id !== id));
+      commitRelationships(ties.filter((r) => r.id !== id));
     }
-    const rootRef = (0, import_react3.useRef)(null);
+    const rootRef = (0, import_react6.useRef)(null);
     if (allCharacters.length < 2) {
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-full w-full bg-parchment-50 p-2.5", onMouseDown: (e) => e.stopPropagation(), children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         "div",
@@ -25115,7 +29395,7 @@
           },
           onMouseDown: (e) => e.stopPropagation(),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { "data-testid": "rel-lines-svg", width: w, height: h, className: "pointer-events-none absolute left-3 top-3", children: data.relationships.map((r) => {
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { "data-testid": "rel-lines-svg", width: w, height: h, className: "pointer-events-none absolute left-3 top-3", children: ties.map((r) => {
               const a = posOf(r.fromCharacterId, members, livePos);
               const b = posOf(r.toCharacterId, members, livePos);
               if (!a || !b) return null;
@@ -25176,7 +29456,8 @@
                     const root = rootRef.current;
                     if (!root) return;
                     const r = root.getBoundingClientRect();
-                    beginDrag(m.id, e.clientX, e.clientY, m.position, r.left + 12, r.top + 12);
+                    const zoom = root.offsetWidth > 0 ? r.width / root.offsetWidth : 1;
+                    beginDrag(m.id, e.clientX, e.clientY, m.position, zoom || 1);
                   },
                   className: "pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab flex-col items-center gap-1 active:cursor-grabbing",
                   style: { left: pos.x, top: pos.y },
@@ -25192,6 +29473,20 @@
                 m.id
               );
             }) }),
+            otherMaps.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+              "span",
+              {
+                className: "absolute left-2 top-2 flex max-w-[60%] items-center gap-1 truncate rounded-full bg-editor-raised/90 px-2 py-0.5 text-[10.5px] text-ink-500 shadow-card",
+                title: `Ties here also show in: ${otherMaps.map(mapLabel).join(", ")}. Editing a tie updates it everywhere.`,
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { size: 11, className: "flex-none" }),
+                  "Also appears in ",
+                  otherMaps.length,
+                  " other ",
+                  otherMaps.length === 1 ? "map" : "maps"
+                ]
+              }
+            ),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute right-2 top-2 flex items-center gap-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
               "button",
               {
@@ -25245,12 +29540,18 @@
               " Tie"
             ] }),
             adding !== void 0 && typeof document !== "undefined" && (0, import_react_dom.createPortal)(
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { "data-testid": "tie-form", className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/25 p-4", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pop-in emboss flex max-h-[90%] w-full max-w-2xl flex-col overflow-hidden rounded-2xl", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { "data-testid": "tie-form", role: "dialog", "aria-modal": "true", className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/25 p-4", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pop-in emboss flex max-h-[90%] w-full max-w-2xl flex-col overflow-hidden rounded-2xl", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center justify-between border-b border-ink-900/8 px-5 py-4", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "font-display text-[18px] font-semibold text-ink-900", children: adding ? "Edit tie" : "New tie" }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { onClick: () => setAdding(void 0), className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 16 }) })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "scrollbar-thin flex-1 overflow-auto px-5 py-4", children: [
+                  adding && shared.otherMapsForTie(adding).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "mb-3 flex items-center gap-1.5 rounded-lg bg-bibliarch-blue/10 px-3 py-2 text-[12px] text-ink-700", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { size: 13, className: "flex-none text-bibliarch-blue" }),
+                    "Also shown in ",
+                    shared.otherMapsForTie(adding).map(mapLabel).join(", "),
+                    ". Changes here update it there too."
+                  ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Who" }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "mb-4 grid grid-cols-2 gap-3", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PersonPicker, { label: "Person A", characters: allCharacters, value: formA, exclude: formB, onPick: setFormA }),
@@ -25380,11 +29681,11 @@
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const len = Math.hypot(dx, dy) || 1;
-    const px = -dy / len * mag;
+    const px2 = -dy / len * mag;
     const py = dx / len * mag;
     return [
-      { x: px, y: py },
-      { x: -px, y: -py }
+      { x: px2, y: py },
+      { x: -px2, y: -py }
     ];
   }
   function samePair(r, a, b) {
@@ -25426,20 +29727,23 @@
   // src/components/TypeIcon.tsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
   var ICONS = {
-    text: FileText,
+    text: Type,
     character: User,
     location: MapPin,
     folder: Folder,
     list: List,
     table: Table2,
     event: Flag,
-    "relationship-canvas": Users,
+    "relationship-canvas": HeartHandshake,
     "compact-text": StickyNote,
-    image: Image,
-    line: ArrowRight
+    image: Image2,
+    line: ArrowRight,
+    drawing: PenLine,
+    shape: Shapes,
+    chart: ChartPie
   };
   function iconForType(type) {
-    return ICONS[type ?? "text"] ?? FileText;
+    return ICONS[type ?? "text"] ?? Type;
   }
   function TypeIcon({ type, size = 13, className }) {
     const Icon2 = iconForType(type);
@@ -25459,8 +29763,777 @@
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon2, { size, className, "aria-hidden": "true" });
   }
 
-  // src/components/NodeCard.tsx
+  // src/components/DrawingCard.tsx
+  var import_react7 = __toESM(require_react());
+
+  // src/lib/drawing.ts
+  function segDist(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+    return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+  }
+  function simplifyPoints(points, epsilon) {
+    if (points.length <= 2) return points.slice();
+    const keep = new Uint8Array(points.length);
+    keep[0] = 1;
+    keep[points.length - 1] = 1;
+    const stack2 = [[0, points.length - 1]];
+    while (stack2.length) {
+      const [s, e] = stack2.pop();
+      let maxD = 0, idx = -1;
+      for (let i = s + 1; i < e; i++) {
+        const d = segDist(points[i], points[s], points[e]);
+        if (d > maxD) {
+          maxD = d;
+          idx = i;
+        }
+      }
+      if (idx !== -1 && maxD > epsilon) {
+        keep[idx] = 1;
+        stack2.push([s, idx], [idx, e]);
+      }
+    }
+    return points.filter((_, i) => keep[i]);
+  }
+  function smoothPath(points) {
+    const r = (v) => Math.round(v * 10) / 10;
+    if (points.length === 0) return "";
+    const p0 = points[0];
+    if (points.length === 1) return `M ${r(p0.x)} ${r(p0.y)} l 0.01 0`;
+    if (points.length === 2) return `M ${r(p0.x)} ${r(p0.y)} L ${r(points[1].x)} ${r(points[1].y)}`;
+    let d = `M ${r(p0.x)} ${r(p0.y)}`;
+    for (let i = 1; i < points.length - 1; i++) {
+      const p = points[i], n = points[i + 1];
+      d += ` Q ${r(p.x)} ${r(p.y)} ${r((p.x + n.x) / 2)} ${r((p.y + n.y) / 2)}`;
+    }
+    const last = points[points.length - 1];
+    return d + ` L ${r(last.x)} ${r(last.y)}`;
+  }
+  function flatToPoints(flat) {
+    const out = [];
+    for (let i = 0; i + 1 < flat.length; i += 2) out.push({ x: flat[i], y: flat[i + 1] });
+    return out;
+  }
+  function strokesBounds(strokes) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const s of strokes) {
+      const pad = s.width / 2;
+      for (const p of s.points) {
+        minX = Math.min(minX, p.x - pad);
+        minY = Math.min(minY, p.y - pad);
+        maxX = Math.max(maxX, p.x + pad);
+        maxY = Math.max(maxY, p.y + pad);
+      }
+    }
+    if (minX === Infinity) return null;
+    return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  }
+  var PAD = 6;
+  function packDrawing(strokes) {
+    const b = strokesBounds(strokes);
+    if (!b) return null;
+    const x2 = Math.round(b.x - PAD), y = Math.round(b.y - PAD);
+    const w = Math.ceil(b.w + PAD * 2), h = Math.ceil(b.h + PAD * 2);
+    const round2 = (v) => Math.round(v * 2) / 2;
+    return {
+      x: x2,
+      y,
+      width: w,
+      height: h,
+      drawing: {
+        w,
+        h,
+        strokes: strokes.map((s) => ({ id: s.id, color: s.color, width: s.width, points: s.points.flatMap((p) => [round2(p.x - x2), round2(p.y - y)]) }))
+      }
+    };
+  }
+  function unpackDrawing(node) {
+    const d = node.drawing;
+    if (!d) return [];
+    const sx = d.w > 0 ? node.width / d.w : 1, sy = d.h > 0 ? node.height / d.h : 1;
+    return d.strokes.map((s) => ({
+      id: s.id,
+      color: s.color,
+      width: s.width,
+      points: flatToPoints(s.points).map((p) => ({ x: node.x + p.x * sx, y: node.y + p.y * sy }))
+    }));
+  }
+  function hitsStroke(stroke, p, radius) {
+    const reach = stroke.width / 2 + radius;
+    const pts = stroke.points;
+    if (pts.length === 1) return Math.hypot(p.x - pts[0].x, p.y - pts[0].y) <= reach;
+    for (let i = 0; i + 1 < pts.length; i++) if (segDist(p, pts[i], pts[i + 1]) <= reach) return true;
+    return false;
+  }
+  function boxesNear(a, b, gap) {
+    return a.x - gap < b.x + b.w && a.x + a.w + gap > b.x && a.y - gap < b.y + b.h && a.y + a.h + gap > b.y;
+  }
+
+  // src/lib/board-layout.ts
+  var MAX_CARD_Z = 40;
+  function displayZIndex(z) {
+    return Math.min(z ?? 1, MAX_CARD_Z);
+  }
+  function nextZIndex(nodes2) {
+    let max = 0;
+    for (const n of nodes2) if (!n.parentId && typeof n.zIndex === "number" && Number.isFinite(n.zIndex)) max = Math.max(max, n.zIndex);
+    return Math.max(1, Math.min(MAX_CARD_Z, max + 1));
+  }
+  var DRAG_START_PX = 4;
+  function pastDragThreshold(dx, dy, px2 = DRAG_START_PX) {
+    return Math.hypot(dx, dy) >= px2;
+  }
+  var isDecoration = (n) => n.type === "shape" || n.type === "drawing" || n.type === "line";
+  var BOARD_TYPES = /* @__PURE__ */ new Set(["folder", "character", "location"]);
+  function findDropTarget(node, x2, y, nodes2) {
+    if (node.parentId || isDecoration(node)) return null;
+    const inside = (t, px2, py) => px2 > t.x && px2 < t.x + t.width && py > t.y && py < t.y + t.height;
+    const startCx = node.x + node.width / 2, startCy = node.y + node.height / 2;
+    const cx = x2 + node.width / 2, cy = y + node.height / 2;
+    const others = nodes2.filter((t) => t.id !== node.id && !t.parentId && t.type !== "line" && !inside(t, startCx, startCy) && inside(t, cx, cy));
+    const list = node.type !== "list" ? others.find((t) => t.type === "list") : void 0;
+    if (list) return { id: list.id, kind: "list" };
+    const board = others.find((t) => BOARD_TYPES.has(t.type ?? ""));
+    return board ? { id: board.id, kind: "board" } : null;
+  }
+  function topLeftFreeSpot(nodes2, w, h, opts = {}) {
+    const { start = 80, step = 40, cols = 24, rows = 60, gap = 16 } = opts;
+    const taken = nodes2.filter((n) => !n.parentId && n.type !== "line" && !(n.type === "shape" && n.shape?.kind === "frame"));
+    const free = (x2, y) => !taken.some((n) => x2 < n.x + n.width + gap && x2 + w + gap > n.x && y < n.y + n.height + gap && y + h + gap > n.y);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x2 = start + c * step, y = start + r * step;
+        if (free(x2, y)) return { x: x2, y };
+      }
+    }
+    const below = taken.reduce((m, n) => Math.max(m, n.y + n.height), start);
+    return { x: start, y: below + step };
+  }
+
+  // src/components/DrawingCard.tsx
   var import_jsx_runtime4 = __toESM(require_jsx_runtime());
+  var PEN_COLORS = ["#1f2633", "#2E5AAC", "#C76A82", "#3E9B5C", "#E8A61C", "#8A5BB8"];
+  var PEN_WIDTHS = [2, 4, 8];
+  function DrawingCard({ node, selected, actions, onMouseDownMove, onMouseDownResize, onSelect, onOpenInspector, readOnly = false, lockedBy }) {
+    const d = node.drawing;
+    const paths = (0, import_react7.useMemo)(() => {
+      if (!d) return [];
+      const sx = d.w > 0 ? node.width / d.w : 1, sy = d.h > 0 ? node.height / d.h : 1;
+      return d.strokes.map((s) => ({ ...s, d: smoothPath(flatToPoints(s.points).map((p) => ({ x: p.x * sx, y: p.y * sy }))) }));
+    }, [d, node.width, node.height]);
+    const blocked = readOnly || !!node.settings?.locked || !!lockedBy;
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+      "div",
+      {
+        "data-node-id": node.id,
+        "data-selected": selected || void 0,
+        className: "absolute",
+        style: { left: node.x, top: node.y, width: node.width, height: node.height, zIndex: selected ? 50 : displayZIndex(node.zIndex), pointerEvents: "none" },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("svg", { width: node.width, height: node.height, className: "absolute left-0 top-0 overflow-visible", children: paths.map((s) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("g", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "path",
+              {
+                d: s.d,
+                fill: "none",
+                stroke: "transparent",
+                strokeWidth: s.width + 14,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                style: { pointerEvents: "stroke", cursor: blocked ? "pointer" : "var(--cursor-grab, grab)" },
+                onMouseDown: (e) => {
+                  if (e.button !== 0) return;
+                  e.preventDefault();
+                  onMouseDownMove(e);
+                },
+                onClick: (e) => {
+                  e.stopPropagation();
+                  onSelect();
+                }
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: s.d, fill: "none", stroke: s.color, strokeWidth: s.width, strokeLinecap: "round", strokeLinejoin: "round" })
+          ] }, s.id)) }),
+          selected && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pointer-events-none absolute -inset-1 rounded-lg border-[1.5px] border-dashed border-gold-500" }),
+          selected && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pointer-events-auto absolute bottom-full right-0 mb-1 flex items-center gap-1", "data-node-controls": true, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(StyleButton, { onOpenInspector }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(DeleteButton, { label: "Delete drawing", onDelete: () => actions.deleteNode(node.id) })
+            ] }),
+            !blocked && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResizeHandle, { onMouseDown: onMouseDownResize })
+          ] })
+        ]
+      }
+    );
+  }
+  function StyleButton({ onOpenInspector }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      "button",
+      {
+        title: "Style",
+        onMouseDown: (e) => e.stopPropagation(),
+        onClick: (e) => {
+          e.stopPropagation();
+          const r = e.currentTarget.getBoundingClientRect();
+          onOpenInspector({ x: r.left, y: r.bottom + 6 });
+        },
+        className: "rounded-full bg-editor-raised/90 p-1 text-ink-500 shadow-card hover:bg-bibliarch-blue/15 hover:text-bibliarch-blue",
+        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SlidersHorizontal, { size: 12 })
+      }
+    );
+  }
+  function DeleteButton({ label, onDelete }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      "button",
+      {
+        title: label,
+        "aria-label": label,
+        onMouseDown: (e) => e.stopPropagation(),
+        onClick: (e) => {
+          e.stopPropagation();
+          onDelete();
+        },
+        className: "rounded-full bg-editor-raised/90 p-1 text-ink-500 shadow-card hover:bg-bibliarch-rose/15 hover:text-bibliarch-rose",
+        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 12 })
+      }
+    );
+  }
+  function ResizeHandle({ onMouseDown, className = "-bottom-3 -right-3 cursor-nwse-resize border-b-2 border-r-2" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      "div",
+      {
+        title: "Resize",
+        "data-touch-drag": true,
+        onMouseDown: (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          onMouseDown(e);
+        },
+        className: `pointer-events-auto absolute h-3 w-3 rounded-sm border-ink-500/50 ${className}`
+      }
+    );
+  }
+  function DrawingStyleSection({ node, onChange }) {
+    const d = node.drawing;
+    if (!d) return null;
+    const set = (patch) => onChange({ drawing: { ...d, strokes: d.strokes.map((s) => ({ ...s, ...patch })) } });
+    const colors = new Set(d.strokes.map((s) => s.color));
+    const widths = new Set(d.strokes.map((s) => s.width));
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mb-3.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "mb-1.5 font-mono text-[10px] uppercase tracking-wide text-ink-500", children: "Ink" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "mb-2 flex flex-wrap gap-1.5", children: PEN_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "button",
+        {
+          title: c,
+          "aria-label": `Ink colour ${c}`,
+          onClick: () => set({ color: c }),
+          className: `h-6 w-6 rounded-full border-2 ${colors.size === 1 && colors.has(c) ? "border-gold-500" : "border-white shadow-card"}`,
+          style: { background: c }
+        },
+        c
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "flex gap-1", children: PEN_WIDTHS.map((w) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "button",
+        {
+          onClick: () => set({ width: w }),
+          "aria-label": `Line weight ${w}`,
+          className: `flex h-7 w-10 items-center justify-center rounded-full ${widths.size === 1 && widths.has(w) ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700 hover:bg-ink-900/10"}`,
+          children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "rounded-full bg-current", style: { width: w + 2, height: w + 2 } })
+        },
+        w
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "mt-2 text-[11px] text-ink-500", children: [
+        d.strokes.length,
+        " stroke",
+        d.strokes.length === 1 ? "" : "s"
+      ] })
+    ] });
+  }
+
+  // src/components/ShapeCard.tsx
+  var import_react8 = __toESM(require_react());
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime());
+  var BOARD_COLOR = "var(--color-node-default, #2E5AAC)";
+  function look(s) {
+    const stroke = s.stroke || BOARD_COLOR;
+    const sw = s.strokeWidth ?? 2;
+    const fill = s.fill || (s.kind === "frame" ? stroke : "none");
+    const fillOpacity = s.fill ? s.fillOpacity ?? 0.18 : s.kind === "frame" ? 0.05 : 0;
+    const dash = s.strokeStyle === "dashed" ? `${sw * 4} ${sw * 3}` : void 0;
+    return { stroke, sw, fill, fillOpacity, dash, filled: fill !== "none" };
+  }
+  function ShapeCard({ node, selected, actions, onMouseDownMove, onMouseDownResize, onSelect, onOpenInspector, readOnly = false, lockedBy }) {
+    const s = node.shape ?? { kind: "rect" };
+    const { stroke, sw, fill, fillOpacity, dash, filled } = look(s);
+    const w = node.width, h = node.height;
+    const blocked = readOnly || !!node.settings?.locked || !!lockedBy;
+    const [editingLabel, setEditingLabel] = (0, import_react8.useState)(false);
+    const [draft, setDraft] = (0, import_react8.useState)("");
+    const grab = {
+      onMouseDown: (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        onMouseDownMove(e);
+      },
+      onClick: (e) => {
+        e.stopPropagation();
+        onSelect();
+      },
+      style: { pointerEvents: "auto", cursor: blocked ? "pointer" : "var(--cursor-grab, grab)" }
+    };
+    const inset = sw / 2;
+    const geometry = (extra) => {
+      switch (s.kind) {
+        case "ellipse":
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ellipse", { cx: w / 2, cy: h / 2, rx: Math.max(1, w / 2 - inset), ry: Math.max(1, h / 2 - inset), ...extra });
+        case "divider":
+          return s.orientation === "vertical" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("line", { x1: w / 2, y1: inset, x2: w / 2, y2: h - inset, ...extra }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("line", { x1: inset, y1: h / 2, x2: w - inset, y2: h / 2, ...extra });
+        default: {
+          const rx = s.kind === "rect" ? 0 : Math.min(s.kind === "frame" ? 16 : 22, w / 4, h / 4);
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("rect", { x: inset, y: inset, width: Math.max(1, w - sw), height: Math.max(1, h - sw), rx, ...extra });
+        }
+      }
+    };
+    function startLabelEdit() {
+      if (blocked) return;
+      setDraft(node.text ?? "");
+      setEditingLabel(true);
+      actions.lockNode(node.id, "text");
+    }
+    function commitLabel() {
+      actions.editNode(node.id, { text: draft });
+      setEditingLabel(false);
+      actions.unlockNode(node.id);
+    }
+    const isDivider = s.kind === "divider";
+    const vertical = isDivider && s.orientation === "vertical";
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      "div",
+      {
+        "data-node-id": node.id,
+        "data-selected": selected || void 0,
+        className: "absolute",
+        style: { left: node.x, top: node.y, width: w, height: h, zIndex: selected && node.shape?.layer === "front" ? 50 : shapeZIndex(node), pointerEvents: "none" },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { width: w, height: h, className: "absolute left-0 top-0 overflow-visible", children: [
+            geometry({ style: { fill, fillOpacity, stroke, pointerEvents: "none" }, strokeWidth: sw, strokeDasharray: dash, strokeLinecap: "round" }),
+            geometry({ style: { fill: "none", stroke: "transparent", ...grab.style, pointerEvents: "stroke" }, strokeWidth: sw + 14, onMouseDown: grab.onMouseDown, onClick: grab.onClick }),
+            filled && !isDivider && geometry({ style: { fill: "transparent", stroke: "none", ...grab.style, pointerEvents: "fill" }, onMouseDown: grab.onMouseDown, onClick: grab.onClick })
+          ] }),
+          s.kind === "frame" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "div",
+            {
+              className: "absolute left-3 top-2.5 max-w-[calc(100%-24px)] rounded-md border bg-editor-raised px-2 py-0.5 shadow-card",
+              style: { ...grab.style, borderColor: stroke },
+              onMouseDown: (e) => {
+                if (!editingLabel) grab.onMouseDown(e);
+              },
+              onClick: grab.onClick,
+              onDoubleClick: (e) => {
+                e.stopPropagation();
+                startLabelEdit();
+              },
+              children: editingLabel ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  autoFocus: true,
+                  value: draft,
+                  onChange: (e) => setDraft(e.target.value),
+                  onBlur: commitLabel,
+                  onKeyDown: (e) => {
+                    if (e.key === "Enter" || e.key === "Escape") commitLabel();
+                  },
+                  onMouseDown: (e) => e.stopPropagation(),
+                  className: "w-40 border-none bg-transparent font-display text-[13px] font-semibold text-ink-900 outline-none"
+                }
+              ) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate font-display text-[13px] font-semibold", style: { color: stroke }, title: blocked ? void 0 : "Double-click to rename", children: node.text || "Section" })
+            }
+          ),
+          selected && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `pointer-events-none absolute -inset-1 border-[1.5px] border-dashed border-gold-500 ${s.kind === "ellipse" ? "rounded-[50%]" : "rounded-lg"}` }),
+          selected && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pointer-events-auto absolute bottom-full right-0 mb-1 flex items-center gap-1", "data-node-controls": true, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(StyleButton, { onOpenInspector }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DeleteButton, { label: `Delete ${SHAPE_LABELS[s.kind].toLowerCase()}`, onDelete: () => actions.deleteNode(node.id) })
+            ] }),
+            !blocked && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              ResizeHandle,
+              {
+                onMouseDown: onMouseDownResize,
+                className: vertical ? "-bottom-2 left-1/2 -translate-x-1/2 cursor-ns-resize border-b-2" : isDivider ? "-right-2 top-1/2 -translate-y-1/2 cursor-ew-resize border-r-2" : void 0
+              }
+            )
+          ] })
+        ]
+      }
+    );
+  }
+  var STROKES = ["", "#1f2633", "#2E5AAC", "#C76A82", "#3E9B5C", "#E8A61C", "#8A5BB8", "#8B8B8B"];
+  var KINDS = ["rect", "rounded", "ellipse", "divider", "frame"];
+  function ShapeStyleSection({ node, onChange }) {
+    const s = node.shape ?? { kind: "rect" };
+    const set = (p) => onChange({ shape: { ...s, ...p } });
+    function setKind(kind) {
+      if (kind === s.kind) return;
+      if (kind === "divider" || s.kind === "divider") {
+        const d = shapeDefaults(kind, s.orientation);
+        onChange({ width: d.width, height: d.height, shape: { ...s, kind, orientation: kind === "divider" ? s.orientation ?? "horizontal" : void 0 } });
+      } else {
+        onChange({ shape: { ...s, kind }, ...kind === "frame" && !node.text ? { text: "Section" } : {} });
+      }
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { label: "Shape", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: KINDS.map((k) => [k, k === "rect" ? "Rect" : k === "rounded" ? "Rounded" : k === "ellipse" ? "Ellipse" : k === "divider" ? "Divider" : "Frame"]), value: s.kind, onChange: (v) => setKind(v) }) }),
+      s.kind === "divider" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { label: "Direction", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: [["horizontal", "Horizontal"], ["vertical", "Vertical"]], value: s.orientation ?? "horizontal", onChange: (v) => onChange(withOrientation(node, v)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Row, { label: "Outline", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Swatches, { value: s.stroke ?? "", onChange: (c) => set({ stroke: c || void 0 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-2", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: [["solid", "Solid"], ["dashed", "Dashed"]], value: s.strokeStyle ?? "solid", onChange: (v) => set({ strokeStyle: v }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-2", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: [["1", "Thin"], ["2", "Medium"], ["4", "Thick"]], value: String(s.strokeWidth ?? 2), onChange: (v) => set({ strokeWidth: Number(v) }) }) })
+      ] }),
+      s.kind !== "divider" && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Row, { label: "Fill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Swatches, { value: s.fill ?? "", none: true, onChange: (c) => set({ fill: c || void 0 }) }),
+        s.fill && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-2", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: [["0.18", "Soft"], ["0.5", "Medium"], ["1", "Solid"]], value: String(s.fillOpacity ?? 0.18), onChange: (v) => set({ fillOpacity: Number(v) }) }) })
+      ] }),
+      s.kind !== "frame" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { label: "Layer", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pills, { options: [["back", "Behind cards"], ["front", "In front"]], value: s.layer ?? "back", onChange: (v) => set({ layer: v }) }) }),
+      s.kind === "frame" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mb-3.5 text-[11px] text-ink-500", children: "Frames always sit behind cards, and moving one moves everything inside it. Double-click the label to rename it." })
+    ] });
+  }
+  function Row({ label, children }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mb-3.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mb-1.5 font-mono text-[10px] uppercase tracking-wide text-ink-500", children: label }),
+      children
+    ] });
+  }
+  function Pills({ options, value, onChange }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex flex-wrap gap-1", children: options.map(([v, label]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        onClick: () => onChange(v),
+        className: `rounded-full px-2.5 py-1 text-[11.5px] ${value === v ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700 hover:bg-ink-900/10"}`,
+        children: label
+      },
+      v
+    )) });
+  }
+  function Swatches({ value, onChange, none = false }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center gap-1.5", children: [
+      STROKES.map((c) => {
+        const isBoard = c === "";
+        if (isBoard && none) {
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              title: "No fill",
+              "aria-label": "No fill",
+              onClick: () => onChange(""),
+              className: `relative h-6 w-6 overflow-hidden rounded-full border-2 bg-white ${value === "" ? "border-gold-500" : "border-ink-900/15"}`,
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "absolute left-1/2 top-[-2px] h-7 w-[2px] -translate-x-1/2 rotate-45 bg-bibliarch-rose" })
+            },
+            "none"
+          );
+        }
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "button",
+          {
+            title: isBoard ? "Board's main colour" : c,
+            "aria-label": isBoard ? "Board's main colour" : `Colour ${c}`,
+            onClick: () => onChange(c),
+            className: `h-6 w-6 rounded-full border-2 ${value === c ? "border-gold-500" : "border-white shadow-card"}`,
+            style: { background: isBoard ? BOARD_COLOR : c }
+          },
+          c || "board"
+        );
+      }),
+      !none && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[11px] text-ink-500", children: value === "" ? "board colour" : "" }),
+      none && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "button",
+        {
+          title: "Board's main colour",
+          "aria-label": "Fill with the board's main colour",
+          onClick: () => onChange(BOARD_COLOR),
+          className: `h-6 w-6 rounded-full border-2 ${value === BOARD_COLOR ? "border-gold-500" : "border-white shadow-card"}`,
+          style: { background: BOARD_COLOR }
+        },
+        "board-fill"
+      )
+    ] });
+  }
+
+  // src/components/ChartBody.tsx
+  var import_react9 = __toESM(require_react());
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
+  var KINDS2 = [["radar", "Radar"], ["bar", "Bar"], ["pie", "Pie"]];
+  function ChartBody({ node, actions, selected, readOnly }) {
+    const chart = normalizeChart(node.chart);
+    const [editing, setEditing] = (0, import_react9.useState)(false);
+    const accent = node.color || CHART_COLORS[0];
+    (0, import_react9.useEffect)(() => {
+      if (!selected && editing) {
+        setEditing(false);
+        actions.unlockNode(node.id);
+      }
+    }, [selected, editing, actions, node.id]);
+    function open() {
+      if (readOnly) return;
+      setEditing(true);
+      actions.lockNode(node.id, "chart");
+    }
+    function close() {
+      setEditing(false);
+      actions.unlockNode(node.id);
+    }
+    const commit = (next) => actions.editNode(node.id, { chart: normalizeChart({ ...chart, ...next }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "relative min-h-0 flex-1", onDoubleClick: (e) => {
+      e.stopPropagation();
+      open();
+    }, children: editing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChartEditor, { chart, onChange: commit, onDone: close }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "absolute inset-0 px-2 pb-2", children: chart.kind === "radar" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Radar, { chart, accent }) : chart.kind === "bar" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Bars, { chart }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Pie, { chart }) }),
+      selected && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+        "button",
+        {
+          onMouseDown: (e) => e.stopPropagation(),
+          onClick: (e) => {
+            e.stopPropagation();
+            open();
+          },
+          className: "board-pill absolute bottom-2 right-2 flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-card",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Pencil, { size: 11 }),
+            " Edit stats"
+          ]
+        }
+      )
+    ] }) });
+  }
+  function Radar({ chart, accent }) {
+    const n = chart.data.length, cx = 150, cy = 108, r = 68;
+    const values = chart.data.map((d) => d.value);
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 300 216", className: "h-full w-full", role: "img", "aria-label": `Radar chart: ${chart.data.map((d) => `${d.label} ${d.value}`).join(", ")}`, children: [
+      [2, 4, 6, 8, 10].map((ring) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("polygon", { points: radarPolygon(Array(n).fill(ring), STAT_MAX, cx, cy, r), fill: "none", stroke: "currentColor", className: "text-ink-900/10", strokeWidth: ring === 10 ? 1.2 : 0.8 }, ring)),
+      chart.data.map((_, i) => {
+        const p = radarPoint(i, n, STAT_MAX, STAT_MAX, cx, cy, r);
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "currentColor", className: "text-ink-900/10", strokeWidth: 0.8 }, i);
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("polygon", { points: radarPolygon(values, STAT_MAX, cx, cy, r), style: { fill: accent, stroke: accent }, fillOpacity: 0.22, strokeWidth: 2, strokeLinejoin: "round" }),
+      values.map((v, i) => {
+        const p = radarPoint(i, n, v, STAT_MAX, cx, cy, r);
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("circle", { cx: p.x, cy: p.y, r: 2.8, style: { fill: accent } }, i);
+      }),
+      chart.data.map((d, i) => {
+        const p = radarPoint(i, n, STAT_MAX * 1.2, STAT_MAX, cx, cy, r);
+        const dx = p.x - cx, dy = p.y - cy;
+        const anchor = Math.abs(dx) < 8 ? "middle" : dx > 0 ? "start" : "end";
+        const y = p.y + (Math.abs(dy) < 8 ? 3 : dy > 0 ? 9 : -1);
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("text", { x: p.x, y, textAnchor: anchor, className: "fill-ink-700", fontSize: 10, children: [
+          truncate(d.label, 12),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tspan", { fontWeight: 700, className: "fill-ink-900", children: d.value })
+        ] }, i);
+      })
+    ] });
+  }
+  function Bars({ chart }) {
+    const left = 22, right = 252, top = 14, bottom = 172;
+    const n = chart.data.length, slot = (right - left) / n, bw = Math.min(40, slot * 0.68);
+    const y = (v) => bottom - v / STAT_MAX * (bottom - top);
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 260 200", className: "h-full w-full", role: "img", "aria-label": `Bar chart: ${chart.data.map((d) => `${d.label} ${d.value}`).join(", ")}`, children: [
+      [0, 5, 10].map((t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("g", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("line", { x1: left, x2: right, y1: y(t), y2: y(t), stroke: "currentColor", className: "text-ink-900/10", strokeWidth: t === 0 ? 1.2 : 0.8 }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("text", { x: left - 5, y: y(t) + 3, textAnchor: "end", fontSize: 8.5, className: "fill-ink-500", children: t })
+      ] }, t)),
+      chart.data.map((d, i) => {
+        const x2 = left + slot * i + (slot - bw) / 2;
+        const color = CHART_COLORS[i % CHART_COLORS.length];
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("g", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("rect", { x: x2, y: y(d.value), width: bw, height: Math.max(0, bottom - y(d.value)), rx: 3, style: { fill: color } }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("text", { x: x2 + bw / 2, y: y(d.value) - 4, textAnchor: "middle", fontSize: 9.5, fontWeight: 700, className: "fill-ink-900", children: d.value }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("text", { x: x2 + bw / 2, y: bottom + 13, textAnchor: "middle", fontSize: 9, className: "fill-ink-700", children: truncate(d.label, Math.max(4, Math.floor(slot / 5.5))) })
+        ] }, i);
+      })
+    ] });
+  }
+  function Pie({ chart }) {
+    const cx = 82, cy = 100, r = 72;
+    const slices = pieSlices(chart.data.map((d) => d.value));
+    const total = chart.data.reduce((a, d) => a + d.value, 0);
+    const rowH = Math.min(22, 180 / chart.data.length);
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 260 200", className: "h-full w-full", role: "img", "aria-label": `Pie chart: ${chart.data.map((d) => `${d.label} ${d.value}`).join(", ")}`, children: [
+      slices.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("circle", { cx, cy, r, fill: "none", stroke: "currentColor", className: "text-ink-900/15", strokeDasharray: "4 4" }),
+      slices.map((s) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: arcPath(cx, cy, r, s.start, s.end), style: { fill: CHART_COLORS[s.index % CHART_COLORS.length] }, stroke: "#fff", strokeWidth: 1.5, strokeLinejoin: "round" }, s.index)),
+      chart.data.map((d, i) => {
+        const y = 100 - chart.data.length * rowH / 2 + i * rowH + rowH / 2;
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("g", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("rect", { x: 170, y: y - 5, width: 10, height: 10, rx: 2.5, style: { fill: CHART_COLORS[i % CHART_COLORS.length] } }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("text", { x: 185, y: y + 3.5, fontSize: 9.5, className: "fill-ink-700", children: [
+            truncate(d.label, 9),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tspan", { fontWeight: 700, className: "fill-ink-900", children: [
+              total > 0 ? Math.round(d.value / total * 100) : 0,
+              "%"
+            ] })
+          ] })
+        ] }, i);
+      })
+    ] });
+  }
+  function ChartEditor({ chart, onChange, onDone }) {
+    useEscape(onDone);
+    const { min, max, valueMax } = limitsFor(chart.kind);
+    const setRow = (i, patch) => onChange({ data: chart.data.map((d, j) => j === i ? { ...d, ...patch } : d) });
+    const step = (i, by) => setRow(i, { value: clampValue(chart.kind, chart.data[i].value + by) });
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "absolute inset-0 flex flex-col gap-2 overflow-y-auto px-3 pb-3 pt-1", onMouseDown: (e) => e.stopPropagation(), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-1", children: [
+        KINDS2.map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          "button",
+          {
+            onClick: () => onChange({ kind: k }),
+            className: `rounded-full px-2.5 py-1 text-[11.5px] ${chart.kind === k ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700 hover:bg-ink-900/10"}`,
+            children: label
+          },
+          k
+        )),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: onDone, className: "ml-auto rounded-full solid-chip px-3 py-1 text-[11.5px] font-semibold", children: "Done" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "flex flex-col gap-1", children: chart.data.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex items-center gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "h-2.5 w-2.5 flex-none rounded-full", style: { background: chart.kind === "radar" ? CHART_COLORS[0] : CHART_COLORS[i % CHART_COLORS.length] } }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          "input",
+          {
+            "aria-label": `Name of stat ${i + 1}`,
+            value: d.label,
+            placeholder: "Stat",
+            onChange: (e) => setRow(i, { label: e.target.value }),
+            className: "min-w-0 flex-1 rounded-md border border-ink-900/10 bg-editor-raised px-1.5 py-0.5 text-[12px] text-ink-900 outline-none focus:border-bibliarch-blue"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { "aria-label": "Less", onClick: () => step(i, -1), className: "rounded-full p-0.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Minus, { size: 11 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          "input",
+          {
+            "aria-label": `Value of ${d.label || `stat ${i + 1}`}`,
+            type: "number",
+            min: 0,
+            max: valueMax,
+            step: 1,
+            value: d.value,
+            onChange: (e) => setRow(i, { value: clampValue(chart.kind, Number(e.target.value)) }),
+            className: "w-11 rounded-md border border-ink-900/10 bg-editor-raised px-1 py-0.5 text-center font-mono text-[12px] text-ink-900 outline-none focus:border-bibliarch-blue"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { "aria-label": "More", onClick: () => step(i, 1), className: "rounded-full p-0.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Plus, { size: 11 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          "button",
+          {
+            "aria-label": `Remove ${d.label || "stat"}`,
+            disabled: chart.data.length <= min,
+            onClick: () => onChange({ data: chart.data.filter((_, j) => j !== i) }),
+            className: "rounded-full p-0.5 text-ink-500 hover:bg-bibliarch-rose/15 hover:text-bibliarch-rose disabled:opacity-30",
+            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 12 })
+          }
+        )
+      ] }, i)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+        "button",
+        {
+          disabled: chart.data.length >= max,
+          onClick: () => onChange({ data: [...chart.data, { label: "", value: chart.kind === "pie" ? 1 : 5 }] }),
+          className: "flex items-center justify-center gap-1 rounded-lg border border-dashed border-ink-900/15 py-1 text-[11.5px] text-ink-700 hover:bg-ink-900/5 disabled:opacity-40",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Plus, { size: 12 }),
+            " Add ",
+            chart.kind === "pie" ? "slice" : chart.kind === "bar" ? "bar" : "stat"
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "text-[10.5px] text-ink-500", children: chart.kind === "radar" ? `3\u20138 stats, each 0\u2013${STAT_MAX}.` : chart.kind === "bar" ? `Up to ${max} bars, each 0\u2013${STAT_MAX}.` : "Slices show each value's share of the total." })
+    ] });
+  }
+  function truncate(s, n) {
+    const t = s || "\u2014";
+    return t.length > n ? `${t.slice(0, n - 1)}\u2026` : t;
+  }
+
+  // src/lib/use-character-link.ts
+  var import_react10 = __toESM(require_react());
+
+  // src/lib/character-links.ts
+  var LINKABLE_TYPES = ["character", "location"];
+  var SYNCED_FIELDS = ["text", "content", "profileImageUrl", "locationIcon"];
+  function findNode(canvases, id) {
+    for (const [canvasType, canvas] of Object.entries(canvases)) {
+      const node = canvas.nodes.find((n) => n.id === id);
+      if (node) return { canvasType, node };
+    }
+    return null;
+  }
+  function boardKeyOf2(node) {
+    return node.linkedCanvasId || `${node.type}-canvas-${node.id}`;
+  }
+  function boardLabel(canvases, canvasType) {
+    if (canvasType === "main") return "the main board";
+    for (const canvas of Object.values(canvases)) {
+      for (const n of canvas.nodes) {
+        if (!n.refNodeId && (n.type === "folder" || n.type === "character" || n.type === "location" || n.type === "event") && boardKeyOf2(n) === canvasType) {
+          return n.text || n.title || "Untitled";
+        }
+      }
+    }
+    return "another board";
+  }
+  function linkableCards(canvases) {
+    const out = [];
+    for (const [canvasType, canvas] of Object.entries(canvases)) {
+      for (const node of canvas.nodes) {
+        if (node.refNodeId || !LINKABLE_TYPES.includes(node.type ?? "")) continue;
+        out.push({ node, canvasType, board: boardLabel(canvases, canvasType) });
+      }
+    }
+    return out.sort((a, b) => (a.node.text || "").localeCompare(b.node.text || ""));
+  }
+  function linkFields(original) {
+    const fields = {
+      type: original.type,
+      refNodeId: original.id,
+      linkedCanvasId: boardKeyOf2(original),
+      width: original.width,
+      height: original.height
+    };
+    for (const f of SYNCED_FIELDS) if (original[f] !== void 0) fields[f] = original[f];
+    return fields;
+  }
+  function linkedEdits(canvases, id, patch) {
+    const synced = {};
+    for (const f of SYNCED_FIELDS) if (f in patch) synced[f] = patch[f];
+    if (Object.keys(synced).length === 0) return [];
+    const hit = findNode(canvases, id);
+    if (!hit) return [];
+    const originalId = hit.node.refNodeId ?? hit.node.id;
+    const out = [];
+    const original = hit.node.refNodeId ? findNode(canvases, originalId) : null;
+    if (original) out.push({ canvasType: original.canvasType, nodeId: originalId, patch: synced });
+    if (hit.node.refNodeId && !original) return out;
+    for (const [canvasType, canvas] of Object.entries(canvases)) {
+      for (const n of canvas.nodes) if (n.refNodeId === originalId && n.id !== id) out.push({ canvasType, nodeId: n.id, patch: synced });
+    }
+    return out;
+  }
+
+  // src/lib/use-character-link.ts
+  function useCharacterLink(node) {
+    const canvases = useCanvasStore2((s) => node.refNodeId ? s.canvases : null);
+    return (0, import_react10.useMemo)(() => {
+      if (!node.refNodeId || !canvases) return null;
+      const hit = findNode(canvases, node.refNodeId);
+      if (!hit) return { original: null, board: null, shown: node };
+      const shown = { ...node };
+      for (const f of SYNCED_FIELDS) shown[f] = hit.node[f];
+      return { original: hit.node, board: boardLabel(canvases, hit.canvasType), shown };
+    }, [canvases, node]);
+  }
+
+  // src/components/NodeCard.tsx
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
   var FOLDER_ICONS = { folder: Folder, book: BookOpen, archive: Archive, box: Box };
   var MIN_RENDER_SIZE = {
     text: { w: 240, h: 120 },
@@ -25470,15 +30543,47 @@
     // legible mini canvas once there were more than a few characters.
     "relationship-canvas": { w: 480, h: 360 }
   };
+  function renderedSize(node) {
+    const min = MIN_RENDER_SIZE[node.type ?? "text"];
+    return min ? { w: Math.max(node.width, min.w), h: Math.max(node.height, min.h) } : { w: node.width, h: node.height };
+  }
   var TYPE_ADD_CHOICES = [
     { type: "character", label: "Character" },
     { type: "location", label: "Location" },
     { type: "text", label: "Text card" },
     { type: "folder", label: "Folder" },
-    { type: "list", label: "List" },
     { type: "compact-text", label: "Sticky note" }
   ];
-  function NodeCard({
+  var DRAFT_PUSH_MS = 400;
+  var isTouch = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+  var pressedSelected = false;
+  var pressAt = { x: 0, y: 0 };
+  var notePress = (e) => {
+    pressedSelected = !!e.currentTarget.closest("[data-selected]");
+    pressAt = { x: e.clientX, y: e.clientY };
+  };
+  var pendingEdit = null;
+  function cancelPendingEdit() {
+    if (pendingEdit) clearTimeout(pendingEdit);
+    pendingEdit = null;
+  }
+  function schedulePendingEdit(fn) {
+    cancelPendingEdit();
+    pendingEdit = setTimeout(() => {
+      pendingEdit = null;
+      fn();
+    }, 320);
+  }
+  function NodeCard(props) {
+    const { node } = props;
+    if (node.type === "drawing" || node.type === "shape") {
+      const Own = node.type === "drawing" ? DrawingCard : ShapeCard;
+      const { selected, actions, onMouseDownMove, onMouseDownResize, onSelect, onOpenInspector, readOnly, lockedBy } = props;
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Own, { node, selected, actions, onMouseDownMove, onMouseDownResize, onSelect, onOpenInspector, readOnly, lockedBy });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CardNode, { ...props });
+  }
+  function CardNode({
     node,
     allNodes,
     allCharacters,
@@ -25492,32 +30597,98 @@
     readOnly = false,
     lockedBy
   }) {
-    const [editing, setEditing] = (0, import_react4.useState)(null);
-    const [draft, setDraft] = (0, import_react4.useState)("");
+    const [editing, setEditing] = (0, import_react11.useState)(null);
+    const [draft, setDraft] = (0, import_react11.useState)("");
     const accent = node.color || "var(--color-node-default)";
     const type = node.type ?? "text";
-    const isOpenable = type === "folder" || type === "location" || type === "character" || type === "event" && !!node.linkedCanvasId;
+    const link = useCharacterLink(node);
+    const shown = link?.shown ?? node;
+    const missing = !!link && !link.original;
+    const isOpenable = !missing && (type === "folder" || type === "location" || type === "character" || type === "event" && !!node.linkedCanvasId);
+    const open = () => {
+      cancelPendingEdit();
+      actions.openNode(link?.original ?? node);
+    };
     const pinnedLocked = node.settings?.locked;
     const editBlocked = pinnedLocked || readOnly || !!lockedBy;
+    const session = (0, import_react11.useRef)(null);
+    const draftTimer = (0, import_react11.useRef)(null);
+    const actionsRef = (0, import_react11.useRef)(actions);
+    actionsRef.current = actions;
+    function pushDraft() {
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      draftTimer.current = null;
+      const s = session.current;
+      if (!s || !actionsRef.current.draftNode || s.latest === (s.pushed ?? s.original)) return;
+      s.pushed = s.latest;
+      actionsRef.current.draftNode(node.id, { [s.field]: s.latest });
+    }
+    function updateDraft(value) {
+      setDraft(value);
+      if (!session.current) return;
+      session.current.latest = value;
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      draftTimer.current = setTimeout(pushDraft, DRAFT_PUSH_MS);
+    }
+    (0, import_react11.useEffect)(() => {
+      if (!editing) return;
+      const flushNow = () => {
+        pushDraft();
+        void useCanvasStore.getState().flushAll();
+      };
+      const onVisibility = () => document.visibilityState === "hidden" && flushNow();
+      window.addEventListener("pagehide", flushNow);
+      document.addEventListener("visibilitychange", onVisibility);
+      return () => {
+        window.removeEventListener("pagehide", flushNow);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
+    }, [editing]);
+    (0, import_react11.useEffect)(
+      () => () => {
+        const s = session.current;
+        if (draftTimer.current) clearTimeout(draftTimer.current);
+        session.current = null;
+        if (!s) return;
+        const a = actionsRef.current;
+        const patch = { [s.field]: s.latest };
+        if (s.pushed !== null && a.finishDraft) a.finishDraft(node.id, { [s.field]: s.original }, patch);
+        else if (s.latest !== s.original) a.editNode(node.id, patch);
+        a.unlockNode(node.id);
+      },
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      []
+    );
     function startEdit(field) {
       if (editBlocked || !field) return;
-      setDraft(node[field] ?? "");
+      const value = shown[field] ?? "";
+      setDraft(value);
       setEditing(field);
+      session.current = { field, original: value, pushed: null, latest: value };
       actions.lockNode(node.id, field);
     }
     function commitEdit() {
-      if (editing) actions.editNode(node.id, { [editing]: draft });
+      const s = session.current;
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+      draftTimer.current = null;
+      session.current = null;
+      if (editing) {
+        const patch = { [editing]: draft };
+        if (s && s.pushed !== null && actions.finishDraft) actions.finishDraft(node.id, { [s.field]: s.original }, patch);
+        else actions.editNode(node.id, patch);
+      }
       setEditing(null);
       actions.unlockNode(node.id);
     }
-    const edit = { editing, draft, setDraft, startEdit, commitEdit };
+    const edit = { editing, draft, setDraft: updateDraft, startEdit, commitEdit, onOpen: isOpenable ? open : void 0 };
     const minSize = MIN_RENDER_SIZE[type];
     const renderWidth = minSize ? Math.max(node.width, minSize.w) : node.width;
     const renderHeight = minSize ? Math.max(node.height, minSize.h) : node.height;
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
       "div",
       {
         "data-node-id": node.id,
+        "data-selected": selected || void 0,
         onMouseDown: (e) => {
           if (editing || e.button !== 0) return;
           if (e.target.closest('input, textarea, select, button, [contenteditable="true"]')) return;
@@ -25528,21 +30699,42 @@
           e.stopPropagation();
           onSelect();
         },
-        className: `${type === "table" ? "table-node" : "rounded-2xl emboss"} absolute flex flex-col transition-shadow ${selected ? type === "table" ? "outline outline-2 outline-gold-500" : "shadow-card-hover ring-2 ring-gold-500" : ""}`,
+        onDoubleClick: (e) => {
+          if (!isOpenable || editing) return;
+          if (e.target.closest('input, textarea, select, button, [contenteditable="true"]')) return;
+          e.stopPropagation();
+          open();
+        },
+        title: isOpenable && selected ? "Double-click to open" : void 0,
+        className: `${type === "table" ? "table-node" : "rounded-2xl emboss"} absolute flex flex-col transition-shadow ${missing ? "border-dashed opacity-80" : ""} ${selected ? type === "table" ? "outline outline-2 outline-gold-500" : "shadow-card-hover ring-2 ring-gold-500" : ""}`,
         style: {
           left: node.x,
           top: node.y,
           width: renderWidth,
           height: renderHeight,
-          zIndex: selected ? 50 : node.zIndex ?? 1,
+          zIndex: selected ? 50 : displayZIndex(node.zIndex),
           cursor: editBlocked ? "default" : "var(--cursor-grab)"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `flex h-full min-h-0 flex-1 flex-col ${type === "table" ? "" : "overflow-hidden rounded-2xl"}`, children: [
-            type !== "image" && type !== "table" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "h-[3px] w-full flex-none", style: { background: accent } }),
-            selected && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "absolute right-0 bottom-full mb-1 z-10 flex items-center gap-1", "data-node-controls": true, children: [
-              pinnedLocked && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Lock, { size: 11, className: "text-ink-500" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `flex h-full min-h-0 flex-1 flex-col ${type === "table" ? "" : "overflow-hidden rounded-2xl"}`, children: [
+            type !== "image" && type !== "table" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "h-[3px] w-full flex-none", style: { background: accent } }),
+            selected && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "absolute right-0 bottom-full mb-1 z-10 flex items-center gap-1", "data-node-controls": true, children: [
+              pinnedLocked && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Lock, { size: 11, className: "text-ink-500" }),
+              isOpenable && !editBlocked && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                "button",
+                {
+                  title: "Rename",
+                  "aria-label": "Rename",
+                  onMouseDown: (e) => e.stopPropagation(),
+                  onClick: (e) => {
+                    e.stopPropagation();
+                    startEdit(type === "event" ? "title" : "text");
+                  },
+                  className: "rounded-full bg-editor-raised/80 p-1 text-ink-500 hover:bg-bibliarch-blue/15 hover:text-bibliarch-blue",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Pencil, { size: 12 })
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                 "button",
                 {
                   title: "Style this card",
@@ -25553,52 +30745,64 @@
                     onOpenInspector({ x: r.left, y: r.bottom + 6 });
                   },
                   className: "rounded-full bg-editor-raised/80 p-1 text-ink-500 hover:bg-bibliarch-blue/15 hover:text-bibliarch-blue",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SlidersHorizontal, { size: 12 })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SlidersHorizontal, { size: 12 })
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
                 "button",
                 {
+                  title: "Delete card (Del) \u2014 it goes to Recently deleted",
+                  "aria-label": "Delete card",
                   onMouseDown: (e) => e.stopPropagation(),
                   onClick: (e) => {
                     e.stopPropagation();
                     actions.deleteNode(node.id);
                   },
-                  className: "rounded-full bg-editor-raised/80 p-1 text-ink-500 hover:bg-bibliarch-rose/15 hover:text-bibliarch-rose",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 12 })
+                  className: "flex items-center gap-1 rounded-full bg-editor-raised/80 px-1.5 py-1 text-[11px] font-semibold text-ink-500 hover:bg-bibliarch-rose/15 hover:text-bibliarch-rose",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Trash2, { size: 12 }),
+                    " Delete"
+                  ]
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex min-h-0 flex-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: type === "character" || type === "location" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NameRow, { node, typeColor: accent, ...edit }) : type === "folder" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FolderBody, { node, ...edit }) : type === "list" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ListBody, { node, allNodes, actions, ...edit }) : type === "table" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TableBody, { node, actions, showControls: selected && !editBlocked }) : type === "relationship-canvas" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TitleRow, { icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Users, { size: 13 }), node, ...edit }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(RelationshipEditor, { node, allCharacters, onChange: (patch) => actions.editNode(node.id, patch) })
-              ] }) : type === "image" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ImageBody, { node, actions }) : type === "compact-text" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(StickyBody, { node, ...edit }) : type === "event" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EventBody, { node, ...edit }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TextBody, { node, ...edit }) }),
-              isOpenable && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex min-h-0 flex-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: type === "character" || type === "location" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(NameRow, { node: shown, typeColor: accent, link, ...edit }) : type === "folder" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FolderBody, { node, ...edit }) : type === "list" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ListBody, { node, allNodes, actions, readOnly, ...edit }) : type === "table" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TableBody, { node, actions, showControls: selected && !editBlocked, readOnly: editBlocked }) : type === "relationship-canvas" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TitleRow, { icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Users, { size: 13 }), node, ...edit }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(RelationshipEditor, { node, allCharacters, onChange: (patch) => actions.editNode(node.id, patch), readOnly })
+              ] }) : type === "chart" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TitleRow, { icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartPie, { size: 13 }), node, ...edit }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChartBody, { node, actions, selected, readOnly: editBlocked })
+              ] }) : type === "image" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ImageBody, { node, actions }) : type === "compact-text" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(StickyBody, { node, ...edit }) : type === "event" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EventBody, { node, ...edit }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TextBody, { node, ...edit }) }),
+              isOpenable && // A real button shape (it used to read as plain blue text); bigger on touch screens.
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
                 "button",
                 {
-                  "aria-label": `Open ${node.text || node.title || "Untitled"}`,
+                  "aria-label": `Open ${shown.text || shown.title || "Untitled"}`,
+                  title: "Open (or double-click the card)",
+                  "data-tour": "open-card",
+                  "data-open-card": true,
                   onMouseDown: (e) => e.stopPropagation(),
                   onClick: (e) => {
                     e.stopPropagation();
-                    actions.openNode(node);
+                    open();
                   },
-                  className: "mr-2.5 flex flex-none self-center items-center justify-center gap-1 rounded-lg px-2 py-1 text-[12px] font-semibold text-bibliarch-blue hover:bg-ink-900/5",
+                  className: "mr-2.5 flex flex-none self-center items-center justify-center gap-0.5 rounded-full border border-bibliarch-blue/25 bg-bibliarch-blue/10 py-1 pl-2.5 pr-1.5 text-[12px] font-semibold text-bibliarch-blue hover:border-transparent hover:bg-bibliarch-blue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-bibliarch-blue",
                   children: [
                     "Open ",
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ChevronRight, { size: 16 })
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { size: 15 })
                   ]
                 }
               )
             ] })
           ] }),
-          lockedBy && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pop-in absolute -top-2.5 left-2 z-10 flex items-center gap-1 rounded-full bg-ink-900 px-2 py-0.5 text-[10px] text-white shadow-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Lock, { size: 9 }),
+          lockedBy && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pop-in absolute -top-2.5 left-2 z-10 flex items-center gap-1 rounded-full solid-chip px-2 py-0.5 text-[10px] shadow-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Lock, { size: 9 }),
             lockedBy.username,
             " is editing"
           ] }),
-          selected && type !== "line" && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          selected && type !== "line" && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "div",
               {
                 onMouseDown: onStartConnect,
@@ -25606,7 +30810,7 @@
                 className: "absolute -right-2 top-1/2 h-4 w-4 -translate-y-1/2 cursor-crosshair rounded-full border-2 border-white bg-gold-500"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { title: "Resize card", onMouseDown: onMouseDownResize, className: "absolute -bottom-3 -right-3 h-3 w-3 cursor-nwse-resize rounded-sm border-b-2 border-r-2 border-ink-500/40" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { title: "Resize card", onMouseDown: onMouseDownResize, className: "absolute -bottom-3 -right-3 h-3 w-3 cursor-nwse-resize rounded-sm border-b-2 border-r-2 border-ink-500/40" })
           ] })
         ]
       }
@@ -25620,13 +30824,14 @@
     setDraft,
     startEdit,
     commitEdit,
+    onOpen,
     as = "input",
     className = "",
     placeholder = ""
   }) {
     const value = node[field] ?? "";
     if (editing === field) {
-      return as === "textarea" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      return as === "textarea" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "textarea",
         {
           autoFocus: true,
@@ -25636,7 +30841,7 @@
           onMouseDown: (e) => e.stopPropagation(),
           className: `w-full resize-none border-none bg-transparent text-[12.5px] leading-snug text-ink-700 outline-none ${className}`
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "input",
         {
           autoFocus: true,
@@ -25650,62 +30855,91 @@
       );
     }
     const Tag = as === "textarea" ? "p" : "span";
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       Tag,
       {
         onDoubleClick: (e) => {
+          if (onOpen) return;
           e.stopPropagation();
           startEdit(field);
         },
+        onPointerDown: notePress,
+        onClick: (e) => {
+          if (!pressedSelected) return;
+          if (isTouch()) {
+            e.stopPropagation();
+            startEdit(field);
+            return;
+          }
+          if (!onOpen || Math.hypot(e.clientX - pressAt.x, e.clientY - pressAt.y) > 4) return;
+          e.stopPropagation();
+          schedulePendingEdit(() => startEdit(field));
+        },
         className: `${className} ${value ? "" : "text-ink-500/50"}`,
-        children: value || placeholder
+        children: value || (isTouch() ? placeholder?.replace("Double-click", "Tap twice") : placeholder)
       }
     );
   }
   function TitleRow({ icon, node, ...edit }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-1.5 px-3 pt-2.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "text-ink-500/70", children: icon }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5 px-3 pt-2.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "text-ink-500/70", children: icon }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" })
     ] });
   }
   function TextBody({ node, ...edit }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TitleRow, { icon: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(FileText, { size: 13 }), node, ...edit }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "content", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5", placeholder: "Double-click to write\u2026" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TitleRow, { icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FileText, { size: 13 }), node, ...edit }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "content", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5", placeholder: "Double-click to write\u2026" })
     ] });
   }
   function FolderBody({ node, ...edit }) {
     const Icon2 = FOLDER_ICONS[node.settings?.icon ?? "folder"] ?? Folder;
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TitleRow, { icon: node.customTemplateId ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CustomTypeIcon, { displayType: "folder", size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon2, { size: 13 }), node, ...edit }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "content", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5", placeholder: "What belongs in here\u2026" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TitleRow, { icon: node.customTemplateId ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CustomTypeIcon, { displayType: "folder", size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon2, { size: 13 }), node, ...edit }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "content", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5", placeholder: "What belongs in here\u2026" })
     ] });
   }
   function StickyBody({ node, ...edit }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex h-full items-center gap-1.5 px-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(StickyNote, { size: 12, className: "flex-none text-ink-500/60" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate text-[12.5px] font-semibold text-ink-900", placeholder: "Untitled" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex h-full items-center gap-1.5 px-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(StickyNote, { size: 12, className: "flex-none text-ink-500/60" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate text-[12.5px] font-semibold text-ink-900", placeholder: "Untitled" })
     ] });
   }
   function EventBody({ node, ...edit }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-1.5 px-3 pt-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Flag, { size: 13, className: "text-ink-500/70" }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "title", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled event" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5 px-3 pt-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Flag, { size: 13, className: "text-ink-500/70" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "title", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled event" })
       ] }),
-      node.durationText !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "durationText", ...edit, className: "mx-3 mt-0.5 font-mono text-[10.5px] text-ink-500", placeholder: "when\u2026" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "summary", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5 text-[12.5px] leading-snug text-ink-700", placeholder: "What happens\u2026" })
+      node.durationText !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "durationText", ...edit, className: "mx-3 mt-0.5 font-mono text-[10.5px] text-ink-500", placeholder: "when\u2026" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "summary", as: "textarea", ...edit, className: "flex-1 px-3 pb-2.5 text-[12.5px] leading-snug text-ink-700", placeholder: "What happens\u2026" })
     ] });
   }
-  function NameRow({ node, typeColor, ...edit }) {
+  function NameRow({ node, typeColor, link, ...edit }) {
     const shape = node.settings?.picture_shape === "square" ? "rounded-md" : node.settings?.picture_shape === "rounded" ? "rounded-xl" : "rounded-full";
     const portrait = getImageUrl(node.profileImageUrl);
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex h-full items-center gap-2.5 px-2.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `flex h-10 w-10 flex-none items-center justify-center ${shape} text-[11px] font-semibold text-white`, style: { background: typeColor }, children: portrait ? (
+    const missing = !!link && !link.original;
+    const kind = node.type === "location" ? "place" : "character";
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex h-full items-center gap-2.5 px-2.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: `flex h-10 w-10 flex-none items-center justify-center ${shape} text-[11px] font-semibold text-white`, style: { background: missing ? "#8b8b8b" : typeColor }, children: missing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Unlink2, { size: 16 }) : portrait ? (
         // eslint-disable-next-line @next/next/no-img-element
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: portrait, alt: "", className: `h-full w-full object-cover ${shape}` })
-      ) : node.type === "location" ? node.locationIcon || /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(MapPin, { size: 16 }) : (node.text || "?").slice(0, 2).toUpperCase() }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: portrait, alt: "", className: `h-full w-full object-cover ${shape}` })
+      ) : node.type === "location" ? node.locationIcon || /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapPin, { size: 16 }) : (node.text || "?").slice(0, 2).toUpperCase() }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col", children: [
+        missing ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "truncate font-display text-[13.5px] font-semibold text-ink-500 line-through", children: node.text || "Untitled" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" }),
+        link && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+          "span",
+          {
+            className: `flex min-w-0 items-center gap-1 text-[10.5px] ${missing ? "text-bibliarch-rose" : "text-ink-500"}`,
+            title: missing ? `The original ${kind} was deleted. Delete this link, or undo the delete.` : `A link to ${node.text || "this " + kind} on ${link.board}. Edits show everywhere.`,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link2, { size: 10, className: "flex-none" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "truncate", children: missing ? `Missing ${kind}: original deleted` : `from ${link.board}` })
+            ]
+          }
+        ),
+        link?.original && node.content?.trim() && node.height >= 96 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink-700", children: node.content })
+      ] })
     ] });
   }
   function ImageBody({ node, actions }) {
@@ -25717,93 +30951,138 @@
     if (url) {
       return (
         // eslint-disable-next-line @next/next/no-img-element
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: url, alt: "", className: "h-full w-full", style: { objectFit: node.settings?.image_fit || "cover" } })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: url, alt: "", className: "h-full w-full", style: { objectFit: node.settings?.image_fit || "cover" } })
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { onMouseDown: (e) => e.stopPropagation(), className: "flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 bg-ink-900/4 text-ink-500", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Image, { size: 18 }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "flex items-center gap-1 text-[11.5px]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Upload, { size: 12 }),
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { onMouseDown: (e) => e.stopPropagation(), className: "flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 bg-ink-900/4 text-ink-500", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Image2, { size: 18 }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "flex items-center gap-1 text-[11.5px]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Upload, { size: 12 }),
         " Click to add an image"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "file", accept: "image/*", className: "hidden", onChange: onPick })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { type: "file", accept: "image/*", className: "hidden", onChange: onPick })
     ] });
   }
-  function TableBody({ node, actions, showControls }) {
+  function TableBody({ node, actions, showControls, readOnly = false }) {
     const rows = node.tableData && node.tableData.length > 0 ? node.tableData : [{ "Column A": "", "Column B": "" }];
     const columns = Object.keys(rows[0] ?? {});
     const accent = node.color || "var(--color-node-default)";
+    const latest = (0, import_react11.useRef)(rows);
+    latest.current = rows;
     function commit(nextRows) {
+      latest.current = nextRows;
       actions.editNode(node.id, { tableData: nextRows });
     }
+    function cols() {
+      return Object.keys(latest.current[0] ?? {});
+    }
     function setCell(r, col, value) {
-      const next = rows.map((row, i) => i === r ? { ...row, [col]: value } : row);
-      commit(next);
+      commit(latest.current.map((row, i) => i === r ? { ...row, [col]: value } : row));
     }
     function addRow() {
-      const blank = Object.fromEntries(columns.map((c) => [c, ""]));
-      commit([...rows, blank]);
+      const blank = Object.fromEntries(cols().map((c) => [c, ""]));
+      commit([...latest.current, blank]);
     }
     function removeRow(r) {
-      commit(rows.filter((_, i) => i !== r));
+      commit(latest.current.filter((_, i) => i !== r));
     }
     function addColumn() {
-      const nextCol = `Column ${String.fromCharCode(65 + columns.length)}`;
-      commit(rows.map((row) => ({ ...row, [nextCol]: "" })));
+      const taken = new Set(cols());
+      let i = taken.size;
+      let nextCol = "";
+      do
+        nextCol = `Column ${i < 26 ? String.fromCharCode(65 + i) : i + 1}`;
+      while (taken.has(nextCol) && ++i < 1e3);
+      commit(latest.current.map((row) => ({ ...row, [nextCol]: "" })));
     }
     function removeColumn(col) {
-      if (columns.length <= 1) return;
-      commit(rows.map((row) => Object.fromEntries(Object.entries(row).filter(([k]) => k !== col))));
+      if (cols().length <= 1) return;
+      commit(latest.current.map((row) => Object.fromEntries(Object.entries(row).filter(([k]) => k !== col))));
     }
     function renameColumn(oldName, newName) {
-      if (!newName || newName === oldName) return;
+      if (!newName || newName === oldName) return false;
+      if (cols().includes(newName)) return false;
       commit(
-        rows.map((row) => {
+        latest.current.map((row) => {
           const entries = Object.entries(row).map(([k, v]) => k === oldName ? [newName, v] : [k, v]);
           return Object.fromEntries(entries);
         })
       );
+      return true;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "relative flex h-full flex-col", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "scrollbar-thin flex-1 overflow-auto", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("table", { className: "h-full w-full flex-none border-collapse text-[11.5px]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("thead", { className: "h-7", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
-          columns.map((col) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ColumnHeader, { name: col, accent, onRename: (n) => renameColumn(col, n), onRemove: () => removeColumn(col), canRemove: columns.length > 1 }, col)),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "w-6 border-b", style: { borderColor: accent, background: `color-mix(in oklab, ${accent} 16%, var(--editor-card-bg, white))` } })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative flex h-full flex-col", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "scrollbar-thin flex-1 overflow-auto", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "h-full w-full flex-none border-collapse text-[11.5px]", style: node.columnWidths ? { tableLayout: "fixed" } : void 0, children: [
+        node.columnWidths && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("colgroup", { children: [
+          columns.map((c) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("col", { style: { width: `${node.columnWidths[c] ?? 100 / columns.length}%` } }, c)),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("col", { style: { width: 24 } })
+        ] }),
+        !columns.every((c) => /^col\d+$/.test(c)) && node.settings?.show_header_row !== false && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { className: "h-7", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { children: [
+          columns.map((col) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ColumnHeader, { name: col, accent, onRename: (n) => renameColumn(col, n), onRemove: () => removeColumn(col), canRemove: columns.length > 1 && !readOnly, readOnly }, col)),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-6 border-b", style: { borderColor: accent, background: `color-mix(in oklab, ${accent} 16%, var(--editor-card-bg, white))` } })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("tbody", { children: rows.map((row, r) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { className: "group", style: { background: r % 2 ? "rgba(0,0,0,0.018)" : "transparent" }, children: [
-          columns.map((col, c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tbody", { children: rows.map((row, r) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { className: "group", style: { background: r % 2 ? "rgba(0,0,0,0.018)" : "transparent" }, children: [
+          columns.map((col, c) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "td",
             {
               className: "px-2 py-1 text-ink-700",
               style: { borderBottom: "1px solid rgba(0,0,0,0.08)", borderRight: c < columns.length - 1 ? "1px solid rgba(0,0,0,0.08)" : void 0 },
-              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                "input",
+              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                TableCell,
                 {
                   value: row[col] ?? "",
-                  onChange: (e) => setCell(r, col, e.target.value),
-                  onMouseDown: (e) => e.stopPropagation(),
-                  className: "w-full bg-transparent outline-none"
+                  readOnly,
+                  onChange: (v) => setCell(r, col, v),
+                  onFocus: () => actions.lockNode(node.id, "tableData"),
+                  onBlur: () => actions.unlockNode(node.id)
                 }
               )
             },
             col
           )),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "border-b border-l border-ink-900/8 text-center", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "border-b border-l border-ink-900/8 text-center", children: !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
+              title: "Delete row",
               onMouseDown: (e) => e.stopPropagation(),
               onClick: () => removeRow(r),
-              className: "text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60",
-              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 11 })
+              className: "touch-show-x text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60",
+              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 11 })
             }
           ) })
         ] }, r)) })
       ] }) }),
-      showControls && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TableGrowHandle, { accent, onAddRow: addRow, onAddColumn: addColumn })
+      showControls && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TableGrowHandle, { accent, onAddRow: addRow, onAddColumn: addColumn })
     ] });
   }
+  function TableCell({ value, readOnly, onChange, onFocus, onBlur }) {
+    const [draft, setDraft] = (0, import_react11.useState)(null);
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      "input",
+      {
+        value: draft ?? value,
+        readOnly,
+        onFocus: () => {
+          if (readOnly) return;
+          setDraft(value);
+          onFocus();
+        },
+        onChange: (e) => {
+          if (readOnly) return;
+          setDraft(e.target.value);
+          onChange(e.target.value);
+        },
+        onBlur: () => {
+          if (draft === null) return;
+          setDraft(null);
+          onBlur();
+        },
+        onMouseDown: (e) => e.stopPropagation(),
+        className: "w-full bg-transparent outline-none"
+      }
+    );
+  }
   function TableGrowHandle({ accent, onAddRow, onAddColumn }) {
-    const dragRef = (0, import_react4.useRef)(null);
+    const dragRef = (0, import_react11.useRef)(null);
     function onMouseDown(e) {
       e.stopPropagation();
       e.preventDefault();
@@ -25830,14 +31109,14 @@
       window.addEventListener("mousemove", onMove);
       window.addEventListener("mouseup", onUp);
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       "div",
       {
         onMouseDown,
         title: "Drag down for a row, right for a column",
         className: "absolute -bottom-6 left-0 flex h-5 w-5 cursor-nwse-resize items-center justify-center rounded-md text-white shadow-card",
         style: { background: accent },
-        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CornerRightDown, { size: 12 })
+        children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CornerRightDown, { size: 12 })
       }
     );
   }
@@ -25846,32 +31125,36 @@
     accent,
     onRename,
     onRemove,
-    canRemove
+    canRemove,
+    readOnly = false
   }) {
-    const ref = (0, import_react4.useRef)(null);
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    const ref = (0, import_react11.useRef)(null);
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       "th",
       {
         className: "group border-b px-2 py-1 text-left font-semibold text-ink-900",
         style: { borderColor: accent, background: `color-mix(in oklab, ${accent} 16%, var(--editor-card-bg, white))` },
-        children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "input",
             {
               ref,
               defaultValue: name,
-              onBlur: (e) => onRename(e.target.value.trim()),
+              readOnly,
+              onBlur: (e) => {
+                if (!onRename(e.target.value.trim())) e.target.value = name;
+              },
               onMouseDown: (e) => e.stopPropagation(),
               className: "w-full min-w-0 flex-1 bg-transparent outline-none"
             }
           ),
-          canRemove && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          canRemove && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
               onMouseDown: (e) => e.stopPropagation(),
               onClick: onRemove,
-              className: "flex-none text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60",
-              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 10 })
+              className: "touch-show-x flex-none text-ink-500/0 hover:text-bibliarch-rose group-hover:text-ink-500/60",
+              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 10 })
             }
           )
         ] })
@@ -25882,18 +31165,19 @@
     node,
     allNodes,
     actions,
+    readOnly = false,
     ...edit
   }) {
-    const [addingMember, setAddingMember] = (0, import_react4.useState)(false);
+    const [addingMember, setAddingMember] = (0, import_react11.useState)(false);
     const children = (node.childIds ?? []).map((id) => allNodes.find((n) => n.id === id)).filter(Boolean);
     const grid = node.layoutMode === "grid" || node.layoutMode === "two-columns";
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex h-full flex-col", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center justify-between px-3 pt-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(List, { size: 13, className: "text-ink-500/70" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex h-full flex-col", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between px-3 pt-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(List, { size: 13, className: "text-ink-500/70" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EditableField, { node, field: "text", ...edit, className: "truncate font-display text-[13.5px] font-semibold text-ink-900", placeholder: "Untitled" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
             title: "Add list member",
@@ -25903,11 +31187,11 @@
               setAddingMember(!addingMember);
             },
             className: "mr-6 flex-none rounded-full p-0.5 text-ink-500 hover:bg-ink-900/5",
-            children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Plus, { size: 14 })
+            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Plus, { size: 14 })
           }
         )
       ] }),
-      addingMember && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { onMouseDown: (e) => e.stopPropagation(), className: "mx-3 mt-1 flex flex-wrap gap-1", children: TYPE_ADD_CHOICES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      addingMember && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { onMouseDown: (e) => e.stopPropagation(), className: "mx-3 mt-1 flex flex-wrap gap-1", children: TYPE_ADD_CHOICES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           onClick: () => {
@@ -25919,30 +31203,48 @@
         },
         c.type
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `scrollbar-thin mt-1.5 flex-1 overflow-auto px-2 pb-2 ${grid ? "grid grid-cols-2 gap-1.5" : "flex flex-col gap-1"}`, children: [
-        children.map((child) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ListMemberRow, { child, actions }, child.id)),
-        children.length === 0 && !addingMember && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "px-1 text-[11.5px] text-ink-500/60", children: "Empty \u2014 + to add someone." })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `scrollbar-thin mt-1.5 flex-1 overflow-auto px-2 pb-2 ${grid ? "grid grid-cols-2 gap-1.5" : "flex flex-col gap-1"}`, children: [
+        children.map((child) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ListMemberRow, { child, actions, readOnly }, child.id)),
+        children.length === 0 && !addingMember && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "px-1 text-[11.5px] text-ink-500/60", children: readOnly ? "Empty" : "Empty \u2014 + to add a card, or drag one in." })
       ] })
     ] });
   }
   var LIST_OPENABLE = /* @__PURE__ */ new Set(["folder", "location", "character"]);
-  function ListMemberRow({ child, actions }) {
-    const [renaming, setRenaming] = (0, import_react4.useState)(false);
-    const [val, setVal] = (0, import_react4.useState)(child.text);
+  function ListMemberRow({ child: member, actions, readOnly = false }) {
+    const link = useCharacterLink(member);
+    const child = link?.shown ?? member;
+    const [renaming, setRenaming] = (0, import_react11.useState)(false);
+    const [val, setVal] = (0, import_react11.useState)(child.text);
     const portrait = getImageUrl(child.profileImageUrl);
     const accent = child.color || "var(--color-node-default)";
-    const openable = LIST_OPENABLE.has(child.type ?? "text");
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    const openable = LIST_OPENABLE.has(child.type ?? "text") && !(link && !link.original);
+    const openTimer = (0, import_react11.useRef)(null);
+    const cancelOpen = () => {
+      if (openTimer.current) clearTimeout(openTimer.current);
+      openTimer.current = null;
+    };
+    (0, import_react11.useEffect)(() => cancelOpen, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
       "div",
       {
         className: `group flex flex-none items-center gap-2.5 rounded-xl border border-ink-900/8 bg-editor-raised px-3 py-3 shadow-card ${openable ? "cursor-pointer hover:border-ink-900/20 hover:shadow-card-hover" : ""}`,
-        onClick: () => openable && actions.openNode(child),
+        onClick: (e) => {
+          if (!openable) return;
+          cancelOpen();
+          if (e.detail > 1) return;
+          const target = link?.original ?? member;
+          openTimer.current = setTimeout(() => {
+            openTimer.current = null;
+            actions.openNode(target);
+          }, 260);
+        },
+        title: link ? link.original ? `Linked from ${link.board}` : "The original was deleted" : void 0,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-lg text-white", style: { background: accent }, children: child.type === "character" && portrait ? (
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-lg text-white", style: { background: accent }, children: child.type === "character" && portrait ? (
             // eslint-disable-next-line @next/next/no-img-element
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: portrait, alt: "", className: "h-full w-full object-cover" })
-          ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TypeIcon, { type: child.type, size: 18 }) }),
-          renaming ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: portrait, alt: "", className: "h-full w-full object-cover" })
+          ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TypeIcon, { type: child.type, size: 18 }) }),
+          renaming ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "input",
             {
               autoFocus: true,
@@ -25957,28 +31259,39 @@
               onClick: (e) => e.stopPropagation(),
               className: "flex-1 truncate bg-transparent text-[13.5px] outline-none"
             }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "span",
             {
               onDoubleClick: (e) => {
+                if (readOnly) return;
                 e.stopPropagation();
+                cancelOpen();
+                setRenaming(true);
+              },
+              onPointerDown: notePress,
+              onClick: (e) => {
+                if (readOnly || !isTouch() || !pressedSelected) return;
+                e.stopPropagation();
+                cancelOpen();
                 setRenaming(true);
               },
               className: "flex-1 truncate font-display text-[13.5px] font-semibold text-ink-900",
               children: child.text || "Untitled"
             }
           ),
-          openable && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ChevronRight, { size: 15, className: "flex-none text-ink-500/40" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          openable && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChevronRight, { size: 15, className: "flex-none text-ink-500/40" }),
+          !readOnly && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
+              title: "Take out of the list",
+              "aria-label": "Take out of the list",
               onMouseDown: (e) => e.stopPropagation(),
               onClick: (e) => {
                 e.stopPropagation();
-                actions.removeFromList(child.id);
+                actions.removeFromList(member.id);
               },
-              className: "flex-none text-ink-500/0 group-hover:text-ink-500/60 hover:!text-bibliarch-rose",
-              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 12 })
+              className: "touch-show-x flex-none text-ink-500/0 group-hover:text-ink-500/60 hover:!text-bibliarch-rose",
+              children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 12 })
             }
           )
         ]
@@ -25986,8 +31299,328 @@
     );
   }
 
+  // src/lib/smart-snap.ts
+  var lines = (start, size) => [start, start + size / 2, start + size];
+  function bestOffset(sources, targets, threshold) {
+    let best = null;
+    for (const s of sources) {
+      for (const t of targets) {
+        const d = t - s;
+        if (Math.abs(d) <= threshold && (best === null || Math.abs(d) < Math.abs(best))) best = d;
+      }
+    }
+    return best;
+  }
+  function guidesFor(box, others, which = { x: lines(box.x, box.w), y: lines(box.y, box.h) }) {
+    const merged = /* @__PURE__ */ new Map();
+    const add = (axis, pos, from, to) => {
+      const key = `${axis}:${Math.round(pos * 2) / 2}`;
+      const g = merged.get(key);
+      if (g) {
+        g.from = Math.min(g.from, from);
+        g.to = Math.max(g.to, to);
+      } else merged.set(key, { axis, pos, from, to });
+    };
+    for (const o of others) {
+      for (const s of which.x) for (const t of lines(o.x, o.w)) {
+        if (Math.abs(s - t) < 0.5) add("x", t, Math.min(box.y, o.y), Math.max(box.y + box.h, o.y + o.h));
+      }
+      for (const s of which.y) for (const t of lines(o.y, o.h)) {
+        if (Math.abs(s - t) < 0.5) add("y", t, Math.min(box.x, o.x), Math.max(box.x + box.w, o.x + o.w));
+      }
+    }
+    return [...merged.values()];
+  }
+  function snapMove(box, others, threshold) {
+    const xs = others.flatMap((o) => lines(o.x, o.w));
+    const ys = others.flatMap((o) => lines(o.y, o.h));
+    const dx = bestOffset(lines(box.x, box.w), xs, threshold);
+    const dy = bestOffset(lines(box.y, box.h), ys, threshold);
+    const snapped = { ...box, x: box.x + (dx ?? 0), y: box.y + (dy ?? 0) };
+    const all = guidesFor(snapped, others);
+    const guides = all.filter((g) => g.axis === "x" ? dx !== null : dy !== null);
+    return { x: dx === null ? null : snapped.x, y: dy === null ? null : snapped.y, guides };
+  }
+  function snapResize(box, others, threshold) {
+    const xs = others.flatMap((o) => lines(o.x, o.w));
+    const ys = others.flatMap((o) => lines(o.y, o.h));
+    const dx = bestOffset([box.x + box.w], xs, threshold);
+    const dy = bestOffset([box.y + box.h], ys, threshold);
+    const snapped = { ...box, w: box.w + (dx ?? 0), h: box.h + (dy ?? 0) };
+    const guides = guidesFor(snapped, others, { x: dx === null ? [] : [snapped.x + snapped.w], y: dy === null ? [] : [snapped.y + snapped.h] });
+    return { w: dx === null ? null : snapped.w, h: dy === null ? null : snapped.h, guides };
+  }
+
+  // src/lib/view-memory.ts
+  var STORAGE_KEY = "bibliarch-notes:views";
+  var MAX_ENTRIES = 200;
+  var memory = /* @__PURE__ */ new Map();
+  var loaded = false;
+  function defaultStorage() {
+    try {
+      return typeof window !== "undefined" ? window.localStorage : null;
+    } catch {
+      return null;
+    }
+  }
+  function viewKey(storyId, canvasType) {
+    return `${storyId}|${canvasType}`;
+  }
+  function valid2(v) {
+    const b = v;
+    return !!b && [b.zoom, b.left, b.top].every((n) => typeof n === "number" && Number.isFinite(n)) && b.zoom > 0;
+  }
+  function loadOnce(storage) {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const raw = storage?.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      for (const [k, v] of Object.entries(parsed)) if (valid2(v)) memory.set(k, v);
+    } catch {
+    }
+  }
+  function recallView(key, storage = defaultStorage()) {
+    loadOnce(storage);
+    return memory.get(key) ?? null;
+  }
+  function rememberView(key, view, storage = defaultStorage()) {
+    if (!valid2(view)) return;
+    loadOnce(storage);
+    memory.delete(key);
+    memory.set(key, view);
+    while (memory.size > MAX_ENTRIES) memory.delete(memory.keys().next().value);
+    try {
+      storage?.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(memory)));
+    } catch {
+    }
+  }
+
+  // src/components/SnapGuides.tsx
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime());
+  function SnapGuides({ guides, zoom }) {
+    if (guides.length === 0) return null;
+    const ext = 12 / zoom;
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("svg", { className: "pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible", style: { zIndex: 70 }, "aria-hidden": "true", children: guides.map(
+      (g, i) => g.axis === "x" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("line", { x1: g.pos, x2: g.pos, y1: g.from - ext, y2: g.to + ext, stroke: "#D6336C", strokeWidth: 1 / zoom }, i) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("line", { y1: g.pos, y2: g.pos, x1: g.from - ext, x2: g.to + ext, stroke: "#D6336C", strokeWidth: 1 / zoom }, i)
+    ) });
+  }
+
+  // src/components/PenLayer.tsx
+  var import_react12 = __toESM(require_react());
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime());
+  var PREFS_KEY = "bibliarch-notes:pen";
+  var JOIN_GAP = 48;
+  function loadSettings() {
+    const fallback = { tool: "pen", color: PEN_COLORS[0], width: PEN_WIDTHS[1] };
+    try {
+      const p = JSON.parse(localStorage.getItem(PREFS_KEY) ?? "null");
+      if (p && PEN_COLORS.includes(p.color) && PEN_WIDTHS.includes(p.width)) return { ...fallback, color: p.color, width: p.width };
+    } catch {
+    }
+    return fallback;
+  }
+  function usePenTool(active, nodes2, actions) {
+    const [settings, setSettings] = (0, import_react12.useState)(() => typeof window === "undefined" ? { tool: "pen", color: PEN_COLORS[0], width: PEN_WIDTHS[1] } : loadSettings());
+    const nodesRef = (0, import_react12.useRef)(nodes2);
+    nodesRef.current = nodes2;
+    const session = (0, import_react12.useRef)({ drawings: [], history: [] });
+    const [historySize, setHistorySize] = (0, import_react12.useState)(0);
+    (0, import_react12.useEffect)(() => {
+      if (!active) {
+        session.current = { drawings: [], history: [] };
+        setHistorySize(0);
+      }
+    }, [active]);
+    const update = (0, import_react12.useCallback)((patch) => {
+      setSettings((s) => {
+        const next = { ...s, ...patch };
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({ color: next.color, width: next.width }));
+        } catch {
+        }
+        return next;
+      });
+    }, []);
+    const find = (id) => nodesRef.current.find((n) => n.id === id && n.type === "drawing");
+    const apply = (id, patch) => {
+      if (patch) {
+        actions.editNode(id, patch);
+        nodesRef.current = nodesRef.current.map((n) => n.id === id ? { ...n, ...patch } : n);
+      } else {
+        actions.deleteNode(id);
+        nodesRef.current = nodesRef.current.filter((n) => n.id !== id);
+      }
+    };
+    const commitStroke = (0, import_react12.useCallback)((raw, zoom) => {
+      if (raw.length === 0) return;
+      const stroke = { id: generateId("stroke").slice(0, 20), points: simplifyPoints(raw, 0.6 / zoom), color: settings.color, width: settings.width };
+      const box = strokesBounds([stroke]);
+      for (const id of [...session.current.drawings].reverse()) {
+        const node2 = find(id);
+        if (!node2 || node2.settings?.locked) continue;
+        if (!boxesNear({ x: node2.x, y: node2.y, w: node2.width, h: node2.height }, box, JOIN_GAP)) continue;
+        const packed2 = packDrawing([...unpackDrawing(node2), stroke]);
+        if (packed2) apply(id, packed2);
+        session.current.history.push({ nodeId: id, strokeId: stroke.id });
+        setHistorySize(session.current.history.length);
+        return;
+      }
+      const packed = packDrawing([stroke]);
+      if (!packed || !actions.addNode) return;
+      const node = newNode("drawing", { ...packed, text: "Drawing" });
+      actions.addNode(node);
+      nodesRef.current = [...nodesRef.current, node];
+      session.current.drawings.push(node.id);
+      session.current.history.push({ nodeId: node.id, strokeId: stroke.id });
+      setHistorySize(session.current.history.length);
+    }, [settings.color, settings.width, actions]);
+    const eraseAt = (0, import_react12.useCallback)((p, radius) => {
+      for (const node of nodesRef.current) {
+        if (node.type !== "drawing" || node.parentId || node.settings?.locked) continue;
+        if (!boxesNear({ x: node.x, y: node.y, w: node.width, h: node.height }, { x: p.x, y: p.y, w: 0, h: 0 }, radius)) continue;
+        const strokes = unpackDrawing(node);
+        const kept = strokes.filter((s) => !hitsStroke(s, p, radius));
+        if (kept.length === strokes.length) continue;
+        apply(node.id, packDrawing(kept));
+      }
+    }, [actions]);
+    const undo = (0, import_react12.useCallback)(() => {
+      const h = session.current.history;
+      while (h.length) {
+        const last = h.pop();
+        const node = find(last.nodeId);
+        if (!node) continue;
+        const strokes = unpackDrawing(node);
+        const kept = strokes.filter((s) => s.id !== last.strokeId);
+        if (kept.length === strokes.length) continue;
+        apply(node.id, packDrawing(kept));
+        break;
+      }
+      setHistorySize(h.length);
+    }, [actions]);
+    return { settings, update, commitStroke, eraseAt, undo, canUndo: historySize > 0 };
+  }
+  function PenOverlay({ pen, toWorld, zoom }) {
+    const active = (0, import_react12.useRef)(null);
+    const pointers = (0, import_react12.useRef)(/* @__PURE__ */ new Set());
+    const [live, setLive] = (0, import_react12.useState)(null);
+    const [hover, setHover] = (0, import_react12.useState)(null);
+    const eraseRadius = 10 / zoom;
+    const erasing = pen.settings.tool === "eraser";
+    function eraseAlong(from, to) {
+      const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / (eraseRadius / 2)));
+      for (let i = 1; i <= steps; i++) pen.eraseAt({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps }, eraseRadius);
+    }
+    function onDown(e) {
+      pointers.current.add(e.pointerId);
+      if (pointers.current.size > 1) {
+        active.current = null;
+        setLive(null);
+        return;
+      }
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const p = toWorld(e.clientX, e.clientY);
+      active.current = { pointerId: e.pointerId, points: [p] };
+      if (erasing) pen.eraseAt(p, eraseRadius);
+      else setLive([p]);
+    }
+    function onMove(e) {
+      const p = toWorld(e.clientX, e.clientY);
+      if (erasing && e.pointerType !== "touch") setHover(p);
+      const a = active.current;
+      if (!a || a.pointerId !== e.pointerId) return;
+      const native = e.nativeEvent;
+      const events = typeof native.getCoalescedEvents === "function" ? native.getCoalescedEvents() : [];
+      const samples = events.length ? events.map((ev) => toWorld(ev.clientX, ev.clientY)) : [p];
+      for (const s of samples) {
+        const last = a.points[a.points.length - 1];
+        if (Math.hypot(s.x - last.x, s.y - last.y) < 1 / zoom) continue;
+        if (erasing) eraseAlong(last, s);
+        a.points.push(s);
+      }
+      if (!erasing) setLive(a.points.slice());
+    }
+    function onUp(e) {
+      pointers.current.delete(e.pointerId);
+      const a = active.current;
+      if (!a || a.pointerId !== e.pointerId) return;
+      active.current = null;
+      setLive(null);
+      if (!erasing && e.type === "pointerup") pen.commitStroke(a.points, zoom);
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      "div",
+      {
+        className: "absolute inset-0",
+        style: { zIndex: 80, touchAction: "none", cursor: erasing ? "none" : "crosshair" },
+        onPointerDown: onDown,
+        onPointerMove: onMove,
+        onPointerUp: onUp,
+        onPointerCancel: onUp,
+        onPointerLeave: () => setHover(null),
+        "aria-label": erasing ? "Eraser: drag over a drawing to rub it out" : "Pen: drag to draw",
+        children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("svg", { className: "pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible", children: [
+          live && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("path", { d: smoothPath(live), fill: "none", stroke: pen.settings.color, strokeWidth: pen.settings.width, strokeLinecap: "round", strokeLinejoin: "round" }),
+          erasing && hover && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("circle", { cx: hover.x, cy: hover.y, r: eraseRadius, fill: "rgba(255,255,255,.5)", stroke: "#1f2633", strokeWidth: 1 / zoom, strokeDasharray: `${3 / zoom} ${2 / zoom}` })
+        ] })
+      }
+    );
+  }
+  function PenToolbar({ pen, onExit }) {
+    (0, import_react12.useEffect)(() => {
+      const onKey = (e) => {
+        if (e.key === "Escape") onExit();
+      };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, [onExit]);
+    const { tool, color, width } = pen.settings;
+    const seg = (on) => `flex h-7 items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold ${on ? "bg-bibliarch-blue text-white" : "text-ink-700 hover:bg-ink-900/5"}`;
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { role: "toolbar", "aria-label": "Pen", className: "pop-in emboss absolute left-1/2 top-3 z-30 flex max-w-[calc(100%-24px)] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-2xl px-2 py-1.5 shadow-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { className: seg(tool === "pen"), onClick: () => pen.update({ tool: "pen" }), "aria-pressed": tool === "pen", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(PenLine, { size: 13 }),
+        " Pen"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { className: seg(tool === "eraser"), onClick: () => pen.update({ tool: "eraser" }), "aria-pressed": tool === "eraser", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Eraser, { size: 13 }),
+        " Eraser"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "mx-1 h-5 w-px bg-ink-900/10" }),
+      PEN_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          "aria-label": `Ink ${c}`,
+          "aria-pressed": color === c && tool === "pen",
+          onClick: () => pen.update({ color: c, tool: "pen" }),
+          className: `h-5 w-5 rounded-full border-2 transition-transform ${color === c && tool === "pen" ? "scale-110 border-gold-500" : "border-white shadow-card"}`,
+          style: { background: c }
+        },
+        c
+      )),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "mx-1 h-5 w-px bg-ink-900/10" }),
+      PEN_WIDTHS.map((w) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          "aria-label": `Line weight ${w}`,
+          "aria-pressed": width === w && tool === "pen",
+          onClick: () => pen.update({ width: w, tool: "pen" }),
+          className: `flex h-7 w-7 items-center justify-center rounded-full ${width === w && tool === "pen" ? "bg-ink-900/10" : "hover:bg-ink-900/5"}`,
+          children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "rounded-full", style: { width: w + 2, height: w + 2, background: color, boxShadow: "0 0 0 1.5px rgba(150,150,150,.55)" } })
+        },
+        w
+      )),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "mx-1 h-5 w-px bg-ink-900/10" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { "aria-label": "Undo last stroke", title: "Undo last stroke", disabled: !pen.canUndo, onClick: pen.undo, className: "flex h-7 w-7 items-center justify-center rounded-full text-ink-700 hover:bg-ink-900/5 disabled:opacity-30", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Undo2, { size: 14 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { onClick: onExit, title: "Finish drawing (Esc)", className: "ml-1 rounded-full solid-chip px-3 py-1 text-[11.5px] font-semibold", children: "Done" })
+    ] });
+  }
+
   // src/components/CanvasView.tsx
-  var import_jsx_runtime5 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime10 = __toESM(require_jsx_runtime());
   var WORLD_SIZE = 6e3;
   var MIN_ZOOM = 0.35;
   var MAX_ZOOM = 2.2;
@@ -26015,15 +31648,49 @@
     connectMode = false,
     onExitConnectMode,
     onOpenInspector,
-    onViewportChange
+    onViewportChange,
+    penMode = false,
+    onExitPenMode,
+    smartSnap = false,
+    onToggleSmartSnap,
+    viewKey: viewKey2
   }) {
-    const viewportRef = (0, import_react5.useRef)(null);
-    const [zoom, setZoom] = (0, import_react5.useState)(1);
-    const reportViewport = (0, import_react5.useCallback)(() => {
+    const viewportRef = (0, import_react13.useRef)(null);
+    const [zoom, setZoom] = (0, import_react13.useState)(() => viewKey2 && recallView(viewKey2)?.zoom || (typeof window !== "undefined" && window.innerWidth <= 700 ? 0.6 : 1));
+    const zoomRef = (0, import_react13.useRef)(zoom);
+    zoomRef.current = zoom;
+    (0, import_react13.useLayoutEffect)(() => {
+      const vp = viewportRef.current;
+      const saved = viewKey2 ? recallView(viewKey2) : null;
+      if (!vp || !saved) return;
+      vp.scrollLeft = saved.left;
+      vp.scrollTop = saved.top;
+    }, []);
+    const saveViewTimer = (0, import_react13.useRef)(null);
+    const saveView = (0, import_react13.useCallback)(() => {
+      if (!viewKey2) return;
+      if (saveViewTimer.current) clearTimeout(saveViewTimer.current);
+      saveViewTimer.current = setTimeout(() => {
+        saveViewTimer.current = null;
+        const vp = viewportRef.current;
+        if (vp) rememberView(viewKey2, { zoom: zoomRef.current, left: vp.scrollLeft, top: vp.scrollTop });
+      }, 150);
+    }, [viewKey2]);
+    (0, import_react13.useEffect)(() => {
+      saveView();
+    }, [zoom, saveView]);
+    (0, import_react13.useEffect)(() => {
+      const vp = viewportRef.current;
+      return () => {
+        if (saveViewTimer.current) clearTimeout(saveViewTimer.current);
+        if (viewKey2 && vp) rememberView(viewKey2, { zoom: zoomRef.current, left: vp.scrollLeft, top: vp.scrollTop });
+      };
+    }, [viewKey2]);
+    const reportViewport = (0, import_react13.useCallback)(() => {
       const vp = viewportRef.current;
       if (vp) onViewportChange?.({ x: vp.scrollLeft / zoom, y: vp.scrollTop / zoom, width: vp.clientWidth / zoom, height: vp.clientHeight / zoom });
     }, [zoom, onViewportChange]);
-    (0, import_react5.useEffect)(() => {
+    (0, import_react13.useEffect)(() => {
       reportViewport();
       const vp = viewportRef.current;
       if (!vp) return;
@@ -26031,14 +31698,16 @@
       observer.observe(vp);
       return () => observer.disconnect();
     }, [reportViewport]);
-    const dragState = (0, import_react5.useRef)(null);
-    const [pendingConn, setPendingConn] = (0, import_react5.useState)(null);
-    const [connPrompt, setConnPrompt] = (0, import_react5.useState)(null);
-    const [clickConnectFrom, setClickConnectFrom] = (0, import_react5.useState)(null);
-    (0, import_react5.useEffect)(() => {
+    const dragState = (0, import_react13.useRef)(null);
+    const [pendingConn, setPendingConn] = (0, import_react13.useState)(null);
+    const [connPrompt, setConnPrompt] = (0, import_react13.useState)(null);
+    const [clickConnectFrom, setClickConnectFrom] = (0, import_react13.useState)(null);
+    const [guides, setGuides] = (0, import_react13.useState)([]);
+    const pen = usePenTool(penMode, canvas.nodes, actions);
+    (0, import_react13.useEffect)(() => {
       if (!connectMode) setClickConnectFrom(null);
     }, [connectMode]);
-    const handleToolClick = (0, import_react5.useCallback)(
+    const handleToolClick = (0, import_react13.useCallback)(
       (id) => {
         if (!clickConnectFrom) {
           setClickConnectFrom(id);
@@ -26051,7 +31720,9 @@
       },
       [clickConnectFrom]
     );
-    const topLevelNodes = canvas.nodes.filter((n) => !n.parentId);
+    const topLevelNodes = canvas.nodes.filter((n) => !n.parentId && n.type !== "line");
+    const lineNodes = canvas.nodes.filter((n) => n.type === "line" && n.linePoints && !n.parentId);
+    const [dropTarget, setDropTarget] = (0, import_react13.useState)(null);
     const selectedConn = selectedConnId ? canvas.connections.find((c) => c.id === selectedConnId) : void 0;
     const selectedConnMid = (() => {
       if (!selectedConn) return null;
@@ -26063,7 +31734,7 @@
         y: (from.y + from.height / 2 + to.y + to.height / 2) / 2
       };
     })();
-    const toWorld = (0, import_react5.useCallback)(
+    const toWorld = (0, import_react13.useCallback)(
       (clientX, clientY) => {
         const vp = viewportRef.current;
         if (!vp) return { x: 0, y: 0 };
@@ -26072,7 +31743,7 @@
       },
       [zoom]
     );
-    const onWheel = (0, import_react5.useCallback)(
+    const onWheel = (0, import_react13.useCallback)(
       (e) => {
         if (!(e.ctrlKey || e.metaKey)) return;
         e.preventDefault();
@@ -26093,7 +31764,111 @@
       },
       [zoom]
     );
-    const beginDrag = (0, import_react5.useCallback)(
+    (0, import_react13.useEffect)(() => {
+      const vp = viewportRef.current;
+      if (!vp) return;
+      vp.addEventListener("wheel", onWheel, { passive: false });
+      return () => vp.removeEventListener("wheel", onWheel);
+    }, [onWheel]);
+    (0, import_react13.useEffect)(() => {
+      const vp = viewportRef.current;
+      if (!vp) return;
+      const fire = (type, target, x2, y) => target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x2, clientY: y, button: 0, view: window }));
+      let pinch = null;
+      let drag = null;
+      const middle = (e) => {
+        const [a, b] = [e.touches[0], e.touches[1]];
+        return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+      };
+      const start = (e) => {
+        if (e.touches.length === 2) {
+          if (drag?.active) fire("mouseup", window, drag.x, drag.y);
+          drag = null;
+          const m = middle(e), r = vp.getBoundingClientRect(), z = zoomRef.current;
+          pinch = { dist: m.dist, zoom: z, worldX: (m.x - r.left + vp.scrollLeft) / z, worldY: (m.y - r.top + vp.scrollTop) / z };
+          return;
+        }
+        if (e.touches.length !== 1) return;
+        const el = e.target;
+        if (el.closest('input, textarea, select, button, [contenteditable="true"]')) return;
+        if (el.closest("[data-node-id][data-selected], [data-touch-drag]")) drag = { target: el, x: e.touches[0].clientX, y: e.touches[0].clientY, active: false };
+      };
+      const move = (e) => {
+        if (pinch && e.touches.length === 2) {
+          e.preventDefault();
+          const m = middle(e), r = vp.getBoundingClientRect(), p = pinch;
+          const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, p.zoom * m.dist / p.dist));
+          setZoom(next);
+          requestAnimationFrame(() => {
+            vp.scrollLeft = p.worldX * next - (m.x - r.left);
+            vp.scrollTop = p.worldY * next - (m.y - r.top);
+          });
+          return;
+        }
+        if (!drag || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        if (!drag.active) {
+          if (Math.hypot(t.clientX - drag.x, t.clientY - drag.y) < 6) return;
+          drag.active = true;
+          fire("mousedown", drag.target, drag.x, drag.y);
+        }
+        e.preventDefault();
+        fire("mousemove", window, t.clientX, t.clientY);
+      };
+      const end = (e) => {
+        if (e.touches.length < 2) pinch = null;
+        if (drag?.active && e.touches.length === 0) {
+          const t = e.changedTouches[0];
+          e.preventDefault();
+          fire("mouseup", window, t.clientX, t.clientY);
+        }
+        if (e.touches.length === 0) drag = null;
+      };
+      const block = (e) => e.preventDefault();
+      vp.addEventListener("touchstart", start, { passive: true });
+      vp.addEventListener("touchmove", move, { passive: false });
+      vp.addEventListener("touchend", end, { passive: false });
+      vp.addEventListener("touchcancel", end, { passive: false });
+      vp.addEventListener("gesturestart", block);
+      return () => {
+        vp.removeEventListener("touchstart", start);
+        vp.removeEventListener("touchmove", move);
+        vp.removeEventListener("touchend", end);
+        vp.removeEventListener("touchcancel", end);
+        vp.removeEventListener("gesturestart", block);
+      };
+    }, []);
+    const dropRef = (0, import_react13.useRef)(null);
+    const findDropTarget2 = (0, import_react13.useCallback)((node, x2, y) => findDropTarget(node, x2, y, canvas.nodes), [canvas.nodes]);
+    const beginLineDrag = (0, import_react13.useCallback)(
+      (node, handle, clientX, clientY) => {
+        onSelect(node.id);
+        onSelectConnection(null);
+        if (readOnly || node.settings?.locked || !node.linePoints) return;
+        const startPts = node.linePoints, start = toWorld(clientX, clientY);
+        const onMove = (ev) => {
+          const p = toWorld(ev.clientX, ev.clientY);
+          const clamp2 = (v) => Math.max(0, Math.min(WORLD_SIZE, v));
+          let pts = startPts;
+          if (handle === "all") {
+            const dx = p.x - start.x, dy = p.y - start.y;
+            const shift = (q) => ({ x: clamp2(q.x + dx), y: clamp2(q.y + dy) });
+            pts = { start: shift(startPts.start), middle: shift(startPts.middle), end: shift(startPts.end) };
+          } else {
+            pts = { ...startPts, [handle]: { x: clamp2(snapTo(p.x, gridSize, snap)), y: clamp2(snapTo(p.y, gridSize, snap)) } };
+          }
+          actions.editNode(node.id, { linePoints: pts, x: pts.middle.x, y: pts.middle.y });
+        };
+        const onUp = () => {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      },
+      [actions, gridSize, snap, toWorld, onSelect, onSelectConnection, readOnly]
+    );
+    const beginDrag = (0, import_react13.useCallback)(
       (id, kind, clientX, clientY) => {
         if (readOnly || lockedNodes[id]) return;
         const node = canvas.nodes.find((n) => n.id === id);
@@ -26109,22 +31884,52 @@
           nodeStartH: node.height
         };
         onSelect(id);
+        const passengers = kind === "move" ? framePassengers(node, canvas.nodes) : [];
+        const riding = new Set(passengers.map((p) => p.id));
+        const others = smartSnap ? canvas.nodes.filter((n) => n.id !== id && !riding.has(n.id) && !n.parentId && n.type !== "line").map((n) => ({ x: n.x, y: n.y, ...renderedSize(n) })) : [];
+        const size = renderedSize(node);
+        let started = false;
         const onMove = (ev) => {
           const ds = dragState.current;
           if (!ds) return;
+          if (!started) {
+            if (!pastDragThreshold(ev.clientX - ds.startX, ev.clientY - ds.startY)) return;
+            started = true;
+          }
           const dx = (ev.clientX - ds.startX) / zoom;
           const dy = (ev.clientY - ds.startY) / zoom;
+          const free = ev.altKey;
+          const threshold = 6 / zoom;
           if (ds.kind === "move") {
-            actions.moveNode(ds.id, snapTo(ds.nodeStartX + dx, gridSize, snap), snapTo(ds.nodeStartY + dy, gridSize, snap));
+            const raw = { x: ds.nodeStartX + dx, y: ds.nodeStartY + dy };
+            const smart = !free && others.length ? snapMove({ ...raw, ...size }, others, threshold) : null;
+            const nx = smart?.x ?? snapTo(raw.x, gridSize, snap && !free), ny = smart?.y ?? snapTo(raw.y, gridSize, snap && !free);
+            setGuides(smart?.guides ?? []);
+            if (passengers.length) {
+              const moves = [{ id: ds.id, x: nx, y: ny }, ...shiftNodes(passengers, nx - ds.nodeStartX, ny - ds.nodeStartY)];
+              if (actions.moveNodes) actions.moveNodes(moves);
+              else moves.forEach((m) => m.linePoints ? actions.editNode(m.id, m) : actions.moveNode(m.id, m.x, m.y));
+            } else actions.moveNode(ds.id, nx, ny);
+            dropRef.current = Math.hypot(ev.clientX - ds.startX, ev.clientY - ds.startY) > 6 ? findDropTarget2(node, nx, ny) : null;
+            setDropTarget(dropRef.current);
           } else {
-            actions.resizeNode(
-              ds.id,
-              Math.max(120, snapTo(ds.nodeStartW + dx, gridSize, snap)),
-              Math.max(40, snapTo(ds.nodeStartH + dy, gridSize, snap))
-            );
+            const raw = { w: ds.nodeStartW + dx, h: ds.nodeStartH + dy };
+            const smart = !free && others.length ? snapResize({ x: node.x, y: node.y, ...raw }, others, threshold) : null;
+            const w = smart?.w ?? snapTo(raw.w, gridSize, snap && !free), h = smart?.h ?? snapTo(raw.h, gridSize, snap && !free);
+            const c = clampResize(node, w, h);
+            setGuides((smart?.guides ?? []).filter((g) => g.axis === "x" ? c.w === w : c.h === h));
+            actions.resizeNode(ds.id, c.w, c.h);
           }
         };
         const onUp = () => {
+          const target = dropRef.current;
+          dropRef.current = null;
+          setDropTarget(null);
+          setGuides([]);
+          if (target && dragState.current?.kind === "move") {
+            if (target.kind === "list") actions.moveIntoList(target.id, id);
+            else actions.moveIntoBoard(target.id, id);
+          }
           dragState.current = null;
           window.removeEventListener("mousemove", onMove);
           window.removeEventListener("mouseup", onUp);
@@ -26132,9 +31937,9 @@
         window.addEventListener("mousemove", onMove);
         window.addEventListener("mouseup", onUp);
       },
-      [actions, canvas.nodes, gridSize, snap, zoom, onSelect, readOnly, lockedNodes]
+      [actions, canvas.nodes, gridSize, snap, smartSnap, zoom, onSelect, readOnly, lockedNodes, findDropTarget2]
     );
-    const beginConnectDrag = (0, import_react5.useCallback)(
+    const beginConnectDrag = (0, import_react13.useCallback)(
       (fromId, clientX, clientY) => {
         if (readOnly) return;
         const startClient = { x: clientX, y: clientY };
@@ -26173,13 +31978,15 @@
       // Found by driving it for real: the canvas had no vertical scroll at
       // all once the whole-document-scroll bug (that had been masking this)
       // got fixed.
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative flex h-full w-full flex-col overflow-hidden", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "relative flex h-full w-full flex-col overflow-hidden", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "div",
           {
             ref: viewportRef,
-            onWheel,
-            onScroll: reportViewport,
+            onScroll: () => {
+              reportViewport();
+              saveView();
+            },
             onMouseDown: (e) => {
               if (e.target === e.currentTarget || e.target.dataset.canvasGround) {
                 onSelect(null);
@@ -26189,9 +31996,9 @@
             },
             className: "scrollbar-thin canvas-ground min-h-0 w-full flex-1 overflow-auto",
             style: { backgroundSize: `${18 * zoom}px ${18 * zoom}px`, backgroundAttachment: "local" },
-            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { "data-canvas-ground": true, style: { width: WORLD_SIZE, height: WORLD_SIZE, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { width: WORLD_SIZE, height: WORLD_SIZE, className: "pointer-events-none absolute left-0 top-0", style: { zIndex: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("defs", { children: Object.entries(CONN_COLOR).map(([key, color]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("marker", { id: `arrow-${key}`, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M0 0 L10 5 L0 10 z", fill: color }) }, key)) }),
+            children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { "data-canvas-ground": true, style: { width: WORLD_SIZE, height: WORLD_SIZE, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative", ["--board-zoom"]: zoom }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { width: WORLD_SIZE, height: WORLD_SIZE, className: "pointer-events-none absolute left-0 top-0", style: { zIndex: 0 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("defs", { children: Object.entries(CONN_COLOR).map(([key, color]) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("marker", { id: `arrow-${key}`, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M0 0 L10 5 L0 10 z", fill: color }) }, key)) }),
                 canvas.connections.map((c) => {
                   const from = canvas.nodes.find((n) => n.id === c.from);
                   const to = canvas.nodes.find((n) => n.id === c.to);
@@ -26207,9 +32014,9 @@
                     onSelectConnection(c.id);
                     onSelect(null);
                   };
-                  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("g", { className: "pointer-events-auto", style: { cursor: "var(--cursor-pointer)" }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("line", { x1: fx, y1: fy, x2: tx, y2: ty, stroke: "transparent", strokeWidth: 16, onClick: onClickLine }),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("g", { className: "pointer-events-auto", style: { cursor: "var(--cursor-pointer)" }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("line", { x1: fx, y1: fy, x2: tx, y2: ty, stroke: "transparent", strokeWidth: 16, onClick: onClickLine }),
+                    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
                       "line",
                       {
                         x1: fx,
@@ -26228,7 +32035,7 @@
                 pendingConn && (() => {
                   const from = canvas.nodes.find((n) => n.id === pendingConn.from);
                   if (!from) return null;
-                  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
                     "line",
                     {
                       x1: from.x + from.width / 2,
@@ -26242,7 +32049,7 @@
                   );
                 })()
               ] }),
-              topLevelNodes.map((node) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              topLevelNodes.map((node) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
                 NodeCard,
                 {
                   node,
@@ -26270,7 +32077,81 @@
                 },
                 node.id
               )),
-              selectedConnMid && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              lineNodes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { width: WORLD_SIZE, height: WORLD_SIZE, className: "pointer-events-none absolute left-0 top-0", style: { zIndex: 45, overflow: "visible" }, children: lineNodes.map((node) => {
+                const { start, middle, end } = node.linePoints;
+                const qx = 2 * middle.x - 0.5 * start.x - 0.5 * end.x, qy = 2 * middle.y - 0.5 * start.y - 0.5 * end.y;
+                const d = `M ${start.x} ${start.y} Q ${qx} ${qy}, ${end.x} ${end.y}`;
+                const color = node.color || "var(--color-connection-default, #2E5AAC)";
+                const selected = node.id === selectedId;
+                return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("g", { "data-line-id": node.id, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("marker", { id: `line-head-${node.id}`, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M0 0 L10 5 L0 10 z", style: { fill: color } }) }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+                    "path",
+                    {
+                      d,
+                      stroke: "transparent",
+                      strokeWidth: 18 / zoom,
+                      fill: "none",
+                      className: "pointer-events-auto",
+                      style: { cursor: readOnly ? "pointer" : "move" },
+                      onMouseDown: (e) => {
+                        e.stopPropagation();
+                        beginLineDrag(node, "all", e.clientX, e.clientY);
+                      }
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d, style: { stroke: color }, strokeWidth: (node.lineStyle?.width || 2) + (selected ? 1 : 0), fill: "none", strokeLinecap: "round", markerEnd: `url(#line-head-${node.id})` }),
+                  selected && !readOnly && ["start", "middle", "end"].map((h) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+                    "circle",
+                    {
+                      cx: node.linePoints[h].x,
+                      cy: node.linePoints[h].y,
+                      r: 7 / zoom,
+                      fill: "#fff",
+                      style: { stroke: color, cursor: "grab" },
+                      strokeWidth: 2 / zoom,
+                      className: "pointer-events-auto",
+                      "data-touch-drag": true,
+                      "aria-label": `Drag the ${h} of the line`,
+                      onMouseDown: (e) => {
+                        e.stopPropagation();
+                        beginLineDrag(node, h, e.clientX, e.clientY);
+                      }
+                    },
+                    h
+                  ))
+                ] }, node.id);
+              }) }),
+              (() => {
+                const sel = lineNodes.find((n) => n.id === selectedId);
+                if (!sel || readOnly) return null;
+                const m = sel.linePoints.middle;
+                return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+                  "button",
+                  {
+                    onMouseDown: (e) => e.stopPropagation(),
+                    onClick: (e) => {
+                      e.stopPropagation();
+                      actions.deleteNode(sel.id);
+                    },
+                    title: "Delete this line",
+                    className: "pop-in board-pill absolute flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold shadow-card",
+                    style: { left: m.x, top: m.y - 34 / zoom, transform: `translate(-50%, -50%) scale(${1 / zoom})` },
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Trash2, { size: 13 }),
+                      " Delete line"
+                    ]
+                  }
+                );
+              })(),
+              dropTarget && (() => {
+                const t = canvas.nodes.find((n) => n.id === dropTarget.id);
+                if (!t) return null;
+                return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pointer-events-none absolute rounded-2xl", style: { zIndex: 60, left: t.x - 6, top: t.y - 6, width: t.width + 12, height: t.height + 12, boxShadow: "0 0 0 3px #2E5AAC, 0 0 0 8px rgba(46,90,172,.18)" }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "absolute -top-7 left-1/2 whitespace-nowrap rounded-full bg-bibliarch-blue px-2.5 py-0.5 text-[11.5px] font-semibold text-white", style: { transform: `translateX(-50%) scale(${1 / zoom})` }, children: dropTarget.kind === "list" ? "Drop to add to this list" : `Drop to move inside ${t.text || t.title || "this card"}` }) });
+              })(),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SnapGuides, { guides, zoom }),
+              penMode && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PenOverlay, { pen, toWorld, zoom }),
+              selectedConnMid && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
                 "button",
                 {
                   onMouseDown: (e) => e.stopPropagation(),
@@ -26280,10 +32161,10 @@
                     onSelectConnection(null);
                   },
                   title: "Remove this connection",
-                  className: "pop-in absolute z-20 flex items-center gap-1.5 rounded-full bg-ink-900 px-3 py-1.5 text-[12px] font-semibold text-white shadow-card",
+                  className: "pop-in board-pill absolute flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold shadow-card",
                   style: { left: selectedConnMid.x, top: selectedConnMid.y, transform: `translate(-50%, -50%) scale(${1 / zoom})` },
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Unlink, { size: 13 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Unlink, { size: 13 }),
                     " Unlink"
                   ]
                 }
@@ -26291,10 +32172,10 @@
             ] })
           }
         ),
-        connPrompt && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-ink-900/20", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pop-in emboss w-72 rounded-2xl p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "font-display text-[15px] font-semibold text-ink-900", children: "Connect these cards" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1 text-[12.5px] text-ink-500", children: "What kind of link is this?" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-3 flex flex-col gap-1.5", children: CONNECTION_TYPES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+        connPrompt && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-ink-900/20", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pop-in emboss w-72 rounded-2xl p-5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "font-display text-[15px] font-semibold text-ink-900", children: "Connect these cards" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "mt-1 text-[12.5px] text-ink-500", children: "What kind of link is this?" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "mt-3 flex flex-col gap-1.5", children: CONNECTION_TYPES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "button",
             {
               onClick: () => {
@@ -26303,31 +32184,45 @@
               },
               className: "emboss flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] hover:emboss-pressed",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "h-2.5 w-2.5 rounded-full", style: { background: CONN_COLOR[t] } }),
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "h-2.5 w-2.5 rounded-full", style: { background: CONN_COLOR[t] } }),
                 t.replace(/-/g, " ")
               ]
             },
             t
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: () => setConnPrompt(null), className: "mt-3 w-full rounded-lg px-3 py-1.5 text-[12.5px] text-ink-500", children: "Cancel" })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { onClick: () => setConnPrompt(null), className: "mt-3 w-full rounded-lg px-3 py-1.5 text-[12.5px] text-ink-500", children: "Cancel" })
         ] }) }),
-        connectMode && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full bg-bibliarch-blue px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-card", children: [
+        penMode && !readOnly && onExitPenMode && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PenToolbar, { pen, onExit: onExitPenMode }),
+        connectMode && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full bg-bibliarch-blue px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-card", children: [
           clickConnectFrom ? "Now click the card to connect it to" : "Click a card to start a connection",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: onExitConnectMode, className: "ml-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]", children: "done" })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { onClick: onExitConnectMode, className: "ml-3 rounded-full bg-white/20 px-2 py-0.5 text-[11px]", children: "done" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-none items-center justify-end gap-1.5 border-t border-ink-900/10 bg-editor-raised/90 px-3 py-1 font-mono text-[11px] text-ink-500", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: () => setZoom((z2) => Math.max(MIN_ZOOM, z2 - 0.1)), className: "rounded-full px-2 hover:bg-ink-900/5", children: "\u2212" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "flex flex-none items-center justify-end gap-1.5 border-t border-ink-900/10 bg-editor-raised/90 px-3 py-1 font-mono text-[11px] text-ink-500", children: [
+          onToggleSmartSnap && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+            "button",
+            {
+              onClick: onToggleSmartSnap,
+              "aria-pressed": smartSnap,
+              title: smartSnap ? "Snapping to other cards: on (hold Alt while dragging to place freely)" : "Snapping to other cards: off",
+              className: `mr-1.5 flex items-center gap-1 rounded-full px-2 py-0.5 ${smartSnap ? "bg-bibliarch-blue/10 text-bibliarch-blue" : "hover:bg-ink-900/5"}`,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Magnet, { size: 12 }),
+                " snap"
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { onClick: () => setZoom((z) => Math.max(MIN_ZOOM, z - 0.1)), className: "rounded-full px-2 hover:bg-ink-900/5", children: "\u2212" }),
           Math.round(zoom * 100),
           "%",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: () => setZoom((z2) => Math.min(MAX_ZOOM, z2 + 0.1)), className: "rounded-full px-2 hover:bg-ink-900/5", children: "+" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { onClick: () => setZoom(1), className: "ml-1 rounded-full px-2 hover:bg-ink-900/5", children: "reset" })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { onClick: () => setZoom((z) => Math.min(MAX_ZOOM, z + 0.1)), className: "rounded-full px-2 hover:bg-ink-900/5", children: "+" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { onClick: () => setZoom(1), className: "ml-1 rounded-full px-2 hover:bg-ink-900/5", children: "reset" })
         ] })
       ] })
     );
   }
 
   // src/components/WorkspaceLinks.tsx
-  var import_react6 = __toESM(require_react());
+  var import_react14 = __toESM(require_react());
 
   // src/lib/workspace-navigation.ts
   async function saveBeforeLeaving(flush, statuses) {
@@ -26340,11 +32235,11 @@
   }
 
   // src/components/WorkspaceLinks.tsx
-  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime11 = __toESM(require_jsx_runtime());
   function WorkspaceLinks({ guardSaves = false }) {
-    const busy = (0, import_react6.useRef)(false);
-    const [saving, setSaving] = (0, import_react6.useState)(false);
-    const [error, setError] = (0, import_react6.useState)(false);
+    const busy = (0, import_react14.useRef)(false);
+    const [saving2, setSaving] = (0, import_react14.useState)(false);
+    const [error, setError] = (0, import_react14.useState)(false);
     async function leave(event) {
       if (!guardSaves || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
@@ -26361,27 +32256,27 @@
         busy.current = false;
       }
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("nav", { "aria-label": "Storycanvas workspaces", className: "flex flex-wrap items-center gap-1 text-[12px] text-ink-500", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { href: "/", onClick: leave, "aria-label": "Storycanvas home", className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(House, { size: 14 }),
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("nav", { "aria-label": "Storycanvas workspaces", className: "flex flex-wrap items-center gap-1 text-[12px] text-ink-500", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: "/", onClick: leave, "aria-label": "Storycanvas home", className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(House, { size: 14 }),
         " Home"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { href: "/books", onClick: leave, className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(BookOpen, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: "/books", onClick: leave, className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(BookOpen, { size: 14 }),
         " Books"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { href: "/notes/dashboard", onClick: leave, className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StickyNote, { size: 14 }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: "/notes/dashboard", onClick: leave, className: "flex items-center gap-1 rounded-full px-2 py-1.5 hover:bg-ink-900/5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(StickyNote, { size: 14 }),
         " Notes"
       ] }),
-      saving && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { role: "status", children: "Saving before leaving\u2026" }),
-      error && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { role: "alert", className: "text-bibliarch-rose", children: "Couldn\u2019t save. Stay here and retry when online." })
+      saving2 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { role: "status", children: "Saving before leaving\u2026" }),
+      error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { role: "alert", className: "text-bibliarch-rose", children: "Couldn\u2019t save. Stay here and retry when online." })
     ] });
   }
 
   // src/components/ThemeToggle.tsx
-  var import_react7 = __toESM(require_react());
-  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
+  var import_react15 = __toESM(require_react());
+  var import_jsx_runtime12 = __toESM(require_jsx_runtime());
   var THEME_STORAGE_KEY = "bibliarch.ui.theme.v1";
   var THEME_BOOTSTRAP = `(function(){var t;try{t=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-ui-theme',t)})();`;
   var eventName = "bibliarch:ui-theme";
@@ -26425,7 +32320,7 @@
   }
   var serverSnapshot = () => null;
   function ThemeToggle({ floating = false, className = "" }) {
-    const theme = (0, import_react7.useSyncExternalStore)(subscribe, snapshot, serverSnapshot);
+    const theme = (0, import_react15.useSyncExternalStore)(subscribe, snapshot, serverSnapshot);
     function toggle() {
       preference = snapshot() === "dark" ? "light" : "dark";
       applyTheme(preference);
@@ -26434,7 +32329,7 @@
       } catch {
       }
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
       "button",
       {
         type: "button",
@@ -26444,17 +32339,124 @@
         title: "Switch between light and dark mode",
         onClick: toggle,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "ui-theme-sun", "aria-hidden": "true", children: "\u2600" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "ui-theme-moon", "aria-hidden": "true", children: "\u263E" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "ui-theme-label", children: "Appearance" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "ui-theme-sun", "aria-hidden": "true", children: "\u2600" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "ui-theme-moon", "aria-hidden": "true", children: "\u263E" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "ui-theme-label", children: "Appearance" })
         ]
       }
     );
   }
   var ThemeToggle_default = ThemeToggle;
 
+  // src/components/ExportMenu.tsx
+  var import_react16 = __toESM(require_react());
+  var import_react_dom2 = __toESM(require_react_dom());
+  var import_jsx_runtime13 = __toESM(require_jsx_runtime());
+  var STORY_FORMATS = [
+    { format: "docx", icon: FileType2, title: "Word document", hint: ".docx with headings, lists and tables. Opens in Word, Google Docs and Pages" },
+    { format: "pdf", icon: Printer, title: "PDF", hint: "Formatted and ready to print. Choose \u201CSave as PDF\u201D in the print window" },
+    { format: "md", icon: Hash, title: "Markdown", hint: ".md for Obsidian, Notion, GitHub and other writing apps" },
+    { format: "txt", icon: FileText, title: "Plain text", hint: ".txt that opens anywhere" }
+  ];
+  function ExportMenu({ onPicture, onStory }) {
+    const [open, setOpen] = (0, import_react16.useState)(false);
+    const [busy, setBusy] = (0, import_react16.useState)(null);
+    const [note2, setNote] = (0, import_react16.useState)(null);
+    const root = (0, import_react16.useRef)(null);
+    const menu = (0, import_react16.useRef)(null);
+    const [at, setAt] = (0, import_react16.useState)(null);
+    useEscape(() => setOpen(false), open);
+    (0, import_react16.useLayoutEffect)(() => {
+      if (!open && !note2) return;
+      const place = () => {
+        const r = root.current?.getBoundingClientRect();
+        if (r) setAt({ top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) });
+      };
+      place();
+      window.addEventListener("resize", place);
+      return () => window.removeEventListener("resize", place);
+    }, [open, note2]);
+    (0, import_react16.useEffect)(() => {
+      if (!open) return;
+      const away = (e) => {
+        if (!root.current?.contains(e.target) && !menu.current?.contains(e.target)) setOpen(false);
+      };
+      document.addEventListener("mousedown", away);
+      return () => document.removeEventListener("mousedown", away);
+    }, [open]);
+    (0, import_react16.useEffect)(() => {
+      if (!note2) return;
+      const t = setTimeout(() => setNote(null), 3500);
+      return () => clearTimeout(t);
+    }, [note2]);
+    async function picture() {
+      setBusy("png");
+      try {
+        setNote(await onPicture());
+        setOpen(false);
+      } catch {
+        setNote("Couldn't make the picture. Try again in a moment.");
+      } finally {
+        setBusy(null);
+      }
+    }
+    async function story(format) {
+      if (!onStory) return;
+      setBusy(format);
+      try {
+        setNote(await onStory(format));
+        setOpen(false);
+      } catch {
+        setNote("Couldn't export the story. Check your connection and try again.");
+      } finally {
+        setBusy(null);
+      }
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { ref: root, className: "relative", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+        "button",
+        {
+          onClick: () => setOpen((v) => !v),
+          title: "Export",
+          "aria-label": "Export",
+          "aria-expanded": open,
+          "aria-haspopup": "menu",
+          className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5 hover:text-ink-900",
+          children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Download, { size: 16 })
+        }
+      ),
+      open && at && (0, import_react_dom2.createPortal)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { ref: menu, role: "menu", style: { position: "fixed", top: at.top, right: at.right }, className: "pop-in emboss z-[300] w-72 rounded-xl p-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "export-group", children: "This board" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { role: "menuitem", disabled: !!busy, onClick: picture, className: "export-item", children: [
+            busy === "png" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(LoaderCircle, { size: 16, className: "animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ImageDown, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { children: "Picture" }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { children: "A PNG of this board, ready to post or send" })
+            ] })
+          ] }),
+          onStory && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "export-group", children: "The whole story, every board and folder" }),
+            STORY_FORMATS.map(({ format, icon: Icon2, title, hint }) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { role: "menuitem", disabled: !!busy, onClick: () => story(format), className: "export-item", children: [
+              busy === format ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(LoaderCircle, { size: 16, className: "animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon2, { size: 16 }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { children: title }),
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { children: hint })
+              ] })
+            ] }, format))
+          ] })
+        ] }),
+        document.body
+      ),
+      note2 && at && (0, import_react_dom2.createPortal)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { role: "status", style: { position: "fixed", top: at.top, right: at.right }, className: "solid-chip z-[300] w-max max-w-[260px] rounded-lg px-3 py-2 text-[12px] shadow-card", children: note2 }),
+        document.body
+      )
+    ] });
+  }
+
   // src/components/Toolbar.tsx
-  var import_jsx_runtime8 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime14 = __toESM(require_jsx_runtime());
   function Toolbar({
     crumbs,
     onCrumb,
@@ -26463,30 +32465,40 @@
     onOpenPalette,
     onOpenFeedback,
     onExport,
+    onExportPicture,
     onOpenSettings,
     saveStatus,
     connectionStatus,
-    presence = []
+    presence = [],
+    canUndo = false,
+    canRedo = false,
+    onUndo,
+    onRedo,
+    onOpenTrash,
+    onOpenHistory,
+    onOpenTutorial
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "board-toolbar flex flex-wrap items-center gap-3 border-b border-ink-900/8 bg-parchment-50/95 px-4 py-2 backdrop-blur", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(WorkspaceLinks, { guardSaves: !readOnly }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex min-w-0 flex-1 items-center gap-1 overflow-x-auto font-mono text-[12px] text-ink-500", children: [
-        crumbs.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "flex items-center gap-1", children: [
-          i > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChevronRight, { size: 12, className: "text-ink-500/50" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { onClick: () => onCrumb(i), className: i === crumbs.length - 1 ? "font-semibold text-ink-900" : "hover:text-ink-900", children: c.label })
+    const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+    const mod = mac ? "\u2318" : "Ctrl+";
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "board-toolbar flex flex-wrap items-center gap-3 border-b border-ink-900/8 bg-parchment-50/95 px-4 py-2 backdrop-blur", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(WorkspaceLinks, { guardSaves: !readOnly }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex min-w-0 flex-1 items-center gap-1 overflow-x-auto font-mono text-[12px] text-ink-500", children: [
+        crumbs.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "flex items-center gap-1", children: [
+          i > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ChevronRight, { size: 12, className: "text-ink-500/50" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { onClick: () => onCrumb(i), className: i === crumbs.length - 1 ? "font-semibold text-ink-900" : "hover:text-ink-900", children: c.label })
         ] }, c.canvasType)),
-        readOnly && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "ml-1 flex flex-none items-center gap-1 rounded-full bg-ink-900/6 px-2 py-0.5 text-[10.5px] text-ink-500", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Eye, { size: 10 }),
+        readOnly && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "ml-1 flex flex-none items-center gap-1 rounded-full bg-ink-900/6 px-2 py-0.5 text-[10.5px] text-ink-500", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Eye, { size: 10 }),
           " viewing"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex flex-none items-center gap-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ThemeToggle_default, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-1.5 font-mono text-[10.5px] text-ink-500", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(SaveLabel, { status: saveStatus }),
-          connectionStatus && connectionStatus !== "connected" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: connectionStatus === "disconnected" ? "text-bibliarch-rose" : "", children: connectionStatus === "connecting" ? "connecting\u2026" : "offline" })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-none items-center gap-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ThemeToggle_default, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex items-center gap-1.5 font-mono text-[10.5px] text-ink-500", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SaveLabel, { status: saveStatus }),
+          connectionStatus && connectionStatus !== "connected" && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: connectionStatus === "disconnected" ? "text-bibliarch-rose" : "", children: connectionStatus === "connecting" ? "connecting\u2026" : "offline" })
         ] }),
-        presence.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "flex items-center gap-1", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "flex -space-x-1.5", children: presence.slice(0, 5).map((p) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        presence.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex items-center gap-1", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex -space-x-1.5", children: presence.slice(0, 5).map((p) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           "span",
           {
             title: p.username,
@@ -26496,36 +32508,54 @@
           },
           p.odataUserId
         )) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "flex items-center gap-1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(UserPlus, { size: 16 }), title: "Share", onClick: onOpenShare }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Palette, { size: 16 }), title: "Color palette", onClick: onOpenPalette }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Download, { size: 16 }), title: "Export", onClick: onExport }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(MessageSquare, { size: 16 }), title: "Send feedback", onClick: onOpenFeedback }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Settings, { size: 16 }), title: "Canvas settings", onClick: onOpenSettings })
+        !readOnly && onUndo && onRedo && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex items-center gap-0.5", "aria-label": "Undo and redo", "data-tour": "undo", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Undo2, { size: 16 }), title: `Undo (${mod}Z)`, onClick: onUndo, disabled: !canUndo }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Redo2, { size: 16 }), title: `Redo (${mac ? "\u2318\u21E7Z" : "Ctrl+Y"})`, onClick: onRedo, disabled: !canRedo })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex items-center gap-1", children: [
+          onOpenTrash && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ArchiveRestore, { size: 16 }), title: "Recently deleted", onClick: onOpenTrash }),
+          onOpenHistory && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(History, { size: 16 }), title: "Version history", onClick: onOpenHistory }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(UserPlus, { size: 16 }), title: "Share", onClick: onOpenShare, tour: "share" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Palette, { size: 16 }), title: "Color palette", onClick: onOpenPalette, tour: "palette" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ExportMenu, { onPicture: onExportPicture, onStory: onExport }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(MessageSquare, { size: 16 }), title: "Send feedback", onClick: onOpenFeedback }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Settings, { size: 16 }), title: "Canvas settings", onClick: onOpenSettings }),
+          onOpenTutorial && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(IconButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CircleQuestionMark, { size: 16 }), title: "Tutorial", onClick: onOpenTutorial, tour: "tutorial" })
         ] })
       ] })
     ] });
   }
-  function IconButton({ icon, title, onClick }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { onClick, title, className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5 hover:text-ink-900", children: icon });
+  function IconButton({ icon, title, onClick, disabled = false, tour }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+      "button",
+      {
+        onClick,
+        title,
+        "aria-label": title,
+        "data-tour": tour,
+        disabled,
+        className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5 hover:text-ink-900 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink-500",
+        children: icon
+      }
+    );
   }
   function SaveLabel({ status }) {
     if (status === "idle") return null;
-    const text = status === "saving" ? "Saving\u2026" : status === "saved" ? "Saved" : "Couldn't save";
-    const cls = status === "error" ? "text-bibliarch-rose" : status === "saving" ? "" : "text-bibliarch-blue";
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: cls, children: text });
+    const text = status === "saving" ? "Saving\u2026" : status === "saved" ? "Saved" : status === "denied" ? "You don't have permission to edit this board" : "Couldn't save";
+    const cls = status === "error" || status === "denied" ? "text-bibliarch-rose" : status === "saving" ? "" : "text-bibliarch-blue";
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: cls, children: text });
   }
 
   // src/components/SidebarToolButton.tsx
-  var import_react8 = __toESM(require_react());
-  var import_react_dom2 = __toESM(require_react_dom());
-  var import_jsx_runtime9 = __toESM(require_jsx_runtime());
-  function SidebarToolButton({ icon, title, onClick, active = false, className = "", compact = false, color = "#356eaa" }) {
-    const id = (0, import_react8.useId)();
-    const button = (0, import_react8.useRef)(null);
-    const hovered = (0, import_react8.useRef)(false);
-    const focused = (0, import_react8.useRef)(false);
-    const [position, setPosition] = (0, import_react8.useState)(null);
+  var import_react17 = __toESM(require_react());
+  var import_react_dom3 = __toESM(require_react_dom());
+  var import_jsx_runtime15 = __toESM(require_jsx_runtime());
+  function SidebarToolButton({ icon, title, onClick, active = false, className = "", compact = false, color = "#356eaa", tour }) {
+    const id = (0, import_react17.useId)();
+    const button = (0, import_react17.useRef)(null);
+    const hovered = (0, import_react17.useRef)(false);
+    const focused = (0, import_react17.useRef)(false);
+    const [position, setPosition] = (0, import_react17.useState)(null);
     function show() {
       const rect = button.current?.getBoundingClientRect();
       if (rect) setPosition({ left: rect.right + 10, top: Math.max(24, Math.min(window.innerHeight - 24, rect.top + rect.height / 2)) });
@@ -26534,7 +32564,7 @@
       if (!hovered.current && !focused.current) setPosition(null);
     }
     const open = position !== null;
-    (0, import_react8.useEffect)(() => {
+    (0, import_react17.useEffect)(() => {
       if (!open) return;
       const dismiss = () => setPosition(null);
       const escape = (event) => {
@@ -26549,14 +32579,15 @@
         window.removeEventListener("keydown", escape);
       };
     }, [open]);
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
         "button",
         {
           ref: button,
           type: "button",
           "aria-label": title,
           "aria-describedby": open ? id : void 0,
+          "data-tour": tour,
           "aria-pressed": active || void 0,
           onMouseEnter: () => {
             hovered.current = true;
@@ -26582,7 +32613,7 @@
           children: icon
         }
       ),
-      position && (0, import_react_dom2.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+      position && (0, import_react_dom3.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
         "div",
         {
           id,
@@ -26590,7 +32621,7 @@
           className: "pointer-events-none fixed z-[1000] rounded-lg px-3 py-2 text-xs font-semibold text-white shadow-lg",
           style: { left: position.left, top: position.top, transform: "translateY(-50%)", backgroundColor: color, maxWidth: `calc(100vw - ${position.left + 8}px)` },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { "aria-hidden": "true", className: "absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45", style: { backgroundColor: color } }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { "aria-hidden": "true", className: "absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45", style: { backgroundColor: color } }),
             title
           ]
         }
@@ -26598,19 +32629,170 @@
     ] });
   }
 
+  // src/components/ToolFlyout.tsx
+  var import_react18 = __toESM(require_react());
+  var import_react_dom4 = __toESM(require_react_dom());
+  var import_jsx_runtime16 = __toESM(require_jsx_runtime());
+  function ToolFlyout({ icon, title, color, children }) {
+    const anchor = (0, import_react18.useRef)(null);
+    const panel = (0, import_react18.useRef)(null);
+    const [pos, setPos] = (0, import_react18.useState)(null);
+    const close = () => setPos(null);
+    (0, import_react18.useEffect)(() => {
+      if (!pos) return;
+      const onDown = (e) => {
+        const t = e.target;
+        if (!panel.current?.contains(t) && !anchor.current?.contains(t)) setPos(null);
+      };
+      const onKey = (e) => {
+        if (e.key === "Escape") setPos(null);
+      };
+      window.addEventListener("mousedown", onDown);
+      window.addEventListener("keydown", onKey);
+      window.addEventListener("resize", close);
+      return () => {
+        window.removeEventListener("mousedown", onDown);
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("resize", close);
+      };
+    }, [pos]);
+    function toggle() {
+      if (pos) return setPos(null);
+      const r = anchor.current?.getBoundingClientRect();
+      if (r) setPos({ left: r.right + 10, top: Math.max(12, Math.min(window.innerHeight - 320, r.top - 8)) });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { ref: anchor, className: "flex", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(SidebarToolButton, { icon, title, color, active: !!pos, onClick: toggle }) }),
+      pos && (0, import_react_dom4.createPortal)(
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+          "div",
+          {
+            ref: panel,
+            role: "menu",
+            "aria-label": title,
+            className: "pop-in emboss fixed z-[150] w-60 rounded-2xl p-2 shadow-card",
+            style: { left: pos.left, top: pos.top, maxWidth: `calc(100vw - ${pos.left + 8}px)` },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "px-2 pb-1 pt-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-500", children: title }),
+              children(close)
+            ]
+          }
+        ),
+        document.body
+      )
+    ] });
+  }
+  function FlyoutItem({ icon, label, hint, onClick }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { role: "menuitem", onClick, className: "flex w-full items-start gap-2.5 rounded-xl px-2 py-1.5 text-left hover:bg-ink-900/5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-ink-900/5 text-ink-700", children: icon }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "min-w-0", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "block text-[12.5px] font-semibold text-ink-900", children: label }),
+        hint && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "block text-[11px] leading-snug text-ink-500", children: hint })
+      ] })
+    ] });
+  }
+
+  // src/lib/family-tree.ts
+  var TREE = { cardW: 260, cardH: 72, hubW: 100, hubH: 40, gap: 12, coupleGap: 64, row: 168, frameLabel: 44, framePad: 32 };
+  function buildFamilyTree(makeId, origin = { x: 0, y: 0 }) {
+    const { cardW, cardH, hubW, hubH, gap, coupleGap, row, frameLabel, framePad } = TREE;
+    const nodes2 = [];
+    const connections = [];
+    const cardY = (r) => r * row + frameLabel;
+    const person = (name, r, x2) => {
+      const n = { id: makeId("character"), type: "character", x: x2, y: cardY(r), width: cardW, height: cardH, text: name, content: "", linkedCanvasId: makeId("canvas"), zIndex: 2 };
+      nodes2.push(n);
+      return n;
+    };
+    const link = (from, to, type) => connections.push({ id: makeId("conn"), from: from.id, to: to.id, type });
+    const couple = (a, b, r, left2) => {
+      const pa = person(a, r, left2);
+      const hub = { id: makeId("compact-text"), type: "compact-text", x: left2 + cardW + gap, y: cardY(r) + (cardH - hubH) / 2, width: hubW, height: hubH, text: "Couple", content: "", zIndex: 2 };
+      nodes2.push(hub);
+      const pb = person(b, r, left2 + cardW + gap + hubW + gap);
+      link(pa, hub, "relates-to");
+      link(pb, hub, "relates-to");
+      return { a: pa, b: pb, hub, center: hub.x + hubW / 2 };
+    };
+    const coupleWidth = cardW * 2 + hubW + gap * 2;
+    const dadSide = couple("Grandfather", "Grandmother", 0, 0);
+    const mumSide = couple("Grandfather", "Grandmother", 0, coupleWidth + coupleGap);
+    const father = person("Father", 1, dadSide.center - cardW / 2);
+    const mother = person("Mother", 1, mumSide.center - cardW / 2);
+    link(dadSide.hub, father, "leads-to");
+    link(mumSide.hub, mother, "leads-to");
+    const parentsHub = {
+      id: makeId("compact-text"),
+      type: "compact-text",
+      x: (father.x + cardW + mother.x) / 2 - hubW / 2,
+      y: cardY(1) + (cardH - hubH) / 2,
+      width: hubW,
+      height: hubH,
+      text: "Couple",
+      content: "",
+      zIndex: 2
+    };
+    nodes2.push(parentsHub);
+    link(father, parentsHub, "relates-to");
+    link(mother, parentsHub, "relates-to");
+    const parentsCenter = parentsHub.x + hubW / 2;
+    const sibling = person("Sibling", 2, parentsCenter - gap - cardW);
+    const you = couple("You", "Partner", 2, parentsCenter + gap);
+    link(parentsHub, sibling, "leads-to");
+    link(parentsHub, you.a, "leads-to");
+    const child1 = person("Child", 3, you.center - gap - cardW);
+    const child2 = person("Child", 3, you.center + gap);
+    link(you.hub, child1, "leads-to");
+    link(you.hub, child2, "leads-to");
+    const right = Math.max(...nodes2.map((n) => n.x + n.width));
+    const left = Math.min(...nodes2.map((n) => n.x));
+    const labels = ["Grandparents", "Parents", "You & siblings", "Children"];
+    const frames = labels.map((label, r) => ({
+      id: makeId("shape"),
+      type: "shape",
+      text: label,
+      content: "",
+      x: left - framePad,
+      y: r * row,
+      width: right - left + framePad * 2,
+      height: frameLabel + cardH + 24,
+      shape: { kind: "frame", strokeStyle: "dashed", strokeWidth: 2 },
+      zIndex: 0
+    }));
+    const all = [...frames, ...nodes2].map((n) => ({ ...n, x: n.x + origin.x, y: n.y + origin.y }));
+    return { nodes: all, connections };
+  }
+  var BOARD_TEMPLATES = [
+    { key: "family-tree", label: "Family tree", description: "Grandparents \u2192 parents \u2192 you & siblings \u2192 children, linked up and ready to rename.", build: buildFamilyTree }
+  ];
+  function templateBounds(nodes2) {
+    const x2 = Math.min(...nodes2.map((n) => n.x)), y = Math.min(...nodes2.map((n) => n.y));
+    return { x: x2, y, w: Math.max(...nodes2.map((n) => n.x + n.width)) - x2, h: Math.max(...nodes2.map((n) => n.y + n.height)) - y };
+  }
+
   // src/components/Sidebar.tsx
-  var import_jsx_runtime10 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime17 = __toESM(require_jsx_runtime());
+  var SHAPE_CHOICES = [
+    { kind: "frame", label: "Section frame", hint: "A labelled box that sits behind cards", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Frame, { size: 15 }) },
+    { kind: "rect", label: "Rectangle", hint: "Square corners", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Square, { size: 15 }) },
+    { kind: "rounded", label: "Rounded rectangle", hint: "Soft corners", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(RectangleHorizontal, { size: 15 }) },
+    { kind: "ellipse", label: "Ellipse", hint: "Circle or oval", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Circle, { size: 15 }) },
+    { kind: "divider", orientation: "horizontal", label: "Divider \u2014 across", hint: "A straight horizontal rule", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Minus, { size: 15 }) },
+    { kind: "divider", orientation: "vertical", label: "Divider \u2014 down", hint: "A straight vertical rule", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SeparatorVertical, { size: 15 }) }
+  ];
   var TOOLS = [
-    { type: "text", label: "Text", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileText, { size: 16 }) },
-    { type: "character", label: "Character", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(User, { size: 16 }) },
-    { type: "location", label: "Location", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(MapPin, { size: 16 }) },
-    { type: "folder", label: "Folder", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Folder, { size: 16 }) },
-    { type: "list", label: "List", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(List, { size: 16 }) },
-    { type: "table", label: "Table", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Table2, { size: 16 }) },
-    { type: "event", label: "Event", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Flag, { size: 16 }) },
-    { type: "relationship-canvas", label: "Rel. map", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Users, { size: 16 }) },
-    { type: "compact-text", label: "Sticky", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StickyNote, { size: 16 }) },
-    { type: "image", label: "Image", icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Image, { size: 16 }) }
+    { type: "text", label: "Text", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Type, { size: 16 }) },
+    { type: "character", label: "Character", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(User, { size: 16 }) },
+    { type: "location", label: "Location", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(MapPin, { size: 16 }) },
+    { type: "folder", label: "Folder", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Folder, { size: 16 }) },
+    { type: "list", label: "List", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(List, { size: 16 }) },
+    { type: "table", label: "Table", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Table2, { size: 16 }) },
+    { type: "event", label: "Event", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Flag, { size: 16 }) },
+    { type: "relationship-canvas", label: "Rel. map", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(HeartHandshake, { size: 16 }) },
+    { type: "compact-text", label: "Sticky", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(StickyNote, { size: 16 }) },
+    { type: "image", label: "Image", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Image2, { size: 16 }) },
+    { type: "line", label: "Line", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Spline, { size: 16 }) },
+    { type: "chart", label: "Chart \u2014 stats, bars or pie", icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ChartPie, { size: 16 }) }
   ];
   function Sidebar({
     onManageTypes,
@@ -26620,42 +32802,58 @@
     onBackToDashboard,
     readOnly = false,
     collapsed,
-    onToggleCollapsed
+    onToggleCollapsed,
+    penMode = false,
+    onTogglePenMode,
+    onAddShape,
+    onInsertTemplate,
+    onLinkExisting
   }) {
     if (collapsed) {
-      return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "relative z-[100] flex w-12 flex-none flex-col items-center gap-3 border-r border-ink-900/8 bg-parchment-50/95 py-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PanelLeftOpen, { size: 18 }), title: "Show sidebar", onClick: onToggleCollapsed }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "h-px w-6 bg-ink-900/8" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowLeft, { size: 16 }), title: "Back", onClick: onBackToDashboard }),
-        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FileText, { size: 16 }), title: "Show tools", onClick: onToggleCollapsed })
+      return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "relative z-[100] flex w-12 flex-none flex-col items-center gap-3 border-r border-ink-900/8 bg-parchment-50/95 py-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(PanelLeftOpen, { size: 18 }), title: "Show sidebar", onClick: onToggleCollapsed }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "h-px w-6 bg-ink-900/8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ArrowLeft, { size: 16 }), title: "Back", onClick: onBackToDashboard }),
+        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(IconButton2, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Plus, { size: 16 }), title: "Show tools", onClick: onToggleCollapsed })
       ] });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "relative z-[100] flex w-14 flex-none flex-col items-center border-r border-ink-900/8 bg-parchment-50/95 px-2.5 py-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SquareButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowLeft, { size: 16 }), title: "Back to dashboard", onClick: onBackToDashboard }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "scrollbar-thin mt-3 flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto overflow-x-hidden", children: [
-        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-          TOOLS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SquareButton, { icon: t.icon, title: t.label, onClick: () => onAddNode(t.type) }, t.type)),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "relative z-[100] flex w-14 flex-none flex-col items-center border-r border-ink-900/8 bg-parchment-50/95 px-2.5 py-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SquareButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ArrowLeft, { size: 16 }), title: "Back to dashboard", onClick: onBackToDashboard }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { "data-tour": "sidebar-tools", className: "scrollbar-thin mt-3 flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto overflow-x-hidden", children: [
+        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
+          TOOLS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SquareButton, { icon: t.icon, title: t.label, onClick: () => onAddNode(t.type), tour: `tool-${t.type}` }, t.type)),
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
             SquareButton,
             {
-              icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowRight, { size: 16 }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Workflow, { size: 16 }),
               title: connectMode ? "Connecting\u2026" : "Arrow \u2014 draw a connection",
               onClick: onToggleConnectMode,
-              active: connectMode
+              active: connectMode,
+              tour: "connect-tool"
             }
-          )
+          ),
+          onTogglePenMode && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SquareButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(PenLine, { size: 16 }), title: penMode ? "Drawing \u2014 click to finish (Esc)" : "Pen \u2014 draw doodles", onClick: onTogglePenMode, active: penMode }),
+          onAddShape && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ToolFlyout, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Shapes, { size: 16 }), title: "Shapes", children: (close) => SHAPE_CHOICES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(FlyoutItem, { icon: c.icon, label: c.label, hint: c.hint, onClick: () => {
+            onAddShape(c.kind, c.orientation);
+            close();
+          } }, c.label)) }),
+          onInsertTemplate && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ToolFlyout, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(LayoutDashboard, { size: 16 }), title: "Templates", color: "#3E9B5C", children: (close) => BOARD_TEMPLATES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(FlyoutItem, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Network, { size: 15 }), label: t.label, hint: t.description, onClick: () => {
+            onInsertTemplate(t.key);
+            close();
+          } }, t.key)) }),
+          onLinkExisting && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SquareButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Link2, { size: 16 }), title: "Link an existing character or place", onClick: onLinkExisting, tour: "link-existing" })
         ] }),
-        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SidebarToolButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LayoutTemplate, { size: 16 }), title: "Custom folder types", color: "#8056a3", onClick: onManageTypes })
+        !readOnly && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SidebarToolButton, { icon: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(FolderCog, { size: 16 }), title: "Custom folder types", color: "#8056a3", onClick: onManageTypes })
       ] })
     ] });
   }
   var SquareButton = SidebarToolButton;
   function IconButton2(props) {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SidebarToolButton, { ...props, compact: true });
+    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SidebarToolButton, { ...props, compact: true });
   }
 
   // src/components/SettingsPopup.tsx
-  var import_jsx_runtime11 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime18 = __toESM(require_jsx_runtime());
   var GRID_SIZES = [10, 20, 40];
   function SettingsPopup({
     gridSize,
@@ -26664,85 +32862,93 @@
     setSnap,
     onClose
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/15", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss w-80 rounded-2xl p-5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mb-4 flex items-center justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: "Canvas settings" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { onClick: onClose, className: "rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(X, { size: 16 }) })
+    useEscape(onClose);
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/15", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss w-80 rounded-2xl p-5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "mb-4 flex items-center justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: "Canvas settings" }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { onClick: onClose, className: "rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(X, { size: 16 }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Section, { title: "Grid size", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "flex gap-1.5", children: GRID_SIZES.map((g) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { onClick: () => setGridSize(g), className: `flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold ${gridSize === g ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Section, { title: "Grid size", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex gap-1.5", children: GRID_SIZES.map((g) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { onClick: () => setGridSize(g), className: `flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold ${gridSize === g ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
         g,
         "pt"
       ] }, g)) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Section, { title: "Snap to grid", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { onClick: () => setSnap(!snap), className: `flex w-full items-center justify-between rounded-lg px-3 py-2 text-[12.5px] ${snap ? "bg-bibliarch-blue/10 text-bibliarch-blue" : "bg-ink-900/5 text-ink-700"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Section, { title: "Snap to grid", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { onClick: () => setSnap(!snap), className: `flex w-full items-center justify-between rounded-lg px-3 py-2 text-[12.5px] ${snap ? "bg-bibliarch-blue/10 text-bibliarch-blue" : "bg-ink-900/5 text-ink-700"}`, children: [
         snap ? "On \u2014 cards land on the grid" : "Off \u2014 free placement",
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `h-5 w-9 rounded-full p-0.5 ${snap ? "bg-bibliarch-blue" : "bg-ink-900/15"}`, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `block h-4 w-4 rounded-full bg-white transition-transform ${snap ? "translate-x-4" : ""}` }) })
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: `h-5 w-9 rounded-full p-0.5 ${snap ? "bg-bibliarch-blue" : "bg-ink-900/15"}`, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: `block h-4 w-4 rounded-full bg-white transition-transform ${snap ? "translate-x-4" : ""}` }) })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "text-[11.5px] text-ink-500", children: "Card colors live in the palette picker up top now \u2014 one main color for the whole board, with a per-card override on each card\u2019s own inspector." })
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "text-[11.5px] text-ink-500", children: "Card colors live in the palette picker up top now \u2014 one main color for the whole board, with a per-card override on each card\u2019s own inspector." })
     ] }) });
   }
   function Section({ title, children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mb-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: title }),
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "mb-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: title }),
       children
     ] });
   }
 
   // src/components/NodeInspector.tsx
-  var import_react9 = __toESM(require_react());
-  var import_jsx_runtime12 = __toESM(require_jsx_runtime());
+  var import_react19 = __toESM(require_react());
+  var import_jsx_runtime19 = __toESM(require_jsx_runtime());
   var FONTS = ["default", "serif", "rounded", "handwritten", "display", "mono"];
   var SIZES = ["normal", "large", "huge"];
   function NodeInspector({
     node,
     onChange,
-    onClose
+    onClose,
+    onDelete
   }) {
+    useEscape(onClose);
     const settings = node.settings ?? {};
-    const colorInputRef = (0, import_react9.useRef)(null);
+    const colorInputRef = (0, import_react19.useRef)(null);
     const accent = node.color || "var(--color-node-default)";
     function patchSettings(p) {
       onChange({ settings: { ...settings, ...p } });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+    const graphic = node.type === "shape" || node.type === "drawing";
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
       "div",
       {
         role: "complementary",
         "aria-label": "Card style",
         className: "node-inspector p-4",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "mb-4 flex items-center gap-2.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "flex h-8 w-8 flex-none items-center justify-center rounded-lg text-white", style: { background: accent }, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(TypeIcon, { type: node.type, size: 15 }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "min-w-0 flex-1 truncate font-display text-[14.5px] font-semibold text-ink-900", children: node.text || node.title || "Card" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { "aria-label": "Close card style", onClick: onClose, className: "flex-none rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(X, { size: 15 }) })
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "mb-4 flex items-center gap-2.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "flex h-8 w-8 flex-none items-center justify-center rounded-lg text-white", style: { background: accent }, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TypeIcon, { type: node.type, size: 15 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "min-w-0 flex-1 truncate font-display text-[14.5px] font-semibold text-ink-900", children: node.text || node.title || (node.type === "shape" ? "Shape" : "Card") }),
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { "aria-label": "Close card style", onClick: onClose, className: "flex-none rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(X, { size: 15 }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
             "button",
             {
               onClick: () => patchSettings({ locked: !settings.locked }),
               className: `mb-4 flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-[12.5px] font-semibold ${settings.locked ? "bg-bibliarch-blue/10 text-bibliarch-blue" : "bg-ink-900/5 text-ink-700"}`,
               children: [
-                settings.locked ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Lock, { size: 13 }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(LockOpen, { size: 13 }),
+                settings.locked ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Lock, { size: 13 }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(LockOpen, { size: 13 }),
                 settings.locked ? "Locked in place" : "Unlocked"
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Font", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
-            PillGroup,
-            {
-              options: FONTS,
-              value: settings.font ?? "default",
-              onChange: (v) => patchSettings({ font: v })
-            }
-          ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Text size", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
-            PillGroup,
-            {
-              options: SIZES,
-              value: settings.text_size ?? "normal",
-              onChange: (v) => patchSettings({ text_size: v })
-            }
-          ) }),
-          (node.type === "character" || node.type === "location") && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Picture shape", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          node.type === "shape" && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(ShapeStyleSection, { node, onChange }),
+          node.type === "drawing" && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(DrawingStyleSection, { node, onChange }),
+          !graphic && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Font", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+              PillGroup,
+              {
+                options: FONTS,
+                value: settings.font ?? "default",
+                onChange: (v) => patchSettings({ font: v })
+              }
+            ) }),
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Text size", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+              PillGroup,
+              {
+                options: SIZES,
+                value: settings.text_size ?? "normal",
+                onChange: (v) => patchSettings({ text_size: v })
+              }
+            ) })
+          ] }),
+          (node.type === "character" || node.type === "location") && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Picture shape", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
             PillGroup,
             {
               options: ["circle", "square", "rounded"],
@@ -26750,7 +32956,7 @@
               onChange: (v) => patchSettings({ picture_shape: v })
             }
           ) }),
-          node.type === "image" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Image fit", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          node.type === "image" && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Image fit", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
             PillGroup,
             {
               options: ["cover", "contain", "fill"],
@@ -26758,7 +32964,7 @@
               onChange: (v) => patchSettings({ image_fit: v })
             }
           ) }),
-          node.type === "folder" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Icon", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          node.type === "folder" && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Icon", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
             PillGroup,
             {
               options: ["folder", "book", "archive", "box"],
@@ -26766,8 +32972,8 @@
               onChange: (v) => patchSettings({ icon: v })
             }
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Section2, { label: "Sub color", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "flex items-center gap-2.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          !graphic && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Section2, { label: "Sub color", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "flex items-center gap-2.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
               "button",
               {
                 onClick: () => colorInputRef.current?.click(),
@@ -26776,7 +32982,7 @@
                 title: "Change this card's color"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
               "input",
               {
                 ref: colorInputRef,
@@ -26786,14 +32992,25 @@
                 className: "sr-only"
               }
             ),
-            node.color ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { onClick: () => onChange({ color: "" }), className: "text-[11.5px] text-ink-500 underline-offset-2 hover:underline", children: "clear \u2014 use the board\u2019s main color" }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "text-[11.5px] text-ink-500", children: "using the board\u2019s main color" })
-          ] }) })
+            node.color ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { onClick: () => onChange({ color: "" }), className: "text-[11.5px] text-ink-500 underline-offset-2 hover:underline", children: "clear \u2014 use the board\u2019s main color" }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "text-[11.5px] text-ink-500", children: "using the board\u2019s main color" })
+          ] }) }),
+          onDelete && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
+            "button",
+            {
+              onClick: onDelete,
+              className: "mt-1 flex w-full items-center justify-center gap-1.5 rounded-xl bg-bibliarch-rose/10 py-2 text-[12.5px] font-semibold text-bibliarch-rose hover:bg-bibliarch-rose/20",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Trash2, { size: 13 }),
+                " Delete card"
+              ]
+            }
+          )
         ]
       }
     );
   }
   function PillGroup({ options, value, onChange }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "flex flex-wrap gap-1", children: options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "flex flex-wrap gap-1", children: options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
       "button",
       {
         onClick: () => onChange(o),
@@ -26804,31 +33021,63 @@
     )) });
   }
   function Section2({ label, children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "mb-3.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "mb-1.5 font-mono text-[10px] uppercase tracking-wide text-ink-500", children: label }),
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "mb-3.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "mb-1.5 font-mono text-[10px] uppercase tracking-wide text-ink-500", children: label }),
       children
     ] });
   }
 
   // src/components/ShareDialog.tsx
-  var import_react10 = __toESM(require_react());
-  var import_jsx_runtime13 = __toESM(require_jsx_runtime());
+  var import_react20 = __toESM(require_react());
+
+  // src/lib/public-links.ts
+  function publicUrl(token) {
+    return `${window.location.origin}/notes/view/${token}`;
+  }
+  async function getPublicLink(storyId) {
+    const { data, error } = await createClient().from("public_links").select("token").eq("story_id", storyId).maybeSingle();
+    if (error) throw new Error(error.message);
+    return data?.token ?? null;
+  }
+  async function turnOnPublicLink(storyId) {
+    const supabase = createClient();
+    const { data, error } = await supabase.from("public_links").insert({ story_id: storyId }).select("token").single();
+    if (error) {
+      const existing = await getPublicLink(storyId);
+      if (existing) return existing;
+      throw new Error(error.message);
+    }
+    return data.token;
+  }
+  async function turnOffPublicLink(storyId) {
+    const { error } = await createClient().from("public_links").delete().eq("story_id", storyId);
+    if (error) throw new Error(error.message);
+  }
+
+  // src/components/ShareDialog.tsx
+  var import_jsx_runtime20 = __toESM(require_jsx_runtime());
   function ShareDialog({
     storyId,
     storyTitle,
     isOwner,
     onClose,
     onCollaboratorsChanged,
-    onLeave
+    onLeave,
+    onCollaboratorRemoved,
+    onRoleChanged
   }) {
-    const [collaborators, setCollaborators] = (0, import_react10.useState)(null);
-    const [tokens, setTokens] = (0, import_react10.useState)(null);
-    const [query, setQuery] = (0, import_react10.useState)("");
-    const [results, setResults] = (0, import_react10.useState)([]);
-    const [role, setRole] = (0, import_react10.useState)("editor");
-    const [error, setError] = (0, import_react10.useState)(null);
-    const [success, setSuccess] = (0, import_react10.useState)(null);
-    const [copiedTokenId, setCopiedTokenId] = (0, import_react10.useState)(null);
+    useEscape(onClose);
+    const [collaborators, setCollaborators] = (0, import_react20.useState)(null);
+    const [tokens, setTokens] = (0, import_react20.useState)(null);
+    const [query, setQuery] = (0, import_react20.useState)("");
+    const [results, setResults] = (0, import_react20.useState)([]);
+    const [role, setRole] = (0, import_react20.useState)("editor");
+    const [error, setError] = (0, import_react20.useState)(null);
+    const [success, setSuccess] = (0, import_react20.useState)(null);
+    const [copiedTokenId, setCopiedTokenId] = (0, import_react20.useState)(null);
+    const [publicToken, setPublicToken] = (0, import_react20.useState)(void 0);
+    const [publicBusy, setPublicBusy] = (0, import_react20.useState)(false);
+    const [publicCopied, setPublicCopied] = (0, import_react20.useState)(false);
     async function refreshCollaborators() {
       try {
         setCollaborators(await getCollaborators(storyId));
@@ -26843,21 +33092,53 @@
       } catch {
       }
     }
-    (0, import_react10.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
+      if (!isOwner) return;
+      getPublicLink(storyId).then(setPublicToken, () => setPublicToken("unavailable"));
+    }, [storyId, isOwner]);
+    async function togglePublic() {
+      setPublicBusy(true);
+      try {
+        if (publicToken && publicToken !== "unavailable") {
+          await turnOffPublicLink(storyId);
+          setPublicToken(null);
+          setSuccess("Public link turned off. The old link no longer works.");
+        } else {
+          const token = await turnOnPublicLink(storyId);
+          setPublicToken(token);
+          copyPublic(token);
+        }
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Couldn't change the public link");
+      } finally {
+        setPublicBusy(false);
+      }
+    }
+    function copyPublic(token) {
+      navigator.clipboard.writeText(publicUrl(token)).then(
+        () => {
+          setPublicCopied(true);
+          setTimeout(() => setPublicCopied(false), 1800);
+        },
+        () => {
+        }
+      );
+    }
+    (0, import_react20.useEffect)(() => {
       refreshCollaborators();
       refreshTokens();
     }, [storyId]);
-    (0, import_react10.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
       if (!success) return;
       const t = setTimeout(() => setSuccess(null), 3e3);
       return () => clearTimeout(t);
     }, [success]);
-    (0, import_react10.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
       if (!error) return;
       const t = setTimeout(() => setError(null), 4e3);
       return () => clearTimeout(t);
     }, [error]);
-    (0, import_react10.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
       const t = setTimeout(async () => {
         if (query.length < 2) {
           setResults([]);
@@ -26893,6 +33174,7 @@
       if (!confirm("Remove this collaborator? They will lose access to this project.")) return;
       try {
         await removeCollaborator(c.id);
+        onCollaboratorRemoved?.(c.user_id);
         refreshCollaborators();
         onCollaboratorsChanged?.();
       } catch (e) {
@@ -26902,10 +33184,24 @@
     async function handleRoleChange(c, newRole) {
       try {
         await updateCollaboratorRole(c.id, newRole);
+        onRoleChanged?.(c.user_id, newRole);
         refreshCollaborators();
         onCollaboratorsChanged?.();
       } catch (e) {
         setError(e instanceof Error ? e.message : "Failed to change role");
+      }
+    }
+    async function handleTransfer(c) {
+      const name = c.profile?.username ?? c.profile?.email ?? "this person";
+      if (!confirm(`Make ${name} the owner of "${storyTitle}"?
+
+They'll be able to share it, change who has access and delete it. You'll stay on as an editor.`)) return;
+      try {
+        await (void 0)(storyId, c.user_id);
+        setSuccess(`${name} now owns this story. You're an editor.`);
+        setTimeout(() => window.location.reload(), 1200);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Couldn't transfer ownership");
       }
     }
     async function handleLeave() {
@@ -26940,30 +33236,56 @@
         setTimeout(() => setCopiedTokenId(null), 1500);
       });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss flex max-h-[85vh] w-[420px] flex-col rounded-2xl", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex items-center justify-between border-b border-ink-900/8 px-5 py-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss flex max-h-[85vh] w-[420px] flex-col rounded-2xl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "flex items-center justify-between border-b border-ink-900/8 px-5 py-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: [
             "Share \u201C",
             storyTitle,
             "\u201D"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "text-[12px] text-ink-500", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { className: "text-[12px] text-ink-500", children: [
             acceptedCount,
             "/",
             MAX_COLLABORATORS,
             " collaborators"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { onClick: onClose, className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(X, { size: 16 }) })
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: onClose, className: "rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(X, { size: 16 }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "scrollbar-thin flex-1 overflow-auto px-5 py-4", children: [
-        (error || success) && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: `mb-3 rounded-lg px-3 py-2 text-[12.5px] ${error ? "bg-bibliarch-rose/8 text-bibliarch-rose" : "bg-bibliarch-blue/8 text-bibliarch-blue"}`, children: error || success }),
-        isOwner && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "mb-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Invite by username or email" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "relative", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Search, { size: 14, className: "pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500/50" }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "scrollbar-thin flex-1 overflow-auto px-5 py-4", children: [
+        (error || success) && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: `mb-3 rounded-lg px-3 py-2 text-[12.5px] ${error ? "bg-bibliarch-rose/8 text-bibliarch-rose" : "bg-bibliarch-blue/8 text-bibliarch-blue"}`, children: error || success }),
+        isOwner && publicToken !== "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "public-link mb-5 rounded-xl p-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "flex items-start gap-2.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Globe, { size: 16, className: "mt-0.5 flex-none text-bibliarch-blue" }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "min-w-0 flex-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "text-[13px] font-semibold text-ink-900", children: "Public view link" }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "text-[11.5px] leading-snug text-ink-500", children: publicToken ? "Anyone with this link can look around this story. They can't change anything, and they don't need an account." : "Show this story to anyone (on TikTok, Discord, anywhere) without them signing up. They can look but not change anything." })
+            ] })
+          ] }),
+          publicToken && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mt-2 flex items-center gap-2 rounded-lg bg-editor-raised px-2.5 py-1.5 text-[12px]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "flex-1 truncate font-mono text-ink-700", children: publicUrl(publicToken).replace(/^https?:\/\//, "") }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: () => copyPublic(publicToken), className: "flex flex-none items-center gap-1 font-semibold text-bibliarch-blue", children: [
+              publicCopied ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Check, { size: 13 }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Copy, { size: 13 }),
+              " ",
+              publicCopied ? "Copied" : "Copy"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+            "button",
+            {
+              onClick: togglePublic,
+              disabled: publicBusy || publicToken === void 0,
+              className: `mt-2 w-full rounded-lg py-1.5 text-[12.5px] font-semibold disabled:opacity-50 ${publicToken ? "bg-ink-900/5 text-ink-700" : "bg-bibliarch-blue text-white"}`,
+              children: publicBusy ? "One moment\u2026" : publicToken ? "Turn off public link" : "Turn on and copy link"
+            }
+          )
+        ] }),
+        isOwner && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mb-5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Invite by username or email" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "relative", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Search, { size: 14, className: "pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500/50" }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
               "input",
               {
                 value: query,
@@ -26973,105 +33295,114 @@
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "mt-1.5 flex items-center gap-1.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { onClick: () => setRole("editor"), className: `flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] ${role === "editor" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(PenLine, { size: 11 }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mt-1.5 flex items-center gap-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: () => setRole("editor"), className: `flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] ${role === "editor" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(PenLine, { size: 11 }),
               " Editor"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { onClick: () => setRole("viewer"), className: `flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] ${role === "viewer" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Eye, { size: 11 }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: () => setRole("viewer"), className: `flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] ${role === "viewer" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Eye, { size: 11 }),
               " Viewer"
             ] })
           ] }),
-          results.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "mt-1.5 flex flex-col gap-1", children: results.map((r) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+          results.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "mt-1.5 flex flex-col gap-1", children: results.map((r) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
             "button",
             {
               onClick: () => handleInvite(r.id, r.username ?? r.email ?? "user"),
               className: "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] hover:bg-ink-900/5",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(UserPlus, { size: 13, className: "text-bibliarch-blue" }),
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "flex-1 truncate", children: r.username ?? r.email })
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(UserPlus, { size: 13, className: "text-bibliarch-blue" }),
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "flex-1 truncate", children: r.username ?? r.email })
               ]
             },
             r.id
           )) })
         ] }),
-        isOwner && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "mb-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Or share a link" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { onClick: handleCreateLink, className: "flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink-900/5 py-1.5 text-[12.5px] font-semibold text-ink-700", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Link, { size: 13 }),
+        isOwner && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mb-5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Or share a link" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: handleCreateLink, className: "flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink-900/5 py-1.5 text-[12.5px] font-semibold text-ink-700", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Link, { size: 13 }),
             " New ",
             role,
             " link"
           ] }),
-          (tokens ?? []).map((t) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "mt-1.5 flex items-center gap-2 rounded-lg bg-ink-900/3 px-2.5 py-1.5 text-[12px]", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "flex-1 truncate font-mono text-ink-700", children: [
+          (tokens ?? []).map((t) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "mt-1.5 flex items-center gap-2 rounded-lg bg-ink-900/3 px-2.5 py-1.5 text-[12px]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { className: "flex-1 truncate font-mono text-ink-700", children: [
               "\u2026/join/",
               t.token
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "flex-none text-ink-500", children: t.role }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { onClick: () => copyLink(t), className: "flex-none text-ink-500 hover:text-bibliarch-blue", children: copiedTokenId === t.id ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Check, { size: 13, className: "text-bibliarch-blue" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Copy, { size: 13 }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { onClick: () => handleDeleteLink(t.id), className: "flex-none text-ink-500 hover:text-bibliarch-rose", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Trash2, { size: 13 }) })
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "flex-none text-ink-500", children: t.role }),
+            t.expires_at && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "flex-none text-ink-500", title: new Date(t.expires_at).toLocaleString(), children: new Date(t.expires_at).getTime() < Date.now() ? "expired" : `until ${new Date(t.expires_at).toLocaleDateString()}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => copyLink(t), className: "flex-none text-ink-500 hover:text-bibliarch-blue", children: copiedTokenId === t.id ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Check, { size: 13, className: "text-bibliarch-blue" }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Copy, { size: 13 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => handleDeleteLink(t.id), className: "flex-none text-ink-500 hover:text-bibliarch-rose", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Trash2, { size: 13 }) })
           ] }, t.id))
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "People with access" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex flex-col gap-1.5", children: [
-            collaborators?.map((c) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex items-center gap-2 rounded-lg bg-ink-900/3 px-2.5 py-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "flex h-7 w-7 flex-none items-center justify-center rounded-full bg-bibliarch-blue/15 text-[10.5px] font-semibold text-bibliarch-blue", children: (c.profile?.username ?? c.profile?.email ?? "?").slice(0, 2).toUpperCase() }),
-              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "truncate text-[12.5px] font-semibold text-ink-900", children: c.profile?.username ?? c.profile?.email }),
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "flex items-center gap-1 text-[11px] text-ink-500", children: c.accepted_at ? c.role : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Clock, { size: 10 }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "People with access" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "flex flex-col gap-1.5", children: [
+            collaborators?.map((c) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "flex items-center gap-2 rounded-lg bg-ink-900/3 px-2.5 py-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "flex h-7 w-7 flex-none items-center justify-center rounded-full bg-bibliarch-blue/15 text-[10.5px] font-semibold text-bibliarch-blue", children: (c.profile?.username ?? c.profile?.email ?? "?").slice(0, 2).toUpperCase() }),
+              /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "truncate text-[12.5px] font-semibold text-ink-900", children: c.profile?.username ?? c.profile?.email }),
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "flex items-center gap-1 text-[11px] text-ink-500", children: c.accepted_at ? c.role : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Clock, { size: 10 }),
                   " pending"
                 ] }) })
               ] }),
-              isOwner && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+              isOwner && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
                   "select",
                   {
                     value: c.role,
                     onChange: (e) => handleRoleChange(c, e.target.value),
                     className: "rounded-md border border-ink-900/12 bg-editor-raised px-1.5 py-1 text-[11px]",
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "editor", children: "editor" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("option", { value: "viewer", children: "viewer" })
+                      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("option", { value: "editor", children: "editor" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("option", { value: "viewer", children: "viewer" })
                     ]
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { onClick: () => handleRemove(c), className: "flex-none text-ink-500 hover:text-bibliarch-rose", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Trash2, { size: 13 }) })
+                c.accepted_at && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => handleTransfer(c), title: "Make owner", "aria-label": `Make ${c.profile?.username ?? c.profile?.email ?? "them"} the owner`, className: "flex-none text-ink-500 hover:text-gold-600", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Crown, { size: 13 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => handleRemove(c), className: "flex-none text-ink-500 hover:text-bibliarch-rose", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Trash2, { size: 13 }) })
               ] })
             ] }, c.id)),
-            collaborators?.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "text-[12.5px] text-ink-500", children: "No one else has access yet." })
+            collaborators?.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "text-[12.5px] text-ink-500", children: "No one else has access yet." })
           ] })
         ] })
       ] }),
-      !isOwner && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "border-t border-ink-900/8 px-5 py-3", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { onClick: handleLeave, className: "flex w-full items-center justify-center gap-1.5 rounded-lg bg-bibliarch-rose/8 py-2 text-[12.5px] font-semibold text-bibliarch-rose", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(LogOut, { size: 13 }),
+      !isOwner && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "border-t border-ink-900/8 px-5 py-3", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: handleLeave, className: "flex w-full items-center justify-center gap-1.5 rounded-lg bg-bibliarch-rose/8 py-2 text-[12.5px] font-semibold text-bibliarch-rose", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(LogOut, { size: 13 }),
         " Leave this project"
       ] }) })
     ] }) });
   }
 
   // src/components/FeedbackModal.tsx
-  var import_react11 = __toESM(require_react());
-  var import_jsx_runtime14 = __toESM(require_jsx_runtime());
+  var import_react21 = __toESM(require_react());
+  var import_jsx_runtime21 = __toESM(require_jsx_runtime());
   var TYPES = [
-    { value: "bug", label: "Bug", icon: Bug },
-    { value: "feature", label: "Idea", icon: Lightbulb },
-    { value: "general", label: "Feedback", icon: MessageCircle },
-    { value: "other", label: "Other", icon: CircleQuestionMark }
+    { value: "bug", label: "Bug", icon: Bug, hint: "Something is broken or not working right", summary: "What went wrong?", example: "e.g. My character card disappeared after I reloaded", more: "What were you doing when it happened?" },
+    { value: "feature", label: "Suggestion", icon: Lightbulb, hint: "An idea or something you wish it did", summary: "What would you like?", example: "e.g. Let me colour-code relationships", more: "How would it help you?" },
+    { value: "general", label: "General feedback", icon: MessageCircle, hint: "Anything else you want to tell us", summary: "What's on your mind?", example: "e.g. The timeline is really useful", more: "" }
   ];
   function FeedbackModal({ onClose }) {
-    const [type, setType] = (0, import_react11.useState)("general");
-    const [title, setTitle] = (0, import_react11.useState)("");
-    const [description, setDescription] = (0, import_react11.useState)("");
-    const [sending, setSending] = (0, import_react11.useState)(false);
-    const [sent, setSent] = (0, import_react11.useState)(false);
-    const [error, setError] = (0, import_react11.useState)(null);
+    useEscape(onClose);
+    const [type, setType] = (0, import_react21.useState)("bug");
+    const [title, setTitle] = (0, import_react21.useState)("");
+    const [description, setDescription] = (0, import_react21.useState)("");
+    const [steps, setSteps] = (0, import_react21.useState)("");
+    const [sending, setSending] = (0, import_react21.useState)(false);
+    const [sent, setSent] = (0, import_react21.useState)(false);
+    const [error, setError] = (0, import_react21.useState)(null);
+    const ref = (0, import_react21.useRef)(null);
+    const kind = TYPES.find((t) => t.value === type);
+    (0, import_react21.useEffect)(() => {
+      const d = ref.current;
+      if (d && !d.open) d.showModal();
+    }, []);
     async function submit() {
-      if (!title.trim() || !description.trim()) {
-        setError("A title and a description are both needed.");
+      if (!title.trim()) {
+        setError("Write a short summary first.");
         return;
       }
       setSending(true);
@@ -27080,81 +33411,102 @@
         const supabase = createClient();
         const { data: auth } = await supabase.auth.getUser();
         const { data: profile } = auth.user ? await supabase.from("profiles").select("username, email").eq("id", auth.user.id).single() : { data: null };
+        const details = [description.trim(), steps.trim() && kind.more && `${kind.more}
+${steps.trim()}`].filter(Boolean).join("\n\n") || title.trim();
         const { error: insertError } = await supabase.from("feedback").insert({
           user_id: auth.user?.id ?? null,
           user_email: profile?.email ?? auth.user?.email ?? null,
           user_name: profile?.username ?? null,
           type,
-          title: title.trim(),
-          description: description.trim(),
+          title: title.trim().slice(0, 200),
+          description: details.slice(0, 1e4),
           page_url: window.location.href,
           browser_info: navigator.userAgent,
           screen_size: `${window.screen.width}x${window.screen.height}`
         });
         if (insertError) throw insertError;
         setSent(true);
-        setTimeout(onClose, 1400);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "Couldn't send feedback \u2014 try again in a moment.");
+      } catch {
+        setError("Your message couldn't be sent right now. Please try again in a moment.");
       } finally {
         setSending(false);
       }
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss w-96 rounded-2xl p-5", children: sent ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-col items-center gap-2 py-6 text-center", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Check, { size: 28, className: "text-bibliarch-blue" }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "font-display text-[15px] font-semibold text-ink-900", children: "Thanks \u2014 sent." })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "mb-3 flex items-center justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: "Send feedback" }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { onClick: onClose, className: "rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(X, { size: 16 }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "mb-3 flex gap-1.5", children: TYPES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
-        "button",
-        {
-          onClick: () => setType(t.value),
-          className: `flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-[11px] ${type === t.value ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`,
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(t.icon, { size: 14 }),
-            t.label
-          ]
+    const close = () => {
+      ref.current?.close();
+      onClose();
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
+      "dialog",
+      {
+        ref,
+        className: "feedback-dialog",
+        "aria-label": "Send feedback",
+        onCancel: (e) => {
+          e.preventDefault();
+          close();
         },
-        t.value
-      )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-        "input",
-        {
-          value: title,
-          onChange: (e) => setTitle(e.target.value),
-          placeholder: "One line \u2014 what's this about?",
-          className: "mb-2 w-full rounded-lg border border-ink-900/12 bg-editor-raised px-3 py-2 text-[13.5px] outline-none focus:border-bibliarch-blue"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-        "textarea",
-        {
-          value: description,
-          onChange: (e) => setDescription(e.target.value),
-          placeholder: "The details\u2026",
-          rows: 4,
-          className: "w-full resize-none rounded-lg border border-ink-900/12 bg-editor-raised px-3 py-2 text-[13.5px] outline-none focus:border-bibliarch-blue"
-        }
-      ),
-      error && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "mt-2 text-[12.5px] text-bibliarch-rose", children: error }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-        "button",
-        {
-          onClick: submit,
-          disabled: sending,
-          className: "mt-3 w-full rounded-lg bg-bibliarch-blue py-2 text-[13.5px] font-semibold text-white disabled:opacity-60",
-          children: sending ? "Sending\u2026" : "Send"
-        }
-      )
-    ] }) }) });
+        onClick: (e) => {
+          if (e.target === e.currentTarget) close();
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "fb-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: "Send feedback" }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "fb-close", "aria-label": "Close", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(X, { size: 16 }) })
+          ] }),
+          sent ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "fb-sent", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "fb-sent-icon", "aria-hidden": "true", children: "\u2713" }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("strong", { children: "Thank you!" }),
+              " We read every message."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "fb-actions", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "fb-primary", onClick: close, children: "Done" }) })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("form", { className: "fb-form", onSubmit: (e) => {
+            e.preventDefault();
+            void submit();
+          }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "fb-types", role: "radiogroup", "aria-label": "Kind of feedback", children: TYPES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", role: "radio", "aria-checked": type === t.value, className: type === t.value ? "on" : "", onClick: () => {
+              setType(t.value);
+              setError(null);
+            }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(t.icon, { size: 18, "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("strong", { children: t.label }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: t.hint })
+            ] }, t.value)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("label", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "fb-label", children: kind.summary }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("input", { maxLength: 180, value: title, placeholder: kind.example, onChange: (e) => setTitle(e.target.value) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("label", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "fb-label", children: [
+                "Tell us more ",
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "fb-optional", children: "(optional)" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("textarea", { rows: 4, maxLength: 5e3, value: description, onChange: (e) => setDescription(e.target.value) })
+            ] }),
+            kind.more && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("label", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "fb-label", children: [
+                kind.more,
+                " ",
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "fb-optional", children: "(optional)" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("textarea", { rows: 2, maxLength: 5e3, value: steps, onChange: (e) => setSteps(e.target.value) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "fb-note", children: "Only what you type here is sent, never your books or notes." }),
+            error && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { role: "alert", className: "fb-error", children: error }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "fb-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "fb-cancel", onClick: close, children: "Cancel" }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "fb-primary", disabled: sending || !title.trim(), children: sending ? "Sending\u2026" : "Send" })
+            ] })
+          ] })
+        ]
+      }
+    );
   }
 
   // src/components/PaletteEditor.tsx
-  var import_react12 = __toESM(require_react());
-  var import_jsx_runtime15 = __toESM(require_jsx_runtime());
+  var import_react22 = __toESM(require_react());
+  var import_jsx_runtime22 = __toESM(require_jsx_runtime());
   var getColorName = (hue) => {
     if (hue >= 0 && hue < 30) return "Red";
     if (hue >= 30 && hue < 60) return "Orange";
@@ -27171,12 +33523,15 @@
     onChange,
     onClose
   }) {
-    const [mode, setMode] = (0, import_react12.useState)(palette.id.startsWith("custom-") ? "custom" : "hue");
-    const [hueAdjustment, setHueAdjustment] = (0, import_react12.useState)(0);
-    const [customColors, setCustomColors] = (0, import_react12.useState)({
-      main: palette.colors.nodeDefault || "#2E5AAC",
-      complementary: palette.colors.nodeText || "#2B2416",
-      accent: palette.colors.canvasBackground || "#F5F6F9"
+    const [mode, setMode] = (0, import_react22.useState)(palette.id.startsWith("custom-") ? "custom" : palette.id.startsWith("project-") ? "hue" : "presets");
+    const [presetId, setPresetId] = (0, import_react22.useState)(PALETTE_PRESETS.some((p) => p.id === palette.id) ? palette.id : "");
+    const [hueAdjustment, setHueAdjustment] = (0, import_react22.useState)(0);
+    const [hueTouched, setHueTouched] = (0, import_react22.useState)(false);
+    const startHex = (c, fallback) => isHexColor(c) ? c : fallback;
+    const [customColors, setCustomColors] = (0, import_react22.useState)({
+      main: startHex(palette.colors.nodeDefault, "#2E5AAC"),
+      complementary: startHex(palette.colors.nodeText, "#2B2416"),
+      accent: startHex(palette.colors.canvasBackground, "#F5F6F9")
     });
     const desiredHue = ColorUtils.adjustHue(BASE_TEMPLATE.baseHue, hueAdjustment);
     const hueGenerated = PaletteGenerator.generateFromTemplate(
@@ -27184,53 +33539,101 @@
       "light",
       "project"
     );
-    const customGenerated = generateFromCustomColors(customColors.main, customColors.complementary, customColors.accent);
-    const preview = mode === "hue" ? hueGenerated : customGenerated;
+    const customGenerated = (0, import_react22.useMemo)(
+      () => generateFromCustomColors(customColors.main, customColors.complementary, customColors.accent),
+      [customColors.main, customColors.complementary, customColors.accent]
+    );
+    const presetChosen = PALETTE_PRESETS.find((p) => p.id === presetId);
+    const preview = mode === "hue" ? hueTouched ? hueGenerated : palette : mode === "custom" ? customGenerated : presetChosen ?? palette;
+    const applied = (0, import_react22.useRef)(false);
+    const previewKey = JSON.stringify(preview.colors);
+    (0, import_react22.useEffect)(() => {
+      applyPaletteToDOM(preview);
+    }, [previewKey]);
+    const saved = (0, import_react22.useRef)(palette);
+    (0, import_react22.useEffect)(() => () => {
+      if (!applied.current) applyPaletteToDOM(saved.current);
+    }, []);
+    (0, import_react22.useEffect)(() => {
+      const onKey = (e) => e.key === "Escape" && onClose();
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, [onClose]);
     function applyPreview() {
-      onChange(mode === "hue" ? hueGenerated : customGenerated);
+      applied.current = true;
+      onChange(preview);
       onClose();
     }
     function resetToDefault() {
+      applied.current = true;
       onChange(DEFAULT_PALETTE);
       onClose();
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20 p-4", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss flex max-h-[90%] w-full max-w-2xl flex-col overflow-hidden rounded-2xl", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex items-center justify-between border-b border-ink-900/8 px-5 py-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "font-display text-[17px] font-semibold text-ink-900", children: "Color palette" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "text-[12px] text-ink-500", children: "The colors every card and the board itself use unless a card has its own." })
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20 p-4", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { onClick: (e) => e.stopPropagation(), className: "pop-in emboss flex max-h-[90%] w-full max-w-2xl flex-col overflow-hidden rounded-2xl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex items-center justify-between border-b border-ink-900/8 px-5 py-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "font-display text-[17px] font-semibold text-ink-900", children: "Color palette" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "text-[12px] text-ink-500", children: "The colors every card and the board itself use unless a card has its own." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { onClick: onClose, className: "flex-none rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(X, { size: 16 }) })
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { onClick: onClose, className: "flex-none rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(X, { size: 16 }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex items-center justify-center gap-2 border-b border-ink-900/8 p-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex flex-wrap items-center justify-center gap-2 border-b border-ink-900/8 p-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
+          "button",
+          {
+            onClick: () => setMode("presets"),
+            className: `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold ${mode === "presets" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SwatchBook, { size: 14 }),
+              " Presets"
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
           "button",
           {
             onClick: () => setMode("hue"),
             className: `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold ${mode === "hue" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Sun, { size: 14 }),
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Sun, { size: 14 }),
               " Complementary Palette"
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
           "button",
           {
             onClick: () => setMode("custom"),
             className: `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold ${mode === "custom" ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(SlidersVertical, { size: 14 }),
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SlidersVertical, { size: 14 }),
               " Custom Colors"
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "scrollbar-thin grid grid-cols-1 gap-5 overflow-auto p-5 sm:grid-cols-2", children: [
-        mode === "hue" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "mb-1 text-[13px] font-semibold text-ink-900", children: "Main Color Slider" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "mb-3 text-[11.5px] text-ink-500", children: "Slide to change the overall color theme while keeping perfect harmony." }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "scrollbar-thin grid grid-cols-1 gap-5 overflow-auto p-5 sm:grid-cols-2", children: [
+        mode === "presets" ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "grid grid-cols-2 gap-2", children: PALETTE_PRESETS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
+          "button",
+          {
+            onClick: () => setPresetId(p.id),
+            "aria-pressed": presetId === p.id,
+            className: `flex items-center gap-2 rounded-xl border p-2 text-left ${presetId === p.id ? "border-bibliarch-blue ring-2 ring-bibliarch-blue/40" : "border-ink-900/10 hover:bg-ink-900/5"}`,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("span", { className: "flex flex-none overflow-hidden rounded-md border border-ink-900/10", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "h-7 w-4", style: { background: p.colors.nodeDefault } }),
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "h-7 w-4", style: { background: p.colors.nodeText } }),
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "h-7 w-4", style: { background: p.colors.canvasBackground } })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink-900", children: p.name }),
+              presetId === p.id && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Check, { size: 14, className: "flex-none text-bibliarch-blue" })
+            ]
+          },
+          p.id
+        )) }) : mode === "hue" ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mb-1 text-[13px] font-semibold text-ink-900", children: "Main Color Slider" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mb-3 text-[11.5px] text-ink-500", children: "Slide to change the overall color theme while keeping perfect harmony." }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
             "div",
             {
               className: "mb-2 h-5 w-full rounded-full",
@@ -27239,7 +33642,7 @@
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
             "input",
             {
               type: "range",
@@ -27247,67 +33650,82 @@
               max: 180,
               step: 5,
               value: hueAdjustment,
-              onChange: (e) => setHueAdjustment(Number(e.target.value)),
+              onChange: (e) => {
+                setHueTouched(true);
+                setHueAdjustment(Number(e.target.value));
+              },
               className: "w-full accent-bibliarch-blue",
               style: { marginTop: "-20px" }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("p", { className: "mt-2 flex items-baseline gap-1.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Main color" }),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "font-display text-[16px] font-semibold text-ink-900", children: getColorName(desiredHue) })
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("p", { className: "mt-2 flex items-baseline gap-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Main color" }),
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "font-display text-[16px] font-semibold text-ink-900", children: getColorName(desiredHue) })
           ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex flex-col gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ColorRow, { label: "Main Color", hint: "nodes, hover, selected", value: customColors.main, onChange: (v) => setCustomColors((c) => ({ ...c, main: v })) }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ColorRow, { label: "Complementary Color", hint: "text, borders, connections", value: customColors.complementary, onChange: (v) => setCustomColors((c) => ({ ...c, complementary: v })) }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ColorRow, { label: "Accent Color", hint: "board background", value: customColors.accent, onChange: (v) => setCustomColors((c) => ({ ...c, accent: v })) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex flex-col gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ColorRow, { label: "Main Color", hint: "nodes, hover, selected", value: customColors.main, onChange: (v) => setCustomColors((c) => ({ ...c, main: v })) }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ColorRow, { label: "Complementary Color", hint: "text, borders, connections", value: customColors.complementary, onChange: (v) => setCustomColors((c) => ({ ...c, complementary: v })) }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ColorRow, { label: "Accent Color", hint: "board background", value: customColors.accent, onChange: (v) => setCustomColors((c) => ({ ...c, accent: v })) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Live preview" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ColorPreview, { colors: preview.colors })
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: "Live preview" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ColorPreview, { colors: preview.colors }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mt-2 text-[11.5px] text-ink-500", children: "The board behind this window shows it too. Close without applying to go back." })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex gap-2 border-t border-ink-900/8 px-5 py-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { onClick: resetToDefault, className: "rounded-lg px-4 py-2 text-[13.5px] text-ink-500", children: "Reset to default" }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { onClick: applyPreview, className: "flex-1 rounded-lg bg-gradient-to-r from-bibliarch-blue to-blue-600 py-2 text-[13.5px] font-semibold text-white", children: "Apply Palette" })
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex gap-2 border-t border-ink-900/8 px-5 py-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { onClick: resetToDefault, className: "rounded-lg px-4 py-2 text-[13.5px] text-ink-500", children: "Reset to default" }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { onClick: applyPreview, className: "flex-1 rounded-lg bg-gradient-to-r from-bibliarch-blue to-blue-600 py-2 text-[13.5px] font-semibold text-white", children: "Apply Palette" })
       ] })
     ] }) });
   }
   function ColorPreview({ colors }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "rounded-lg border border-ink-900/10 p-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "mb-1.5 grid grid-cols-3 gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.nodeDefault } }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.nodeText } }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.canvasBackground } })
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "rounded-lg border border-ink-900/10 p-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "mb-1.5 grid grid-cols-3 gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.nodeDefault } }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.nodeText } }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "aspect-square rounded-md border border-ink-900/10", style: { background: colors.canvasBackground } })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "grid grid-cols-3 gap-2 text-center text-[10.5px] text-ink-500", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "Main" }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "Complementary" }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "Accent" })
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "grid grid-cols-3 gap-2 text-center text-[10.5px] text-ink-500", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: "Main" }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: "Complementary" }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: "Accent" })
       ] })
     ] });
   }
   function ColorRow({ label, hint, value, onChange }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex items-center gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("input", { type: "color", value, onChange: (e) => onChange(e.target.value), className: "h-11 w-14 flex-none cursor-pointer rounded-lg border-2 border-ink-900/10 bg-transparent" }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "text-[13px] font-semibold text-ink-900", children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "mb-1 text-[11px] text-ink-500", children: hint }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    const [text, setText] = (0, import_react22.useState)(value);
+    (0, import_react22.useEffect)(() => setText(value), [value]);
+    const bad = !isHexColor(text);
+    const full = value.length === 4 ? `#${value.slice(1).split("").map((c) => c + c).join("")}` : value;
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex items-center gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("input", { type: "color", "aria-label": label, value: full, onChange: (e) => onChange(e.target.value), className: "h-11 w-14 flex-none cursor-pointer rounded-lg border-2 border-ink-900/10 bg-transparent" }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "text-[13px] font-semibold text-ink-900", children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mb-1 text-[11px] text-ink-500", children: hint }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
           "input",
           {
             type: "text",
-            value,
-            onChange: (e) => onChange(e.target.value),
+            value: text,
+            "aria-label": `${label} (hex)`,
+            "aria-invalid": bad,
+            onChange: (e) => {
+              const v = e.target.value.trim();
+              setText(v);
+              if (isHexColor(v)) onChange(v);
+            },
             placeholder: "#ffffff",
-            className: "w-full rounded-md border border-ink-900/12 bg-editor-raised px-2 py-1 font-mono text-[11.5px] outline-none focus:border-bibliarch-blue"
+            className: `w-full rounded-md border bg-editor-raised px-2 py-1 font-mono text-[11.5px] outline-none focus:border-bibliarch-blue ${bad ? "border-bibliarch-rose" : "border-ink-900/12"}`
           }
-        )
+        ),
+        bad && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "mt-0.5 text-[10.5px] text-bibliarch-rose", children: "Use a colour like #2E5AAC" })
       ] })
     ] });
   }
 
   // src/components/CustomTypesDialog.tsx
-  var import_react13 = __toESM(require_react());
+  var import_react23 = __toESM(require_react());
 
   // src/lib/custom-templates.ts
   var TEMPLATE_KEY = "bibliarch-custom-templates";
@@ -27360,9 +33778,9 @@
   }
 
   // src/components/CustomTypesDialog.tsx
-  var import_jsx_runtime16 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime23 = __toESM(require_jsx_runtime());
   function CustomTypesDialog({ canvas, canvases, onCreate, onClose }) {
-    const [loaded] = (0, import_react13.useState)(() => {
+    const [loaded2] = (0, import_react23.useState)(() => {
       try {
         const value = JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]");
         if (!Array.isArray(value) || value.some((t) => !t || typeof t.id !== "string" || typeof t.name !== "string" || !Array.isArray(t.nodes) || !Array.isArray(t.connections))) throw new Error("Invalid saved types");
@@ -27371,22 +33789,22 @@
         return { types: [], error: "Saved types could not be read. Saving is blocked to protect the existing data." };
       }
     });
-    const [error, setError] = (0, import_react13.useState)(loaded.error);
-    const [types, setTypes] = (0, import_react13.useState)(loaded.types);
-    const [name, setName] = (0, import_react13.useState)("");
-    const [displayType, setDisplayType] = (0, import_react13.useState)("folder");
-    const [source, setSource] = (0, import_react13.useState)("current");
-    const [editing, setEditing] = (0, import_react13.useState)(null);
-    const dialog = (0, import_react13.useRef)(null);
-    const nameInput = (0, import_react13.useRef)(null);
-    (0, import_react13.useEffect)(() => {
+    const [error, setError] = (0, import_react23.useState)(loaded2.error);
+    const [types, setTypes] = (0, import_react23.useState)(loaded2.types);
+    const [name, setName] = (0, import_react23.useState)("");
+    const [displayType, setDisplayType] = (0, import_react23.useState)("folder");
+    const [source, setSource] = (0, import_react23.useState)("current");
+    const [editing, setEditing] = (0, import_react23.useState)(null);
+    const dialog = (0, import_react23.useRef)(null);
+    const nameInput = (0, import_react23.useRef)(null);
+    (0, import_react23.useEffect)(() => {
       const previous = document.activeElement;
       dialog.current?.focus();
       return () => {
         previous?.focus();
       };
     }, []);
-    (0, import_react13.useEffect)(() => {
+    (0, import_react23.useEffect)(() => {
       const closeOnEscape = (event) => {
         if (event.key === "Escape") {
           event.preventDefault();
@@ -27398,7 +33816,7 @@
       return () => document.removeEventListener("keydown", closeOnEscape, true);
     }, [onClose]);
     function save(next) {
-      if (loaded.error) return false;
+      if (loaded2.error) return false;
       try {
         localStorage.setItem(TEMPLATE_KEY, JSON.stringify(next));
         setTypes(next);
@@ -27420,13 +33838,13 @@
       const old = types.find((t2) => t2.id === editing);
       const content = source === "keep" && old ? { nodes: old.nodes, connections: old.connections, interiors: old.interiors } : source === "current" ? { nodes: structuredClone(canvas.nodes), connections: structuredClone(canvas.connections), interiors: snapshotInteriors(canvas.nodes, canvases) } : { nodes: [], connections: [], interiors: void 0 };
       const t = { ...old, id: old?.id || crypto.randomUUID(), name: name.trim(), displayType, createdAt: old?.createdAt || Date.now(), updatedAt: Date.now(), ...content };
-      if (save(old ? types.map((x) => x.id === old.id ? t : x) : [...types, t])) {
+      if (save(old ? types.map((x2) => x2.id === old.id ? t : x2) : [...types, t])) {
         reset();
         nameInput.current?.focus();
       }
     }
     const appearance = TYPE_APPEARANCES.find((a) => a.value === displayType) || TYPE_APPEARANCES[0];
-    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
       "div",
       {
         className: "fixed inset-0 z-[300] flex items-center justify-center bg-ink-900/30 p-3 backdrop-blur-sm sm:p-6",
@@ -27453,7 +33871,7 @@
             }
           }
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(
           "section",
           {
             ref: dialog,
@@ -27464,35 +33882,35 @@
             "aria-describedby": "custom-types-description",
             className: "max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/70 bg-parchment-50 shadow-2xl outline-none",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("header", { className: "flex items-start gap-3 border-b border-ink-900/8 bg-editor-raised/70 p-5 sm:p-6", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(LayoutTemplate, { size: 25 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "min-w-0 flex-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { id: "custom-types-heading", className: "text-lg font-semibold text-ink-900", children: "Custom folder types" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { id: "custom-types-description", className: "mt-1 text-sm text-ink-500", children: "Your reusable starting points. Create a type, then add independent copies to any board." })
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("header", { className: "flex items-start gap-3 border-b border-ink-900/8 bg-editor-raised/70 p-5 sm:p-6", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutTemplate, { size: 25 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "min-w-0 flex-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "custom-types-heading", className: "text-lg font-semibold text-ink-900", children: "Custom folder types" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { id: "custom-types-description", className: "mt-1 text-sm text-ink-500", children: "Your reusable starting points. Create a type, then add independent copies to any board." })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", "aria-label": "Close", onClick: onClose, className: "rounded-full p-2 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(X, { size: 18 }) })
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", "aria-label": "Close", onClick: onClose, className: "rounded-full p-2 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(X, { size: 18 }) })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p-5 sm:p-6", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "mb-3 flex items-center justify-between gap-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("h3", { className: "text-sm font-semibold text-ink-700", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "p-5 sm:p-6", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "mb-3 flex items-center justify-between gap-2", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("h3", { className: "text-sm font-semibold text-ink-700", children: [
                     "Your library ",
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "ml-1 rounded-full bg-ink-900/5 px-2 py-0.5 text-xs", children: types.length })
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "ml-1 rounded-full bg-ink-900/5 px-2 py-0.5 text-xs", children: types.length })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "text-xs text-ink-400", children: "Saved in this browser" })
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "text-xs text-ink-400", children: "Saved in this browser" })
                 ] }),
-                !types.length && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "rounded-2xl border border-dashed border-violet-200 bg-bibliarch-blue/5 p-6 text-center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(LayoutTemplate, { size: 30, className: "mx-auto mb-2 text-violet-400" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "text-sm font-medium text-ink-700", children: "Make room for your own ideas" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "mt-1 text-xs text-ink-500", children: "Character sheets, world guides, chapter plans\u2026 save a board below to reuse it." })
+                !types.length && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "rounded-2xl border border-dashed border-violet-200 bg-bibliarch-blue/5 p-6 text-center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutTemplate, { size: 30, className: "mx-auto mb-2 text-violet-400" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "text-sm font-medium text-ink-700", children: "Make room for your own ideas" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "mt-1 text-xs text-ink-500", children: "Character sheets, world guides, chapter plans\u2026 save a board below to reuse it." })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "grid gap-3 sm:grid-cols-2", children: types.map((t) => {
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid gap-3 sm:grid-cols-2", children: types.map((t) => {
                   const style = TYPE_APPEARANCES.find((a) => a.value === t.displayType) || TYPE_APPEARANCES[0];
-                  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("article", { "aria-label": t.name, className: `overflow-hidden rounded-2xl border bg-editor-raised shadow-sm ${editing === t.id ? "border-bibliarch-blue ring-1 ring-bibliarch-blue" : "border-ink-900/10"}`, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex items-center gap-3 p-4", style: { background: `linear-gradient(120deg, color-mix(in srgb, ${style.background} 15%, var(--editor-card-bg, white)), var(--editor-card-bg, white))` }, children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-editor-raised shadow-sm", style: { color: style.color }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(CustomTypeIcon, { displayType: t.displayType, size: 25 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "min-w-0", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h4", { className: "break-words text-sm font-semibold text-ink-900", children: t.name }),
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("p", { className: "mt-1 text-xs text-ink-500", children: [
+                  return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("article", { "aria-label": t.name, className: `overflow-hidden rounded-2xl border bg-editor-raised shadow-sm ${editing === t.id ? "border-bibliarch-blue ring-1 ring-bibliarch-blue" : "border-ink-900/10"}`, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "flex items-center gap-3 p-4", style: { background: `linear-gradient(120deg, color-mix(in srgb, ${style.background} 15%, var(--editor-card-bg, white)), var(--editor-card-bg, white))` }, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-editor-raised shadow-sm", style: { color: style.color }, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(CustomTypeIcon, { displayType: t.displayType, size: 25 }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "min-w-0", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h4", { className: "break-words text-sm font-semibold text-ink-900", children: t.name }),
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { className: "mt-1 text-xs text-ink-500", children: [
                           style.label,
                           " \xB7 ",
                           t.nodes.length,
@@ -27500,74 +33918,74 @@
                         ] })
                       ] })
                     ] }),
-                    t.bio && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "line-clamp-2 px-4 pb-2 text-xs text-ink-500", children: t.bio }),
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex items-center gap-1 border-t border-ink-900/5 p-2", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", onClick: () => onCreate(t), className: "mr-auto flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-bibliarch-blue hover:bg-blue-50", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Plus, { size: 15 }),
+                    t.bio && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "line-clamp-2 px-4 pb-2 text-xs text-ink-500", children: t.bio }),
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "flex items-center gap-1 border-t border-ink-900/5 p-2", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("button", { type: "button", onClick: () => onCreate(t), className: "mr-auto flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-bibliarch-blue hover:bg-blue-50", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Plus, { size: 15 }),
                         "Create instance"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", "aria-label": `Edit type ${t.name}`, onClick: () => {
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", "aria-label": `Edit type ${t.name}`, onClick: () => {
                         setEditing(t.id);
                         setName(t.name);
                         setDisplayType(t.displayType);
                         setSource("keep");
                         nameInput.current?.focus();
-                      }, className: "rounded-lg p-2 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Pencil, { size: 15 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", "aria-label": `Delete type ${t.name}`, disabled: !!loaded.error, onClick: () => {
-                        if (window.confirm("Delete this type? Existing instances are preserved.") && save(types.filter((x) => x.id !== t.id)) && editing === t.id) reset();
-                      }, className: "rounded-lg p-2 text-ink-400 hover:bg-red-50 hover:text-red-600", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Trash2, { size: 15 }) })
+                      }, className: "rounded-lg p-2 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Pencil, { size: 15 }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", "aria-label": `Delete type ${t.name}`, disabled: !!loaded2.error, onClick: () => {
+                        if (window.confirm("Delete this type? Existing instances are preserved.") && save(types.filter((x2) => x2.id !== t.id)) && editing === t.id) reset();
+                      }, className: "rounded-lg p-2 text-ink-400 hover:bg-red-50 hover:text-red-600", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Trash2, { size: 15 }) })
                     ] })
                   ] }, t.id);
                 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("form", { className: "mt-6 space-y-4 rounded-2xl border border-ink-900/8 bg-editor-raised p-4 sm:p-5", onSubmit: (e) => {
+                /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("form", { className: "mt-6 space-y-4 rounded-2xl border border-ink-900/8 bg-editor-raised p-4 sm:p-5", onSubmit: (e) => {
                   e.preventDefault();
                   submit();
                 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("h3", { className: "flex items-center gap-2 text-sm font-semibold text-ink-800", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Copy, { size: 17 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("h3", { className: "flex items-center gap-2 text-sm font-semibold text-ink-800", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Copy, { size: 17 }),
                     editing ? "Edit type" : "Create a new type"
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("label", { className: "block text-xs font-semibold text-ink-600", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("label", { className: "block text-xs font-semibold text-ink-600", children: [
                     "Type name",
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("input", { ref: nameInput, required: true, value: name, onChange: (e) => setName(e.target.value), placeholder: "e.g. Character sheet or Chapter plan", className: "mt-1.5 block w-full rounded-xl border border-ink-900/15 bg-parchment-50 px-3 py-2.5 text-sm font-normal outline-none focus:border-bibliarch-blue" })
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("input", { ref: nameInput, required: true, value: name, onChange: (e) => setName(e.target.value), placeholder: "e.g. Character sheet or Chapter plan", className: "mt-1.5 block w-full rounded-xl border border-ink-900/15 bg-parchment-50 px-3 py-2.5 text-sm font-normal outline-none focus:border-bibliarch-blue" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("fieldset", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("legend", { className: "mb-2 text-xs font-semibold text-ink-600", children: "Appearance" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "grid grid-cols-2 gap-2 sm:grid-cols-4", children: TYPE_APPEARANCES.map((a) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("label", { className: "relative cursor-pointer", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("input", { type: "radio", name: "appearance", value: a.value, checked: displayType === a.value, onChange: () => setDisplayType(a.value), className: "peer sr-only" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "flex h-24 flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent text-center peer-checked:border-current peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2", style: { color: a.color, backgroundColor: a.background }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(CustomTypeIcon, { displayType: a.value, size: 24 }),
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "text-xs font-semibold", children: a.label }),
-                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "text-[10px]", children: a.description }),
-                        displayType === a.value && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Check, { size: 13, className: "absolute right-2 top-2" })
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("fieldset", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("legend", { className: "mb-2 text-xs font-semibold text-ink-600", children: "Appearance" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-2 gap-2 sm:grid-cols-4", children: TYPE_APPEARANCES.map((a) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("label", { className: "relative cursor-pointer", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("input", { type: "radio", name: "appearance", value: a.value, checked: displayType === a.value, onChange: () => setDisplayType(a.value), className: "peer sr-only" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "flex h-24 flex-col items-center justify-center gap-1 rounded-xl border-2 border-transparent text-center peer-checked:border-current peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2", style: { color: a.color, backgroundColor: a.background }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(CustomTypeIcon, { displayType: a.value, size: 24 }),
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "text-xs font-semibold", children: a.label }),
+                        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "text-[10px]", children: a.description }),
+                        displayType === a.value && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Check, { size: 13, className: "absolute right-2 top-2" })
                       ] })
                     ] }, a.value)) })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("label", { className: "block text-xs font-semibold text-ink-600", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("label", { className: "block text-xs font-semibold text-ink-600", children: [
                     "Default interior",
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("select", { value: source, onChange: (e) => setSource(e.target.value), className: "mt-1.5 block w-full rounded-xl border border-ink-900/15 bg-parchment-50 px-3 py-2.5 text-sm font-normal", children: [
-                      editing && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "keep", children: "Keep saved interior" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "current", children: "Copy current board" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("option", { value: "empty", children: "Empty board" })
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("select", { value: source, onChange: (e) => setSource(e.target.value), className: "mt-1.5 block w-full rounded-xl border border-ink-900/15 bg-parchment-50 px-3 py-2.5 text-sm font-normal", children: [
+                      editing && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "keep", children: "Keep saved interior" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "current", children: "Copy current board" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("option", { value: "empty", children: "Empty board" })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex items-center gap-3 rounded-xl p-3", style: { backgroundColor: appearance.background, color: appearance.color }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(CustomTypeIcon, { displayType }),
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "min-w-0", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "break-words text-sm font-semibold", children: name.trim() || "Your new type" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("p", { className: "mt-0.5 text-xs", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "flex items-center gap-3 rounded-xl p-3", style: { backgroundColor: appearance.background, color: appearance.color }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(CustomTypeIcon, { displayType }),
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "min-w-0", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "break-words text-sm font-semibold", children: name.trim() || "Your new type" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { className: "mt-0.5 text-xs", children: [
                         source === "keep" ? "Keeps the saved interior" : source === "current" ? `${canvas.nodes.length} cards from this board` : "Starts with an empty board",
                         " \xB7 Independent copies"
                       ] })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "text-xs leading-relaxed text-ink-500", children: "Updating a type only changes future copies. Existing boards stay exactly as they are." }),
-                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex items-center gap-3", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { className: "rounded-xl bg-bibliarch-blue px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-40", disabled: !!loaded.error || !name.trim(), type: "submit", children: "Save type" }),
-                    editing && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "rounded-lg px-3 py-2 text-sm text-ink-500 hover:bg-ink-900/5", onClick: reset, children: "Cancel edit" })
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "text-xs leading-relaxed text-ink-500", children: "Updating a type only changes future copies. Existing boards stay exactly as they are." }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "flex items-center gap-3", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "rounded-xl bg-bibliarch-blue px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-40", disabled: !!loaded2.error || !name.trim(), type: "submit", children: "Save type" }),
+                    editing && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", className: "rounded-lg px-3 py-2 text-sm text-ink-500 hover:bg-ink-900/5", onClick: reset, children: "Cancel edit" })
                   ] })
                 ] }),
-                error && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { role: "alert", className: "mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700", children: error })
+                error && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { role: "alert", className: "mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700", children: error })
               ] })
             ]
           }
@@ -27576,40 +33994,3022 @@
     );
   }
 
+  // src/lib/story-templates.ts
+  var storyTemplates = [
+    {
+      id: "blank",
+      name: "Blank Canvas",
+      category: "advanced",
+      features: ["Complete creative freedom", "No structure constraints", "Build from scratch"],
+      estimatedTime: "Variable",
+      nodes: [],
+      connections: []
+    },
+    {
+      id: "basic",
+      name: "Story Planner Template",
+      category: "intermediate",
+      features: ["Complete story development workflow", "Character & plot frameworks", "Theme & conflict mapping"],
+      estimatedTime: "3-6 hours to complete",
+      nodes: [
+        // Story Development list container
+        {
+          id: "story-development",
+          x: 100,
+          y: 50,
+          text: "Story Development",
+          width: 350,
+          height: 505,
+          type: "list",
+          childIds: ["characters-folder", "plot-folder", "world-folder"]
+        },
+        {
+          id: "characters-folder",
+          x: 120,
+          y: 90,
+          text: "Characters & Relationships",
+          content: "Write your content here...",
+          width: 310,
+          height: 90,
+          type: "folder",
+          parentId: "story-development"
+        },
+        {
+          id: "plot-folder",
+          x: 120,
+          y: 200,
+          text: "Plot Structure & Events",
+          content: "Write your content here...",
+          width: 310,
+          height: 90,
+          type: "folder",
+          parentId: "story-development"
+        },
+        {
+          id: "world-folder",
+          x: 120,
+          y: 310,
+          text: "World & Settings",
+          content: "Write your content here...",
+          width: 310,
+          height: 90,
+          type: "folder",
+          parentId: "story-development"
+        },
+        // Image node beside the story development
+        {
+          id: "cover-image",
+          x: 500,
+          y: 50,
+          text: "Cover Concept",
+          width: 300,
+          height: 300,
+          type: "image"
+        },
+        // Story overview text node under the image
+        {
+          id: "story-overview",
+          x: 500,
+          y: 370,
+          text: "Story Title",
+          content: "Write a story overview here",
+          width: 300,
+          height: 185,
+          type: "text"
+        }
+      ],
+      connections: [
+        {
+          id: "characters-to-plot",
+          from: "characters-folder",
+          to: "plot-folder",
+          type: "leads-to"
+        },
+        {
+          id: "plot-to-world",
+          from: "plot-folder",
+          to: "world-folder",
+          type: "relates-to"
+        },
+        {
+          id: "development-to-overview",
+          from: "story-development",
+          to: "story-overview",
+          type: "relates-to"
+        }
+      ],
+      subCanvases: {
+        "characters-canvas": {
+          nodes: [],
+          connections: []
+        },
+        "plot-canvas": {
+          nodes: [
+            {
+              id: "inciting-incident",
+              x: 100,
+              y: 100,
+              text: "Inciting Incident",
+              content: "What event kicks off your story?",
+              width: 220,
+              height: 140,
+              type: "event"
+            },
+            {
+              id: "rising-action",
+              x: 400,
+              y: 100,
+              text: "Rising Action",
+              content: "What challenges does your protagonist face?",
+              width: 220,
+              height: 140,
+              type: "event"
+            },
+            {
+              id: "midpoint",
+              x: 700,
+              y: 100,
+              text: "Midpoint",
+              content: "What major event changes everything?",
+              width: 220,
+              height: 140,
+              type: "event"
+            },
+            {
+              id: "climax",
+              x: 250,
+              y: 300,
+              text: "Climax",
+              content: "What is the final confrontation?",
+              width: 220,
+              height: 140,
+              type: "event"
+            },
+            {
+              id: "resolution",
+              x: 550,
+              y: 300,
+              text: "Resolution",
+              content: "How does everything wrap up?",
+              width: 220,
+              height: 140,
+              type: "event"
+            }
+          ],
+          connections: [
+            { id: "incident-to-rising", from: "inciting-incident", to: "rising-action", type: "leads-to" },
+            { id: "rising-to-midpoint", from: "rising-action", to: "midpoint", type: "leads-to" },
+            { id: "midpoint-to-climax", from: "midpoint", to: "climax", type: "leads-to" },
+            { id: "climax-to-resolution", from: "climax", to: "resolution", type: "leads-to" }
+          ]
+        },
+        "world-canvas": {
+          nodes: [
+            {
+              id: "primary-setting",
+              x: 100,
+              y: 100,
+              text: "Primary Setting",
+              content: "Where does most of your story take place?",
+              width: 220,
+              height: 140,
+              type: "location"
+            },
+            {
+              id: "world-rules",
+              x: 400,
+              y: 100,
+              text: "Rules & Logic",
+              content: "What are the rules that govern your story world?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "history-context",
+              x: 700,
+              y: 100,
+              text: "History & Context",
+              content: "What happened before your story begins?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "key-locations",
+              x: 250,
+              y: 300,
+              text: "Key Locations",
+              content: "What other important places appear in your story?",
+              width: 220,
+              height: 140,
+              type: "location"
+            },
+            {
+              id: "atmosphere-mood",
+              x: 550,
+              y: 300,
+              text: "Atmosphere & Mood",
+              content: "How should your world feel to readers?",
+              width: 220,
+              height: 140,
+              type: "text"
+            }
+          ],
+          connections: [
+            { id: "setting-to-rules", from: "primary-setting", to: "world-rules", type: "relates-to" },
+            { id: "history-to-setting", from: "history-context", to: "primary-setting", type: "leads-to" },
+            { id: "setting-to-locations", from: "primary-setting", to: "key-locations", type: "relates-to" },
+            { id: "locations-to-mood", from: "key-locations", to: "atmosphere-mood", type: "relates-to" }
+          ]
+        },
+        "themes-canvas": {
+          nodes: [
+            {
+              id: "central-conflict",
+              x: 100,
+              y: 100,
+              text: "Central Conflict",
+              content: "What is the main conflict driving your story?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "moral-questions",
+              x: 400,
+              y: 100,
+              text: "Moral Questions",
+              content: "What ethical dilemmas does your story explore?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "character-growth",
+              x: 700,
+              y: 100,
+              text: "Character Growth",
+              content: "How do your characters change and learn?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "societal-themes",
+              x: 250,
+              y: 300,
+              text: "Societal Themes",
+              content: "What broader social issues does your story address?",
+              width: 220,
+              height: 140,
+              type: "text"
+            },
+            {
+              id: "emotional-core",
+              x: 550,
+              y: 300,
+              text: "Emotional Core",
+              content: "What emotions should readers feel and why?",
+              width: 220,
+              height: 140,
+              type: "text"
+            }
+          ],
+          connections: [
+            { id: "conflict-to-moral", from: "central-conflict", to: "moral-questions", type: "relates-to" },
+            { id: "moral-to-growth", from: "moral-questions", to: "character-growth", type: "leads-to" },
+            { id: "conflict-to-societal", from: "central-conflict", to: "societal-themes", type: "relates-to" },
+            { id: "growth-to-emotional", from: "character-growth", to: "emotional-core", type: "leads-to" }
+          ]
+        }
+      }
+    }
+  ];
+  var subCanvasTemplates = {
+    // Characters & Relationships folder template
+    "characters-folder": {
+      nodes: [
+        {
+          id: "characters-list",
+          x: 100,
+          y: 100,
+          text: "Characters",
+          width: 380,
+          height: 440,
+          type: "list",
+          childIds: ["character-1", "character-2", "character-3", "character-4", "character-5"]
+        },
+        {
+          id: "character-1",
+          x: 120,
+          y: 120,
+          text: "Character 1",
+          width: 320,
+          height: 72,
+          type: "character",
+          parentId: "characters-list"
+        },
+        {
+          id: "character-2",
+          x: 120,
+          y: 202,
+          text: "Character 2",
+          width: 320,
+          height: 72,
+          type: "character",
+          parentId: "characters-list"
+        },
+        {
+          id: "character-3",
+          x: 120,
+          y: 284,
+          text: "Character 3",
+          width: 320,
+          height: 72,
+          type: "character",
+          parentId: "characters-list"
+        },
+        {
+          id: "character-4",
+          x: 120,
+          y: 366,
+          text: "Character 4",
+          width: 320,
+          height: 72,
+          type: "character",
+          parentId: "characters-list"
+        },
+        {
+          id: "character-5",
+          x: 120,
+          y: 448,
+          text: "Character 5",
+          width: 320,
+          height: 72,
+          type: "character",
+          parentId: "characters-list"
+        },
+        {
+          id: "relationship-map",
+          x: 505,
+          y: 110,
+          text: "Relationship Map",
+          width: 600,
+          height: 420,
+          type: "relationship-canvas",
+          relationshipData: {
+            selectedCharacters: [],
+            relationships: [],
+            autoPopulateFromList: true,
+            defaultPositions: [
+              { x: 240, y: 50 },
+              // Character 1
+              { x: 100, y: 130 },
+              // Character 2
+              { x: 380, y: 130 },
+              // Character 3
+              { x: 170, y: 210 },
+              // Character 4
+              { x: 310, y: 210 }
+              // Character 5
+            ]
+          }
+        }
+      ],
+      connections: []
+    },
+    // Template-specific character canvases
+    "characters-canvas": {
+      nodes: [],
+      connections: []
+    },
+    "plot-folder": {
+      nodes: [
+        {
+          id: "image-reference",
+          x: 400,
+          y: 100,
+          text: "",
+          width: 300,
+          height: 220,
+          type: "image"
+        },
+        {
+          id: "timeline-folder",
+          x: 400,
+          y: 340,
+          text: "Timeline",
+          width: 300,
+          height: 90,
+          type: "folder",
+          linkedCanvasId: "folder-canvas-timeline-folder"
+        },
+        {
+          id: "themes-motifs",
+          x: 100,
+          y: 100,
+          text: "Themes / Motifs",
+          content: "Jot recurring imagery, symbols, or foreshadowing ideas.",
+          width: 280,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "conflict-stakes",
+          x: 720,
+          y: 100,
+          text: "Conflict & Stakes",
+          content: "Track how conflict escalates and what's at risk.",
+          width: 280,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "subplots-side-stories",
+          x: 100,
+          y: 300,
+          text: "Subplots & Side Stories",
+          content: "What subplots or secondary stories run alongside your main plot?",
+          width: 280,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "checklist-table",
+          x: 720,
+          y: 300,
+          text: "Checklist",
+          width: 280,
+          height: 270,
+          type: "table",
+          tableData: [
+            { col1: "Unfinished scenes or unresolved beats", col2: "\u2610" },
+            { col1: "", col2: "\u2610" },
+            { col1: "", col2: "\u2610" },
+            { col1: "", col2: "\u2610" },
+            { col1: "", col2: "\u2610" }
+          ]
+        },
+        {
+          id: "note-1",
+          x: 100,
+          y: 500,
+          text: "Note",
+          content: "",
+          width: 280,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "note-2",
+          x: 410,
+          y: 450,
+          text: "Note",
+          content: "",
+          width: 280,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "note-3",
+          x: 720,
+          // Leave 20px below the checklist's full 270px height (300 + 270).
+          y: 590,
+          text: "Note",
+          content: "",
+          width: 280,
+          height: 140,
+          type: "text"
+        }
+      ],
+      connections: []
+    },
+    character: {
+      nodes: [
+        {
+          id: "character-design",
+          x: 100,
+          y: 100,
+          text: "Character Design",
+          width: 300,
+          height: 200,
+          type: "image"
+        },
+        {
+          id: "character-info",
+          x: 100,
+          y: 320,
+          text: "",
+          width: 300,
+          height: 200,
+          type: "table",
+          tableData: [
+            { col1: "Name", col2: "" },
+            { col1: "Age", col2: "" },
+            { col1: "Birthday", col2: "" },
+            { col1: "Height", col2: "" },
+            { col1: "Weight", col2: "" },
+            { col1: "Role", col2: "" },
+            { col1: "Occupation", col2: "" },
+            { col1: "Species", col2: "" }
+          ]
+        },
+        {
+          id: "backstory",
+          x: 450,
+          y: 100,
+          text: "Backstory",
+          content: "What is their history and past?",
+          width: 280,
+          height: 160,
+          type: "text"
+        },
+        {
+          id: "beginning-of-story",
+          x: 450,
+          y: 460,
+          text: "Beginning of Story",
+          content: "Who are they at the start?",
+          width: 280,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "end-of-story",
+          x: 760,
+          y: 460,
+          text: "End of Story",
+          content: "Who have they become?",
+          width: 280,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "themes",
+          x: 760,
+          y: 100,
+          text: "Themes",
+          content: "What themes do they represent?",
+          width: 280,
+          height: 160,
+          type: "text"
+        },
+        {
+          id: "motivations",
+          x: 450,
+          y: 290,
+          text: "Motivations",
+          content: "What drives this character?",
+          width: 280,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "morality",
+          x: 760,
+          y: 290,
+          text: "Morality",
+          content: "What are their moral principles?",
+          width: 280,
+          height: 140,
+          type: "text"
+        }
+      ],
+      connections: [
+        {
+          id: "arc-connection",
+          from: "beginning-of-story",
+          to: "end-of-story",
+          type: "character-arc"
+        }
+      ]
+    },
+    "world-folder": {
+      nodes: [
+        // CENTER: Map image with instruction above
+        {
+          id: "map-instructions",
+          x: 500,
+          y: 80,
+          text: "World Map",
+          content: "Upload a map of your world here \u2192",
+          width: 600,
+          height: 70,
+          type: "text"
+        },
+        {
+          id: "world-map-image",
+          x: 500,
+          y: 170,
+          text: "World Map Visual",
+          width: 600,
+          height: 300,
+          type: "image"
+        },
+        // LEFT COLUMN: Core world properties (extended to fill space)
+        {
+          id: "geography-climate",
+          x: 80,
+          y: 80,
+          text: "Geography & Climate",
+          content: "What are the major landforms, climates, and regions?",
+          width: 380,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "global-culture",
+          x: 80,
+          y: 280,
+          text: "Global Culture",
+          content: "What unites or defines cultures across the world?",
+          width: 380,
+          height: 130,
+          type: "text"
+        },
+        {
+          id: "technology-magic",
+          x: 80,
+          y: 430,
+          text: "Technology & Magic",
+          content: "How advanced is the world, and what role does magic/tech play?",
+          width: 380,
+          height: 130,
+          type: "text"
+        },
+        {
+          id: "religion-beliefs",
+          x: 80,
+          y: 580,
+          text: "Religion & Belief Systems",
+          content: "What do people believe in, and how does it affect daily life?",
+          width: 380,
+          height: 150,
+          type: "text"
+        },
+        // BOTTOM CENTER: Social & economic systems (2 rows of 2) - extended to fill space
+        {
+          id: "trade-economy",
+          x: 500,
+          y: 490,
+          text: "Trade & Economy",
+          content: "What fuels prosperity or scarcity across nations?",
+          width: 290,
+          height: 160,
+          type: "text"
+        },
+        {
+          id: "languages-communication",
+          x: 810,
+          y: 490,
+          text: "Languages & Communication",
+          content: "Are there many languages? A common tongue?",
+          width: 290,
+          height: 160,
+          type: "text"
+        },
+        {
+          id: "global-travel",
+          x: 500,
+          y: 670,
+          text: "Global Travel & Connection",
+          content: "How do people move, migrate, or share ideas?",
+          width: 290,
+          height: 160,
+          type: "text"
+        },
+        {
+          id: "values-taboos",
+          x: 810,
+          y: 670,
+          text: "Values & Taboos",
+          content: "What's seen as sacred, shameful, or universally important?",
+          width: 290,
+          height: 160,
+          type: "text"
+        },
+        // RIGHT SIDE: Power structures (History moved to bottom with max space)
+        {
+          id: "power-structures",
+          x: 1140,
+          y: 80,
+          text: "Power Structures",
+          content: "Who holds authority (political, magical, religious)?",
+          width: 300,
+          height: 170,
+          type: "text"
+        },
+        {
+          id: "conflicts-tensions",
+          x: 1140,
+          y: 270,
+          text: "Conflicts & Tensions",
+          content: "What are the big global threats or rivalries?",
+          width: 300,
+          height: 170,
+          type: "text"
+        },
+        {
+          id: "history-origins",
+          x: 1140,
+          y: 460,
+          text: "History & Origins",
+          content: "What major events shaped this world?",
+          width: 300,
+          height: 370,
+          type: "text"
+        },
+        // FAR RIGHT: Countries list (moved further right)
+        {
+          id: "countries-list",
+          x: 1480,
+          y: 80,
+          text: "Countries",
+          width: 380,
+          height: 385,
+          type: "list",
+          childIds: ["country-1", "country-2", "country-3", "country-4"]
+        },
+        {
+          id: "country-1",
+          x: 1500,
+          y: 105,
+          text: "Country 1",
+          width: 340,
+          height: 90,
+          type: "location",
+          parentId: "countries-list"
+        },
+        {
+          id: "country-2",
+          x: 1500,
+          y: 200,
+          text: "Country 2",
+          width: 340,
+          height: 90,
+          type: "location",
+          parentId: "countries-list"
+        },
+        {
+          id: "country-3",
+          x: 1500,
+          y: 295,
+          text: "Country 3",
+          width: 340,
+          height: 90,
+          type: "location",
+          parentId: "countries-list"
+        },
+        {
+          id: "country-4",
+          x: 1500,
+          y: 390,
+          text: "Country 4",
+          width: 340,
+          height: 90,
+          type: "location",
+          parentId: "countries-list"
+        }
+      ],
+      connections: []
+    },
+    "country": {
+      nodes: [
+        // LEFT COLUMN: Info table anchor
+        {
+          id: "country-info-table",
+          x: 80,
+          y: 80,
+          text: "Country Profile",
+          width: 250,
+          height: 320,
+          type: "table",
+          tableData: [
+            { col1: "Name", col2: "" },
+            { col1: "Population", col2: "" },
+            { col1: "Capital", col2: "" },
+            { col1: "Founded", col2: "" },
+            { col1: "Area (sq km)", col2: "" },
+            { col1: "Currency", col2: "" },
+            { col1: "Main Language", col2: "" },
+            { col1: "Government", col2: "" },
+            { col1: "Development Level", col2: "" },
+            { col1: "Main Export", col2: "" }
+          ]
+        },
+        {
+          id: "country-trade",
+          x: 80,
+          y: 440,
+          text: "Trade & Economy",
+          content: "What are the main exports/imports? How wealthy is the nation?",
+          width: 250,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "culture-exports",
+          x: 80,
+          y: 600,
+          text: "Culture Exports",
+          content: "Music, fashion, food, or art they're known for abroad.",
+          width: 250,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "country-languages",
+          x: 80,
+          y: 760,
+          text: "Languages & Dialects",
+          content: "What's spoken here? Any regional slang or secret codes?",
+          width: 250,
+          height: 120,
+          type: "text"
+        },
+        // CENTER COLUMN: Cultural foundation with tall culture node
+        {
+          id: "local-culture",
+          x: 350,
+          y: 80,
+          text: "Local Culture",
+          content: "What defines the country's traditions, customs, festivals, and rituals?",
+          width: 240,
+          height: 200,
+          type: "text"
+        },
+        {
+          id: "country-geography",
+          x: 350,
+          y: 310,
+          text: "Geography & Climate",
+          content: "What terrain, natural resources, or weather shape life here?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-religion",
+          x: 350,
+          y: 450,
+          text: "Religion & Beliefs",
+          content: "Are there dominant faiths, cults, or superstitions?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-values",
+          x: 350,
+          y: 590,
+          text: "Values & Taboos",
+          content: "What's sacred, shameful, or central to identity?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "military-defense",
+          x: 350,
+          y: 730,
+          text: "Military & Defense",
+          content: "What's their army/navy like? Are they expansionist or defensive?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        // RIGHT COLUMN: Power structures with tall conflicts node
+        {
+          id: "country-power",
+          x: 610,
+          y: 80,
+          text: "Power Structures",
+          content: "Who rules? What systems of government, monarchy, or councils exist?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "major-cities",
+          x: 610,
+          y: 220,
+          text: "Major Cities",
+          content: "List the most important or notable urban centers.",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-tech-magic",
+          x: 610,
+          y: 360,
+          text: "Technology & Magic",
+          content: "What's unique about their level of progress or magical practices?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-conflicts",
+          x: 610,
+          y: 500,
+          text: "Conflicts & Tensions",
+          content: "Rivalries, wars, rebellions, internal strife, and current political tensions.",
+          width: 240,
+          height: 200,
+          type: "text"
+        },
+        {
+          id: "everyday-life",
+          x: 610,
+          y: 720,
+          text: "Everyday Life",
+          content: "What's daily living like for common people vs. elites?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        // FAR RIGHT: Map with isolated space
+        {
+          id: "local-map-instructions",
+          x: 900,
+          y: 80,
+          text: "Local Map",
+          content: "Upload a map of this country/region (any shape/size) \u2192",
+          width: 400,
+          height: 70,
+          type: "text"
+        },
+        {
+          id: "local-map-image",
+          x: 900,
+          y: 170,
+          text: "Country Map",
+          width: 400,
+          height: 280,
+          type: "image"
+        },
+        {
+          id: "country-history",
+          x: 900,
+          y: 470,
+          text: "History & Origins",
+          content: "How did this country form? What key events shaped it? Founding myths, major wars, cultural shifts, and historical turning points.",
+          width: 400,
+          height: 300,
+          type: "text"
+        }
+      ],
+      connections: []
+    },
+    location: {
+      nodes: [
+        // LEFT COLUMN: Info table anchor
+        {
+          id: "country-info-table",
+          x: 80,
+          y: 80,
+          text: "Location Profile",
+          width: 250,
+          height: 320,
+          type: "table",
+          tableData: [
+            { col1: "Name", col2: "" },
+            { col1: "Population", col2: "" },
+            { col1: "Capital", col2: "" },
+            { col1: "Founded", col2: "" },
+            { col1: "Area (sq km)", col2: "" },
+            { col1: "Currency", col2: "" },
+            { col1: "Main Language", col2: "" },
+            { col1: "Government", col2: "" },
+            { col1: "Development Level", col2: "" },
+            { col1: "Main Export", col2: "" }
+          ]
+        },
+        {
+          id: "country-trade",
+          x: 80,
+          y: 440,
+          text: "Trade & Economy",
+          content: "What are the main exports/imports? How wealthy is the nation?",
+          width: 250,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "culture-exports",
+          x: 80,
+          y: 600,
+          text: "Culture Exports",
+          content: "What does this location share with the world? Art, music, customs, technology, philosophy.",
+          width: 250,
+          height: 140,
+          type: "text"
+        },
+        // MIDDLE COLUMN: Culture & Politics (reorganized)
+        {
+          id: "country-politics",
+          x: 370,
+          y: 80,
+          text: "Politics & Leadership",
+          content: "Who rules? How? What parties/factions exist? How stable is the government?",
+          width: 240,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "country-social-order",
+          x: 370,
+          y: 240,
+          text: "Social Order",
+          content: "What social classes exist? How mobile is society? What are the cultural values?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-culture",
+          x: 370,
+          y: 380,
+          text: "Culture & Customs",
+          content: "What are the unique traditions, festivals, foods, and daily customs?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-cities",
+          x: 370,
+          y: 520,
+          text: "Major Cities",
+          content: "List the most important or notable urban centers.",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-tech-magic",
+          x: 370,
+          y: 660,
+          text: "Technology & Magic",
+          content: "What's unique about their level of progress or magical practices?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        // MIDDLE-RIGHT COLUMN: Resources & Geography (reorganized)
+        {
+          id: "country-resources",
+          x: 650,
+          y: 80,
+          text: "Resources & Geography",
+          content: "What natural resources, terrains, and geographic features define this land?",
+          width: 240,
+          height: 140,
+          type: "text"
+        },
+        {
+          id: "country-climate",
+          x: 650,
+          y: 240,
+          text: "Climate & Environment",
+          content: "What's the weather like? Seasons? Environmental challenges?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-military",
+          x: 650,
+          y: 380,
+          text: "Military & Defense",
+          content: "How do they protect themselves? What's their military structure and strength?",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-religion",
+          x: 650,
+          y: 520,
+          text: "Religion & Beliefs",
+          content: "What do people believe? Major religions, spiritual practices, or philosophies.",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "country-conflicts",
+          x: 650,
+          y: 660,
+          text: "Conflicts & Tensions",
+          content: "Internal conflicts, border disputes, or major challenges they face.",
+          width: 240,
+          height: 120,
+          type: "text"
+        },
+        // RIGHT COLUMN: Map & History (extended)
+        {
+          id: "local-map-instructions",
+          x: 930,
+          y: 80,
+          text: "Local Map",
+          content: "Upload a map of this location/region (any shape/size) \u2192",
+          width: 400,
+          height: 70,
+          type: "text"
+        },
+        {
+          id: "local-map-image",
+          x: 930,
+          y: 170,
+          text: "Location Map",
+          width: 400,
+          height: 280,
+          type: "image"
+        },
+        {
+          id: "country-history",
+          x: 930,
+          y: 470,
+          text: "History & Origins",
+          content: "How did this location form? What key events shaped it? Founding myths, major wars, cultural shifts, and historical turning points.",
+          width: 400,
+          height: 300,
+          type: "text"
+        }
+      ],
+      connections: []
+    },
+    "relationship-canvas": {
+      nodes: [
+        {
+          id: "relationship-instructions",
+          x: 50,
+          y: 50,
+          text: "Relationship Map",
+          content: "Welcome to your visual relationship map! Create character nodes here and use the relationship tool (\u2764\uFE0F) to connect them with colored relationship lines.",
+          width: 400,
+          height: 100,
+          type: "text",
+          color: "#e0f2fe"
+        },
+        {
+          id: "relationship-legend",
+          x: 500,
+          y: 50,
+          text: "Relationship Legend",
+          width: 300,
+          height: 220,
+          type: "table",
+          tableData: [
+            { col1: "Type", col2: "Color & Strength" },
+            { col1: "Romantic", col2: "\u{1F534} Red (thick=strong)" },
+            { col1: "Family", col2: "\u{1F535} Blue (dashed=weak)" },
+            { col1: "Friends", col2: "\u{1F7E2} Green (normal)" },
+            { col1: "Professional", col2: "\u{1F7E0} Orange" },
+            { col1: "Rivals/Enemies", col2: "\u{1F7E3} Purple" },
+            { col1: "Other", col2: "\u26AB Gray" }
+          ]
+        },
+        {
+          id: "how-to-guide",
+          x: 50,
+          y: 180,
+          text: "How to Use",
+          content: "1. Add character nodes using the User tool (\u{1F464})\n2. Select the Relationship tool (\u2764\uFE0F) from the toolbar\n3. Click one character, then another to create a relationship\n4. Choose the relationship type, strength, and label\n5. Use filters to show/hide relationship types",
+          width: 400,
+          height: 160,
+          type: "text",
+          color: "#f0fdf4"
+        },
+        {
+          id: "sample-character-1",
+          x: 200,
+          y: 400,
+          text: "Alice",
+          content: "Main protagonist - add more details about this character",
+          width: 200,
+          height: 150,
+          type: "character"
+        },
+        {
+          id: "sample-character-2",
+          x: 600,
+          y: 400,
+          text: "Bob",
+          content: "Alice's best friend - supporting character",
+          width: 200,
+          height: 150,
+          type: "character"
+        },
+        {
+          id: "sample-character-3",
+          x: 400,
+          y: 600,
+          text: "Charlie",
+          content: "The antagonist - creates conflict for Alice",
+          width: 200,
+          height: 150,
+          type: "character"
+        }
+      ],
+      connections: []
+    },
+    "folder-canvas-timeline-folder": {
+      nodes: [
+        {
+          id: "event-1-opening",
+          x: 50,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Opening Scene",
+          summary: "Introduce your protagonist and their ordinary world. Set the tone and establish the initial situation before everything changes.",
+          durationText: ""
+        },
+        {
+          id: "event-2-inciting",
+          x: 290,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Inciting Incident",
+          summary: "The event that kicks off your story and disrupts the protagonist's ordinary world. This is what sets everything in motion.",
+          durationText: ""
+        },
+        {
+          id: "event-3-choice",
+          x: 530,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Point of No Return",
+          summary: "The protagonist makes a crucial decision or faces a situation they cannot back away from. The stakes are raised.",
+          durationText: ""
+        },
+        {
+          id: "event-4-midpoint",
+          x: 770,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Midpoint Twist",
+          summary: "A major revelation or turning point that changes the protagonist's understanding of their situation. The game changes.",
+          durationText: ""
+        },
+        {
+          id: "event-5-darkest",
+          x: 1010,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Darkest Moment",
+          summary: "The lowest point for your protagonist. All seems lost, and they must find the strength to continue despite overwhelming odds.",
+          durationText: ""
+        },
+        {
+          id: "event-6-climax",
+          x: 1250,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Climax",
+          summary: "The final confrontation or decisive moment. The protagonist faces their greatest challenge and the main conflict reaches its peak.",
+          durationText: ""
+        },
+        {
+          id: "event-7-resolution",
+          x: 1490,
+          y: 50,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Resolution",
+          summary: "The aftermath of the climax. Loose ends are tied up, and we see how the protagonist's world has changed.",
+          durationText: ""
+        }
+      ],
+      connections: [
+        { id: "timeline-opening-to-inciting", from: "event-1-opening", to: "event-2-inciting", type: "leads-to" },
+        { id: "timeline-inciting-to-choice", from: "event-2-inciting", to: "event-3-choice", type: "leads-to" },
+        { id: "timeline-choice-to-midpoint", from: "event-3-choice", to: "event-4-midpoint", type: "leads-to" },
+        { id: "timeline-midpoint-to-darkest", from: "event-4-midpoint", to: "event-5-darkest", type: "leads-to" },
+        { id: "timeline-darkest-to-climax", from: "event-5-darkest", to: "event-6-climax", type: "leads-to" },
+        { id: "timeline-climax-to-resolution", from: "event-6-climax", to: "event-7-resolution", type: "leads-to" }
+      ]
+    },
+    // Generic event canvas template - used when clicking into any event node
+    event: {
+      nodes: [
+        // LEFT COLUMN - Event Details
+        {
+          id: "setting-atmosphere",
+          x: 50,
+          y: 50,
+          text: "Setting & Atmosphere",
+          content: "Where does this happen? What's the mood/tone? Time of day, weather, sensory details?",
+          width: 350,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "conflict-stakes",
+          x: 50,
+          y: 250,
+          text: "Conflict & Stakes",
+          content: "What's at stake in this moment? What could go wrong? What tension exists?",
+          width: 350,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "characters-involved",
+          x: 50,
+          y: 450,
+          text: "Characters Involved",
+          width: 350,
+          height: 200,
+          type: "table",
+          tableData: [
+            { col1: "Character Name", col2: "Role in Event" },
+            { col1: "", col2: "" },
+            { col1: "", col2: "" },
+            { col1: "", col2: "" },
+            { col1: "", col2: "" },
+            { col1: "", col2: "" }
+          ]
+        },
+        // ABOVE TIMELINE - Production Notes
+        {
+          id: "key-dialogue",
+          x: 450,
+          y: 50,
+          text: "Key Dialogue/Quotes",
+          content: "Important lines or exchanges. Memorable moments.",
+          width: 580,
+          height: 120,
+          type: "text"
+        },
+        {
+          id: "visual-action-notes",
+          x: 1050,
+          y: 50,
+          text: "Visual/Action Notes",
+          content: "Key visual moments. Action sequences. Important blocking or cinematography ideas.",
+          width: 580,
+          height: 120,
+          type: "text"
+        },
+        // CENTER - Timeline (sub-events)
+        {
+          id: "sub-event-1",
+          x: 450,
+          y: 200,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Sub-event 1",
+          summary: "What happens first in this event?",
+          durationText: ""
+        },
+        {
+          id: "sub-event-2",
+          x: 690,
+          y: 200,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Sub-event 2",
+          summary: "What happens next?",
+          durationText: ""
+        },
+        {
+          id: "sub-event-3",
+          x: 930,
+          y: 200,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Sub-event 3",
+          summary: "What happens after that?",
+          durationText: ""
+        },
+        {
+          id: "sub-event-4",
+          x: 1170,
+          y: 200,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Sub-event 4",
+          summary: "What happens next?",
+          durationText: ""
+        },
+        {
+          id: "sub-event-5",
+          x: 1410,
+          y: 200,
+          width: 220,
+          height: 280,
+          type: "event",
+          title: "Sub-event 5",
+          summary: "How does this event conclude?",
+          durationText: ""
+        },
+        // RIGHT COLUMN - Narrative Analysis
+        {
+          id: "narrative-purpose",
+          x: 1680,
+          y: 50,
+          text: "Narrative Purpose",
+          content: "How does this serve the overall story? What does the audience learn? What changes as a result?",
+          width: 350,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "themes-symbolism",
+          x: 1680,
+          y: 250,
+          text: "Themes & Symbolism",
+          content: "What themes are explored here? Any symbolic elements? Motifs or recurring imagery?",
+          width: 350,
+          height: 180,
+          type: "text"
+        },
+        {
+          id: "emotional-arc",
+          x: 1680,
+          y: 450,
+          text: "Emotional Arc",
+          content: "How should the audience feel? Emotional journey within this event. Key emotional beats.",
+          width: 350,
+          height: 200,
+          type: "text"
+        }
+      ],
+      connections: [
+        { id: "sub-timeline-1-to-2", from: "sub-event-1", to: "sub-event-2", type: "leads-to" },
+        { id: "sub-timeline-2-to-3", from: "sub-event-2", to: "sub-event-3", type: "leads-to" },
+        { id: "sub-timeline-3-to-4", from: "sub-event-3", to: "sub-event-4", type: "leads-to" },
+        { id: "sub-timeline-4-to-5", from: "sub-event-4", to: "sub-event-5", type: "leads-to" }
+      ]
+    }
+  };
+
+  // src/lib/board-templates.ts
+  function boardTemplateKey(canvasType, node) {
+    const has = (s) => canvasType.includes(s) || node.id.includes(s);
+    if (has("characters-folder")) return "characters-folder";
+    if (has("plot-folder")) return "plot-folder";
+    if (has("world-folder")) return "world-folder";
+    if (has("timeline-folder")) return "folder-canvas-timeline-folder";
+    if (has("country-")) return "country";
+    if (node.type === "character") return "character";
+    if (node.type === "location") return "location";
+    if (node.type === "event") return "event";
+    return null;
+  }
+  var MIN = { text: { w: 240, h: 120 }, event: { w: 240, h: 120 }, "relationship-canvas": { w: 480, h: 360 } };
+  var GAP = 20;
+  function tidyTemplateNodes(input) {
+    const nodes2 = input.map((n) => ({ ...n }));
+    const byId = new Map(nodes2.map((n) => [n.id, n]));
+    const top = nodes2.filter((n) => !n.parentId);
+    for (const n of top) {
+      const min = MIN[n.type ?? "text"];
+      if (min) {
+        n.width = Math.max(n.width, min.w);
+        n.height = Math.max(n.height, min.h);
+      }
+      if (n.type === "list") {
+        const members = (n.childIds ?? []).filter((id) => byId.has(id)).length;
+        n.height = Math.max(150, 52 + members * 66 + 12);
+      }
+      if (n.type === "table" && n.tableData?.length) {
+        n.height = n.tableData.length * 28 + 10;
+        const cols = Object.keys(n.tableData[0] ?? {});
+        const need = cols.map((c) => {
+          const longest = Math.max(...n.tableData.map((r) => String(r[c] ?? "").length));
+          return longest === 0 ? 12 : Math.max(2, longest);
+        });
+        const total = need.reduce((a, b) => a + b, 0);
+        let widths = need.map((v) => Math.max(12, v / total * 100));
+        const sum = widths.reduce((a, b) => a + b, 0);
+        widths = widths.map((w) => Math.round(w / sum * 1e3) / 10);
+        n.columnWidths = Object.fromEntries(cols.map((c, i) => [c, widths[i] ?? 100 / cols.length]));
+      }
+      if ((n.type === "text" || n.type === void 0) && (n.content || n.text)) {
+        const perLine = Math.max(10, Math.floor((n.width - 24) / 7.6));
+        const lines2 = String(n.content ?? "").split(/\r?\n/).reduce((a, l) => a + Math.max(1, Math.ceil(l.length / perLine)), 0);
+        n.height = Math.max(n.height, 56 + lines2 * 24 + 12);
+      }
+    }
+    const xs = [...new Set(top.map((n) => n.x))].sort((a, b) => a - b);
+    const snapX = /* @__PURE__ */ new Map();
+    for (const x2 of xs) {
+      const anchor = [...snapX.values()].find((v) => Math.abs(v - x2) <= 24);
+      snapX.set(x2, anchor ?? x2);
+    }
+    for (const n of top) n.x = snapX.get(n.x) ?? n.x;
+    const columns = /* @__PURE__ */ new Map();
+    for (const n of top) columns.set(n.x, [...columns.get(n.x) ?? [], n]);
+    for (const col of columns.values()) {
+      for (const n of col) {
+        const wider = col.filter((m) => m !== n && Math.abs(m.width - n.width) <= 30 && m.width > n.width);
+        if (wider.length) n.width = Math.max(...wider.map((m) => m.width));
+      }
+    }
+    const firstRow = Math.min(...top.map((n) => n.y));
+    const placed = [];
+    for (const n of [...top].sort((a, b) => a.y - b.y || a.x - b.x)) {
+      const above = placed.filter((m) => n.x < m.x + m.width && n.x + n.width > m.x);
+      n.y = above.length ? Math.max(...above.map((m) => m.y + m.height + GAP)) : firstRow;
+      placed.push(n);
+    }
+    return nodes2;
+  }
+  function boardStamp(seed) {
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0;
+    return h.toString(36);
+  }
+  function instantiateBoardTemplate(key, seed) {
+    const t = subCanvasTemplates[key];
+    if (!t || !t.nodes.length) return null;
+    const stamp = seed ? boardStamp(seed) : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const ids = {};
+    for (const n of t.nodes) ids[n.id] = `${n.id}-${stamp}`;
+    const nodes2 = t.nodes.map((n) => ({
+      ...n,
+      id: ids[n.id],
+      ...n.childIds ? { childIds: n.childIds.map((c) => ids[c] ?? c) } : {},
+      ...n.parentId ? { parentId: ids[n.parentId] ?? n.parentId } : {}
+    }));
+    return { nodes: tidyTemplateNodes(nodes2), connections: [] };
+  }
+
+  // src/lib/use-board-history.ts
+  var import_react24 = __toESM(require_react());
+  function isTextEditingTarget(target) {
+    const el = target;
+    if (!el || !el.tagName) return false;
+    if (el.isContentEditable) return true;
+    if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+    if (el.tagName !== "INPUT") return false;
+    const type = el.type;
+    return !["checkbox", "radio", "button", "submit", "range", "color", "file"].includes(type);
+  }
+  function useBoardHistory(enabled, onUndo, onRedo) {
+    const handlers = (0, import_react24.useRef)({ onUndo, onRedo });
+    handlers.current = { onUndo, onRedo };
+    (0, import_react24.useEffect)(() => {
+      if (!enabled) return;
+      const store = useCanvasStore.getState;
+      const down = () => store().beginGesture();
+      const up = () => setTimeout(() => store().endGesture(), 0);
+      const focusOut = () => store().sealHistory();
+      const key = (e) => {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+        const k = e.key.toLowerCase();
+        const isUndo = k === "z" && !e.shiftKey;
+        const isRedo = k === "y" || k === "z" && e.shiftKey;
+        if (!isUndo && !isRedo) return;
+        if (isTextEditingTarget(e.target)) return;
+        e.preventDefault();
+        if (isUndo) handlers.current.onUndo();
+        else handlers.current.onRedo();
+      };
+      window.addEventListener("mousedown", down, true);
+      window.addEventListener("mouseup", up, true);
+      window.addEventListener("focusout", focusOut);
+      window.addEventListener("keydown", key);
+      return () => {
+        window.removeEventListener("mousedown", down, true);
+        window.removeEventListener("mouseup", up, true);
+        window.removeEventListener("focusout", focusOut);
+        window.removeEventListener("keydown", key);
+      };
+    }, [enabled]);
+  }
+
+  // src/components/RecentlyDeletedPanel.tsx
+  var import_react25 = __toESM(require_react());
+  var import_jsx_runtime24 = __toESM(require_jsx_runtime());
+  function boardName(canvasType, canvases) {
+    if (canvasType === "main") return "Main board";
+    for (const c of Object.values(canvases)) {
+      const owner = c.nodes.find((n) => n.linkedCanvasId === canvasType || `${n.type}-canvas-${n.id}` === canvasType);
+      if (owner) return owner.text || owner.title || "Untitled";
+    }
+    return "A board inside this story";
+  }
+  function ago(iso) {
+    const mins = Math.round((Date.now() - new Date(iso).getTime()) / 6e4);
+    if (mins < 1) return "just now";
+    if (mins < 60) return `${mins} min ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return `${hours} h ago`;
+    return new Date(iso).toLocaleDateString();
+  }
+  function RecentlyDeletedPanel({
+    storyId,
+    canvases,
+    readOnly,
+    onRestore,
+    onClose
+  }) {
+    useEscape(onClose);
+    const [items, setItems] = (0, import_react25.useState)(null);
+    const [busy, setBusy] = (0, import_react25.useState)(null);
+    const [message, setMessage] = (0, import_react25.useState)(null);
+    (0, import_react25.useEffect)(() => {
+      listDeletedNodes(storyId).then((rows) => setItems(rows ?? "unavailable"));
+    }, [storyId]);
+    async function restore(rec) {
+      setBusy(rec.id);
+      const ok = await onRestore(rec);
+      setBusy(null);
+      setItems((prev) => Array.isArray(prev) ? prev.filter((r) => r.id !== rec.id) : prev);
+      const name = rec.node.text || rec.node.title || "Card";
+      setMessage(ok ? `\u201C${name}\u201D is back on ${boardName(rec.canvas_type, canvases)}.` : `\u201C${name}\u201D was already back on its board.`);
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/15", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { onClick: (e) => e.stopPropagation(), role: "dialog", "aria-label": "Recently deleted", className: "pop-in emboss flex max-h-[80vh] w-[26rem] max-w-[calc(100vw-2rem)] flex-col rounded-2xl p-5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "mb-1 flex items-center justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "flex items-center gap-2 font-display text-[16px] font-semibold text-ink-900", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Trash2, { size: 15, className: "text-ink-500" }),
+          " Recently deleted"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { onClick: onClose, "aria-label": "Close", className: "rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(X, { size: 16 }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "mb-3 text-[12px] text-ink-500", children: [
+        "Cards deleted from this story in the last ",
+        DELETED_KEEP_DAYS,
+        " days."
+      ] }),
+      message && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { role: "status", className: "mb-3 rounded-lg bg-bibliarch-blue/10 px-3 py-2 text-[12.5px] text-bibliarch-blue", children: message }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "scrollbar-thin -mx-1 min-h-0 flex-1 overflow-y-auto px-1", children: [
+        items === null && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "Loading\u2026" }),
+        items === "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "Deleted-card history isn\u2019t available yet. Undo (Ctrl+Z) still works for this session." }),
+        Array.isArray(items) && items.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "Nothing deleted recently." }),
+        Array.isArray(items) && items.map((rec) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "mb-1.5 flex items-center gap-2.5 rounded-xl bg-ink-900/[0.03] px-3 py-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-ink-900/5 text-ink-500", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TypeIcon, { type: rec.node.type, size: 14 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "truncate text-[13px] font-semibold text-ink-900", children: rec.node.text || rec.node.title || "Untitled" }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "truncate text-[11px] text-ink-500", children: [
+              boardName(rec.canvas_type, canvases),
+              " \xB7 ",
+              ago(rec.deleted_at),
+              rec.members?.length ? ` \xB7 ${rec.members.length} in list` : ""
+            ] })
+          ] }),
+          !readOnly && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+            "button",
+            {
+              onClick: () => restore(rec),
+              disabled: busy !== null,
+              className: "flex flex-none items-center gap-1 rounded-full bg-bibliarch-blue px-2.5 py-1 text-[11.5px] font-semibold text-white disabled:opacity-50",
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(RotateCcw, { size: 11 }),
+                " ",
+                busy === rec.id ? "Restoring\u2026" : "Restore"
+              ]
+            }
+          )
+        ] }, rec.id))
+      ] })
+    ] }) });
+  }
+
+  // src/components/VersionHistoryPanel.tsx
+  var import_react26 = __toESM(require_react());
+  var import_jsx_runtime25 = __toESM(require_jsx_runtime());
+  function VersionHistoryPanel({
+    storyId,
+    canvasType,
+    boardLabel: boardLabel2,
+    readOnly,
+    onRestore,
+    onClose
+  }) {
+    useEscape(onClose);
+    const [items, setItems] = (0, import_react26.useState)(null);
+    const [confirming, setConfirming] = (0, import_react26.useState)(null);
+    const [busy, setBusy] = (0, import_react26.useState)(false);
+    (0, import_react26.useEffect)(() => {
+      listSnapshots(storyId, canvasType).then((rows) => setItems(rows ?? "unavailable"));
+    }, [storyId, canvasType]);
+    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/15", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { onClick: (e) => e.stopPropagation(), role: "dialog", "aria-label": "Version history", className: "pop-in emboss flex max-h-[80vh] w-[26rem] max-w-[calc(100vw-2rem)] flex-col rounded-2xl p-5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "mb-1 flex items-center justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { className: "flex items-center gap-2 font-display text-[16px] font-semibold text-ink-900", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(History, { size: 15, className: "text-ink-500" }),
+          " Version history"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { onClick: onClose, "aria-label": "Close", className: "rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(X, { size: 16 }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { className: "mb-3 text-[12px] text-ink-500", children: [
+        "Earlier versions of ",
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "font-semibold text-ink-700", children: boardLabel2 }),
+        ", saved every 10 minutes or so while it\u2019s being edited."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "scrollbar-thin -mx-1 min-h-0 flex-1 overflow-y-auto px-1", children: [
+        items === null && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "Loading\u2026" }),
+        items === "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "Version history isn\u2019t available yet." }),
+        Array.isArray(items) && items.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "py-6 text-center text-[12.5px] text-ink-500", children: "No earlier versions of this board yet. One is kept once it\u2019s been edited for a while." }),
+        Array.isArray(items) && items.map((snap) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "mb-1.5 rounded-xl bg-ink-900/[0.03] px-3 py-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "flex items-center gap-2.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "min-w-0 flex-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "text-[13px] font-semibold text-ink-900", children: new Date(snap.created_at).toLocaleString(void 0, { dateStyle: "medium", timeStyle: "short" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { className: "text-[11px] text-ink-500", children: [
+                snap.nodes?.length ?? 0,
+                " cards",
+                snap.reason === "before restore" ? " \xB7 saved before a restore" : ""
+              ] })
+            ] }),
+            !readOnly && confirming !== snap.id && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("button", { onClick: () => setConfirming(snap.id), className: "flex flex-none items-center gap-1 rounded-full bg-ink-900/5 px-2.5 py-1 text-[11.5px] font-semibold text-ink-700 hover:bg-ink-900/10", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(RotateCcw, { size: 11 }),
+              " Restore this version"
+            ] })
+          ] }),
+          confirming === snap.id && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "mt-2 flex items-center gap-2 text-[12px] text-ink-700", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "flex-1", children: "Replace this board with this version? You can undo it." }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+              "button",
+              {
+                disabled: busy,
+                onClick: async () => {
+                  setBusy(true);
+                  await onRestore(snap);
+                  setBusy(false);
+                },
+                className: "rounded-full bg-bibliarch-blue px-2.5 py-1 text-[11.5px] font-semibold text-white disabled:opacity-50",
+                children: busy ? "Restoring\u2026" : "Restore"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { onClick: () => setConfirming(null), className: "rounded-full px-2 py-1 text-[11.5px] text-ink-500", children: "Cancel" })
+          ] })
+        ] }, snap.id))
+      ] })
+    ] }) });
+  }
+
+  // src/components/LinkCharacterDialog.tsx
+  var import_react27 = __toESM(require_react());
+  var import_jsx_runtime26 = __toESM(require_jsx_runtime());
+  function LinkCharacterDialog({
+    canvases,
+    currentCanvasType,
+    onPick,
+    onClose
+  }) {
+    const [query, setQuery] = (0, import_react27.useState)("");
+    const [kind, setKind] = (0, import_react27.useState)("all");
+    const input = (0, import_react27.useRef)(null);
+    const closeRef = (0, import_react27.useRef)(onClose);
+    closeRef.current = onClose;
+    const all = (0, import_react27.useMemo)(() => linkableCards(canvases), [canvases]);
+    const here = canvases[currentCanvasType]?.nodes ?? [];
+    const q = query.trim().toLowerCase();
+    const shown = all.filter((c) => (kind === "all" || c.node.type === kind) && (!q || (c.node.text || "").toLowerCase().includes(q)));
+    (0, import_react27.useEffect)(() => {
+      const previous = document.activeElement;
+      input.current?.focus();
+      const onKey = (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          closeRef.current();
+        }
+      };
+      document.addEventListener("keydown", onKey, true);
+      return () => {
+        document.removeEventListener("keydown", onKey, true);
+        previous?.focus();
+      };
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/20 p-4", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
+      "div",
+      {
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-labelledby": "link-dialog-title",
+        onClick: (e) => e.stopPropagation(),
+        className: "pop-in emboss flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-2xl",
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "flex items-start justify-between gap-3 border-b border-ink-900/8 px-5 py-4", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { id: "link-dialog-title", className: "flex items-center gap-1.5 font-display text-[17px] font-semibold text-ink-900", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Link2, { size: 16 }),
+                " Link an existing card"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "text-[12px] text-ink-500", children: "Shows the same character or place here. No copy: edit it anywhere and it changes everywhere." })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { onClick: onClose, "aria-label": "Close", className: "flex-none rounded-full p-1.5 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(X, { size: 16 }) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "flex flex-col gap-2 border-b border-ink-900/8 px-5 py-3", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("label", { className: "flex items-center gap-2 rounded-lg border border-ink-900/12 bg-editor-raised px-3 py-2 focus-within:border-bibliarch-blue", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Search, { size: 14, className: "flex-none text-ink-500" }),
+              /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+                "input",
+                {
+                  ref: input,
+                  value: query,
+                  onChange: (e) => setQuery(e.target.value),
+                  onKeyDown: (e) => {
+                    const first = shown.find((c) => !here.some((n) => n.id === c.node.id || n.refNodeId === c.node.id));
+                    if (e.key === "Enter" && first) onPick(first.node);
+                  },
+                  placeholder: "Search by name\u2026",
+                  "aria-label": "Search by name",
+                  className: "min-w-0 flex-1 bg-transparent text-[13px] text-ink-900 outline-none"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "flex gap-1.5", role: "group", "aria-label": "Show", children: ["all", "character", "location"].map((k) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+              "button",
+              {
+                "aria-pressed": kind === k,
+                onClick: () => setKind(k),
+                className: `rounded-full px-3 py-1 text-[12px] font-semibold ${kind === k ? "bg-bibliarch-blue text-white" : "bg-ink-900/5 text-ink-700"}`,
+                children: k === "all" ? "All" : k === "character" ? "Characters" : "Places"
+              },
+              k
+            )) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("ul", { className: "scrollbar-thin flex-1 overflow-auto p-2", children: [
+            all.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { className: "px-3 py-6 text-center text-[12.5px] text-ink-500", children: "No characters or places in this story yet. Add one with the sidebar first." }),
+            all.length > 0 && shown.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("li", { className: "px-3 py-6 text-center text-[12.5px] text-ink-500", children: [
+              "Nobody matches \u201C",
+              query,
+              "\u201D."
+            ] }),
+            shown.map(({ node, board }) => {
+              const onThisBoard = here.some((n) => n.id === node.id);
+              const linkedHere = here.some((n) => n.refNodeId === node.id);
+              const disabled = onThisBoard || linkedHere;
+              const portrait = getImageUrl(node.profileImageUrl);
+              return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
+                "button",
+                {
+                  disabled,
+                  onClick: () => onPick(node),
+                  className: "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-ink-900/5 disabled:opacity-45 disabled:hover:bg-transparent",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full text-[11px] font-semibold text-white", style: { background: node.color || "var(--color-node-default)" }, children: portrait ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: portrait, alt: "", className: "h-full w-full object-cover" })
+                    ) : node.type === "location" ? node.locationIcon || /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(MapPin, { size: 15 }) : (node.text || "?").slice(0, 2).toUpperCase() }),
+                    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("span", { className: "min-w-0 flex-1", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "block truncate font-display text-[13.5px] font-semibold text-ink-900", children: node.text || "Untitled" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("span", { className: "flex items-center gap-1 truncate text-[11px] text-ink-500", children: [
+                        node.type === "location" ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(MapPin, { size: 10 }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(User, { size: 10 }),
+                        onThisBoard ? "Already on this board" : linkedHere ? "Already linked here" : `on ${board}`
+                      ] })
+                    ] })
+                  ]
+                }
+              ) }, node.id);
+            })
+          ] })
+        ]
+      }
+    ) });
+  }
+
+  // src/components/TutorialTour.tsx
+  var import_react28 = __toESM(require_react());
+  var import_react_dom5 = __toESM(require_react_dom());
+  var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+  var TOUR_DONE_KEY = "bibliarch-notes:tutorial-done:v1";
+  function tourSeen() {
+    try {
+      return localStorage.getItem(TOUR_DONE_KEY) === "1";
+    } catch {
+      return true;
+    }
+  }
+  function markSeen() {
+    try {
+      localStorage.setItem(TOUR_DONE_KEY, "1");
+    } catch {
+    }
+  }
+  var STEPS = [
+    { title: "Welcome to your story board", body: "A quick tour of the basics: about a minute. Use the arrow keys or the buttons, and Esc to leave at any time." },
+    { target: "sidebar-tools", needsTarget: true, title: "Your tools", body: "Every kind of card lives in this rail: text, characters, places, folders, lists, tables, events, relationship maps and more. Hover a tool to see its name." },
+    { target: "tool-character", needsTarget: true, title: "Add a card", body: "Click Character to drop a new character card right where you're looking. Drag a card to move it; drag its corner to resize." },
+    { target: "open-card", title: "Open a character", body: "Characters, places and folders each have their own board inside. Double-click the card, or press its Open button, to step in. The path at the top takes you back out." },
+    { target: "connect-tool", needsTarget: true, title: "Connect cards", body: "Click the Arrow, then one card and then another, to draw a link between them. Or select a card and drag its gold dot onto another card." },
+    { target: "link-existing", needsTarget: true, title: "Reuse a character", body: "Need someone who already lives in another folder? Link them here instead of making a copy. A link shows their live name and picture and opens their board." },
+    { target: "palette", title: "Colours", body: "Pick a palette for the whole story, or choose your own colours. The board changes as you try them." },
+    { target: "share", title: "Share", body: "Invite someone by username or email, or make a link, as an editor or a viewer. You'll see each other's changes live." },
+    { target: "undo", title: "Undo", body: "Made a mistake? Press Ctrl+Z (\u2318Z on a Mac) to undo it. Moving a card into a folder also shows an Undo button." },
+    { target: "tutorial", title: "That's it!", body: "You can replay this tour any time from the ? button up here. Have fun writing." }
+  ];
+  var PAD2 = 6;
+  function findTarget(name) {
+    if (!name) return null;
+    const all = Array.from(document.querySelectorAll(`[data-tour="${name}"]`));
+    return all.find((el) => el.getClientRects().length > 0) ?? null;
+  }
+  function TutorialTour({ onClose }) {
+    const [steps] = (0, import_react28.useState)(() => STEPS.filter((s) => !s.needsTarget || findTarget(s.target)));
+    const [index, setIndex] = (0, import_react28.useState)(0);
+    const [rect, setRect] = (0, import_react28.useState)(null);
+    const card = (0, import_react28.useRef)(null);
+    const step = steps[index];
+    const last = index === steps.length - 1;
+    const close = (0, import_react28.useCallback)(() => {
+      markSeen();
+      onClose();
+    }, [onClose]);
+    const measure = (0, import_react28.useCallback)(() => {
+      const el = findTarget(step.target);
+      if (!el) return setRect(null);
+      const r = el.getBoundingClientRect();
+      setRect({ top: r.top - PAD2, left: r.left - PAD2, width: r.width + PAD2 * 2, height: r.height + PAD2 * 2 });
+    }, [step.target]);
+    (0, import_react28.useLayoutEffect)(() => {
+      findTarget(step.target)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      measure();
+    }, [measure, step.target]);
+    (0, import_react28.useEffect)(() => {
+      window.addEventListener("resize", measure);
+      window.addEventListener("scroll", measure, true);
+      return () => {
+        window.removeEventListener("resize", measure);
+        window.removeEventListener("scroll", measure, true);
+      };
+    }, [measure]);
+    (0, import_react28.useEffect)(() => {
+      const previous = document.activeElement;
+      return () => previous?.focus?.();
+    }, []);
+    (0, import_react28.useEffect)(() => {
+      card.current?.focus();
+    }, [index]);
+    (0, import_react28.useEffect)(() => {
+      function onKey(e) {
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          close();
+        } else if (e.key === "ArrowRight" && !last) {
+          e.stopPropagation();
+          setIndex((i) => i + 1);
+        } else if (e.key === "ArrowLeft" && index > 0) {
+          e.stopPropagation();
+          setIndex((i) => i - 1);
+        } else if (e.key === "Tab" && card.current) {
+          const items = Array.from(card.current.querySelectorAll("button"));
+          const first = items[0], lastItem = items[items.length - 1];
+          if (!first || !lastItem) return;
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === card.current)) {
+            e.preventDefault();
+            lastItem.focus();
+          } else if (!e.shiftKey && document.activeElement === lastItem) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      document.addEventListener("keydown", onKey, true);
+      return () => document.removeEventListener("keydown", onKey, true);
+    }, [close, index, last]);
+    if (typeof document === "undefined") return null;
+    const W2 = Math.min(340, window.innerWidth - 32);
+    let pos;
+    if (!rect) pos = { left: (window.innerWidth - W2) / 2, top: Math.max(16, window.innerHeight / 2 - 120) };
+    else if (rect.left + rect.width + 16 + W2 < window.innerWidth) pos = { left: rect.left + rect.width + 16, top: rect.top };
+    else if (rect.top + rect.height + 220 < window.innerHeight) pos = { left: rect.left + rect.width - W2, top: rect.top + rect.height + 12 };
+    else pos = { left: rect.left + rect.width - W2, top: rect.top - 232 };
+    pos = { left: Math.max(16, Math.min(window.innerWidth - W2 - 16, pos.left)), top: Math.max(16, Math.min(window.innerHeight - 240, pos.top)) };
+    return (0, import_react_dom5.createPortal)(
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fixed inset-0 z-[1100]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "absolute inset-0", onClick: close, style: rect ? void 0 : { background: "rgba(20, 24, 33, 0.55)" } }),
+        rect && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "div",
+          {
+            "aria-hidden": "true",
+            className: "pointer-events-none absolute rounded-xl ring-2 ring-gold-500 motion-safe:transition-all motion-safe:duration-200",
+            style: { ...rect, boxShadow: "0 0 0 9999px rgba(20, 24, 33, 0.55)" }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+          "div",
+          {
+            ref: card,
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-labelledby": "tour-title",
+            "aria-describedby": "tour-body",
+            tabIndex: -1,
+            className: "pop-in emboss absolute rounded-2xl p-5 outline-none",
+            style: { left: pos.left, top: pos.top, width: W2 },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mb-1 flex items-start justify-between gap-3", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "font-mono text-[10.5px] uppercase tracking-wide text-ink-500", children: [
+                  "Step ",
+                  index + 1,
+                  " of ",
+                  steps.length
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { onClick: close, "aria-label": "Close the tour", className: "-m-1 rounded-full p-1 text-ink-500 hover:bg-ink-900/5", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(X, { size: 14 }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { id: "tour-title", className: "font-display text-[17px] font-semibold text-ink-900", children: step.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { id: "tour-body", className: "mt-1.5 text-[13px] leading-relaxed text-ink-700", children: step.body }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mt-4 flex items-center gap-2", children: [
+                !last && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { onClick: close, className: "rounded-lg px-2 py-1.5 text-[12.5px] text-ink-500 hover:text-ink-900", children: "Skip tour" }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "flex-1" }),
+                index > 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { onClick: () => setIndex((i) => i - 1), className: "rounded-lg bg-ink-900/5 px-3 py-1.5 text-[12.5px] font-semibold text-ink-700 hover:bg-ink-900/10", children: "Back" }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                  "button",
+                  {
+                    onClick: () => last ? close() : setIndex((i) => i + 1),
+                    className: "rounded-lg bg-bibliarch-blue px-4 py-1.5 text-[12.5px] font-semibold text-white hover:bg-blue-700",
+                    children: last ? "Done" : index === 0 ? "Show me" : "Next"
+                  }
+                )
+              ] })
+            ]
+          }
+        )
+      ] }),
+      document.body
+    );
+  }
+
+  // src/components/EmptyBoardHint.tsx
+  var import_jsx_runtime28 = __toESM(require_jsx_runtime());
+  function EmptyBoardHint({
+    onAdd,
+    onPlanner
+  }) {
+    const starters = [
+      { type: "character", label: "A character", icon: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(User, { size: 16 }) },
+      { type: "location", label: "A place", icon: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MapPin, { size: 16 }) },
+      { type: "text", label: "A note", icon: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Type, { size: 16 }) },
+      { type: "folder", label: "A folder", icon: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Folder, { size: 16 }) }
+    ];
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "empty-board pop-in emboss pointer-events-auto w-full max-w-[420px] rounded-2xl p-5 text-center", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "font-display text-[18px] font-semibold text-ink-900", children: "This board is empty" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "mt-1 text-[13px] text-ink-500", children: "What do you want to start with?" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mt-4 grid grid-cols-2 gap-2", children: starters.map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: () => onAdd(s.type), className: "empty-board-choice", children: [
+        s.icon,
+        s.label
+      ] }, s.type)) }),
+      onPlanner && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", onClick: onPlanner, className: "empty-board-planner mt-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(LayoutTemplate, { size: 16 }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("strong", { children: "Fill it with the story planner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("small", { children: "Folders for characters, plot and world, ready to fill in" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "mt-3 text-[11.5px] text-ink-500", children: "Every other kind of card is in the tool rail on the left." })
+    ] }) });
+  }
+
+  // node_modules/html-to-image/es/util.js
+  function resolveUrl(url, baseUrl) {
+    if (url.match(/^[a-z]+:\/\//i)) {
+      return url;
+    }
+    if (url.match(/^\/\//)) {
+      return window.location.protocol + url;
+    }
+    if (url.match(/^[a-z]+:/i)) {
+      return url;
+    }
+    const doc = document.implementation.createHTMLDocument();
+    const base = doc.createElement("base");
+    const a = doc.createElement("a");
+    doc.head.appendChild(base);
+    doc.body.appendChild(a);
+    if (baseUrl) {
+      base.href = baseUrl;
+    }
+    a.href = url;
+    return a.href;
+  }
+  var uuid = /* @__PURE__ */ (() => {
+    let counter = 0;
+    const random = () => (
+      // eslint-disable-next-line no-bitwise
+      `0000${(Math.random() * 36 ** 4 << 0).toString(36)}`.slice(-4)
+    );
+    return () => {
+      counter += 1;
+      return `u${random()}${counter}`;
+    };
+  })();
+  function toArray(arrayLike) {
+    const arr = [];
+    for (let i = 0, l = arrayLike.length; i < l; i++) {
+      arr.push(arrayLike[i]);
+    }
+    return arr;
+  }
+  var styleProps = null;
+  function getStyleProperties(options = {}) {
+    if (styleProps) {
+      return styleProps;
+    }
+    if (options.includeStyleProperties) {
+      styleProps = options.includeStyleProperties;
+      return styleProps;
+    }
+    styleProps = toArray(window.getComputedStyle(document.documentElement));
+    return styleProps;
+  }
+  function px(node, styleProperty) {
+    const win = node.ownerDocument.defaultView || window;
+    const val = win.getComputedStyle(node).getPropertyValue(styleProperty);
+    return val ? parseFloat(val.replace("px", "")) : 0;
+  }
+  function getNodeWidth(node) {
+    const leftBorder = px(node, "border-left-width");
+    const rightBorder = px(node, "border-right-width");
+    return node.clientWidth + leftBorder + rightBorder;
+  }
+  function getNodeHeight(node) {
+    const topBorder = px(node, "border-top-width");
+    const bottomBorder = px(node, "border-bottom-width");
+    return node.clientHeight + topBorder + bottomBorder;
+  }
+  function getImageSize(targetNode, options = {}) {
+    const width = options.width || getNodeWidth(targetNode);
+    const height = options.height || getNodeHeight(targetNode);
+    return { width, height };
+  }
+  function getPixelRatio() {
+    let ratio;
+    let FINAL_PROCESS;
+    try {
+      FINAL_PROCESS = process;
+    } catch (e) {
+    }
+    const val = FINAL_PROCESS && FINAL_PROCESS.env ? FINAL_PROCESS.env.devicePixelRatio : null;
+    if (val) {
+      ratio = parseInt(val, 10);
+      if (Number.isNaN(ratio)) {
+        ratio = 1;
+      }
+    }
+    return ratio || window.devicePixelRatio || 1;
+  }
+  var canvasDimensionLimit = 16384;
+  function checkCanvasDimensions(canvas) {
+    if (canvas.width > canvasDimensionLimit || canvas.height > canvasDimensionLimit) {
+      if (canvas.width > canvasDimensionLimit && canvas.height > canvasDimensionLimit) {
+        if (canvas.width > canvas.height) {
+          canvas.height *= canvasDimensionLimit / canvas.width;
+          canvas.width = canvasDimensionLimit;
+        } else {
+          canvas.width *= canvasDimensionLimit / canvas.height;
+          canvas.height = canvasDimensionLimit;
+        }
+      } else if (canvas.width > canvasDimensionLimit) {
+        canvas.height *= canvasDimensionLimit / canvas.width;
+        canvas.width = canvasDimensionLimit;
+      } else {
+        canvas.width *= canvasDimensionLimit / canvas.height;
+        canvas.height = canvasDimensionLimit;
+      }
+    }
+  }
+  function createImage(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        img.decode().then(() => {
+          requestAnimationFrame(() => resolve(img));
+        });
+      };
+      img.onerror = reject;
+      img.crossOrigin = "anonymous";
+      img.decoding = "async";
+      img.src = url;
+    });
+  }
+  async function svgToDataURL(svg) {
+    return Promise.resolve().then(() => new XMLSerializer().serializeToString(svg)).then(encodeURIComponent).then((html) => `data:image/svg+xml;charset=utf-8,${html}`);
+  }
+  async function nodeToDataURL(node, width, height) {
+    const xmlns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(xmlns, "svg");
+    const foreignObject = document.createElementNS(xmlns, "foreignObject");
+    svg.setAttribute("width", `${width}`);
+    svg.setAttribute("height", `${height}`);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    foreignObject.setAttribute("width", "100%");
+    foreignObject.setAttribute("height", "100%");
+    foreignObject.setAttribute("x", "0");
+    foreignObject.setAttribute("y", "0");
+    foreignObject.setAttribute("externalResourcesRequired", "true");
+    svg.appendChild(foreignObject);
+    foreignObject.appendChild(node);
+    return svgToDataURL(svg);
+  }
+  var isInstanceOfElement = (node, instance) => {
+    if (node instanceof instance)
+      return true;
+    const nodePrototype = Object.getPrototypeOf(node);
+    if (nodePrototype === null)
+      return false;
+    return nodePrototype.constructor.name === instance.name || isInstanceOfElement(nodePrototype, instance);
+  };
+
+  // node_modules/html-to-image/es/clone-pseudos.js
+  function formatCSSText(style) {
+    const content = style.getPropertyValue("content");
+    return `${style.cssText} content: '${content.replace(/'|"/g, "")}';`;
+  }
+  function formatCSSProperties(style, options) {
+    return getStyleProperties(options).map((name) => {
+      const value = style.getPropertyValue(name);
+      const priority = style.getPropertyPriority(name);
+      return `${name}: ${value}${priority ? " !important" : ""};`;
+    }).join(" ");
+  }
+  function getPseudoElementStyle(className, pseudo, style, options) {
+    const selector = `.${className}:${pseudo}`;
+    const cssText = style.cssText ? formatCSSText(style) : formatCSSProperties(style, options);
+    return document.createTextNode(`${selector}{${cssText}}`);
+  }
+  function clonePseudoElement(nativeNode, clonedNode, pseudo, options) {
+    const style = window.getComputedStyle(nativeNode, pseudo);
+    const content = style.getPropertyValue("content");
+    if (content === "" || content === "none") {
+      return;
+    }
+    const className = uuid();
+    try {
+      clonedNode.className = `${clonedNode.className} ${className}`;
+    } catch (err) {
+      return;
+    }
+    const styleElement = document.createElement("style");
+    styleElement.appendChild(getPseudoElementStyle(className, pseudo, style, options));
+    clonedNode.appendChild(styleElement);
+  }
+  function clonePseudoElements(nativeNode, clonedNode, options) {
+    clonePseudoElement(nativeNode, clonedNode, ":before", options);
+    clonePseudoElement(nativeNode, clonedNode, ":after", options);
+  }
+
+  // node_modules/html-to-image/es/mimes.js
+  var WOFF = "application/font-woff";
+  var JPEG = "image/jpeg";
+  var mimes = {
+    woff: WOFF,
+    woff2: WOFF,
+    ttf: "application/font-truetype",
+    eot: "application/vnd.ms-fontobject",
+    png: "image/png",
+    jpg: JPEG,
+    jpeg: JPEG,
+    gif: "image/gif",
+    tiff: "image/tiff",
+    svg: "image/svg+xml",
+    webp: "image/webp"
+  };
+  function getExtension(url) {
+    const match = /\.([^./]*?)$/g.exec(url);
+    return match ? match[1] : "";
+  }
+  function getMimeType(url) {
+    const extension = getExtension(url).toLowerCase();
+    return mimes[extension] || "";
+  }
+
+  // node_modules/html-to-image/es/dataurl.js
+  function getContentFromDataUrl(dataURL) {
+    return dataURL.split(/,/)[1];
+  }
+  function isDataUrl(url) {
+    return url.search(/^(data:)/) !== -1;
+  }
+  function makeDataUrl(content, mimeType) {
+    return `data:${mimeType};base64,${content}`;
+  }
+  async function fetchAsDataURL(url, init, process2) {
+    const res = await fetch(url, init);
+    if (res.status === 404) {
+      throw new Error(`Resource "${res.url}" not found`);
+    }
+    const blob = await res.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onloadend = () => {
+        try {
+          resolve(process2({ res, result: reader.result }));
+        } catch (error) {
+          reject(error);
+        }
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+  var cache = {};
+  function getCacheKey(url, contentType, includeQueryParams) {
+    let key = url.replace(/\?.*/, "");
+    if (includeQueryParams) {
+      key = url;
+    }
+    if (/ttf|otf|eot|woff2?/i.test(key)) {
+      key = key.replace(/.*\//, "");
+    }
+    return contentType ? `[${contentType}]${key}` : key;
+  }
+  async function resourceToDataURL(resourceUrl, contentType, options) {
+    const cacheKey = getCacheKey(resourceUrl, contentType, options.includeQueryParams);
+    if (cache[cacheKey] != null) {
+      return cache[cacheKey];
+    }
+    if (options.cacheBust) {
+      resourceUrl += (/\?/.test(resourceUrl) ? "&" : "?") + (/* @__PURE__ */ new Date()).getTime();
+    }
+    let dataURL;
+    try {
+      const content = await fetchAsDataURL(resourceUrl, options.fetchRequestInit, ({ res, result }) => {
+        if (!contentType) {
+          contentType = res.headers.get("Content-Type") || "";
+        }
+        return getContentFromDataUrl(result);
+      });
+      dataURL = makeDataUrl(content, contentType);
+    } catch (error) {
+      dataURL = options.imagePlaceholder || "";
+      let msg = `Failed to fetch resource: ${resourceUrl}`;
+      if (error) {
+        msg = typeof error === "string" ? error : error.message;
+      }
+      if (msg) {
+        console.warn(msg);
+      }
+    }
+    cache[cacheKey] = dataURL;
+    return dataURL;
+  }
+
+  // node_modules/html-to-image/es/clone-node.js
+  async function cloneCanvasElement(canvas) {
+    const dataURL = canvas.toDataURL();
+    if (dataURL === "data:,") {
+      return canvas.cloneNode(false);
+    }
+    return createImage(dataURL);
+  }
+  async function cloneVideoElement(video, options) {
+    if (video.currentSrc) {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = video.clientWidth;
+      canvas.height = video.clientHeight;
+      ctx === null || ctx === void 0 ? void 0 : ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataURL2 = canvas.toDataURL();
+      return createImage(dataURL2);
+    }
+    const poster = video.poster;
+    const contentType = getMimeType(poster);
+    const dataURL = await resourceToDataURL(poster, contentType, options);
+    return createImage(dataURL);
+  }
+  async function cloneIFrameElement(iframe, options) {
+    var _a;
+    try {
+      if ((_a = iframe === null || iframe === void 0 ? void 0 : iframe.contentDocument) === null || _a === void 0 ? void 0 : _a.body) {
+        return await cloneNode(iframe.contentDocument.body, options, true);
+      }
+    } catch (_b) {
+    }
+    return iframe.cloneNode(false);
+  }
+  async function cloneSingleNode(node, options) {
+    if (isInstanceOfElement(node, HTMLCanvasElement)) {
+      return cloneCanvasElement(node);
+    }
+    if (isInstanceOfElement(node, HTMLVideoElement)) {
+      return cloneVideoElement(node, options);
+    }
+    if (isInstanceOfElement(node, HTMLIFrameElement)) {
+      return cloneIFrameElement(node, options);
+    }
+    return node.cloneNode(isSVGElement(node));
+  }
+  var isSlotElement = (node) => node.tagName != null && node.tagName.toUpperCase() === "SLOT";
+  var isSVGElement = (node) => node.tagName != null && node.tagName.toUpperCase() === "SVG";
+  async function cloneChildren(nativeNode, clonedNode, options) {
+    var _a, _b;
+    if (isSVGElement(clonedNode)) {
+      return clonedNode;
+    }
+    let children = [];
+    if (isSlotElement(nativeNode) && nativeNode.assignedNodes) {
+      children = toArray(nativeNode.assignedNodes());
+    } else if (isInstanceOfElement(nativeNode, HTMLIFrameElement) && ((_a = nativeNode.contentDocument) === null || _a === void 0 ? void 0 : _a.body)) {
+      children = toArray(nativeNode.contentDocument.body.childNodes);
+    } else {
+      children = toArray(((_b = nativeNode.shadowRoot) !== null && _b !== void 0 ? _b : nativeNode).childNodes);
+    }
+    if (children.length === 0 || isInstanceOfElement(nativeNode, HTMLVideoElement)) {
+      return clonedNode;
+    }
+    await children.reduce((deferred, child) => deferred.then(() => cloneNode(child, options)).then((clonedChild) => {
+      if (clonedChild) {
+        clonedNode.appendChild(clonedChild);
+      }
+    }), Promise.resolve());
+    return clonedNode;
+  }
+  function cloneCSSStyle(nativeNode, clonedNode, options) {
+    const targetStyle = clonedNode.style;
+    if (!targetStyle) {
+      return;
+    }
+    const sourceStyle = window.getComputedStyle(nativeNode);
+    if (sourceStyle.cssText) {
+      targetStyle.cssText = sourceStyle.cssText;
+      targetStyle.transformOrigin = sourceStyle.transformOrigin;
+    } else {
+      getStyleProperties(options).forEach((name) => {
+        let value = sourceStyle.getPropertyValue(name);
+        if (name === "font-size" && value.endsWith("px")) {
+          const reducedFont = Math.floor(parseFloat(value.substring(0, value.length - 2))) - 0.1;
+          value = `${reducedFont}px`;
+        }
+        if (isInstanceOfElement(nativeNode, HTMLIFrameElement) && name === "display" && value === "inline") {
+          value = "block";
+        }
+        if (name === "d" && clonedNode.getAttribute("d")) {
+          value = `path(${clonedNode.getAttribute("d")})`;
+        }
+        targetStyle.setProperty(name, value, sourceStyle.getPropertyPriority(name));
+      });
+    }
+  }
+  function cloneInputValue(nativeNode, clonedNode) {
+    if (isInstanceOfElement(nativeNode, HTMLTextAreaElement)) {
+      clonedNode.innerHTML = nativeNode.value;
+    }
+    if (isInstanceOfElement(nativeNode, HTMLInputElement)) {
+      clonedNode.setAttribute("value", nativeNode.value);
+    }
+  }
+  function cloneSelectValue(nativeNode, clonedNode) {
+    if (isInstanceOfElement(nativeNode, HTMLSelectElement)) {
+      const clonedSelect = clonedNode;
+      const selectedOption = Array.from(clonedSelect.children).find((child) => nativeNode.value === child.getAttribute("value"));
+      if (selectedOption) {
+        selectedOption.setAttribute("selected", "");
+      }
+    }
+  }
+  function decorate(nativeNode, clonedNode, options) {
+    if (isInstanceOfElement(clonedNode, Element)) {
+      cloneCSSStyle(nativeNode, clonedNode, options);
+      clonePseudoElements(nativeNode, clonedNode, options);
+      cloneInputValue(nativeNode, clonedNode);
+      cloneSelectValue(nativeNode, clonedNode);
+    }
+    return clonedNode;
+  }
+  async function ensureSVGSymbols(clone, options) {
+    const uses = clone.querySelectorAll ? clone.querySelectorAll("use") : [];
+    if (uses.length === 0) {
+      return clone;
+    }
+    const processedDefs = {};
+    for (let i = 0; i < uses.length; i++) {
+      const use = uses[i];
+      const id = use.getAttribute("xlink:href");
+      if (id) {
+        const exist = clone.querySelector(id);
+        const definition = document.querySelector(id);
+        if (!exist && definition && !processedDefs[id]) {
+          processedDefs[id] = await cloneNode(definition, options, true);
+        }
+      }
+    }
+    const nodes2 = Object.values(processedDefs);
+    if (nodes2.length) {
+      const ns = "http://www.w3.org/1999/xhtml";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("xmlns", ns);
+      svg.style.position = "absolute";
+      svg.style.width = "0";
+      svg.style.height = "0";
+      svg.style.overflow = "hidden";
+      svg.style.display = "none";
+      const defs = document.createElementNS(ns, "defs");
+      svg.appendChild(defs);
+      for (let i = 0; i < nodes2.length; i++) {
+        defs.appendChild(nodes2[i]);
+      }
+      clone.appendChild(svg);
+    }
+    return clone;
+  }
+  async function cloneNode(node, options, isRoot) {
+    if (!isRoot && options.filter && !options.filter(node)) {
+      return null;
+    }
+    return Promise.resolve(node).then((clonedNode) => cloneSingleNode(clonedNode, options)).then((clonedNode) => cloneChildren(node, clonedNode, options)).then((clonedNode) => decorate(node, clonedNode, options)).then((clonedNode) => ensureSVGSymbols(clonedNode, options));
+  }
+
+  // node_modules/html-to-image/es/embed-resources.js
+  var URL_REGEX = /url\((['"]?)([^'"]+?)\1\)/g;
+  var URL_WITH_FORMAT_REGEX = /url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g;
+  var FONT_SRC_REGEX = /src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;
+  function toRegex(url) {
+    const escaped = url.replace(/([.*+?^${}()|\[\]\/\\])/g, "\\$1");
+    return new RegExp(`(url\\(['"]?)(${escaped})(['"]?\\))`, "g");
+  }
+  function parseURLs(cssText) {
+    const urls = [];
+    cssText.replace(URL_REGEX, (raw, quotation, url) => {
+      urls.push(url);
+      return raw;
+    });
+    return urls.filter((url) => !isDataUrl(url));
+  }
+  async function embed(cssText, resourceURL, baseURL, options, getContentFromUrl) {
+    try {
+      const resolvedURL = baseURL ? resolveUrl(resourceURL, baseURL) : resourceURL;
+      const contentType = getMimeType(resourceURL);
+      let dataURL;
+      if (getContentFromUrl) {
+        const content = await getContentFromUrl(resolvedURL);
+        dataURL = makeDataUrl(content, contentType);
+      } else {
+        dataURL = await resourceToDataURL(resolvedURL, contentType, options);
+      }
+      return cssText.replace(toRegex(resourceURL), `$1${dataURL}$3`);
+    } catch (error) {
+    }
+    return cssText;
+  }
+  function filterPreferredFontFormat(str, { preferredFontFormat }) {
+    return !preferredFontFormat ? str : str.replace(FONT_SRC_REGEX, (match) => {
+      while (true) {
+        const [src, , format] = URL_WITH_FORMAT_REGEX.exec(match) || [];
+        if (!format) {
+          return "";
+        }
+        if (format === preferredFontFormat) {
+          return `src: ${src};`;
+        }
+      }
+    });
+  }
+  function shouldEmbed(url) {
+    return url.search(URL_REGEX) !== -1;
+  }
+  async function embedResources(cssText, baseUrl, options) {
+    if (!shouldEmbed(cssText)) {
+      return cssText;
+    }
+    const filteredCSSText = filterPreferredFontFormat(cssText, options);
+    const urls = parseURLs(filteredCSSText);
+    return urls.reduce((deferred, url) => deferred.then((css) => embed(css, url, baseUrl, options)), Promise.resolve(filteredCSSText));
+  }
+
+  // node_modules/html-to-image/es/embed-images.js
+  async function embedProp(propName, node, options) {
+    var _a;
+    const propValue = (_a = node.style) === null || _a === void 0 ? void 0 : _a.getPropertyValue(propName);
+    if (propValue) {
+      const cssString = await embedResources(propValue, null, options);
+      node.style.setProperty(propName, cssString, node.style.getPropertyPriority(propName));
+      return true;
+    }
+    return false;
+  }
+  async function embedBackground(clonedNode, options) {
+    ;
+    await embedProp("background", clonedNode, options) || await embedProp("background-image", clonedNode, options);
+    await embedProp("mask", clonedNode, options) || await embedProp("-webkit-mask", clonedNode, options) || await embedProp("mask-image", clonedNode, options) || await embedProp("-webkit-mask-image", clonedNode, options);
+  }
+  async function embedImageNode(clonedNode, options) {
+    const isImageElement = isInstanceOfElement(clonedNode, HTMLImageElement);
+    if (!(isImageElement && !isDataUrl(clonedNode.src)) && !(isInstanceOfElement(clonedNode, SVGImageElement) && !isDataUrl(clonedNode.href.baseVal))) {
+      return;
+    }
+    const url = isImageElement ? clonedNode.src : clonedNode.href.baseVal;
+    const dataURL = await resourceToDataURL(url, getMimeType(url), options);
+    await new Promise((resolve, reject) => {
+      clonedNode.onload = resolve;
+      clonedNode.onerror = options.onImageErrorHandler ? (...attributes) => {
+        try {
+          resolve(options.onImageErrorHandler(...attributes));
+        } catch (error) {
+          reject(error);
+        }
+      } : reject;
+      const image = clonedNode;
+      if (image.decode) {
+        image.decode = resolve;
+      }
+      if (image.loading === "lazy") {
+        image.loading = "eager";
+      }
+      if (isImageElement) {
+        clonedNode.srcset = "";
+        clonedNode.src = dataURL;
+      } else {
+        clonedNode.href.baseVal = dataURL;
+      }
+    });
+  }
+  async function embedChildren(clonedNode, options) {
+    const children = toArray(clonedNode.childNodes);
+    const deferreds = children.map((child) => embedImages(child, options));
+    await Promise.all(deferreds).then(() => clonedNode);
+  }
+  async function embedImages(clonedNode, options) {
+    if (isInstanceOfElement(clonedNode, Element)) {
+      await embedBackground(clonedNode, options);
+      await embedImageNode(clonedNode, options);
+      await embedChildren(clonedNode, options);
+    }
+  }
+
+  // node_modules/html-to-image/es/apply-style.js
+  function applyStyle(node, options) {
+    const { style } = node;
+    if (options.backgroundColor) {
+      style.backgroundColor = options.backgroundColor;
+    }
+    if (options.width) {
+      style.width = `${options.width}px`;
+    }
+    if (options.height) {
+      style.height = `${options.height}px`;
+    }
+    const manual = options.style;
+    if (manual != null) {
+      Object.keys(manual).forEach((key) => {
+        style[key] = manual[key];
+      });
+    }
+    return node;
+  }
+
+  // node_modules/html-to-image/es/embed-webfonts.js
+  var cssFetchCache = {};
+  async function fetchCSS(url) {
+    let cache2 = cssFetchCache[url];
+    if (cache2 != null) {
+      return cache2;
+    }
+    const res = await fetch(url);
+    const cssText = await res.text();
+    cache2 = { url, cssText };
+    cssFetchCache[url] = cache2;
+    return cache2;
+  }
+  async function embedFonts(data, options) {
+    let cssText = data.cssText;
+    const regexUrl = /url\(["']?([^"')]+)["']?\)/g;
+    const fontLocs = cssText.match(/url\([^)]+\)/g) || [];
+    const loadFonts = fontLocs.map(async (loc) => {
+      let url = loc.replace(regexUrl, "$1");
+      if (!url.startsWith("https://")) {
+        url = new URL(url, data.url).href;
+      }
+      return fetchAsDataURL(url, options.fetchRequestInit, ({ result }) => {
+        cssText = cssText.replace(loc, `url(${result})`);
+        return [loc, result];
+      });
+    });
+    return Promise.all(loadFonts).then(() => cssText);
+  }
+  function parseCSS(source) {
+    if (source == null) {
+      return [];
+    }
+    const result = [];
+    const commentsRegex = /(\/\*[\s\S]*?\*\/)/gi;
+    let cssText = source.replace(commentsRegex, "");
+    const keyframesRegex = new RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})", "gi");
+    while (true) {
+      const matches = keyframesRegex.exec(cssText);
+      if (matches === null) {
+        break;
+      }
+      result.push(matches[0]);
+    }
+    cssText = cssText.replace(keyframesRegex, "");
+    const importRegex = /@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;
+    const combinedCSSRegex = "((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})";
+    const unifiedRegex = new RegExp(combinedCSSRegex, "gi");
+    while (true) {
+      let matches = importRegex.exec(cssText);
+      if (matches === null) {
+        matches = unifiedRegex.exec(cssText);
+        if (matches === null) {
+          break;
+        } else {
+          importRegex.lastIndex = unifiedRegex.lastIndex;
+        }
+      } else {
+        unifiedRegex.lastIndex = importRegex.lastIndex;
+      }
+      result.push(matches[0]);
+    }
+    return result;
+  }
+  async function getCSSRules(styleSheets, options) {
+    const ret = [];
+    const deferreds = [];
+    styleSheets.forEach((sheet) => {
+      if ("cssRules" in sheet) {
+        try {
+          toArray(sheet.cssRules || []).forEach((item, index) => {
+            if (item.type === CSSRule.IMPORT_RULE) {
+              let importIndex = index + 1;
+              const url = item.href;
+              const deferred = fetchCSS(url).then((metadata) => embedFonts(metadata, options)).then((cssText) => parseCSS(cssText).forEach((rule) => {
+                try {
+                  sheet.insertRule(rule, rule.startsWith("@import") ? importIndex += 1 : sheet.cssRules.length);
+                } catch (error) {
+                  console.error("Error inserting rule from remote css", {
+                    rule,
+                    error
+                  });
+                }
+              })).catch((e) => {
+                console.error("Error loading remote css", e.toString());
+              });
+              deferreds.push(deferred);
+            }
+          });
+        } catch (e) {
+          const inline = styleSheets.find((a) => a.href == null) || document.styleSheets[0];
+          if (sheet.href != null) {
+            deferreds.push(fetchCSS(sheet.href).then((metadata) => embedFonts(metadata, options)).then((cssText) => parseCSS(cssText).forEach((rule) => {
+              inline.insertRule(rule, inline.cssRules.length);
+            })).catch((err) => {
+              console.error("Error loading remote stylesheet", err);
+            }));
+          }
+          console.error("Error inlining remote css file", e);
+        }
+      }
+    });
+    return Promise.all(deferreds).then(() => {
+      styleSheets.forEach((sheet) => {
+        if ("cssRules" in sheet) {
+          try {
+            toArray(sheet.cssRules || []).forEach((item) => {
+              ret.push(item);
+            });
+          } catch (e) {
+            console.error(`Error while reading CSS rules from ${sheet.href}`, e);
+          }
+        }
+      });
+      return ret;
+    });
+  }
+  function getWebFontRules(cssRules) {
+    return cssRules.filter((rule) => rule.type === CSSRule.FONT_FACE_RULE).filter((rule) => shouldEmbed(rule.style.getPropertyValue("src")));
+  }
+  async function parseWebFontRules(node, options) {
+    if (node.ownerDocument == null) {
+      throw new Error("Provided element is not within a Document");
+    }
+    const styleSheets = toArray(node.ownerDocument.styleSheets);
+    const cssRules = await getCSSRules(styleSheets, options);
+    return getWebFontRules(cssRules);
+  }
+  function normalizeFontFamily(font) {
+    return font.trim().replace(/["']/g, "");
+  }
+  function getUsedFonts(node) {
+    const fonts = /* @__PURE__ */ new Set();
+    function traverse(node2) {
+      const fontFamily = node2.style.fontFamily || getComputedStyle(node2).fontFamily;
+      fontFamily.split(",").forEach((font) => {
+        fonts.add(normalizeFontFamily(font));
+      });
+      Array.from(node2.children).forEach((child) => {
+        if (child instanceof HTMLElement) {
+          traverse(child);
+        }
+      });
+    }
+    traverse(node);
+    return fonts;
+  }
+  async function getWebFontCSS(node, options) {
+    const rules = await parseWebFontRules(node, options);
+    const usedFonts = getUsedFonts(node);
+    const cssTexts = await Promise.all(rules.filter((rule) => usedFonts.has(normalizeFontFamily(rule.style.fontFamily))).map((rule) => {
+      const baseUrl = rule.parentStyleSheet ? rule.parentStyleSheet.href : null;
+      return embedResources(rule.cssText, baseUrl, options);
+    }));
+    return cssTexts.join("\n");
+  }
+  async function embedWebFonts(clonedNode, options) {
+    const cssText = options.fontEmbedCSS != null ? options.fontEmbedCSS : options.skipFonts ? null : await getWebFontCSS(clonedNode, options);
+    if (cssText) {
+      const styleNode = document.createElement("style");
+      const sytleContent = document.createTextNode(cssText);
+      styleNode.appendChild(sytleContent);
+      if (clonedNode.firstChild) {
+        clonedNode.insertBefore(styleNode, clonedNode.firstChild);
+      } else {
+        clonedNode.appendChild(styleNode);
+      }
+    }
+  }
+
+  // node_modules/html-to-image/es/index.js
+  async function toSvg(node, options = {}) {
+    const { width, height } = getImageSize(node, options);
+    const clonedNode = await cloneNode(node, options, true);
+    await embedWebFonts(clonedNode, options);
+    await embedImages(clonedNode, options);
+    applyStyle(clonedNode, options);
+    const datauri = await nodeToDataURL(clonedNode, width, height);
+    return datauri;
+  }
+  async function toCanvas(node, options = {}) {
+    const { width, height } = getImageSize(node, options);
+    const svg = await toSvg(node, options);
+    const img = await createImage(svg);
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    const ratio = options.pixelRatio || getPixelRatio();
+    const canvasWidth = options.canvasWidth || width;
+    const canvasHeight = options.canvasHeight || height;
+    canvas.width = canvasWidth * ratio;
+    canvas.height = canvasHeight * ratio;
+    if (!options.skipAutoScale) {
+      checkCanvasDimensions(canvas);
+    }
+    canvas.style.width = `${canvasWidth}`;
+    canvas.style.height = `${canvasHeight}`;
+    if (options.backgroundColor) {
+      context.fillStyle = options.backgroundColor;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
+  // src/lib/board-image.ts
+  var PAD3 = 48;
+  var BAND = 56;
+  var MAX_SIDE = 7e3;
+  function boundsOf(canvas) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const grow = (x2, y, w = 0, h = 0) => {
+      minX = Math.min(minX, x2);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x2 + w);
+      maxY = Math.max(maxY, y + h);
+    };
+    for (const n of canvas.nodes) {
+      if (n.parentId) continue;
+      if (n.linePoints) for (const p of Object.values(n.linePoints)) grow(p.x, p.y);
+      else grow(n.x, n.y, n.width, n.height);
+    }
+    if (!isFinite(minX)) return null;
+    return { x: Math.max(0, minX - PAD3), y: Math.max(0, minY - PAD3), w: maxX - minX + PAD3 * 2, h: maxY - minY + PAD3 * 2 };
+  }
+  async function boardPicture(canvas, title) {
+    const ground = document.querySelector("[data-canvas-ground]");
+    const scroller = ground?.parentElement;
+    const box = boundsOf(canvas);
+    if (!ground || !scroller || !box) return null;
+    const page = getComputedStyle(scroller);
+    const bg = page.backgroundColor && page.backgroundColor !== "rgba(0, 0, 0, 0)" ? page.backgroundColor : getComputedStyle(document.body).backgroundColor;
+    const ink = page.color || "#2b2416";
+    const ratio = Math.max(1, Math.min(2, MAX_SIDE / Math.max(box.w, box.h)));
+    const options = {
+      width: box.w,
+      height: box.h,
+      pixelRatio: ratio,
+      backgroundColor: bg,
+      cacheBust: false,
+      // Draw the board at 100% zoom, shifted so the cards start at the top-left of the picture.
+      style: { transform: `translate(${-box.x}px, ${-box.y}px)`, transformOrigin: "0 0" },
+      // Leave out editing chrome: selection handles, hover toolbars, the pen layer's controls.
+      filter: (el) => !(el instanceof HTMLElement && (el.dataset.exportHide !== void 0 || el.getAttribute("role") === "toolbar"))
+    };
+    let shot;
+    try {
+      shot = await toCanvas(ground, options);
+    } catch {
+      shot = await toCanvas(ground, { ...options, skipFonts: true });
+    }
+    const out = document.createElement("canvas");
+    out.width = shot.width;
+    out.height = shot.height + Math.round(BAND * ratio);
+    const g = out.getContext("2d");
+    if (!g) return null;
+    g.fillStyle = bg;
+    g.fillRect(0, 0, out.width, out.height);
+    g.drawImage(shot, 0, 0);
+    const y = shot.height + BAND * ratio / 2;
+    g.scale(ratio, ratio);
+    g.globalAlpha = 0.14;
+    g.fillStyle = ink;
+    g.fillRect(PAD3 / 2, shot.height / ratio, out.width / ratio - PAD3, 1);
+    g.globalAlpha = 1;
+    g.textBaseline = "middle";
+    g.font = `600 16px Georgia, "Times New Roman", serif`;
+    g.fillStyle = ink;
+    const titleText = title.length > 60 ? `${title.slice(0, 59)}\u2026` : title;
+    g.fillText(titleText, PAD3 / 2, y / ratio);
+    g.font = `500 14px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    g.textAlign = "right";
+    g.globalAlpha = 0.75;
+    g.fillText("Made with Bibliarch \xB7 bibliarch.com", out.width / ratio - PAD3 / 2, y / ratio);
+    return new Promise((resolve) => out.toBlob((b) => resolve(b), "image/png"));
+  }
+  function downloadBlob(name, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  }
+  function safeFileName(title) {
+    return (title.replace(/[^\w\- ]/g, "").trim() || "Bibliarch board").slice(0, 80);
+  }
+
   // src/components/StoryBoard.tsx
-  var import_jsx_runtime17 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   function StoryBoard({ storyId, storyTitle, userId }) {
     const router = useRouter();
     const store = useCanvasStore();
-    const [crumbs, setCrumbs] = (0, import_react14.useState)([{ canvasType: "main", label: storyTitle }]);
-    const viewport = (0, import_react14.useRef)({ x: 0, y: 0, width: 800, height: 600 });
-    const onViewportChange = (0, import_react14.useCallback)((next) => {
+    const [crumbs, setCrumbs] = (0, import_react29.useState)([{ canvasType: "main", label: storyTitle }]);
+    const viewport = (0, import_react29.useRef)({ x: 0, y: 0, width: 800, height: 600 });
+    const onViewportChange = (0, import_react29.useCallback)((next) => {
       viewport.current = next;
     }, []);
-    const [selectedId, setSelectedId] = (0, import_react14.useState)(null);
-    const [selectedConnId, setSelectedConnId] = (0, import_react14.useState)(null);
-    const [inspectorAnchor, setInspectorAnchor] = (0, import_react14.useState)(null);
-    const [settingsOpen, setSettingsOpen] = (0, import_react14.useState)(false);
-    const [shareOpen, setShareOpen] = (0, import_react14.useState)(false);
-    const [feedbackOpen, setFeedbackOpen] = (0, import_react14.useState)(false);
-    const [paletteOpen, setPaletteOpen] = (0, import_react14.useState)(false);
-    const [typesOpen, setTypesOpen] = (0, import_react14.useState)(false);
-    const [sidebarCollapsed, setSidebarCollapsed] = (0, import_react14.useState)(false);
-    const [connectMode, setConnectMode] = (0, import_react14.useState)(false);
-    const [gridSize, setGridSize] = (0, import_react14.useState)(20);
-    const [snap, setSnap] = (0, import_react14.useState)(true);
-    const [access, setAccess] = (0, import_react14.useState)(null);
-    const [username, setUsername] = (0, import_react14.useState)("");
-    const [lockedNodes, setLockedNodes] = (0, import_react14.useState)({});
-    const [kicked, setKicked] = (0, import_react14.useState)(false);
-    (0, import_react14.useEffect)(() => {
-      store.loadStory(storyId).then(() => {
+    const [selectedId, setSelectedId] = (0, import_react29.useState)(null);
+    const [selectedConnId, setSelectedConnId] = (0, import_react29.useState)(null);
+    const [inspectorAnchor, setInspectorAnchor] = (0, import_react29.useState)(null);
+    const [settingsOpen, setSettingsOpen] = (0, import_react29.useState)(false);
+    const [shareOpen, setShareOpen] = (0, import_react29.useState)(false);
+    const [feedbackOpen, setFeedbackOpen] = (0, import_react29.useState)(false);
+    const [paletteOpen, setPaletteOpen] = (0, import_react29.useState)(false);
+    const [typesOpen, setTypesOpen] = (0, import_react29.useState)(false);
+    const [linkOpen, setLinkOpen] = (0, import_react29.useState)(false);
+    const [tourOpen, setTourOpen] = (0, import_react29.useState)(false);
+    const [dropNotice, setDropNotice] = (0, import_react29.useState)(null);
+    const [trashOpen, setTrashOpen] = (0, import_react29.useState)(false);
+    const [historyOpen, setHistoryOpen] = (0, import_react29.useState)(false);
+    (0, import_react29.useEffect)(() => {
+      if (!dropNotice) return;
+      const t = setTimeout(() => setDropNotice(null), 6e3);
+      return () => clearTimeout(t);
+    }, [dropNotice]);
+    const [sidebarCollapsed, setSidebarCollapsed] = (0, import_react29.useState)(false);
+    const [connectMode, setConnectMode] = (0, import_react29.useState)(false);
+    const [gridSize, setGridSize] = (0, import_react29.useState)(20);
+    const [snap, setSnap] = (0, import_react29.useState)(true);
+    const [smartSnap, setSmartSnap] = (0, import_react29.useState)(true);
+    const [penMode, setPenMode] = (0, import_react29.useState)(false);
+    const [access, setAccess] = (0, import_react29.useState)(null);
+    const [username, setUsername] = (0, import_react29.useState)("");
+    const [lockedNodes, setLockedNodes] = (0, import_react29.useState)({});
+    const [kicked, setKicked] = (0, import_react29.useState)(false);
+    const applyAccess = (0, import_react29.useCallback)(
+      (a) => {
+        setAccess(a);
+        useCanvasStore.getState().setCanEdit?.(storyId, a.role === "owner" || a.role === "editor");
+        return a;
+      },
+      [storyId]
+    );
+    (0, import_react29.useEffect)(() => {
+      const loaded2 = store.loadStory(storyId);
+      const role = getStoryAccess(storyId).then(applyAccess);
+      Promise.all([loaded2, role]).then(([, a]) => {
+        if (a.role !== "owner" && a.role !== "editor") return;
         const canvases = useCanvasStore.getState().canvases;
         migrateLegacyImages(canvases, (canvasType, nodeId, field, path) => {
-          store.updateNode(canvasType, nodeId, { [field]: path });
+          store.withoutHistory(() => store.updateNode(canvasType, nodeId, { [field]: path }));
         });
       });
-      getStoryAccess(storyId).then(setAccess);
       createClient().from("profiles").select("username").eq("id", userId).single().then(({ data }) => setUsername(data?.username ?? "Someone"));
       const prefs = localStorage.getItem("bibliarch-notes:prefs");
       if (prefs) {
@@ -27617,21 +37017,29 @@
           const p = JSON.parse(prefs);
           if (p.gridSize) setGridSize(p.gridSize);
           if (typeof p.snap === "boolean") setSnap(p.snap);
+          if (typeof p.smartSnap === "boolean") setSmartSnap(p.smartSnap);
           if (typeof p.sidebarCollapsed === "boolean") setSidebarCollapsed(p.sidebarCollapsed);
         } catch {
         }
       }
     }, [storyId]);
-    (0, import_react14.useEffect)(() => {
-      localStorage.setItem("bibliarch-notes:prefs", JSON.stringify({ gridSize, snap, sidebarCollapsed }));
-    }, [gridSize, snap, sidebarCollapsed]);
-    (0, import_react14.useEffect)(() => {
+    (0, import_react29.useEffect)(() => {
+      localStorage.setItem("bibliarch-notes:prefs", JSON.stringify({ gridSize, snap, smartSnap, sidebarCollapsed }));
+    }, [gridSize, snap, smartSnap, sidebarCollapsed]);
+    (0, import_react29.useEffect)(() => {
       function onBeforeUnload() {
         store.flushAll();
       }
+      function onHidden() {
+        if (document.visibilityState === "hidden") store.flushAll();
+      }
       window.addEventListener("beforeunload", onBeforeUnload);
+      window.addEventListener("pagehide", onBeforeUnload);
+      document.addEventListener("visibilitychange", onHidden);
       return () => {
         window.removeEventListener("beforeunload", onBeforeUnload);
+        window.removeEventListener("pagehide", onBeforeUnload);
+        document.removeEventListener("visibilitychange", onHidden);
         store.flushAll();
       };
     }, []);
@@ -27639,20 +37047,31 @@
     const currentCanvas = store.canvases[currentCanvasType];
     const allCharacters = store.getAllCharacters();
     const saveStatus = store.saveStatus[currentCanvasType] ?? "idle";
-    const readOnly = access?.role === "viewer";
+    const saveRefused = store.editable?.[storyId] === false;
+    const readOnly = !access || access.role !== "owner" && access.role !== "editor" || saveRefused;
     const isOwner = access?.isOwner ?? false;
+    (0, import_react29.useEffect)(() => {
+      if (access && (access.role === "owner" || access.role === "editor") && !store.loading) useCanvasStore.getState().withoutHistory(persistRegistryMigration);
+    }, [access, store.loading]);
+    (0, import_react29.useEffect)(() => {
+      if (store.loading || tourSeen() || navigator.webdriver) return;
+      const t = setTimeout(() => setTourOpen(true), 700);
+      return () => clearTimeout(t);
+    }, [store.loading]);
     const rawPalette = store.canvases["main"]?.palette;
-    const palette = (0, import_react14.useMemo)(() => normalizePalette(rawPalette), [rawPalette]);
-    const defaultPalette = palette.id === "default" && JSON.stringify(palette.colors) === JSON.stringify(DEFAULT_PALETTE.colors);
-    (0, import_react14.useEffect)(() => {
+    const palette = (0, import_react29.useMemo)(() => normalizePalette(rawPalette), [rawPalette]);
+    const defaultPalette = isDefaultPalette(palette);
+    (0, import_react29.useEffect)(() => {
       applyPaletteToDOM(palette);
     }, [palette]);
-    const currentCanvasTypeRef = (0, import_react14.useRef)(currentCanvasType);
+    const currentCanvasTypeRef = (0, import_react29.useRef)(currentCanvasType);
     currentCanvasTypeRef.current = currentCanvasType;
     const { broadcastChange, broadcastNodeLock, broadcastNodeUnlock, connectionStatus } = useRealtimeCanvas(
       storyId,
       currentCanvasType,
-      (data) => store.applyRemoteCanvas(currentCanvasTypeRef.current, data.nodes, data.connections),
+      // Merged card by card (never a whole-board replace), so a collaborator's
+      // change can't wipe my unsaved edit to a different card.
+      (data) => store.applyRemoteChange(data.canvasType ?? currentCanvasTypeRef.current, data),
       (lock) => setLockedNodes((prev) => ({ ...prev, [lock.nodeId]: lock })),
       ({ nodeId }) => setLockedNodes((prev) => {
         const next = { ...prev };
@@ -27671,27 +37090,48 @@
         store.loadStory(storyId);
       }
     );
-    useStoryCoordination(
+    const coordination = useStoryCoordination(
       storyId,
       () => store.flushAll(),
-      () => getStoryAccess(storyId).then(setAccess),
+      () => getStoryAccess(storyId).then(applyAccess),
       () => setKicked(true),
       void 0
     );
     const { presenceState } = usePresence(storyId, currentCanvasType, username);
     function broadcastCurrent(canvasType) {
+      const delta = useCanvasStore.getState().takeBroadcastDelta(canvasType);
       const live = useCanvasStore.getState().canvases[canvasType];
-      if (live) broadcastChange(live.nodes, live.connections);
+      if (delta && live && canvasType === currentCanvasTypeRef.current) broadcastChange(live.nodes, live.connections, { canvasType, delta });
     }
+    function runHistory(direction) {
+      if (readOnly) return;
+      const touched = direction === "undo" ? store.undo() : store.redo();
+      touched.forEach(broadcastCurrent);
+      setDropNotice(null);
+    }
+    useBoardHistory(!readOnly, () => runHistory("undo"), () => runHistory("redo"));
+    const syncedOnce = (0, import_react29.useRef)(false);
+    const freshlyOpened = (0, import_react29.useRef)(null);
+    (0, import_react29.useEffect)(() => {
+      if (!syncedOnce.current) {
+        syncedOnce.current = true;
+        return;
+      }
+      if (freshlyOpened.current === currentCanvasType) {
+        freshlyOpened.current = null;
+        return;
+      }
+      useCanvasStore.getState().syncBoard(currentCanvasType);
+    }, [currentCanvasType]);
     function findOwningCanvasType(nodeId) {
-      return Object.values(store.canvases).find((c) => c.nodes.some((n) => n.id === nodeId))?.canvas_type;
+      return Object.values(useCanvasStore.getState().canvases).find((c) => c.nodes.some((n) => n.id === nodeId))?.canvas_type;
     }
     const actions = {
-      moveNode(id, x, y) {
+      moveNode(id, x2, y) {
         if (readOnly) return;
         const ct = findOwningCanvasType(id);
         if (ct) {
-          store.updateNode(ct, id, { x, y });
+          store.updateNode(ct, id, { x: x2, y });
           broadcastCurrent(ct);
         }
       },
@@ -27707,16 +37147,39 @@
         if (readOnly) return;
         const ct = findOwningCanvasType(id);
         if (ct) {
+          for (const u of linkedEdits(store.canvases, id, patch)) store.updateNode(u.canvasType, u.nodeId, u.patch);
           store.updateNode(ct, id, patch);
           broadcastCurrent(ct);
         }
+      },
+      draftNode(id, patch) {
+        if (readOnly) return;
+        const ct = findOwningCanvasType(id);
+        if (!ct) return;
+        store.withoutHistory(() => {
+          for (const u of linkedEdits(store.canvases, id, patch)) store.updateNode(u.canvasType, u.nodeId, u.patch);
+          store.updateNode(ct, id, patch);
+        });
+        broadcastCurrent(ct);
+      },
+      finishDraft(id, before, after) {
+        if (readOnly) return;
+        const ct = findOwningCanvasType(id);
+        if (!ct) return;
+        store.withoutHistory(() => {
+          for (const u of linkedEdits(useCanvasStore.getState().canvases, id, before)) store.updateNode(u.canvasType, u.nodeId, u.patch);
+          store.updateNode(ct, id, before);
+        });
+        actions.editNode(id, after);
       },
       deleteNode(id) {
         if (readOnly) return;
         const ct = findOwningCanvasType(id);
         if (ct) {
+          const captured = captureDeleted(boardOf(useCanvasStore.getState().canvases[ct]), id);
           store.deleteNode(ct, id);
           broadcastCurrent(ct);
+          if (captured) void recordDeletedNode(storyId, ct, captured.node, captured.members, captured.connections);
         }
         setSelectedId((s) => s === id ? null : s);
         setInspectorAnchor((a) => a?.nodeId === id ? null : a);
@@ -27724,7 +37187,14 @@
       openNode(node) {
         if (node.type !== "folder" && node.type !== "character" && node.type !== "location" && !(node.type === "event" && node.linkedCanvasId)) return;
         const canvasType = node.linkedCanvasId || `${node.type}-canvas-${node.id}`;
-        store.ensureCanvas(canvasType);
+        if (!store.canvases[canvasType]) {
+          store.ensureCanvas(canvasType);
+          const key = readOnly ? null : boardTemplateKey(canvasType, node);
+          freshlyOpened.current = canvasType;
+          store.syncBoard(canvasType, key ? () => instantiateBoardTemplate(key, canvasType) : null).then((filled) => {
+            if (filled) broadcastCurrent(canvasType);
+          });
+        }
         setCrumbs((cr) => [...cr, { canvasType, label: node.text || node.title || "Untitled" }]);
         setSelectedId(null);
         setSelectedConnId(null);
@@ -27763,6 +37233,47 @@
         if (parent) store.updateNode(ct, parent.id, { childIds: parent.childIds.filter((id) => id !== childId) });
         broadcastCurrent(ct);
       },
+      moveIntoList(listId, nodeId) {
+        if (readOnly) return;
+        const ct = findOwningCanvasType(nodeId);
+        if (!ct) return;
+        const list = store.canvases[ct].nodes.find((n) => n.id === listId);
+        if (!list || list.childIds?.includes(nodeId)) return;
+        store.updateNode(ct, nodeId, { parentId: listId });
+        store.updateNode(ct, listId, { childIds: [...list.childIds ?? [], nodeId] });
+        broadcastCurrent(ct);
+        setSelectedId(null);
+      },
+      moveIntoBoard(targetId, nodeId) {
+        if (readOnly) return;
+        const ct = findOwningCanvasType(nodeId);
+        if (!ct) return;
+        const canvas = store.canvases[ct];
+        const dropped = canvas.nodes.find((n) => n.id === targetId);
+        const node = canvas.nodes.find((n) => n.id === nodeId);
+        if (!dropped || !node) return;
+        const target = dropped.refNodeId ? findNode(store.canvases, dropped.refNodeId)?.node : dropped;
+        const targetName = dropped.text || dropped.title || "that card";
+        if (!target) {
+          setDropNotice({ text: `Can't move into \u201C${targetName}\u201D: the original it links to was deleted`, stepId: null });
+          return;
+        }
+        const boardKey = boardKeyOf2(target);
+        const board = store.ensureCanvas(boardKey);
+        const spot = topLeftFreeSpot(board.nodes, node.width, node.height);
+        const members = (node.childIds ?? []).map((id) => canvas.nodes.find((n) => n.id === id)).filter(Boolean);
+        store.addNode(boardKey, { ...node, ...spot, zIndex: nextZIndex(board.nodes) });
+        members.forEach((m) => store.addNode(boardKey, m));
+        members.forEach((m) => store.deleteNode(ct, m.id));
+        store.deleteNode(ct, nodeId);
+        broadcastCurrent(ct);
+        setSelectedId(null);
+        setDropNotice({
+          text: `Moved \u201C${node.text || node.title || "card"}\u201D into ${targetName}`,
+          stepId: useCanvasStore.getState().undoTopId,
+          open: { label: targetName, target, from: ct, nodeId, spot }
+        });
+      },
       async uploadNodeImage(nodeId, file) {
         if (readOnly) return;
         const path = await uploadNodeImage(file, nodeId);
@@ -27774,8 +37285,32 @@
       },
       unlockNode(nodeId) {
         broadcastNodeUnlock(nodeId);
+      },
+      moveNodes(moves) {
+        if (readOnly || !moves.length) return;
+        const ct = findOwningCanvasType(moves[0].id);
+        if (!ct) return;
+        moves.forEach(({ id, ...patch }) => store.updateNode(ct, id, patch.linePoints ? patch : { x: patch.x, y: patch.y }));
+        broadcastCurrent(ct);
+      },
+      addNode(node) {
+        if (readOnly) return;
+        store.addNode(currentCanvasType, onTop(node));
+        broadcastCurrent(currentCanvasType);
       }
     };
+    function onTop(node) {
+      node.zIndex = nextZIndex(currentCanvas?.nodes ?? []);
+      return node;
+    }
+    function openMovedCard(open) {
+      const key = viewKey(storyId, boardKeyOf2(open.target));
+      const zoom = recallView(key)?.zoom ?? (window.innerWidth <= 700 ? 0.6 : 1);
+      rememberView(key, { zoom, left: Math.max(0, (open.spot.x - 40) * zoom), top: Math.max(0, (open.spot.y - 40) * zoom) });
+      actions.openNode(open.target);
+      setSelectedId(open.nodeId);
+      setDropNotice(null);
+    }
     function insertionPosition(node) {
       const vp = viewport.current;
       const left = Math.max(0, vp.x + 16);
@@ -27783,24 +37318,85 @@
       const right = Math.max(left, vp.x + vp.width - node.width - 16);
       const bottom = Math.max(top, vp.y + vp.height - node.height - 16);
       const center = { x: (left + right) / 2, y: (top + bottom) / 2 };
-      const visible = (currentCanvas?.nodes ?? []).filter((n) => !n.parentId && n.x < vp.x + vp.width && n.y < vp.y + vp.height && n.x + n.width > vp.x && n.y + n.height > vp.y);
-      const free = (x, y) => !visible.some((n) => x < n.x + n.width + 12 && x + node.width + 12 > n.x && y < n.y + n.height + 12 && y + node.height + 12 > n.y);
+      const visible = (currentCanvas?.nodes ?? []).filter((n) => !n.parentId && !(n.type === "shape" && n.shape?.kind === "frame") && n.type !== "line" && n.x < vp.x + vp.width && n.y < vp.y + vp.height && n.x + n.width > vp.x && n.y + n.height > vp.y);
+      const free = (x2, y) => !visible.some((n) => x2 < n.x + n.width + 12 && x2 + node.width + 12 > n.x && y < n.y + n.height + 12 && y + node.height + 12 > n.y);
       if (free(center.x, center.y)) return center;
       for (let y = top; y <= bottom; y += 32) {
-        for (let x = left; x <= right; x += 32) if (free(x, y)) return { x, y };
+        for (let x2 = left; x2 <= right; x2 += 32) if (free(x2, y)) return { x: x2, y };
       }
-      const offset = visible.length % 5 * 16;
-      return { x: Math.min(right, center.x + offset), y: Math.min(bottom, center.y + offset) };
+      const all = (currentCanvas?.nodes ?? []).filter((n) => !n.parentId && n.type !== "line" && !(n.type === "shape" && n.shape?.kind === "frame"));
+      const spot = { x: Math.max(40, Math.min(...all.map((n) => n.x))), y: Math.max(...all.map((n) => n.y + n.height)) + 60 };
+      scrollIntoView(spot);
+      return spot;
+    }
+    function scrollIntoView(spot) {
+      const ground = document.querySelector(".canvas-ground");
+      const vp = viewport.current;
+      if (!ground) return;
+      const zoom = ground.clientWidth / Math.max(1, vp.width);
+      requestAnimationFrame(() => ground.scrollTo({ left: Math.max(0, (spot.x - 40) * zoom), top: Math.max(0, (spot.y - 40) * zoom), behavior: "smooth" }));
     }
     function addNode(type) {
       if (!currentCanvas || readOnly) return;
-      const node = newNode(type);
+      const node = onTop(newNode(type));
       Object.assign(node, insertionPosition(node));
+      if (type === "line") {
+        const vp = viewport.current;
+        const cx = Math.max(110, Math.round(vp.x + vp.width / 2)), cy = Math.max(10, Math.round(vp.y + vp.height / 2));
+        Object.assign(node, { x: cx, y: cy, linePoints: { start: { x: cx - 100, y: cy }, middle: { x: cx, y: cy }, end: { x: cx + 100, y: cy } }, lineStyle: { color: "#000000", width: 2 } });
+      }
       setConnectMode(false);
+      setPenMode(false);
       setInspectorAnchor(null);
       store.addNode(currentCanvasType, node);
       broadcastCurrent(currentCanvasType);
       setSelectedId(node.id);
+    }
+    function addShape(kind, orientation) {
+      if (!currentCanvas || readOnly) return;
+      const node = onTop(newNode("shape", shapeDefaults(kind, orientation)));
+      Object.assign(node, insertionPosition(node));
+      setConnectMode(false);
+      setPenMode(false);
+      setInspectorAnchor(null);
+      store.addNode(currentCanvasType, node);
+      broadcastCurrent(currentCanvasType);
+      setSelectedId(node.id);
+    }
+    function insertTemplate(key) {
+      if (!currentCanvas || readOnly) return;
+      const template = BOARD_TEMPLATES.find((t) => t.key === key);
+      if (!template) return;
+      const vp = viewport.current;
+      const made = template.build(generateId);
+      const box = templateBounds(made.nodes);
+      const taken = (currentCanvas.nodes ?? []).filter((n) => !n.parentId && n.type !== "line");
+      const overlaps = (x2, y) => taken.some((n) => x2 < n.x + n.width && x2 + box.w > n.x && y < n.y + n.height && y + box.h > n.y);
+      let tx = Math.max(0, vp.x + 40), ty = Math.max(0, vp.y + 40);
+      let scrollToIt = false;
+      if (overlaps(tx, ty)) {
+        tx = Math.max(40, Math.min(...taken.map((n) => n.x)));
+        ty = Math.max(...taken.map((n) => n.y + n.height)) + 120;
+        scrollToIt = true;
+      }
+      const dx = Math.round(tx - box.x), dy = Math.round(ty - box.y);
+      const nodes2 = made.nodes.map((n) => ({ ...n, x: n.x + dx, y: n.y + dy }));
+      const ct = currentCanvasType;
+      store.beginGesture();
+      nodes2.forEach((n) => store.addNode(ct, n));
+      made.connections.forEach((c) => store.addConnection(ct, c));
+      const stepId = useCanvasStore.getState().undoTopId;
+      store.endGesture();
+      broadcastCurrent(ct);
+      if (scrollToIt) scrollIntoView({ x: tx, y: ty });
+      setConnectMode(false);
+      setPenMode(false);
+      setInspectorAnchor(null);
+      setSelectedId(null);
+      setDropNotice({
+        text: `Added a ${template.label.toLowerCase()} \u2014 double-click a name to rename it`,
+        stepId
+      });
     }
     function createTypeInstance(template) {
       if (readOnly || !currentCanvas) return;
@@ -27811,6 +37407,7 @@
         board.connections.forEach((c) => store.addConnection(key, c));
       }
       const node = newNode(template.displayType, { text: template.name, content: template.bio || "", title: template.name, summary: template.bio || "", profileImageUrl: template.profileImageUrl, locationIcon: template.customIcon, linkedCanvasId: instance.canvasType, customTemplateId: template.id });
+      onTop(node);
       Object.assign(node, insertionPosition(node));
       setConnectMode(false);
       setInspectorAnchor(null);
@@ -27819,9 +37416,62 @@
       setSelectedId(node.id);
       setTypesOpen(false);
     }
-    async function handleExport() {
-      const text = await exportStoryAsText(storyId, storyTitle);
-      downloadText(`${storyTitle.replace(/[^\w\- ]/g, "")}.txt`, text);
+    function linkExisting(original) {
+      if (readOnly || !currentCanvas) return;
+      const node = onTop(newNode(original.type ?? "character", linkFields(original)));
+      Object.assign(node, insertionPosition(node));
+      setConnectMode(false);
+      setInspectorAnchor(null);
+      store.addNode(currentCanvasType, node);
+      broadcastCurrent(currentCanvasType);
+      setSelectedId(node.id);
+      setLinkOpen(false);
+    }
+    function fillWithPlanner() {
+      const planner = storyTemplates.find((t) => t.id === "basic");
+      if (!planner || readOnly || currentCanvasType !== "main") return;
+      store.beginGesture();
+      for (const n of tidyTemplateNodes(planner.nodes)) store.addNode("main", n);
+      for (const [ct, board] of Object.entries(planner.subCanvases ?? {})) {
+        if (store.canvases[ct]?.nodes.length) continue;
+        store.ensureCanvas(ct);
+        for (const n of tidyTemplateNodes(board.nodes)) store.addNode(ct, n);
+      }
+      store.endGesture();
+      broadcastCurrent("main");
+    }
+    async function handleExportPicture() {
+      if (!currentCanvas?.nodes.length) return "This board is empty. Add a card first.";
+      setSelectedId(null);
+      setSelectedConnId(null);
+      setInspectorAnchor(null);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const label = crumbs[crumbs.length - 1].label;
+      const title = crumbs.length > 1 ? `${storyTitle} \xB7 ${label}` : storyTitle;
+      const blob = await boardPicture(currentCanvas, title);
+      if (!blob) return "This board is empty. Add a card first.";
+      const name = `${safeFileName(title)}.png`;
+      downloadBlob(name, blob);
+      return `Saved \u201C${name}\u201D to your downloads.`;
+    }
+    async function handleExport(format) {
+      const doc = await loadStoryDoc(storyId, storyTitle, useCanvasStore.getState().canvases);
+      if (doc.blocks.length === 0) return "This story is empty. Add a card first.";
+      return exportStory(doc, format, safeFileName(storyTitle));
+    }
+    async function restoreDeletedCard(rec) {
+      const ok = await store.restoreCard(rec.canvas_type, rec);
+      if (ok) broadcastCurrent(rec.canvas_type);
+      void markRestored(rec.id);
+      return ok;
+    }
+    async function restoreVersion(snap2) {
+      const live = useCanvasStore.getState().canvases[snap2.canvas_type];
+      if (live) await maybeSnapshot(storyId, snap2.canvas_type, boardOf(live), { force: true, reason: "before restore" });
+      store.replaceBoard(snap2.canvas_type, { nodes: snap2.nodes ?? [], connections: snap2.connections ?? [] });
+      broadcastCurrent(snap2.canvas_type);
+      setSelectedId(null);
+      setHistoryOpen(false);
     }
     function handleSetPalette(next) {
       store.setPalette(next);
@@ -27833,47 +37483,69 @@
       setSelectedConnId(null);
       setInspectorAnchor(null);
     }
-    (0, import_react14.useEffect)(() => {
+    const dialogOpenRef = (0, import_react29.useRef)(false);
+    dialogOpenRef.current = settingsOpen || shareOpen || feedbackOpen || paletteOpen || typesOpen || linkOpen || tourOpen || trashOpen || historyOpen;
+    (0, import_react29.useEffect)(() => {
       function onKey(e) {
-        const tag = e.target?.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        const el = e.target;
+        const tag = el?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
         if (e.key === "Delete" || e.key === "Backspace") {
+          if (dialogOpenRef.current || document.querySelector('[role="dialog"], [aria-modal="true"], dialog[open]')) return;
           if (selectedId) actions.deleteNode(selectedId);
           else if (selectedConnId) actions.deleteConnection(selectedConnId);
+        }
+        if (e.key === "Enter" && selectedId && tag !== "BUTTON" && tag !== "SELECT") {
+          const n = currentCanvas?.nodes.find((x2) => x2.id === selectedId);
+          const target = n?.refNodeId ? findNode(store.canvases, n.refNodeId)?.node : n;
+          if (target) actions.openNode(target);
         }
       }
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }, [selectedId, selectedConnId, currentCanvasType, readOnly]);
     if (kicked) {
-      return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "flex h-screen flex-col items-center justify-center gap-2 bg-parchment-50 text-center", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: "Your access to this project ended" }),
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { onClick: () => router.push("/dashboard"), className: "mt-2 text-[13px] text-bibliarch-blue", children: "Back to your stories" })
+      return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex h-screen flex-col items-center justify-center gap-2 bg-parchment-50 text-center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "font-display text-[16px] font-semibold text-ink-900", children: "Your access to this project ended" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { onClick: () => router.push("/dashboard"), className: "mt-2 text-[13px] text-bibliarch-blue", children: "Back to your stories" })
       ] });
     }
     if (store.loading || !currentCanvas) {
-      return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "flex h-screen items-center justify-center text-ink-500", children: "Opening the board\u2026" });
+      return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "flex h-screen items-center justify-center text-ink-500", children: "Opening the board\u2026" });
     }
     if (store.loadError) {
-      return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "flex h-screen items-center justify-center text-bibliarch-rose", children: store.loadError });
+      return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "flex h-screen items-center justify-center text-bibliarch-rose", children: store.loadError });
     }
     const inspectorNode = inspectorAnchor ? currentCanvas.nodes.find((n) => n.id === inspectorAnchor.nodeId) : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "notes-board-shell flex h-screen bg-parchment-50", "data-default-palette": defaultPalette, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "notes-board-shell flex h-screen bg-parchment-50", "data-default-palette": defaultPalette, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         Sidebar,
         {
           onManageTypes: () => setTypesOpen(true),
           onAddNode: addNode,
           connectMode,
-          onToggleConnectMode: () => setConnectMode((v) => !v),
+          onToggleConnectMode: () => {
+            setPenMode(false);
+            setConnectMode((v) => !v);
+          },
+          penMode,
+          onTogglePenMode: () => {
+            setConnectMode(false);
+            setSelectedId(null);
+            setInspectorAnchor(null);
+            setPenMode((v) => !v);
+          },
+          onAddShape: addShape,
+          onInsertTemplate: insertTemplate,
           onBackToDashboard: () => router.push("/dashboard"),
           readOnly,
           collapsed: sidebarCollapsed,
-          onToggleCollapsed: () => setSidebarCollapsed((v) => !v)
+          onToggleCollapsed: () => setSidebarCollapsed((v) => !v),
+          onLinkExisting: () => setLinkOpen(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
           Toolbar,
           {
             crumbs,
@@ -27883,16 +37555,25 @@
             onOpenPalette: () => setPaletteOpen(true),
             onOpenFeedback: () => setFeedbackOpen(true),
             onExport: handleExport,
+            onExportPicture: handleExportPicture,
             onOpenSettings: () => setSettingsOpen(true),
             saveStatus,
+            canUndo: store.canUndo,
+            canRedo: store.canRedo,
+            onUndo: () => runHistory("undo"),
+            onRedo: () => runHistory("redo"),
+            onOpenTrash: () => setTrashOpen(true),
+            onOpenHistory: () => setHistoryOpen(true),
             connectionStatus,
-            presence: Object.values(presenceState)
+            presence: Object.values(presenceState),
+            onOpenTutorial: () => setTourOpen(true)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "editor-workspace relative min-h-0 flex-1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "editor-canvas", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "editor-workspace relative min-h-0 flex-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "editor-canvas", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             CanvasView,
             {
+              viewKey: viewKey(storyId, currentCanvasType),
               canvas: currentCanvas,
               onViewportChange,
               allCharacters,
@@ -27910,41 +37591,71 @@
               lockedNodes,
               connectMode,
               onExitConnectMode: () => setConnectMode(false),
+              penMode,
+              onExitPenMode: () => setPenMode(false),
+              smartSnap,
+              onToggleSmartSnap: () => setSmartSnap((v) => !v),
               onOpenInspector: (nodeId, anchor) => setInspectorAnchor({ nodeId, ...anchor })
             },
             currentCanvasType
           ) }),
-          inspectorNode && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+          !readOnly && !tourOpen && !penMode && !connectMode && currentCanvas.nodes.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(EmptyBoardHint, { onAdd: addNode, onPlanner: currentCanvasType === "main" ? fillWithPlanner : void 0 }),
+          dropNotice && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { role: "status", className: "pop-in absolute bottom-12 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full solid-chip px-4 py-2 text-[12.5px] shadow-card", children: [
+            dropNotice.text,
+            dropNotice.open && dropNotice.open.from === currentCanvasType && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("button", { onClick: () => openMovedCard(dropNotice.open), className: "rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold", children: [
+              "Open ",
+              dropNotice.open.label
+            ] }),
+            dropNotice.stepId !== null && store.undoTopId === dropNotice.stepId && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { onClick: () => runHistory("undo"), className: "rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold", children: "Undo" })
+          ] }),
+          inspectorNode && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             NodeInspector,
             {
               node: inspectorNode,
               anchor: inspectorAnchor,
               onChange: (patch) => actions.editNode(inspectorNode.id, patch),
+              onDelete: () => actions.deleteNode(inspectorNode.id),
               onClose: () => setInspectorAnchor(null)
             }
           )
         ] })
       ] }),
-      settingsOpen && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(SettingsPopup, { gridSize, setGridSize, snap, setSnap, onClose: () => setSettingsOpen(false) }),
-      typesOpen && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(CustomTypesDialog, { canvas: currentCanvas, canvases: store.canvases, onCreate: createTypeInstance, onClose: () => setTypesOpen(false) }),
-      paletteOpen && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(PaletteEditor, { palette, onChange: handleSetPalette, onClose: () => setPaletteOpen(false) }),
-      shareOpen && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+      settingsOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(SettingsPopup, { gridSize, setGridSize, snap, setSnap, onClose: () => setSettingsOpen(false) }),
+      typesOpen && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(CustomTypesDialog, { canvas: currentCanvas, canvases: store.canvases, onCreate: createTypeInstance, onClose: () => setTypesOpen(false) }),
+      paletteOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(PaletteEditor, { palette, onChange: handleSetPalette, onClose: () => setPaletteOpen(false) }),
+      shareOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         ShareDialog,
         {
           storyId,
           storyTitle,
           isOwner,
           onClose: () => setShareOpen(false),
-          onLeave: () => router.push("/dashboard")
+          onLeave: () => router.push("/dashboard"),
+          onCollaboratorRemoved: coordination?.broadcastCollaboratorRemoved,
+          onRoleChanged: coordination?.broadcastRoleChange
         }
       ),
-      feedbackOpen && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(FeedbackModal, { onClose: () => setFeedbackOpen(false) })
+      feedbackOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(FeedbackModal, { onClose: () => setFeedbackOpen(false) }),
+      trashOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(RecentlyDeletedPanel, { storyId, canvases: store.canvases, readOnly, onRestore: restoreDeletedCard, onClose: () => setTrashOpen(false) }),
+      historyOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+        VersionHistoryPanel,
+        {
+          storyId,
+          canvasType: currentCanvasType,
+          boardLabel: crumbs[crumbs.length - 1].label,
+          readOnly,
+          onRestore: restoreVersion,
+          onClose: () => setHistoryOpen(false)
+        }
+      ),
+      linkOpen && !readOnly && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkCharacterDialog, { canvases: store.canvases, currentCanvasType, onPick: linkExisting, onClose: () => setLinkOpen(false) }),
+      tourOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TutorialTour, { onClose: () => setTourOpen(false) })
     ] });
   }
 
   // tests/board-insertion-fixture.tsx
-  var import_jsx_runtime18 = __toESM(require_jsx_runtime());
-  (0, import_client4.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime18.jsx)(StoryBoard, { storyId: "fixture", storyTitle: "Test board", userId: "tester" }));
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
+  (0, import_client7.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)(StoryBoard, { storyId: "fixture", storyTitle: "Test board", userId: "tester" }));
 })();
 /*! Bundled license information:
 
@@ -27992,6 +37703,19 @@ react-dom/cjs/react-dom-client.development.js:
    * LICENSE file in the root directory of this source tree.
    *)
 
+jszip/dist/jszip.min.js:
+  (*!
+  
+  JSZip v3.10.2 - A JavaScript class for generating and reading zip files
+  <http://stuartk.com/jszip>
+  
+  (c) 2009-2016 Stuart Knightley <stuart [at] stuartk.com>
+  Dual licenced under the MIT license or GPLv3. See https://raw.github.com/Stuk/jszip/main/LICENSE.markdown.
+  
+  JSZip uses the library pako released under the MIT license :
+  https://github.com/nodeca/pako/blob/main/LICENSE
+  *)
+
 react/cjs/react-jsx-runtime.development.js:
   (**
    * @license React
@@ -28007,55 +37731,87 @@ lucide-react/dist/esm/shared/src/utils.js:
 lucide-react/dist/esm/defaultAttributes.js:
 lucide-react/dist/esm/Icon.js:
 lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/archive-restore.js:
 lucide-react/dist/esm/icons/archive.js:
 lucide-react/dist/esm/icons/arrow-left.js:
 lucide-react/dist/esm/icons/arrow-right.js:
 lucide-react/dist/esm/icons/book-open.js:
 lucide-react/dist/esm/icons/box.js:
 lucide-react/dist/esm/icons/bug.js:
+lucide-react/dist/esm/icons/chart-pie.js:
 lucide-react/dist/esm/icons/check.js:
 lucide-react/dist/esm/icons/chevron-right.js:
 lucide-react/dist/esm/icons/circle-question-mark.js:
+lucide-react/dist/esm/icons/circle.js:
 lucide-react/dist/esm/icons/clock.js:
 lucide-react/dist/esm/icons/copy.js:
 lucide-react/dist/esm/icons/corner-right-down.js:
+lucide-react/dist/esm/icons/crown.js:
 lucide-react/dist/esm/icons/download.js:
+lucide-react/dist/esm/icons/eraser.js:
 lucide-react/dist/esm/icons/eye.js:
 lucide-react/dist/esm/icons/file-text.js:
+lucide-react/dist/esm/icons/file-type-2.js:
 lucide-react/dist/esm/icons/flag.js:
+lucide-react/dist/esm/icons/folder-cog.js:
 lucide-react/dist/esm/icons/folder-kanban.js:
 lucide-react/dist/esm/icons/folder.js:
+lucide-react/dist/esm/icons/frame.js:
+lucide-react/dist/esm/icons/globe.js:
+lucide-react/dist/esm/icons/hash.js:
+lucide-react/dist/esm/icons/heart-handshake.js:
+lucide-react/dist/esm/icons/history.js:
 lucide-react/dist/esm/icons/house.js:
+lucide-react/dist/esm/icons/image-down.js:
 lucide-react/dist/esm/icons/image.js:
+lucide-react/dist/esm/icons/layout-dashboard.js:
 lucide-react/dist/esm/icons/layout-template.js:
 lucide-react/dist/esm/icons/lightbulb.js:
+lucide-react/dist/esm/icons/link-2.js:
 lucide-react/dist/esm/icons/link.js:
 lucide-react/dist/esm/icons/list.js:
+lucide-react/dist/esm/icons/loader-circle.js:
 lucide-react/dist/esm/icons/lock.js:
 lucide-react/dist/esm/icons/lock-open.js:
 lucide-react/dist/esm/icons/log-out.js:
+lucide-react/dist/esm/icons/magnet.js:
 lucide-react/dist/esm/icons/map-pin.js:
 lucide-react/dist/esm/icons/message-circle.js:
 lucide-react/dist/esm/icons/message-square.js:
+lucide-react/dist/esm/icons/minus.js:
+lucide-react/dist/esm/icons/network.js:
 lucide-react/dist/esm/icons/palette.js:
 lucide-react/dist/esm/icons/panel-left-open.js:
 lucide-react/dist/esm/icons/pen-line.js:
 lucide-react/dist/esm/icons/pencil.js:
 lucide-react/dist/esm/icons/plus.js:
+lucide-react/dist/esm/icons/printer.js:
+lucide-react/dist/esm/icons/rectangle-horizontal.js:
+lucide-react/dist/esm/icons/redo-2.js:
+lucide-react/dist/esm/icons/rotate-ccw.js:
 lucide-react/dist/esm/icons/search.js:
+lucide-react/dist/esm/icons/separator-vertical.js:
 lucide-react/dist/esm/icons/settings.js:
+lucide-react/dist/esm/icons/shapes.js:
 lucide-react/dist/esm/icons/sliders-horizontal.js:
 lucide-react/dist/esm/icons/sliders-vertical.js:
+lucide-react/dist/esm/icons/spline.js:
+lucide-react/dist/esm/icons/square.js:
 lucide-react/dist/esm/icons/sticky-note.js:
 lucide-react/dist/esm/icons/sun.js:
+lucide-react/dist/esm/icons/swatch-book.js:
 lucide-react/dist/esm/icons/table-2.js:
 lucide-react/dist/esm/icons/trash-2.js:
+lucide-react/dist/esm/icons/type.js:
+lucide-react/dist/esm/icons/undo-2.js:
+lucide-react/dist/esm/icons/unlink-2.js:
 lucide-react/dist/esm/icons/unlink.js:
 lucide-react/dist/esm/icons/upload.js:
 lucide-react/dist/esm/icons/user-plus.js:
 lucide-react/dist/esm/icons/user-round.js:
 lucide-react/dist/esm/icons/user.js:
 lucide-react/dist/esm/icons/users.js:
+lucide-react/dist/esm/icons/workflow.js:
 lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   (**

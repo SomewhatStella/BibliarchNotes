@@ -5,6 +5,18 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { authErrorMessage } from "@/lib/auth/errors";
 
+/** True when this access token came from a password-recovery link in the last 15 minutes. */
+function isFreshRecoverySession(accessToken: string): boolean {
+  try {
+    const part = accessToken.split(".")[1] ?? "";
+    const claims = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "="))) as { amr?: ({ method?: string; timestamp?: number } | string)[] };
+    const now = Date.now() / 1000;
+    return (claims.amr ?? []).some((a) => typeof a === "object" && a.method === "recovery" && typeof a.timestamp === "number" && now - a.timestamp < 15 * 60);
+  } catch {
+    return false;
+  }
+}
+
 /* Where the "reset your password" email lands: choose a new password, then go to your stories. */
 export default function ResetPasswordPage() {
   const [ready, setReady] = useState<"checking" | "ok" | "expired">("checking");
@@ -22,6 +34,15 @@ export default function ResetPasswordPage() {
     if (started.current) return;
     started.current = true;
     const supabase = createClient();
+    // Only a session made BY THIS LINK may change a password. A visitor already signed in as
+    // someone else who opens an expired link must not get a form that changes that other account.
+    // The client can also consume the link by itself on start-up (detectSessionInUrl), so a
+    // PASSWORD_RECOVERY event, or a session whose token says it came from a recovery link just
+    // now, also counts. Any other existing session does not.
+    let recovered = false;
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") recovered = true;
+    });
     // The link signs you in for this one purpose. Emails sent now carry the session after the #
     // (works on any device); older ones carry a ?code= that only works in the browser that asked.
     const query = new URLSearchParams(window.location.search);
@@ -34,24 +55,33 @@ export default function ResetPasswordPage() {
     if (query.get("error_code") || hash.get("error_code")) {
       setWhy(query.get("error_description") || hash.get("error_description"));
       setReady("expired");
+      sub.subscription.unsubscribe();
       return;
     }
     if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    type SignInResult = { data: { session: unknown } | null; error: unknown } | undefined;
     // A used or broken link can leave the auth calls waiting, so give up after 8 seconds.
-    const signIn: Promise<unknown> = access_token && refresh_token
+    const signIn: Promise<SignInResult> = access_token && refresh_token
       ? supabase.auth.setSession({ access_token, refresh_token })
       : tokenHash
         ? supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" })
         : code
           ? supabase.auth.exchangeCodeForSession(code)
-          : Promise.resolve();
+          : Promise.resolve(undefined);
     const check = signIn
-      .catch(() => undefined)
-      .then(() => supabase.auth.getSession())
-      .then(({ data }): "ok" | "expired" => (data.session ? "ok" : "expired"))
+      .catch((): SignInResult => undefined)
+      .then(async (result): Promise<"ok" | "expired"> => {
+        if (result && !result.error && result.data?.session) return "ok";
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) return "expired";
+        return recovered || isFreshRecoverySession(data.session.access_token) ? "ok" : "expired";
+      })
       .catch((): "expired" => "expired");
     const timeout = new Promise<"expired">((done) => setTimeout(() => done("expired"), 8000));
-    Promise.race([check, timeout]).then(setReady);
+    Promise.race([check, timeout]).then((r) => {
+      sub.subscription.unsubscribe();
+      setReady(r);
+    });
   }, []);
 
   async function save(e: React.FormEvent) {
@@ -87,7 +117,7 @@ export default function ResetPasswordPage() {
       {ready === "checking" && <p>One moment…</p>}
       {ready === "expired" && (
         <>
-          <p>This reset link has expired or was already used. Ask for a new one from the sign-in page.</p>
+          <p>This reset link has expired — request a new one from the sign-in page.</p>
           {why && <p className="forgot-note">({why.replace(/\+/g, " ")})</p>}
           <Link href="/login" className="switch-mode">Back to sign in</Link>
         </>

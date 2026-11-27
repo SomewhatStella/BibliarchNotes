@@ -620,6 +620,14 @@ video {
   visibility: hidden;
 }
 
+.collapse {
+  visibility: collapse;
+}
+
+.static {
+  position: static;
+}
+
 .fixed {
   position: fixed;
 }
@@ -632,8 +640,25 @@ video {
   position: relative;
 }
 
+.sticky {
+  position: sticky;
+}
+
+.-inset-1 {
+  inset: -0.25rem;
+}
+
 .inset-0 {
   inset: 0px;
+}
+
+.inset-x-0 {
+  left: 0px;
+  right: 0px;
+}
+
+.-bottom-2 {
+  bottom: -0.5rem;
 }
 
 .-bottom-3 {
@@ -658,6 +683,14 @@ video {
 
 .-top-2\.5 {
   top: -0.625rem;
+}
+
+.-top-7 {
+  top: -1.75rem;
+}
+
+.bottom-12 {
+  bottom: 3rem;
 }
 
 .bottom-2 {
@@ -708,8 +741,16 @@ video {
   top: 50%;
 }
 
+.top-1\/3 {
+  top: 33.333333%;
+}
+
 .top-2 {
   top: 0.5rem;
+}
+
+.top-2\.5 {
+  top: 0.625rem;
 }
 
 .top-3 {
@@ -718,6 +759,10 @@ video {
 
 .top-4 {
   top: 1rem;
+}
+
+.top-\[-2px\] {
+  top: -2px;
 }
 
 .z-10 {
@@ -740,12 +785,34 @@ video {
   z-index: 100;
 }
 
+.z-\[1100\] {
+  z-index: 1100;
+}
+
+.z-\[150\] {
+  z-index: 150;
+}
+
 .z-\[200\] {
   z-index: 200;
 }
 
 .z-\[300\] {
   z-index: 300;
+}
+
+.-m-1 {
+  margin: -0.25rem;
+}
+
+.-mx-1 {
+  margin-left: -0.25rem;
+  margin-right: -0.25rem;
+}
+
+.mx-1 {
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
 }
 
 .mx-3 {
@@ -806,6 +873,14 @@ video {
   margin-left: 0.75rem;
 }
 
+.ml-auto {
+  margin-left: auto;
+}
+
+.mr-1\.5 {
+  margin-right: 0.375rem;
+}
+
 .mr-2\.5 {
   margin-right: 0.625rem;
 }
@@ -842,6 +917,10 @@ video {
   margin-top: 1rem;
 }
 
+.mt-5 {
+  margin-top: 1.25rem;
+}
+
 .mt-6 {
   margin-top: 1.5rem;
 }
@@ -875,6 +954,10 @@ video {
 
 .grid {
   display: grid;
+}
+
+.contents {
+  display: contents;
 }
 
 .hidden {
@@ -969,6 +1052,10 @@ video {
   max-height: 10rem;
 }
 
+.max-h-\[80vh\] {
+  max-height: 80vh;
+}
+
 .max-h-\[85vh\] {
   max-height: 85vh;
 }
@@ -1001,6 +1088,10 @@ video {
   width: 2.5rem;
 }
 
+.w-11 {
+  width: 2.75rem;
+}
+
 .w-12 {
   width: 3rem;
 }
@@ -1025,6 +1116,10 @@ video {
   width: 1rem;
 }
 
+.w-40 {
+  width: 10rem;
+}
+
 .w-5 {
   width: 1.25rem;
 }
@@ -1035,6 +1130,10 @@ video {
 
 .w-6 {
   width: 1.5rem;
+}
+
+.w-60 {
+  width: 15rem;
 }
 
 .w-7 {
@@ -1057,8 +1156,12 @@ video {
   width: 2.25rem;
 }
 
-.w-96 {
-  width: 24rem;
+.w-\[26rem\] {
+  width: 26rem;
+}
+
+.w-\[2px\] {
+  width: 2px;
 }
 
 .w-\[420px\] {
@@ -1067,6 +1170,15 @@ video {
 
 .w-full {
   width: 100%;
+}
+
+.w-max {
+  width: -moz-max-content;
+  width: max-content;
+}
+
+.w-px {
+  width: 1px;
 }
 
 .min-w-0 {
@@ -1085,12 +1197,40 @@ video {
   max-width: 64rem;
 }
 
+.max-w-\[260px\] {
+  max-width: 260px;
+}
+
+.max-w-\[420px\] {
+  max-width: 420px;
+}
+
+.max-w-\[60\%\] {
+  max-width: 60%;
+}
+
 .max-w-\[72px\] {
   max-width: 72px;
 }
 
+.max-w-\[calc\(100\%-24px\)\] {
+  max-width: calc(100% - 24px);
+}
+
+.max-w-\[calc\(100vw-2rem\)\] {
+  max-width: calc(100vw - 2rem);
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
 .max-w-sm {
   max-width: 24rem;
+}
+
+.max-w-xl {
+  max-width: 36rem;
 }
 
 .flex-1 {
@@ -1099,6 +1239,10 @@ video {
 
 .flex-none {
   flex: none;
+}
+
+.shrink {
+  flex-shrink: 1;
 }
 
 .shrink-0 {
@@ -1133,6 +1277,12 @@ video {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.scale-110 {
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
@@ -1151,8 +1301,16 @@ video {
   cursor: crosshair;
 }
 
+.cursor-ew-resize {
+  cursor: ew-resize;
+}
+
 .cursor-grab {
   cursor: grab;
+}
+
+.cursor-ns-resize {
+  cursor: ns-resize;
 }
 
 .cursor-nwse-resize {
@@ -1261,6 +1419,15 @@ video {
   gap: 1.5rem;
 }
 
+.gap-x-3 {
+  -moz-column-gap: 0.75rem;
+       column-gap: 0.75rem;
+}
+
+.gap-y-2 {
+  row-gap: 0.5rem;
+}
+
 .-space-x-1\.5 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-x-reverse: 0;
   margin-right: calc(-0.375rem * var(--tw-space-x-reverse));
@@ -1285,6 +1452,10 @@ video {
   overflow: hidden;
 }
 
+.overflow-visible {
+  overflow: visible;
+}
+
 .overflow-x-auto {
   overflow-x: auto;
 }
@@ -1300,6 +1471,10 @@ video {
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whitespace-nowrap {
   white-space: nowrap;
 }
 
@@ -1319,12 +1494,16 @@ video {
   border-radius: 1.5rem;
 }
 
+.rounded-\[50\%\] {
+  border-radius: 50%;
+}
+
 .rounded-full {
   border-radius: 9999px;
 }
 
 .rounded-lg {
-  border-radius: 0.5rem;
+  border-radius: 10px;
 }
 
 .rounded-md {
@@ -1336,7 +1515,7 @@ video {
 }
 
 .rounded-xl {
-  border-radius: 0.75rem;
+  border-radius: 10px;
 }
 
 .border {
@@ -1345,6 +1524,10 @@ video {
 
 .border-2 {
   border-width: 2px;
+}
+
+.border-\[1\.5px\] {
+  border-width: 1.5px;
 }
 
 .border-b {
@@ -1384,12 +1567,30 @@ video {
   border-color: rgb(46 90 172 / var(--tw-border-opacity, 1));
 }
 
+.border-bibliarch-blue\/25 {
+  border-color: rgb(46 90 172 / 0.25);
+}
+
+.border-bibliarch-rose {
+  --tw-border-opacity: 1;
+  border-color: rgb(199 106 130 / var(--tw-border-opacity, 1));
+}
+
+.border-gold-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(196 154 60 / var(--tw-border-opacity, 1));
+}
+
 .border-gold-500\/40 {
   border-color: rgb(196 154 60 / 0.4);
 }
 
 .border-ink-500\/40 {
   border-color: rgb(var(--editor-ink-500, 122 110 87) / 0.4);
+}
+
+.border-ink-500\/50 {
+  border-color: rgb(var(--editor-ink-500, 122 110 87) / 0.5);
 }
 
 .border-ink-900\/10 {
@@ -1444,6 +1645,19 @@ video {
   background-color: rgb(46 90 172 / 0.05);
 }
 
+.bg-bibliarch-rose {
+  --tw-bg-opacity: 1;
+  background-color: rgb(199 106 130 / var(--tw-bg-opacity, 1));
+}
+
+.bg-bibliarch-rose\/10 {
+  background-color: rgb(199 106 130 / 0.1);
+}
+
+.bg-current {
+  background-color: currentColor;
+}
+
 .bg-editor-raised {
   --tw-bg-opacity: 1;
   background-color: rgb(var(--editor-raised, 255 255 255) / var(--tw-bg-opacity, 1));
@@ -1466,9 +1680,8 @@ video {
   background-color: rgb(196 154 60 / var(--tw-bg-opacity, 1));
 }
 
-.bg-ink-900 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(var(--editor-ink-900, 43 36 22) / var(--tw-bg-opacity, 1));
+.bg-ink-900\/10 {
+  background-color: rgb(var(--editor-ink-900, 43 36 22) / 0.1);
 }
 
 .bg-ink-900\/15 {
@@ -1489,6 +1702,10 @@ video {
 
 .bg-ink-900\/5 {
   background-color: rgb(var(--editor-ink-900, 43 36 22) / 0.05);
+}
+
+.bg-ink-900\/\[0\.03\] {
+  background-color: rgb(var(--editor-ink-900, 43 36 22) / 0.03);
 }
 
 .bg-parchment-50 {
@@ -1523,10 +1740,6 @@ video {
   background-color: rgb(255 255 255 / 0.2);
 }
 
-.bg-white\/80 {
-  background-color: rgb(255 255 255 / 0.8);
-}
-
 .bg-gradient-to-r {
   background-image: linear-gradient(to right, var(--tw-gradient-stops));
 }
@@ -1539,6 +1752,18 @@ video {
 
 .to-blue-600 {
   --tw-gradient-to: #2563eb var(--tw-gradient-to-position);
+}
+
+.fill-ink-500 {
+  fill: rgb(var(--editor-ink-500, 122 110 87) / 1);
+}
+
+.fill-ink-700 {
+  fill: rgb(var(--editor-ink-700, 74 64 48) / 1);
+}
+
+.fill-ink-900 {
+  fill: rgb(var(--editor-ink-900, 43 36 22) / 1);
 }
 
 .object-cover {
@@ -1646,11 +1871,6 @@ video {
   padding-bottom: 2.5rem;
 }
 
-.py-12 {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
-}
-
 .py-2 {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
@@ -1676,6 +1896,10 @@ video {
   padding-bottom: 1.5rem;
 }
 
+.pb-1 {
+  padding-bottom: 0.25rem;
+}
+
 .pb-2 {
   padding-bottom: 0.5rem;
 }
@@ -1684,12 +1908,32 @@ video {
   padding-bottom: 0.625rem;
 }
 
+.pb-3 {
+  padding-bottom: 0.75rem;
+}
+
+.pl-2\.5 {
+  padding-left: 0.625rem;
+}
+
 .pl-8 {
   padding-left: 2rem;
 }
 
+.pr-1\.5 {
+  padding-right: 0.375rem;
+}
+
 .pr-2 {
   padding-right: 0.5rem;
+}
+
+.pt-0\.5 {
+  padding-top: 0.125rem;
+}
+
+.pt-1 {
+  padding-top: 0.25rem;
 }
 
 .pt-2\.5 {
@@ -1782,6 +2026,10 @@ video {
   font-size: 18px;
 }
 
+.text-\[20px\] {
+  font-size: 20px;
+}
+
 .text-\[9\.5px\] {
   font-size: 9.5px;
 }
@@ -1817,8 +2065,16 @@ video {
   text-transform: uppercase;
 }
 
+.lowercase {
+  text-transform: lowercase;
+}
+
 .capitalize {
   text-transform: capitalize;
+}
+
+.italic {
+  font-style: italic;
 }
 
 .leading-relaxed {
@@ -1827,6 +2083,10 @@ video {
 
 .leading-snug {
   line-height: 1.375;
+}
+
+.tracking-\[0\.16em\] {
+  letter-spacing: 0.16em;
 }
 
 .tracking-\[0\.18em\] {
@@ -1886,6 +2146,14 @@ video {
   color: rgb(var(--editor-ink-900, 43 36 22) / var(--tw-text-opacity, 1));
 }
 
+.text-ink-900\/10 {
+  color: rgb(var(--editor-ink-900, 43 36 22) / 0.1);
+}
+
+.text-ink-900\/15 {
+  color: rgb(var(--editor-ink-900, 43 36 22) / 0.15);
+}
+
 .text-red-700 {
   --tw-text-opacity: 1;
   color: rgb(185 28 28 / var(--tw-text-opacity, 1));
@@ -1906,6 +2174,10 @@ video {
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
+.line-through {
+  text-decoration-line: line-through;
+}
+
 .underline-offset-2 {
   text-underline-offset: 2px;
 }
@@ -1919,12 +2191,18 @@ video {
   accent-color: #2E5AAC;
 }
 
-.opacity-0 {
-  opacity: 0;
-}
-
 .opacity-30 {
   opacity: 0.3;
+}
+
+.opacity-80 {
+  opacity: 0.8;
+}
+
+.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
 .shadow-2xl {
@@ -1997,6 +2275,10 @@ video {
   --tw-ring-color: rgb(46 90 172 / var(--tw-ring-opacity, 1));
 }
 
+.ring-bibliarch-blue\/40 {
+  --tw-ring-color: rgb(46 90 172 / 0.4);
+}
+
 .ring-gold-500 {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(196 154 60 / var(--tw-ring-opacity, 1));
@@ -2031,12 +2313,6 @@ video {
   backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
 }
 
-.transition {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
 .transition-shadow {
   transition-property: box-shadow;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -2051,6 +2327,11 @@ video {
 
 :root {
   color-scheme: light;
+  /* One type family across Home, Notes and Books: the serif for headings, the system
+     sans for everything else (including small caps labels that used to be monospace). */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-mono: "Segoe UI", Arial, sans-serif;
   /* The story's palette (lib/color-palette.ts) overwrites these at runtime
      via applyPaletteToDOM — these are just sane defaults before it loads or
      for stories that never set one. "Main color" for nodes; a node's own
@@ -2059,6 +2340,12 @@ video {
   --color-node-text: #2b2416;
   --color-canvas-bg: #f5f6f9;
   --color-connection-default: #2e5aac;
+}
+
+/* Big serif headings read lighter, as on Home and Books. */
+
+:is(h1, h2).font-display {
+  font-weight: 500;
 }
 
 /* Without this, nothing stops the document itself from growing past the
@@ -2216,8 +2503,9 @@ button, a[href], summary, .cursor-pointer {
   cursor: var(--cursor-grabbing);
 }
 
-.last\:border-0:last-child {
-  border-width: 0px;
+.focus-within\:border-bibliarch-blue:focus-within {
+  --tw-border-opacity: 1;
+  border-color: rgb(46 90 172 / var(--tw-border-opacity, 1));
 }
 
 .hover\:border-gold-500:hover {
@@ -2233,6 +2521,19 @@ button, a[href], summary, .cursor-pointer {
   border-color: rgb(var(--editor-ink-900, 43 36 22) / 0.2);
 }
 
+.hover\:border-ink-900\/25:hover {
+  border-color: rgb(var(--editor-ink-900, 43 36 22) / 0.25);
+}
+
+.hover\:border-transparent:hover {
+  border-color: transparent;
+}
+
+.hover\:bg-bibliarch-blue:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(46 90 172 / var(--tw-bg-opacity, 1));
+}
+
 .hover\:bg-bibliarch-blue\/15:hover {
   background-color: rgb(46 90 172 / 0.15);
 }
@@ -2241,9 +2542,18 @@ button, a[href], summary, .cursor-pointer {
   background-color: rgb(199 106 130 / 0.15);
 }
 
+.hover\:bg-bibliarch-rose\/20:hover {
+  background-color: rgb(199 106 130 / 0.2);
+}
+
 .hover\:bg-blue-50:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1));
 }
 
 .hover\:bg-ink-900\/10:hover {
@@ -2274,6 +2584,11 @@ button, a[href], summary, .cursor-pointer {
   color: rgb(199 106 130 / var(--tw-text-opacity, 1));
 }
 
+.hover\:text-gold-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(168 126 40 / var(--tw-text-opacity, 1));
+}
+
 .hover\:text-ink-900:hover {
   --tw-text-opacity: 1;
   color: rgb(var(--editor-ink-900, 43 36 22) / var(--tw-text-opacity, 1));
@@ -2282,6 +2597,11 @@ button, a[href], summary, .cursor-pointer {
 .hover\:text-red-600:hover {
   --tw-text-opacity: 1;
   color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
 .hover\:underline:hover {
@@ -2324,20 +2644,45 @@ button, a[href], summary, .cursor-pointer {
   cursor: grabbing;
 }
 
+.disabled\:cursor-default:disabled {
+  cursor: default;
+}
+
+.disabled\:opacity-30:disabled {
+  opacity: 0.3;
+}
+
+.disabled\:opacity-35:disabled {
+  opacity: 0.35;
+}
+
 .disabled\:opacity-40:disabled {
   opacity: 0.4;
+}
+
+.disabled\:opacity-45:disabled {
+  opacity: 0.45;
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
 }
 
 .disabled\:opacity-60:disabled {
   opacity: 0.6;
 }
 
-.group:hover .group-hover\:text-ink-500\/60 {
-  color: rgb(var(--editor-ink-500, 122 110 87) / 0.6);
+.disabled\:hover\:bg-transparent:hover:disabled {
+  background-color: transparent;
 }
 
-.group:hover .group-hover\:opacity-100 {
-  opacity: 1;
+.disabled\:hover\:text-ink-500:hover:disabled {
+  --tw-text-opacity: 1;
+  color: rgb(var(--editor-ink-500, 122 110 87) / var(--tw-text-opacity, 1));
+}
+
+.group:hover .group-hover\:text-ink-500\/60 {
+  color: rgb(var(--editor-ink-500, 122 110 87) / 0.6);
 }
 
 .peer:checked ~ .peer-checked\:border-current {
@@ -2354,6 +2699,18 @@ button, a[href], summary, .cursor-pointer {
 
 .peer:focus-visible ~ .peer-focus-visible\:outline-offset-2 {
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe\:transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  .motion-safe\:duration-200 {
+    transition-duration: 200ms;
+  }
 }
 
 @media (min-width: 640px) {
@@ -2375,6 +2732,14 @@ button, a[href], summary, .cursor-pointer {
 }
 
 @media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:p-8 {
+    padding: 2rem;
+  }
+
   .md\:px-12 {
     padding-left: 3rem;
     padding-right: 3rem;

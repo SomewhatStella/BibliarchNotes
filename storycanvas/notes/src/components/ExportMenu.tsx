@@ -2,13 +2,22 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Download, FileText, ImageDown, Loader2 } from "lucide-react";
+import { Download, FileText, FileType2, Hash, ImageDown, Loader2, Printer } from "lucide-react";
+import type { ExportFormat } from "@/lib/export";
+import "./export-menu.css";
 import { useEscape } from "@/lib/use-escape";
 
-/** The toolbar's Export button: a picture of this board (to post anywhere) or the whole story as text. */
-export default function ExportMenu({ onPicture, onText }: { onPicture: () => Promise<string | null>; onText?: () => void }) {
+const STORY_FORMATS: { format: ExportFormat; icon: typeof FileText; title: string; hint: string }[] = [
+  { format: "docx", icon: FileType2, title: "Word document", hint: ".docx with headings, lists and tables. Opens in Word, Google Docs and Pages" },
+  { format: "pdf", icon: Printer, title: "PDF", hint: "Formatted and ready to print. Choose “Save as PDF” in the print window" },
+  { format: "md", icon: Hash, title: "Markdown", hint: ".md for Obsidian, Notion, GitHub and other writing apps" },
+  { format: "txt", icon: FileText, title: "Plain text", hint: ".txt that opens anywhere" },
+];
+
+/** The toolbar's Export button: a picture of this board (to post anywhere) or the whole story as a document. */
+export default function ExportMenu({ onPicture, onStory }: { onPicture: () => Promise<string | null>; onStory?: (format: ExportFormat) => Promise<string> }) {
   const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<ExportFormat | "png" | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -43,14 +52,27 @@ export default function ExportMenu({ onPicture, onText }: { onPicture: () => Pro
   }, [note]);
 
   async function picture() {
-    setBusy(true);
+    setBusy("png");
     try {
       setNote(await onPicture());
       setOpen(false);
     } catch {
       setNote("Couldn't make the picture. Try again in a moment.");
     } finally {
-      setBusy(false);
+      setBusy(null);
+    }
+  }
+
+  async function story(format: ExportFormat) {
+    if (!onStory) return;
+    setBusy(format);
+    try {
+      setNote(await onStory(format));
+      setOpen(false);
+    } catch {
+      setNote("Couldn't export the story. Check your connection and try again.");
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -67,29 +89,28 @@ export default function ExportMenu({ onPicture, onText }: { onPicture: () => Pro
         <Download size={16} />
       </button>
       {open && at && createPortal(
-        <div ref={menu} role="menu" style={{ position: "fixed", top: at.top, right: at.right }} className="pop-in emboss z-[300] w-64 rounded-xl p-1.5">
-          <button role="menuitem" disabled={busy} onClick={picture} className="export-item">
-            {busy ? <Loader2 size={16} className="animate-spin" /> : <ImageDown size={16} />}
+        <div ref={menu} role="menu" style={{ position: "fixed", top: at.top, right: at.right }} className="pop-in emboss z-[300] w-72 rounded-xl p-1.5">
+          <p className="export-group">This board</p>
+          <button role="menuitem" disabled={!!busy} onClick={picture} className="export-item">
+            {busy === "png" ? <Loader2 size={16} className="animate-spin" /> : <ImageDown size={16} />}
             <span>
-              <strong>Save as a picture</strong>
-              <small>This board as a PNG, ready to post or send</small>
+              <strong>Picture</strong>
+              <small>A PNG of this board, ready to post or send</small>
             </span>
           </button>
-          {onText && (
-            <button
-              role="menuitem"
-              onClick={() => {
-                setOpen(false);
-                onText();
-              }}
-              className="export-item"
-            >
-              <FileText size={16} />
-              <span>
-                <strong>Download as text</strong>
-                <small>Every board in the story, as a .txt file</small>
-              </span>
-            </button>
+          {onStory && (
+            <>
+              <p className="export-group">The whole story, every board and folder</p>
+              {STORY_FORMATS.map(({ format, icon: Icon, title, hint }) => (
+                <button key={format} role="menuitem" disabled={!!busy} onClick={() => story(format)} className="export-item">
+                  {busy === format ? <Loader2 size={16} className="animate-spin" /> : <Icon size={16} />}
+                  <span>
+                    <strong>{title}</strong>
+                    <small>{hint}</small>
+                  </span>
+                </button>
+              ))}
+            </>
           )}
         </div>,
         document.body,

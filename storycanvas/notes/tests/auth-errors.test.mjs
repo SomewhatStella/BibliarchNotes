@@ -20,3 +20,8 @@ test('leaked passwords, same password, reauthentication and lost sessions get cl
   assert.match(E.authErrorMessage({name:'AuthSessionMissingError',message:'Auth session missing!'}),/sign-in has expired/);
   assert.match(E.authErrorMessage({message:'{"bad":"json"}'}),/couldn't reach the server/);
 });
+test('a taken username (Supabase 500 "Database error saving new user") says so, not "check your connection"',()=>{
+  const m=E.authErrorMessage({status:500,code:'unexpected_failure',message:'Database error saving new user'});
+  assert.equal(m,'That username is already taken. Try another.');
+  assert.match(E.authErrorMessage({status:502,message:'Bad gateway'}),/couldn't reach the server/);
+});

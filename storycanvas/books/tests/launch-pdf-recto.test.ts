@@ -4,6 +4,8 @@ import type {PublishBook} from '../src/publishing';
 
 const mocks = vi.hoisted(() => ({launch: vi.fn()}));
 vi.mock('playwright', () => ({chromium: {launch: mocks.launch}}));
+// Sign-in and the per-writer render limit are covered in render-auth.test.ts; these tests exercise rendering.
+vi.mock('../src/render-auth',()=>({renderUser:async()=>({userId:'test-writer'}),takeRender:()=>null}));
 beforeEach(() => { vi.resetModules(); vi.resetAllMocks(); });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 const book = (format: Partial<PublishBook['format']> = {}, toc = false): PublishBook => ({

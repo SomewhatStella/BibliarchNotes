@@ -29,3 +29,11 @@ export function relativeDay(iso: string | null | undefined): string {
   if (d < 365) return `${Math.floor(d / 30)} mo ago`;
   return `${Math.floor(d / 365)} yr ago`;
 }
+
+/** The profile fields the admin home needs to name people and honour "leave out people I've marked". */
+export interface AdminPerson {
+  id: string;
+  username: string | null;
+  email: string | null;
+  classification: string | null;
+}

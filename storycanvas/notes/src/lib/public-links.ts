@@ -4,7 +4,8 @@ import { createClient } from "@/lib/supabase/client";
 import type { CanvasRow } from "@/lib/types";
 
 export interface PublicStory {
-  id: string;
+  /** Only from the pre-20261127010000 public_story(); the viewer doesn't need the real id. */
+  id?: string;
   title: string;
   author: string | null;
   canvases: CanvasRow[];

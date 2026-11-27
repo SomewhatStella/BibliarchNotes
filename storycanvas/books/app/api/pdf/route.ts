@@ -2,6 +2,7 @@ import {PDFDocument} from "pdf-lib";
 import type {Browser} from "playwright-core";
 import {launchBrowser} from "../../../src/server-browser";
 import {withServerFonts} from "../../../src/server-fonts";
+import {renderUser, takeRender} from "../../../src/render-auth";
 import {
   assertPublishBook,
   buildPrintHtml,
@@ -20,6 +21,9 @@ export async function POST(request: Request): Promise<Response> {
   try { originHost = origin ? new URL(origin).host : ""; } catch { originHost = "invalid"; }
   if ((origin && originHost !== host) || request.headers.get("sec-fetch-site") === "cross-site")
     return Response.json({ error: "Cross-origin PDF requests are not allowed." }, { status: 403 });
+  // Only signed-in writers may start a (slow, costly) Chromium render.
+  const user = await renderUser(request);
+  if (user instanceof Response) return user;
   if (Number(request.headers.get("content-length") ?? 0) > MAX_PUBLISH_BYTES)
     return Response.json(
       { error: "Book exceeds 12 MiB limit" },
@@ -61,6 +65,8 @@ export async function POST(request: Request): Promise<Response> {
       { error: "Another PDF is rendering; please retry." },
       { status: 429 },
     );
+  const limited = takeRender("pdf", user.userId);
+  if (limited) return limited;
   active = true;
   let browser: Browser | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -123,13 +129,18 @@ export async function POST(request: Request): Promise<Response> {
     });
   } catch (e) {
     console.error("PDF export:", e);
-    return Response.json(
-      {
-        error:
-          "PDF rendering failed. Verify images and local Playwright Chromium installation.",
-      },
-      { status: 500 },
-    );
+    // Say which part failed, in words a writer can act on (never internal paths or stack text).
+    const why = String((e as Error)?.message ?? e);
+    const error = /timed out/i.test(why)
+      ? (book as { format?: { recto?: boolean } } | undefined)?.format?.recto
+        ? "Your book took too long to turn into a PDF. Long books with \"chapters start on a right-hand page\" are slow to build: turn that off and try again, or export a few chapters at a time."
+        : "Your book took too long to turn into a PDF. Try again in a minute, or export a few chapters at a time."
+      : /font/i.test(why)
+        ? "One of the fonts in your book couldn't be loaded. If you uploaded your own font, try re-uploading it or switching to a built-in font."
+        : /decod|image|EncodingError/i.test(why)
+          ? "One of the pictures in your book couldn't be read. Try replacing it with a PNG or JPEG and export again."
+          : "Your book couldn't be made into a PDF just now. Please try again in a minute.";
+    return Response.json({ error }, { status: 500 });
   } finally {
     if (timer) clearTimeout(timer);
     let cleanupTimer: ReturnType<typeof setTimeout> | undefined;

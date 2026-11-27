@@ -5,6 +5,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import type { StoryNode } from "@/lib/types";
 import { flatToPoints, smoothPath } from "@/lib/drawing";
 import type { BoardActions, LockedNodeInfo } from "./CanvasView";
+import { displayZIndex } from "@/lib/board-layout";
 
 /** What NodeCard hands to the card types that draw their own chrome (drawings, shapes). */
 export interface OwnChromeCardProps {
@@ -42,7 +43,7 @@ export default function DrawingCard({ node, selected, actions, onMouseDownMove, 
       data-node-id={node.id}
       data-selected={selected || undefined}
       className="absolute"
-      style={{ left: node.x, top: node.y, width: node.width, height: node.height, zIndex: selected ? 50 : node.zIndex ?? 1, pointerEvents: "none" }}
+      style={{ left: node.x, top: node.y, width: node.width, height: node.height, zIndex: selected ? 50 : displayZIndex(node.zIndex), pointerEvents: "none" }}
     >
       <svg width={node.width} height={node.height} className="absolute left-0 top-0 overflow-visible">
         {paths.map((s) => (
