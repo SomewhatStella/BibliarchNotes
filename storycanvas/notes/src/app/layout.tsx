@@ -4,6 +4,7 @@ import "./site-theme.css";
 import "./board-theme.css";
 import "./feedback.css";
 import "./retention.css";
+import "./prompt-dialog.css";
 import { ThemeBootstrap } from "../components/ThemeToggle";
 import { ActivityPing } from "../components/ActivityPing";
 import { VisitPing } from "../components/VisitPing";

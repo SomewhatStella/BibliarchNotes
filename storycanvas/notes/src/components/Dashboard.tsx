@@ -11,9 +11,9 @@ import { tidyTemplateNodes } from "@/lib/board-templates";
 import { signOut } from "@/lib/auth/actions";
 import { getMyInvitations, acceptInvitation, declineInvitation, leaveCollaboration, type MyInvitation } from "@/lib/collaboration";
 import type { Story } from "@/lib/types";
-import { newNode } from "@/lib/node-factory";
 import { readLastUsed, saveProgress, type Prompt } from "@/lib/retention";
 import { AccountStreak, DailyPrompt } from "./Streak";
+import AddPromptDialog from "./AddPromptDialog";
 
 export default function Dashboard({ userId, username }: { userId: string; username: string }) {
   const router = useRouter();
@@ -29,6 +29,8 @@ export default function Dashboard({ userId, username }: { userId: string; userna
   // The story waiting on "are you sure?" — a real dialog, not a hover-only link nobody found.
   const [confirmDelete, setConfirmDelete] = useState<Story | null>(null);
   const [deleting, setDeleting] = useState(false);
+  // Today's prompt waiting on "which story, which section?".
+  const [addingPrompt, setAddingPrompt] = useState<Prompt | null>(null);
 
   async function refresh() {
     const supabase = createClient();
@@ -82,7 +84,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     }
   }
 
-  async function createStory(opts?: { title?: string; templateId?: string; prompt?: Prompt }) {
+  async function createStory(opts?: { title?: string; templateId?: string }) {
     if (starting) return;
     // A title is optional; an empty one used to make the Create button silently do nothing.
     const trimmed = (opts?.title ?? title).trim() || (stories?.length ? "Untitled story" : "My first story");
@@ -101,12 +103,10 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     }
     // Same as storycanvas: a template's boards are written before the story opens.
     const template = storyTemplates.find((t) => t.id === chosen);
-    // "Start a story with today's prompt": the prompt waits on the board as a note.
-    const promptNotes = opts?.prompt ? [newNode("text", { text: `Today\u2019s prompt (${opts.prompt.kind.toLowerCase()})`, content: opts.prompt.text, x: 80, y: 80 })] : [];
-    if (template && (template.nodes.length || promptNotes.length)) {
+    if (template && template.nodes.length) {
       const rows = [
         // Tidied for the new Notes card sizes, and without linking arrows.
-        { story_id: data.id, canvas_type: "main", nodes: [...tidyTemplateNodes(template.nodes), ...promptNotes], connections: [] },
+        { story_id: data.id, canvas_type: "main", nodes: tidyTemplateNodes(template.nodes), connections: [] },
         ...Object.entries(template.subCanvases ?? {}).map(([canvas_type, c]) => ({ story_id: data.id, canvas_type, nodes: tidyTemplateNodes(c.nodes), connections: [] })),
       ];
       const { error: tplError } = await supabase.from("canvas_data").upsert(rows as never, { onConflict: "story_id,canvas_type" });
@@ -211,8 +211,8 @@ export default function Dashboard({ userId, username }: { userId: string; userna
             })()}
             <DailyPrompt
               action={(p) => (
-                <button type="button" disabled={starting} className="retention-btn is-primary" onClick={() => createStory({ title: "Story from today\u2019s prompt", templateId: "blank", prompt: p })}>
-                  {starting ? "Opening\u2026" : "Start a story with it"}
+                <button type="button" className="retention-btn is-primary" aria-haspopup="dialog" onClick={() => setAddingPrompt(p)}>
+                  <Plus size={14} /> Add to a story
                 </button>
               )}
             />
@@ -319,6 +319,16 @@ export default function Dashboard({ userId, username }: { userId: string; userna
           )}
         </div>
 
+
+        {addingPrompt && stories && (
+          <AddPromptDialog
+            prompt={addingPrompt}
+            stories={stories}
+            onClose={() => setAddingPrompt(null)}
+            // Relative to the Notes basePath, like every other router.push here.
+            onConfirm={(href) => router.push(href)}
+          />
+        )}
 
         {confirmDelete && (
           <div className="fixed inset-0 z-[200] flex items-center justify-center bg-ink-900/15" onClick={() => !deleting && setConfirmDelete(null)}>

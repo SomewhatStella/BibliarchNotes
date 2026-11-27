@@ -19,7 +19,8 @@ export interface BoardActions {
   resizeNode: (id: string, w: number, h: number) => void;
   editNode: (id: string, patch: Partial<StoryNode>) => void;
   deleteNode: (id: string) => void;
-  openNode: (node: StoryNode) => void;
+  /** Resolves once a board opened for the first time has been fetched (and given its template). */
+  openNode: (node: StoryNode) => void | Promise<unknown>;
   addConnection: (from: string, to: string, type: ConnectionType) => void;
   deleteConnection: (id: string) => void;
   addMemberToList: (listId: string, type: NodeType) => void;

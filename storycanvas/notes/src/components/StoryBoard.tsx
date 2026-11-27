@@ -42,6 +42,7 @@ import EmptyBoardHint from "./EmptyBoardHint";
 import { boardPicture, downloadBlob, safeFileName } from "@/lib/board-image";
 import { storyTemplates } from "@/lib/story-templates";
 import { tidyTemplateNodes } from "@/lib/board-templates";
+import { findBoardPath, promptGuardKey, promptNoteTitle } from "@/lib/prompt-target";
 
 type Crumb = { canvasType: string; label: string };
 
@@ -343,6 +344,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
       if (node.type !== "folder" && node.type !== "character" && node.type !== "location" && !(node.type === "event" && node.linkedCanvasId)) return;
       // Legacy Storycanvas uses stable type-canvas-node IDs without links.
       const canvasType = node.linkedCanvasId || `${node.type}-canvas-${node.id}`;
+      let opened: Promise<boolean> | undefined;
       if (!store.canvases[canvasType]) {
         store.ensureCanvas(canvasType);
         // "Not in my store" isn't "never made": a collaborator may have made it
@@ -351,14 +353,16 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
         // board so two people opening it at once can't stack two templates.
         const key = readOnly ? null : boardTemplateKey(canvasType, node);
         freshlyOpened.current = canvasType;
-        store.syncBoard(canvasType, key ? () => instantiateBoardTemplate(key, canvasType) : null).then((filled) => {
+        opened = store.syncBoard(canvasType, key ? () => instantiateBoardTemplate(key, canvasType) : null).then((filled) => {
           if (filled) broadcastCurrent(canvasType);
+          return filled;
         });
       }
       setCrumbs((cr) => [...cr, { canvasType, label: node.text || node.title || "Untitled" }]);
       setSelectedId(null);
       setSelectedConnId(null);
       setInspectorAnchor(null);
+      return opened;
     },
     addConnection(from, to, type: ConnectionType) {
       if (readOnly) return;
@@ -517,9 +521,9 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     const zoom = ground.clientWidth / Math.max(1, vp.width);
     requestAnimationFrame(() => ground.scrollTo({left: Math.max(0, (spot.x - 40) * zoom), top: Math.max(0, (spot.y - 40) * zoom), behavior: "smooth"}));
   }
-  function addNode(type: NodeType) {
+  function addNode(type: NodeType, props?: Partial<StoryNode>) {
     if (!currentCanvas || readOnly) return;
-    const node = onTop(newNode(type));
+    const node = onTop(newNode(type, props));
     Object.assign(node, insertionPosition(node));
     if (type === "line") {
       // A 200px arrow across the middle of the view; drag its three handles to bend and aim it.
@@ -711,6 +715,66 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, selectedConnId, currentCanvasType, readOnly]);
+
+  // ── today's prompt from the dashboard ("Add to a story") ─────────────
+  // /story/<id>?prompt=…&promptKind=…&board=<canvas_type>: once the story and the role have loaded,
+  // open that section the way clicking through its cards would, then add the prompt there as a note.
+  const actionsRef = useRef(actions);
+  actionsRef.current = actions;
+  const addNodeRef = useRef(addNode);
+  addNodeRef.current = addNode;
+  const promptHandled = useRef(false);
+  const [promptDrop, setPromptDrop] = useState<{ canvasType: string; title: string; text: string; notice?: string } | null>(null);
+  useEffect(() => {
+    if (promptHandled.current || store.loading || store.loadError || !access) return;
+    const params = new URLSearchParams(window.location.search);
+    const text = params.get("prompt")?.trim();
+    if (!text) return;
+    promptHandled.current = true;
+    const board = params.get("board") || "main";
+    const title = promptNoteTitle(params.get("promptKind") || "Writing");
+    // A refresh (or Back) must not add it again.
+    router.replace(`/story/${storyId}`);
+    if (readOnly) {
+      setDropNotice({ text: "You can only view this story, so today\u2019s prompt wasn\u2019t added.", stepId: null });
+      return;
+    }
+    // Strict mode, or the effect running twice: the same prompt goes on the same board once.
+    const key = promptGuardKey(storyId, board, text);
+    try {
+      if (sessionStorage.getItem(key)) {
+        setDropNotice({ text: "Today’s prompt is already in that section.", stepId: null });
+        return;
+      }
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch {
+      /* storage blocked: the ref above still stops a second add in this page */
+    }
+    void (async () => {
+      let path = findBoardPath(useCanvasStore.getState().canvases, board);
+      // Every board is loaded up front, but one a collaborator made since then isn't in memory yet.
+      if (!path) {
+        await useCanvasStore.getState().loadStory(storyId);
+        path = findBoardPath(useCanvasStore.getState().canvases, board);
+      }
+      setCrumbs((cr) => cr.slice(0, 1));
+      let opened: unknown;
+      for (const node of path ?? []) opened = actionsRef.current.openNode(node);
+      await opened; // a never-opened section gets its template before the note lands
+      setPromptDrop({ canvasType: path ? board : "main", title, text, notice: path ? undefined : "That section wasn\u2019t found, so the prompt is on the main board." });
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store.loading, store.loadError, access, readOnly]);
+  // Added once that board is on screen and has reported its view, so the note lands in the middle of it.
+  useEffect(() => {
+    if (!promptDrop || currentCanvasType !== promptDrop.canvasType || !currentCanvas) return;
+    const t = setTimeout(() => {
+      addNodeRef.current("text", { text: promptDrop.title, content: promptDrop.text });
+      if (promptDrop.notice) setDropNotice({ text: promptDrop.notice, stepId: null });
+      setPromptDrop(null);
+    }, 80);
+    return () => clearTimeout(t);
+  }, [promptDrop, currentCanvasType, currentCanvas]);
 
   if (kicked) {
     return (
