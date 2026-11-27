@@ -246,6 +246,26 @@ export function assertPublishBook(
     }
   }
 }
+/**
+ * The per-selection font, size and colour the editor toolbar sets ($patchStyleText writes them
+ * to a text node's `style`). Only those three properties, and only plain values, are kept.
+ */
+const TEXT_STYLE: Record<string, RegExp> = {
+  "font-size": /^\d{1,3}(?:\.\d{1,3})?(?:px|pt|em|rem|%)$/,
+  "font-family": /^[\w ,'"-]{1,120}$/,
+  color: /^(?:#[0-9a-f]{3,8}|rgba?\(\s*[\d.]+%?\s*,\s*[\d.]+%?\s*,\s*[\d.]+%?\s*(?:,\s*[\d.]+%?\s*)?\)|[a-z]{3,20})$/i,
+};
+export function textStyle(style: unknown): string {
+  if (typeof style !== "string" || !style) return "";
+  const out: string[] = [];
+  for (const part of style.split(";")) {
+    const i = part.indexOf(":");
+    if (i < 0) continue;
+    const key = part.slice(0, i).trim().toLowerCase(), value = part.slice(i + 1).trim();
+    if (TEXT_STYLE[key]?.test(value) && !/^(?:inherit|initial|unset)$/i.test(value)) out.push(`${key}:${value}`);
+  }
+  return out.join(";");
+}
 function lexical(n: any): string {
   if (!n) return "";
   if (n.type === "text") {
@@ -258,7 +278,8 @@ function lexical(n: any): string {
     if (f & 16) t = `<code>${t}</code>`;
     if (f & 32) t = `<sub>${t}</sub>`;
     if (f & 64) t = `<sup>${t}</sup>`;
-    return t;
+    const css = textStyle(n.style);
+    return css ? `<span style="${esc(css)}">${t}</span>` : t;
   }
   if (n.type === "linebreak") return "<br />";
   if (n.type === "tab") return "	";
