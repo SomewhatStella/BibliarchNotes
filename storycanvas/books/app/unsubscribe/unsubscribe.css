@@ -1,0 +1,12 @@
+.unsubscribe-page{display:grid;place-items:center;min-height:calc(100dvh - 110px);padding:32px 16px;background:var(--ui-surface,#fdfbf4);color:var(--ui-ink,#2b2416);font-family:var(--ui-font,'Segoe UI',Arial,sans-serif)}
+.unsubscribe-card{width:min(100%,440px);box-sizing:border-box;padding:32px;border:1px solid var(--ui-line,#e5dcc7);border-radius:20px;background:var(--ui-raised,#fff);box-shadow:var(--ui-shadow,0 12px 38px #2b241618)}
+.unsubscribe-eyebrow{margin:0;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:var(--ui-accent,#2e5aac)}
+.unsubscribe-card h1{margin:14px 0 8px;font:400 30px/1.15 var(--ui-serif,Georgia,serif);letter-spacing:-.4px}
+.unsubscribe-card p{margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--ui-muted,#7a6e57)}
+.unsubscribe-card a{color:var(--ui-accent,#2e5aac);font-weight:600}
+.unsubscribe-primary{width:100%;min-height:46px;border:0;border-radius:10px;background:var(--ui-accent,#2e5aac);color:var(--ui-on-accent,#fff);font:600 15px system-ui,sans-serif;cursor:pointer}
+.unsubscribe-primary:disabled{opacity:.6;cursor:default}
+.unsubscribe-primary:focus-visible{outline:3px solid #737cc5;outline-offset:2px}
+.unsubscribe-card .unsubscribe-secondary{display:inline-block;margin-top:4px;text-decoration:none}
+.unsubscribe-error{padding:10px 12px;border-radius:8px;color:#ac3e4b!important;background:color-mix(in srgb,#ac3e4b 12%,transparent)}
+@media(max-width:420px){.unsubscribe-card{padding:24px 20px}.unsubscribe-card h1{font-size:26px}}

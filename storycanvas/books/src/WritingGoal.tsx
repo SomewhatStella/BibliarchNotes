@@ -1,6 +1,8 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {GOAL_CHOICES} from './goals';
+import {AccountStreak} from './Streak';
+import {sharedAuth} from './shared-auth';
 
 function Ring({value, size = 18}: {value: number; size?: number}) {
   const r = size / 2 - 2, c = 2 * Math.PI * r, v = Math.max(0, Math.min(1, value));
@@ -25,8 +27,9 @@ export function GoalChip({goal, words, streak, setGoal}: {goal: number; words: n
   return <div className="goal-chip" ref={ref}>
     <button aria-haspopup="dialog" aria-expanded={open} title="Daily writing goal" onClick={() => setOpen(o => !o)}>
       {goal > 0 ? <><Ring value={words / goal}/><span>Today <b>{words.toLocaleString()}</b> / {goal.toLocaleString()} words</span></> : <span>Today {words.toLocaleString()} words</span>}
-      {streak > 0 && <span className="goal-streak" title={`${streak} ${streak === 1 ? 'day' : 'days'} in a row`}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>{streak} {streak === 1 ? 'day' : 'days'}</span>}
     </button>
+    {/* Signed in: the account streak (every device, Notes too). Guests keep this device's goal streak. */}
+    <AccountStreak getClient={sharedAuth} placement="up" showPrompt fallback={streak > 0 && <span className="goal-streak" title={`Daily goal met ${streak} ${streak === 1 ? 'day' : 'days'} in a row`}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>{streak} {streak === 1 ? 'day' : 'days'}</span>}/>
     {open && <div className="goal-pop" role="dialog" aria-label="Daily writing goal">
       <strong>Daily writing goal</strong>
       <div className="goal-options">{GOAL_CHOICES.map(n => <button key={n} aria-pressed={goal === n} onClick={() => { setGoal(n); setOpen(false); }}>{n ? n.toLocaleString() : 'Off'}</button>)}</div>

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { CheckCircle, XCircle, Loader2, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { acceptShareInvite } from "@/lib/collaboration";
+import { signedOutEntry } from "@/lib/auth/entry";
+import { readHasAccount } from "@/lib/auth/has-account";
 
 export default function JoinPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
@@ -18,7 +20,7 @@ export default function JoinPage({ params }: { params: Promise<{ token: string }
       const supabase = createClient();
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) {
-        router.push(`/login?returnUrl=${encodeURIComponent(`/join/${token}`)}`);
+        router.push(signedOutEntry(readHasAccount(), `/join/${token}`));
         return;
       }
       setStatus("joining");

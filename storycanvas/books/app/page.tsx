@@ -1,6 +1,7 @@
 import './home.css';
 import './tutorials.css';
 import HomeTutorials from '../src/HomeTutorials';
+import HomeContinue from '../src/HomeContinue';
 import {JsonLd, SiteLinks, SITE_URL} from '../src/SeoPage';
 
 export const metadata = {alternates: {canonical: '/'}};
@@ -29,10 +30,7 @@ export default function Home() {
           <p className="welcome-kicker">Bibliarch · Notes & Books</p>
           <h1 id="home-title">Visual story planning.<span>For writers who think visually.</span></h1>
           <p className="welcome-lead">A free home for note-taking, original characters and book creation. Plan your characters, map their relationships, and build your story world. Then write and lay out the book.</p>
-          <div className="welcome-actions">
-            <a className="welcome-button welcome-button-primary" href="/notes/dashboard">Open Notes <span aria-hidden="true">→</span></a>
-            <a className="welcome-button" href="/books">Open Books <span aria-hidden="true">→</span></a>
-          </div>
+          <HomeContinue />
           <a className="welcome-explore" href="#workspaces">Take a look around <span aria-hidden="true">↓</span></a>
         </div>
       </section>

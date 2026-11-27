@@ -49,3 +49,55 @@ export async function renderAuthHeaders():Promise<Record<string,string>>{
  try{const {data:{session}}=await sharedAuth().auth.getSession();return session?.access_token?{Authorization:`Bearer ${session.access_token}`}:{};}
  catch{return {};}
 }
+/** Query/hash parameters a sign-in redirect (Google) can bring back to the page. */
+const RETURN_PARAMS=['code','error','error_code','error_description'];
+/** The page without any sign-in return parameters (the path and the rest of the query are kept). */
+export function cleanReturnUrl(href:string):string{
+ const url=new URL(href);for(const k of RETURN_PARAMS)url.searchParams.delete(k);
+ if(/(^#|&)(error|access_token|error_description)=/.test(url.hash))url.hash='';
+ return url.toString();
+}
+/** `false` only when Supabase definitely says Google sign-in is switched off; `null` when it couldn't be checked. */
+export async function googleSignInEnabled():Promise<boolean|null>{
+ const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+ if(!url||!key)return null;
+ try{const res=await fetch(`${url}/auth/v1/settings`,{headers:{apikey:key},signal:AbortSignal.timeout(6000)});if(!res.ok)return null;const data=await res.json();return typeof data?.external?.google==='boolean'?data.external.google:null;}
+ catch{return null;}
+}
+/** Sends the browser to Google and back to this same page (path and query kept). PKCE: the return trip's `?code=` is exchanged by finishSignInReturn. */
+export async function startGoogleSignIn(){
+ if(await googleSignInEnabled()===false)throw Object.assign(Error('Unsupported provider: provider is not enabled'),{code:'provider_disabled'});
+ const {error}=await sharedAuth().auth.signInWithOAuth({provider:'google',options:{redirectTo:cleanReturnUrl(window.location.href)}});
+ if(error)throw error;
+}
+/**
+ * Finishes a sign-in redirect that came back to this page. The shared client (PKCE) exchanges `?code=`
+ * itself while it starts up; this waits for that, exchanges the code if the client didn't pick it up,
+ * tidies the address bar, and returns the raw error (or null). Safe to call on every page load.
+ */
+export async function finishSignInReturn():Promise<{error:unknown}|null>{
+ if(typeof window==='undefined')return null;
+ const here=new URL(window.location.href),hash=new URLSearchParams(here.hash.slice(1));
+ const code=here.searchParams.get('code');
+ const urlError=here.searchParams.get('error_description')||here.searchParams.get('error')||hash.get('error_description')||hash.get('error');
+ if(!code&&!urlError)return null;
+ let error:unknown=urlError?{message:urlError,code:here.searchParams.get('error_code')||hash.get('error_code')||undefined}:null;
+ try{
+  const auth=sharedAuth().auth;
+  const init=await auth.initialize();
+  if(!error&&code){
+   const {data:{session}}=await auth.getSession();
+   if(!session&&new URL(window.location.href).searchParams.get('code')===code){const r=await auth.exchangeCodeForSession(code);if(r.error)error=r.error;}
+   else if(!session&&init.error)error=init.error;
+  }
+ }catch(e){error=error??e;}
+ try{const clean=cleanReturnUrl(window.location.href);if(clean!==window.location.href)window.history.replaceState(window.history.state,'',clean);}catch{}
+ return {error};
+}
+/** Reminder emails setting (stored on the account's profile by the database). */
+export async function getEmailReminders():Promise<boolean>{
+ const {data,error}=await sharedAuth().rpc('get_email_reminders');if(error)throw error;return data===true;
+}
+export async function setEmailReminders(on:boolean):Promise<void>{
+ const {error}=await sharedAuth().rpc('set_email_reminders',{p_on:on});if(error)throw error;
+}

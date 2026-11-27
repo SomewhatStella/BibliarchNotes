@@ -124,3 +124,25 @@ html[data-ui-theme='dark'] .solid-chip { background: #e9edf4; color: #141a24; }
 .public-credit strong { color: var(--ui-ink, #2b2416); }
 .public-credit a { color: var(--ui-accent, #2e5aac); font-weight: 600; }
 @media (max-width: 560px) { .public-brand span { display: none; } .public-cta { padding: 0 10px; font-size: 12px; } }
+
+/* Signed-out header: "Log in" (quiet) and "Sign up free" (the main button). Same rules in Books app/site.css. */
+.site-auth{display:flex;align-items:center;gap:4px;animation:site-auth-in .18s ease-out}
+.site-navigation .site-auth a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;font:600 13px var(--ui-font,'Segoe UI',Arial,sans-serif);white-space:nowrap}
+.site-navigation .site-auth .site-auth-login{color:var(--ui-ink)}
+.site-navigation .site-auth .site-auth-login:hover{background:var(--ui-hover)}
+.site-navigation .site-auth .site-auth-signup{padding:0 16px;background:var(--ui-accent);color:var(--ui-on-accent,#fff);box-shadow:0 2px 8px color-mix(in srgb,var(--ui-accent) 35%,transparent)}
+.site-navigation .site-auth .site-auth-signup:hover{filter:brightness(1.08)}
+.site-navigation .site-auth a:focus-visible{outline:3px solid #737cc5;outline-offset:2px}
+.site-navigation .site-auth-free{margin-left:.28em}
+@keyframes site-auth-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-auth{animation:none}}
+/* Phones, signed out: room for the two buttons. The wordmark already goes home, and the theme follows the device. */
+@media(max-width:480px){
+ .site-navigation:has(.site-auth) nav a[href="/"]{display:none}
+ .site-navigation:has(.site-auth) .ui-theme-toggle{display:none}
+ .site-navigation .site-auth{gap:0}
+ .site-navigation .site-auth a{min-height:40px;padding:0 8px;font-size:12.5px}
+ .site-navigation .site-auth .site-auth-signup{padding:0 12px}
+}
+@media(max-width:374px){.site-navigation .site-auth-free{display:none}}
+@media(max-width:340px){.site-navigation .site-auth-login{display:none!important}}

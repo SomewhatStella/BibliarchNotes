@@ -1,0 +1,60 @@
+/* Streak chip and popover, milestone toast, today's prompt and the home-screen tip (src/Streak.tsx).
+   A copy lives in notes/src/app/retention.css; keep them in step. Colours come from the shared --ui-* theme. */
+.streak-chip{position:relative;display:inline-flex}
+.streak-chip,.streak-pop,.streak-toast{--streak-flame:#d9822b}
+html[data-ui-theme='dark'] .streak-chip,html[data-ui-theme='dark'] .streak-pop,html[data-ui-theme='dark'] .streak-toast{--streak-flame:#f2a65e}
+:root .streak-chip>button.streak-chip-btn{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:2px 10px;border:1px solid var(--ui-line,#e5dcc7);border-radius:999px;background:var(--ui-raised,#fff);color:var(--ui-ink,#2b2416);font:600 12.5px var(--ui-font,system-ui,sans-serif);cursor:pointer;white-space:nowrap}
+:root .streak-chip>button.streak-chip-btn svg{color:var(--streak-flame)}
+:root .streak-chip>button.streak-chip-btn.is-off svg{color:var(--ui-muted,#7a6e57);opacity:.6}
+:root .streak-chip>button.streak-chip-btn:hover{background:var(--ui-hover,#f8f2e2)}
+:root .streak-chip>button.streak-chip-btn:focus-visible{outline:2px solid var(--ui-accent,#2e5aac);outline-offset:2px}
+/* In the Books status bar it sits flush with the word-goal chip. */
+:root .statusbar .streak-chip>button.streak-chip-btn{border-color:transparent;background:transparent;font-size:12px;min-height:22px;padding:2px 8px}
+:root .site-nav-tools .streak-chip>button.streak-chip-btn{min-height:42px;padding:0 14px;font-size:13px}
+:root .statusbar .streak-chip>button.streak-chip-btn:hover{background:var(--ui-hover,#f8f2e2)}
+
+.streak-pop{position:fixed;z-index:400;box-sizing:border-box;padding:14px;border:1px solid var(--ui-line,#e5dcc7);border-radius:14px;background:var(--ui-raised,#fff);color:var(--ui-ink,#2b2416);box-shadow:var(--ui-shadow,0 12px 38px #2b241618);font:13px/1.45 var(--ui-font,system-ui,sans-serif);text-align:left;white-space:normal;max-height:calc(100vh - 90px);overflow-y:auto}
+.streak-pop-head{display:flex;align-items:center;gap:10px}
+.streak-pop-head strong{display:block;font-size:15px}
+.streak-pop-head small{display:block;color:var(--ui-muted,#7a6e57);font-size:12px}
+.streak-pop-flame{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--streak-flame) 16%,transparent);color:var(--streak-flame)}
+.streak-pop-flame.is-off{color:var(--ui-muted,#7a6e57);background:var(--ui-workspace,#eeede6)}
+.streak-pop-next{margin:10px 0 0;color:var(--ui-ink,#2b2416)}
+.streak-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 2px;padding:10px;border-radius:10px;background:var(--ui-workspace,#eeede6)}
+.streak-cal span{justify-self:center;width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--ui-ink,#2b2416) 12%,transparent)}
+.streak-cal span.is-on{background:var(--streak-flame)}
+.streak-cal span.is-today{box-shadow:0 0 0 2px var(--ui-workspace,#eeede6),0 0 0 4px var(--ui-accent,#2e5aac)}
+.streak-badges{margin-top:12px}
+.streak-badges p{display:flex;justify-content:space-between;margin:0 0 6px;font-weight:600}
+.streak-badges p span{font-weight:400;color:var(--ui-muted,#7a6e57);font-size:12px}
+.streak-badges ul{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.streak-badges li{padding:3px 9px;border-radius:999px;background:var(--ui-tint,#f8edc8);color:var(--ui-ink,#2b2416);font-size:12px;font-weight:600}
+.streak-badges small{color:var(--ui-muted,#7a6e57);font-size:12px}
+
+.daily-prompt{border:1px solid var(--ui-line,#e5dcc7);border-radius:14px;background:var(--ui-raised,#fff);color:var(--ui-ink,#2b2416);padding:16px 18px}
+.daily-prompt-kicker{margin:0;font:600 11px/1.4 var(--ui-font,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ui-muted,#7a6e57)}
+.daily-prompt-kicker span{letter-spacing:.06em}
+.daily-prompt-text{margin:6px 0 0;font:17px/1.45 Georgia,'Times New Roman',serif;min-height:1.45em}
+.daily-prompt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.daily-prompt.is-compact{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--ui-surface,#fdfbf4)}
+.daily-prompt.is-compact .daily-prompt-text{font-size:14px}
+.daily-prompt.is-compact .daily-prompt-actions{margin-top:8px}
+.retention-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 14px;border:1px solid var(--ui-line,#e5dcc7);border-radius:999px;background:var(--ui-surface,#fdfbf4);color:var(--ui-ink,#2b2416);font:600 12.5px var(--ui-font,system-ui,sans-serif);cursor:pointer;text-decoration:none}
+.retention-btn:hover{background:var(--ui-hover,#f8f2e2)}
+.retention-btn.is-primary{background:var(--ui-accent,#2e5aac);border-color:transparent;color:var(--ui-on-accent,#fff)}
+.retention-btn.is-primary:hover{background:var(--ui-accent-dark,#234885)}
+html[data-ui-theme='dark'] .retention-btn.is-primary:hover{background:var(--ui-accent-dark,#bcd2fa)}
+.retention-btn:disabled{opacity:.6;cursor:default}
+
+.streak-toast,.install-tip{position:fixed;right:20px;bottom:56px;z-index:420;display:flex;align-items:center;gap:12px;max-width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px;border:1px solid var(--ui-line,#e5dcc7);border-radius:14px;background:var(--ui-raised,#fff);color:var(--ui-ink,#2b2416);box-shadow:0 12px 38px #2b241630;font:13px/1.4 var(--ui-font,system-ui,sans-serif);animation:retention-in .25s ease-out}
+.streak-toast strong,.install-tip strong{display:block}
+.streak-toast small,.install-tip small{display:block;color:var(--ui-muted,#7a6e57)}
+.streak-toast>button{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:0 4px}
+.streak-toast-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--streak-flame,#d9822b) 18%,transparent);color:var(--streak-flame,#d9822b)}
+.install-tip{bottom:16px;flex-wrap:wrap}
+.install-tip>div:first-child{flex:1 1 200px}
+.install-tip-actions{display:flex;gap:8px;margin-left:auto}
+@keyframes retention-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.streak-toast,.install-tip{animation:none}}
+@media (max-width:520px){.streak-toast,.install-tip{left:12px;right:12px;bottom:48px;max-width:none}.install-tip{bottom:12px}}
+.goal-chip{align-items:center}

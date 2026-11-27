@@ -98,3 +98,5 @@ export class LibraryStore {
   }
 }
 export function createLibraryStore(ownerId?:string){return new LibraryStore(new IndexedDBBackend(ownerId?`bibliarch-books:account:${ownerId}`:undefined),{getItem:key=>localStorage.getItem(ownerId?`${key}:account:${ownerId}`:key)});}
+/** Books written without an account: this browser only, kept apart from every account's store. */
+export function createGuestLibraryStore(){return createLibraryStore('guest');}

@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { redirectSignedOut } from "@/lib/auth/entry-server";
 import StoryBoard from "@/components/StoryBoard";
+import { RememberLastUsed } from "@/components/RememberLastUsed";
 
 // The board has its own pinch-zoom; this also stops iPhones zooming the page when a card's text is tapped.
 export const viewport = { width: "device-width", initialScale: 1, maximumScale: 1 };
@@ -16,10 +18,15 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect(`/login?returnUrl=${encodeURIComponent(`/story/${id}`)}`);
+  if (!data.user) return redirectSignedOut(`/story/${id}`);
 
   const { data: story, error } = await supabase.from("stories").select("*").eq("id", id).single();
   if (error || !story) redirect("/dashboard");
 
-  return <StoryBoard storyId={id} storyTitle={story.title} userId={data.user.id} />;
+  return (
+    <>
+      <StoryBoard storyId={id} storyTitle={story.title} userId={data.user.id} />
+      <RememberLastUsed storyId={id} title={story.title} />
+    </>
+  );
 }

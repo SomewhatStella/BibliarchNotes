@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { redirectSignedOut } from "@/lib/auth/entry-server";
 import Dashboard from "@/components/Dashboard";
 
 export const metadata = { title: "Your stories" };
@@ -7,7 +7,7 @@ export const metadata = { title: "Your stories" };
 export default async function DashboardPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+  if (!data.user) return redirectSignedOut();
 
   const { data: profile } = await supabase.from("profiles").select("username").eq("id", data.user.id).single();
 

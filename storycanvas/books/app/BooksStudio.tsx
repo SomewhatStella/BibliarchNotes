@@ -27,7 +27,11 @@ import LoadingScreen from '../src/LoadingScreen';
 import CoverDesigner, {OutlineCover} from '../src/CoverDesigner';
 import {coverRender, defaultCover, type Cover} from '../src/cover';
 import {useWritingGoal} from '../src/goals';
+import type {GuestHooks} from '../src/GuestBanner';
 import {GoalChip, GoalToast, FocusBar} from '../src/WritingGoal';
+import {AccountStreak} from '../src/Streak';
+import {useBooksRetention} from '../src/books-retention';
+import {sharedAuth} from '../src/shared-auth';
 import BookDesignPanel, {Choice, TEXT_SIZES, LINE_SPACING, nearest} from '../src/BookDesignPanel';
 import PictureSettings from '../src/PictureSettings';
 import './book-design.css';
@@ -93,7 +97,8 @@ async function pdfErrorText(response: Response): Promise<string> {
   try { const message = JSON.parse(text)?.error; if (typeof message === "string" && message) return message; } catch {}
   return response.status === 429 ? "Another book is being turned into a PDF right now. Please try again in a moment." : "Sorry, your book couldn’t be made into a PDF just now. Please try again in a minute.";
 }
-export default function Studio({userId}:{userId:string}) {
+/** `guest`: writing without an account (this device only; no account copy, PDF/cover export asks to sign up). */
+export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks}) {
   const [cloudStatus,setCloudStatus]=useState('Opening your library…');
   const [deviceFresh,setDeviceFresh]=useState(false);
 
@@ -163,6 +168,10 @@ export default function Studio({userId}:{userId:string}) {
   const sequence=usePageSequence(lib?.books.find(b=>b.id===lib.activeBook),epoch);
   const libraryWords=lib?lib.books.reduce((n,b)=>n+b.chapters.reduce((m,c)=>m+c.scenes.reduce((k,s)=>k+wordCount(s.content),0),0),0):0;
   const goal=useWritingGoal(userId,libraryWords,!!lib&&hydrated);
+  useEffect(()=>{if(hydrated)guest?.onWords?.(libraryWords);},[guest,hydrated,libraryWords]);
+  // No account copy for guests: the status shown is this device's save status.
+  useEffect(()=>{if(guest)setCloudStatus(status);},[guest,status]);
+  useBooksRetention(lib,home,!!lib&&hydrated,libraryWords,openBook);
   const [focus,setFocus]=useState(false),[dim,setDim]=useState(false);
   useEffect(()=>{
     const root=document.documentElement;
@@ -481,6 +490,9 @@ export default function Studio({userId}:{userId:string}) {
     });
   }
   async function publish(kind: string) {
+    // PDFs are made on the server, which needs an account; EPUBs are built here, so guests keep them.
+    if(guest&&kind!=='EPUB'){void persistRef.current();guest.onAccount('pdf');return;}
+    if(guest)guest.onExport?.();
     setExporting(true);
     try {
       setStatus(kind==='preview'?'Making your preview…':'Making your '+kind+'…');
@@ -586,6 +598,7 @@ export default function Studio({userId}:{userId:string}) {
     }finally{URL.revokeObjectURL(url);}
   }
   async function downloadCover(cover: Cover) {
+    if(guest){void persistRef.current();guest.onAccount('cover');return;}
     setExporting(true);setStatus('Making your cover…');
     try{
       const response=await fetch('/api/cover',{method:'POST',headers:{'Content-Type':'application/json',...await renderAuthHeaders()},body:JSON.stringify(coverRender(book,sequence.total,cover))});
@@ -732,8 +745,8 @@ export default function Studio({userId}:{userId:string}) {
   }
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
-  const cloud=hydrated&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
-  if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<BugReport userId={userId}/>}/></fieldset></div>{importDialog}</>;
+  const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
+  if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
   return (
     <>{cloud}
     <div className={`studio${focus?' focus-mode':''}`} data-unsaved={dirty.current||blocked.current}>
@@ -807,7 +820,7 @@ export default function Studio({userId}:{userId:string}) {
         <button className="share" onClick={() => setPanel("export")}>
           Preview<span className="share-long"> &amp; export</span>
         </button>
-        <BugReport userId={userId}/>
+        <BugReport userId={guest?undefined:userId}/>
         <ThemeToggle className="masthead-theme"/>
       </header>
       {recovery}

@@ -4,13 +4,16 @@ import OverviewNavigation from "./OverviewNavigation";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, LayoutTemplate, Square, Sparkles, Plus, LogOut, Shield, Mail, Check, X, Settings, Trash2, LogOut as LeaveIcon } from "lucide-react";
+import { BookOpen, LayoutTemplate, Square, Sparkles, Plus, LogOut, Shield, Mail, Check, X, Settings, Trash2, LogOut as LeaveIcon, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { storyTemplates } from "@/lib/story-templates";
 import { tidyTemplateNodes } from "@/lib/board-templates";
 import { signOut } from "@/lib/auth/actions";
 import { getMyInvitations, acceptInvitation, declineInvitation, leaveCollaboration, type MyInvitation } from "@/lib/collaboration";
 import type { Story } from "@/lib/types";
+import { newNode } from "@/lib/node-factory";
+import { readLastUsed, saveProgress, type Prompt } from "@/lib/retention";
+import { AccountStreak, DailyPrompt } from "./Streak";
 
 export default function Dashboard({ userId, username }: { userId: string; username: string }) {
   const router = useRouter();
@@ -37,6 +40,8 @@ export default function Dashboard({ userId, username }: { userId: string; userna
       return;
     }
     setStories(data ?? []);
+    // For the "First story" badge (kept on this device; it only ever goes up).
+    saveProgress({ stories: (data ?? []).filter((s) => s.user_id === userId).length });
   }
 
   async function refreshInvitations() {
@@ -77,7 +82,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     }
   }
 
-  async function createStory(opts?: { title?: string; templateId?: string }) {
+  async function createStory(opts?: { title?: string; templateId?: string; prompt?: Prompt }) {
     if (starting) return;
     // A title is optional; an empty one used to make the Create button silently do nothing.
     const trimmed = (opts?.title ?? title).trim() || (stories?.length ? "Untitled story" : "My first story");
@@ -96,10 +101,12 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     }
     // Same as storycanvas: a template's boards are written before the story opens.
     const template = storyTemplates.find((t) => t.id === chosen);
-    if (template && template.nodes.length) {
+    // "Start a story with today's prompt": the prompt waits on the board as a note.
+    const promptNotes = opts?.prompt ? [newNode("text", { text: `Today\u2019s prompt (${opts.prompt.kind.toLowerCase()})`, content: opts.prompt.text, x: 80, y: 80 })] : [];
+    if (template && (template.nodes.length || promptNotes.length)) {
       const rows = [
         // Tidied for the new Notes card sizes, and without linking arrows.
-        { story_id: data.id, canvas_type: "main", nodes: tidyTemplateNodes(template.nodes), connections: [] },
+        { story_id: data.id, canvas_type: "main", nodes: [...tidyTemplateNodes(template.nodes), ...promptNotes], connections: [] },
         ...Object.entries(template.subCanvases ?? {}).map(([canvas_type, c]) => ({ story_id: data.id, canvas_type, nodes: tidyTemplateNodes(c.nodes), connections: [] })),
       ];
       const { error: tplError } = await supabase.from("canvas_data").upsert(rows as never, { onConflict: "story_id,canvas_type" });
@@ -135,14 +142,15 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     <OverviewNavigation />
     <main className="min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-12">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-10 flex items-end justify-between gap-6">
+        <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">bibliarch · notes</p>
             <h1 className="mt-1 font-display text-4xl font-semibold text-ink-900">
               {username}&rsquo;s stories
             </h1>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <AccountStreak getClient={createClient} showPrompt={false} />
             {isAdmin && (
               <Link href="/admin" className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-ink-500 hover:bg-ink-900/5">
                 <Shield size={14} /> Admin
@@ -178,6 +186,36 @@ export default function Dashboard({ userId, username }: { userId: string; userna
                 </button>
               </div>
             ))}
+          </div>
+        )}
+
+        {stories && stories.length > 0 && (
+          <div className="mb-8 grid gap-4 md:grid-cols-2">
+            {(() => {
+              // The story last opened on this device, else the most recently edited one.
+              const last = readLastUsed();
+              const lastId = last?.app === "notes" ? decodeURIComponent(last.path.split("/").pop() ?? "") : "";
+              const story = stories.find((s) => s.id === lastId) ?? stories[0]!;
+              return (
+                <button type="button" onClick={() => router.push(`/story/${story.id}`)} className="continue-card emboss flex flex-col justify-between gap-4 rounded-2xl p-5 text-left">
+                  <span>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-500">Continue where you left off</span>
+                    <span className="mt-1.5 block font-display text-xl font-semibold text-ink-900 [overflow-wrap:anywhere]">{story.title}</span>
+                    <span className="mt-0.5 block text-[12.5px] text-ink-500">Edited {new Date(story.updated_at).toLocaleDateString()}</span>
+                  </span>
+                  <span className="retention-btn is-primary self-start">
+                    Continue <ArrowRight size={14} />
+                  </span>
+                </button>
+              );
+            })()}
+            <DailyPrompt
+              action={(p) => (
+                <button type="button" disabled={starting} className="retention-btn is-primary" onClick={() => createStory({ title: "Story from today\u2019s prompt", templateId: "blank", prompt: p })}>
+                  {starting ? "Opening\u2026" : "Start a story with it"}
+                </button>
+              )}
+            />
           </div>
         )}
 

@@ -76,3 +76,12 @@ html[data-ui-theme=dark] .account-ok{color:#9be0b6}
 @media (max-width:760px){
   :is(input:not([type=range],[type=checkbox],[type=radio],[type=color],[type=file]),select,textarea):not(.canvas-ground *){font-size:16px!important}
 }
+
+/* Settings: reminder emails switch (Notes only). */
+.account-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px;font:600 14px system-ui,sans-serif}
+.account-page button.account-switch{position:relative;width:52px;min-width:52px;height:30px;min-height:30px;padding:0;border:1px solid var(--ui-line,#e5dcc7);border-radius:999px;background:var(--ui-line,#e5dcc7)}
+.account-switch>span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ui-raised,#fff);box-shadow:0 1px 3px #0003;transition:transform .15s}
+.account-switch[aria-checked=true]{background:var(--ui-accent,#2e5aac)!important;border-color:var(--ui-accent,#2e5aac)!important}
+.account-switch[aria-checked=true]>span{transform:translateX(22px)}
+.account-switch:focus-visible{outline:3px solid color-mix(in srgb,var(--ui-accent,#2e5aac) 45%,transparent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.account-switch>span{transition:none}}

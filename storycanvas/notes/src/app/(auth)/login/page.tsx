@@ -2,6 +2,7 @@ import Link from "next/link";
 import AuthForm from "@/components/AuthForm";
 import ForgotPassword from "@/components/ForgotPassword";
 import { authSwitchHref } from "@/lib/paths";
+import "../auth-extras.css";
 
 export const metadata = { title: "Log in" };
 
@@ -15,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <p>One account for Notes and Books.</p>
       <AuthForm mode="login" />
       <ForgotPassword />
-      <Link href={authSwitchHref("/signup", returnUrl)} className="switch-mode">New here? Create an account</Link>
+      <Link href={authSwitchHref("/signup", returnUrl)} className="switch-mode">New here? Create a free account</Link>
     </>
   );
 }

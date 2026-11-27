@@ -22,7 +22,7 @@ export default function AccountSettings({ userId, email, username: initialName, 
   }, [createdAt]);
   return (
     <div className="notes-overview-shell">
-      <OverviewNavigation />
+      <OverviewNavigation signedIn />
       <main className="account-page min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-12">
         <div className="mx-auto max-w-2xl">
           <Link href="/dashboard" className="account-back"><ArrowLeft size={14} /> Your stories</Link>
@@ -40,6 +40,7 @@ export default function AccountSettings({ userId, email, username: initialName, 
           </section>
 
           <UsernameForm userId={userId} current={username} onSaved={setUsername} />
+          <ReminderEmails />
           <PasswordForm email={email} />
           <DeleteAccount userId={userId} />
         </div>
@@ -84,6 +85,58 @@ function UsernameForm({ userId, current, onSaved }: { userId: string; current: s
         <Status error={error} ok={ok} />
         <button className="account-primary" disabled={busy || !value.trim()}>{busy ? "Saving…" : "Save username"}</button>
       </form>
+    </section>
+  );
+}
+
+/** The reminder emails people can opt into at signup; off unless they said yes. */
+function ReminderEmails() {
+  const [on, setOn] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [ok, setOk] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    createClient()
+      .rpc("get_email_reminders" as never)
+      .then(({ data, error }) => {
+        if (!live) return;
+        if (error) setError("Your email settings couldn’t be loaded. Please reload the page.");
+        else setOn(data === true);
+      });
+    return () => { live = false; };
+  }, []);
+  async function toggle() {
+    if (on === null) return;
+    const next = !on;
+    setBusy(true);
+    setError(null);
+    setOk(null);
+    const { error } = await createClient().rpc("set_email_reminders" as never, { p_on: next } as never);
+    setBusy(false);
+    if (error) return setError("That couldn’t be saved. Please try again.");
+    setOn(next);
+    setOk(next ? "Reminder emails are on." : "Reminder emails are off.");
+  }
+  return (
+    <section className="account-card">
+      <h2>Reminder emails</h2>
+      <p className="account-help">An occasional email if you haven’t written in a while. Never more than one a week, and every email has a link to stop them.</p>
+      <div className="account-switch-row">
+        <span>{on === null && !error ? "Checking…" : on ? "On" : "Off"}</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on === true}
+          aria-label="Reminder emails"
+          className="account-switch"
+          disabled={busy || on === null}
+          onClick={toggle}
+        >
+          <span aria-hidden="true" />
+        </button>
+      </div>
+      <Status error={error} ok={ok} />
     </section>
   );
 }

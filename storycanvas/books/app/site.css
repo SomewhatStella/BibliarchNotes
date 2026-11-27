@@ -75,3 +75,24 @@ html[data-ui-theme=dark] .site-home{background:#1e1e2a;color:#eeedf2;--home-mute
 @media (max-width:760px){
   :is(.shared-account,.fb-form,.site-workspace .library-home) :is(input:not([type=range],[type=checkbox],[type=radio],[type=color],[type=file]),select,textarea){font-size:16px!important}
 }
+
+/* Signed-out header: "Log in" (quiet) and "Sign up free" (the main button). Same rules in Books app/site.css. */
+.site-auth{display:flex;align-items:center;gap:4px;animation:site-auth-in .18s ease-out}
+.site-navigation .site-auth a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;font:600 13px var(--ui-font,'Segoe UI',Arial,sans-serif);white-space:nowrap}
+.site-navigation .site-auth .site-auth-login{color:var(--ui-ink)}
+.site-navigation .site-auth .site-auth-login:hover{background:var(--ui-hover)}
+.site-navigation .site-auth .site-auth-signup{padding:0 16px;background:var(--ui-accent);color:var(--ui-on-accent,#fff);box-shadow:0 2px 8px color-mix(in srgb,var(--ui-accent) 35%,transparent)}
+.site-navigation .site-auth .site-auth-signup:hover{filter:brightness(1.08)}
+.site-navigation .site-auth a:focus-visible{outline:3px solid #737cc5;outline-offset:2px}
+.site-navigation .site-auth-free{margin-left:.28em}
+@keyframes site-auth-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.site-auth{animation:none}}
+/* Phones, signed out: room for the two buttons. The wordmark already goes home, and the theme follows the device. */
+@media(max-width:480px){
+ .site-navigation:has(.site-auth) nav a[href="/"]{display:none}
+ .site-navigation:has(.site-auth) .ui-theme-toggle{display:none}
+ .site-navigation .site-auth{gap:0}
+ .site-navigation .site-auth a{min-height:40px;padding:0 8px;font-size:12.5px}
+ .site-navigation .site-auth .site-auth-signup{padding:0 12px}
+}
+@media(max-width:374px){.site-navigation .site-auth-free{display:none}}
