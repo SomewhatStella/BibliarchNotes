@@ -732,7 +732,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     if (!text) return;
     promptHandled.current = true;
     const board = params.get("board") || "main";
-    const title = promptNoteTitle(params.get("promptKind") || "Writing");
+    const title = promptNoteTitle(params.get("promptKind") || "Writing", params.get("promptDay"));
     // A refresh (or Back) must not add it again.
     router.replace(`/story/${storyId}`);
     if (readOnly) {

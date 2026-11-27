@@ -81,13 +81,24 @@ export function findBoardPath<N extends BoardNode>(canvases: Record<string, { no
 }
 
 /** The note's title, as "Start a story with it" used to write it. */
-export function promptNoteTitle(kind: string): string {
-  return `Today’s prompt (${(kind || "writing").toLowerCase()})`;
+/** "November 27, 2026" for a 'YYYY-MM-DD' day, or "" if it isn't one. */
+export function promptDateLabel(day: string | null | undefined): string {
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return "";
+  const d = new Date(day + "T12:00:00Z");
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }).format(d);
+}
+
+/** The note's title: dated, so it still makes sense on later days. */
+export function promptNoteTitle(kind: string, day?: string | null): string {
+  const k = (kind || "writing").toLowerCase();
+  const date = promptDateLabel(day);
+  return date ? `Prompt for ${date} (${k})` : `Writing prompt (${k})`;
 }
 
 /** The story page link that adds the prompt to `board` (relative to the Notes basePath). */
-export function promptHref(storyId: string, prompt: { text: string; kind: string }, board: string): string {
-  return `/story/${storyId}?prompt=${encodeURIComponent(prompt.text)}&promptKind=${encodeURIComponent(prompt.kind)}&board=${encodeURIComponent(board)}`;
+export function promptHref(storyId: string, prompt: { text: string; kind: string }, board: string, day?: string): string {
+  return `/story/${storyId}?prompt=${encodeURIComponent(prompt.text)}&promptKind=${encodeURIComponent(prompt.kind)}&board=${encodeURIComponent(board)}${day ? `&promptDay=${encodeURIComponent(day)}` : ""}`;
 }
 
 /** sessionStorage key that stops the same prompt being added to the same board twice. */

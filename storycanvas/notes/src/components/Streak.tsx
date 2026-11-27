@@ -100,10 +100,15 @@ export function CopyButton({ text, className = "retention-btn" }: { text: string
 export function DailyPrompt({ compact = false, action }: { compact?: boolean; action?: (p: Prompt) => ReactNode }) {
   // Chosen after mount so the server's date never disagrees with the reader's.
   const [prompt, setPrompt] = useState<Prompt | null>(null);
-  useEffect(() => setPrompt(promptForDay(chicagoDay())), []);
+  const [date, setDate] = useState("");
+  useEffect(() => {
+    const day = chicagoDay();
+    setPrompt(promptForDay(day));
+    setDate(new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }).format(new Date(day + "T12:00:00Z")));
+  }, []);
   return (
     <section className={`daily-prompt${compact ? " is-compact" : ""}`} aria-label="Today's prompt">
-      <p className="daily-prompt-kicker">Today&rsquo;s prompt{prompt && <span> · {prompt.kind}</span>}</p>
+      <p className="daily-prompt-kicker">Today&rsquo;s prompt{date && <span> · <time dateTime={chicagoDay()}>{date}</time></span>}{prompt && <span> · {prompt.kind}</span>}</p>
       <p className="daily-prompt-text">{prompt?.text ?? " "}</p>
       {prompt && <div className="daily-prompt-actions">{action?.(prompt)}<CopyButton text={prompt.text} /></div>}
     </section>

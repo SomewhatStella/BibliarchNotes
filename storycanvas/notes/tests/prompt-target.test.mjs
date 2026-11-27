@@ -57,7 +57,7 @@ test('path finding survives cycles and boards that point back up',()=>{
 });
 test('link and guard key',()=>{
   assert.equal(P.promptHref('s1',{text:'A & B?',kind:'Character'},'folder-canvas-1'),'/story/s1?prompt=A%20%26%20B%3F&promptKind=Character&board=folder-canvas-1');
-  assert.equal(P.promptNoteTitle('Character'),'Today’s prompt (character)');
+  assert.equal(P.promptNoteTitle('Character'),'Writing prompt (character)');assert.equal(P.promptNoteTitle('Character','2026-11-27'),'Prompt for November 27, 2026 (character)');assert.equal(P.promptNoteTitle('World','nope'),'Writing prompt (world)');assert.match(P.promptHref('s',{text:'a b',kind:'Plot'},'main','2026-11-27'),/promptDay=2026-11-27$/);
   assert.equal(P.promptGuardKey('s','b','x'),P.promptGuardKey('s','b','x'));
   assert.notEqual(P.promptGuardKey('s','b','x'),P.promptGuardKey('s','b','y'));
   assert.notEqual(P.promptGuardKey('s','b','x'),P.promptGuardKey('s','c','x'));

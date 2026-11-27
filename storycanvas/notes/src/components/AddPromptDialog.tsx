@@ -4,7 +4,13 @@ import { ArrowLeft, BookOpen, Flag, Folder, LayoutDashboard, MapPin, User, X } f
 import { createClient } from "@/lib/supabase/client";
 import { useEscape } from "@/lib/use-escape";
 import { buildSectionTree, promptHref, type Section, type SectionKind, type SectionRow } from "@/lib/prompt-target";
-import type { Prompt } from "@/lib/retention";
+import { addDays, chicagoDay, promptForDay, type Prompt } from "@/lib/retention";
+
+/** The day this prompt was "today" (the card may have been open since before midnight). */
+function promptDay(prompt: Prompt): string {
+  const today = chicagoDay();
+  return [today, addDays(today, -1)].find((d) => promptForDay(d).text === prompt.text) ?? today;
+}
 import type { Story } from "@/lib/types";
 
 const KIND_ICON: Record<SectionKind, typeof Folder> = { main: LayoutDashboard, folder: Folder, character: User, location: MapPin, event: Flag };
@@ -136,7 +142,7 @@ export default function AddPromptDialog({ prompt, stories, onClose, onConfirm }:
         <div className="prompt-dialog-foot">
           <button type="button" className="retention-btn" onClick={onClose}>Cancel</button>
           {story && (
-            <button type="button" className="retention-btn is-primary" disabled={!ready} onClick={() => onConfirm(promptHref(story.id, prompt, chosen))}>
+            <button type="button" className="retention-btn is-primary" disabled={!ready} onClick={() => onConfirm(promptHref(story.id, prompt, chosen, promptDay(prompt)))}>
               Add prompt here
             </button>
           )}

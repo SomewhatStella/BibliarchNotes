@@ -28,7 +28,7 @@ execFileSync(process.execPath,['node_modules/tailwindcss/lib/cli.js','-i','src/a
 const server=createServer((req,res)=>{const u=req.url.split('?')[0];const file=['/fixture.js','/fixture.css'].includes(u)?u:null;res.setHeader('Content-Type',file?.endsWith('js')?'text/javascript':file?'text/css':'text/html');res.end(file?readFileSync(dir+file):'<link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script>');});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/`;
 const browser=await chromium.launch();
-const text='Who does your hero owe money to?';const q=(board,extra='')=>`?prompt=${encodeURIComponent(text)}&promptKind=Character&board=${encodeURIComponent(board)}${extra}`;
+const text='Who does your hero owe money to?';const q=(board,extra='')=>`?prompt=${encodeURIComponent(text)}&promptKind=Character&board=${encodeURIComponent(board)}&promptDay=2026-11-27${extra}`;
 try{
  const ctx=await browser.newContext({viewport:{width:1100,height:780}});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -37,7 +37,7 @@ try{
  await p.waitForFunction(()=>window.log.adds.length>0);await p.waitForTimeout(300);
  const log=await p.evaluate(()=>window.log);
  assert.equal(log.adds.length,1);const [board,node]=log.adds[0];
- assert.equal(board,'hero');assert.equal(node.type,'text');assert.equal(node.text,'Today’s prompt (character)');assert.equal(node.content,text);
+ assert.equal(board,'hero');assert.equal(node.type,'text');assert.equal(node.text,'Prompt for November 27, 2026 (character)');assert.equal(node.content,text);
  assert.deepEqual(log.syncs,['hero'],'the never-opened board was fetched (and templated) once, like a click');
  assert.equal(log.replaced,'/story/fixture');assert.equal(await p.evaluate(()=>location.search),'');
  const crumbs=await p.evaluate(()=>[...document.querySelectorAll('button,span,a')].filter(e=>/^(Test board|Act one|Mara)$/.test(e.textContent.trim())).map(e=>e.textContent.trim()).join('>'));assert.match(crumbs,/Test board/);assert.match(crumbs,/Act one/);assert.match(crumbs,/Mara/);
