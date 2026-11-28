@@ -279,3 +279,48 @@ export function shouldShowInstallTip(o: { phone: boolean; standalone: boolean; t
 export function isIOS(userAgent: string, maxTouchPoints = 0): boolean {
   return /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
 }
+
+// ── Welcome tour ───────────────────────────────────────────────────────────────────────────────
+/** Per account on this device: the Central-time day the welcome tour was last shown. */
+export const WELCOME_KEY = "bibliarch.welcome-tour.v1";
+/** "A long time": this many days with no visit before the tour comes back. */
+export const AWAY_DAYS = 21;
+const NEW_ACCOUNT_DAYS = 7;
+export type WelcomeReason = "new" | "returning";
+
+/**
+ * Whether to show the welcome tour now. New accounts (under a week old) see it once; anyone who
+ * comes back after AWAY_DAYS or more without a visit sees it again, at most once per absence.
+ * `streak` must already include today's visit (record_activity runs first).
+ */
+export function welcomeReason(o: { createdAt?: string | null; streak: Streak; today: string; seenDay?: string | null }): WelcomeReason | null {
+  const today = dayNumber(o.today);
+  if (o.seenDay && isDay(o.seenDay) && today - dayNumber(o.seenDay) < AWAY_DAYS) return null;
+  const created = o.createdAt && !isNaN(Date.parse(o.createdAt)) ? dayNumber(chicagoDay(new Date(o.createdAt))) : null;
+  if (created !== null && today - created < NEW_ACCOUNT_DAYS) return o.seenDay ? null : "new";
+  // `recent` covers 28 days. A visit before those 28 days shows up only in total_days.
+  const before = o.streak.recent.filter((d) => d < o.today).sort();
+  const last = before[before.length - 1];
+  if (last) return today - dayNumber(last) >= AWAY_DAYS ? "returning" : null;
+  const earlier = o.streak.total_days - (o.streak.today ? 1 : 0) > 0;
+  // No visit in 28 days: away. No visit ever recorded on an older account: visits were only
+  // recorded from Nov 13 2026, so this person hasn't been here since at least then.
+  return earlier || (created !== null && today - created >= AWAY_DAYS) ? "returning" : null;
+}
+
+export function readWelcomeSeen(uid: string): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(WELCOME_KEY) || "{}") as Record<string, unknown>;
+    return typeof v[uid] === "string" ? (v[uid] as string) : null;
+  } catch {
+    return null;
+  }
+}
+export function markWelcomeSeen(uid: string, day: string): void {
+  try {
+    const v = JSON.parse(localStorage.getItem(WELCOME_KEY) || "{}") as Record<string, unknown>;
+    localStorage.setItem(WELCOME_KEY, JSON.stringify({ ...(v && typeof v === "object" ? v : {}), [uid]: day }));
+  } catch {
+    /* storage blocked: the tour may show again, which is harmless */
+  }
+}

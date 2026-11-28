@@ -30,6 +30,7 @@ import {useWritingGoal} from '../src/goals';
 import type {GuestHooks} from '../src/GuestBanner';
 import {GoalChip, GoalToast, FocusBar} from '../src/WritingGoal';
 import {AccountStreak} from '../src/Streak';
+import WelcomeTour from '../src/WelcomeTour';
 import {useBooksRetention} from '../src/books-retention';
 import {sharedAuth} from '../src/shared-auth';
 import BookDesignPanel, {Choice, TEXT_SIZES, LINE_SPACING, nearest} from '../src/BookDesignPanel';
@@ -746,7 +747,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
   const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
-  if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
+  if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
   return (
     <>{cloud}
     <div className={`studio${focus?' focus-mode':''}`} data-unsaved={dirty.current||blocked.current}>

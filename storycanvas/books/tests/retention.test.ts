@@ -114,4 +114,5 @@ it('Books and Notes share the same streak code and styles', () => {
   expect(read('../../notes/src/lib/retention.ts')).toBe(read('../src/retention.ts'));
   expect(read('../../notes/src/components/Streak.tsx').replace('"../lib/retention"', '"./retention"')).toBe(read('../src/Streak.tsx'));
   expect(read('../../notes/src/app/retention.css')).toBe(read('../app/retention.css'));
+  expect(read('../../notes/src/components/WelcomeTour.tsx').replace('"../lib/retention"', '"./retention"')).toBe(read('../src/WelcomeTour.tsx'));
 });

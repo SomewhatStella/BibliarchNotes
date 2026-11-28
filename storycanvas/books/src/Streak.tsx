@@ -13,11 +13,11 @@ import {
 
 /** The few Supabase calls used here (both apps' clients fit). */
 type Client = {
-  auth: { getSession(): Promise<{ data: { session: { user: { id: string } } | null } }> };
+  auth: { getSession(): Promise<{ data: { session: { user: { id: string; created_at?: string } } | null } }> };
   rpc(fn: string): PromiseLike<{ data: unknown; error: unknown }>;
   from(table: string): { select(cols: string, o: { count: "exact"; head: true }): { eq(col: string, v: string): PromiseLike<{ count: number | null; error: unknown }> } };
 };
-export type AccountState = { uid: string; streak: Streak } | null;
+export type AccountState = { uid: string; streak: Streak; createdAt?: string } | null;
 
 // Same key and day as both apps' activity pings, so today's visit is recorded once.
 const ACTIVITY_KEY = "bibliarch.activity.v1";
@@ -28,6 +28,7 @@ async function fetchState(getClient: () => unknown): Promise<AccountState> {
     const client = getClient() as Client;
     const { data } = await client.auth.getSession();
     const uid = data.session?.user.id;
+    const createdAt = data.session?.user.created_at;
     if (!uid) return null; // guests see nothing
     // Record today first so the streak includes it.
     const mark = `${uid}:${chicagoDay()}`;
@@ -47,7 +48,7 @@ async function fetchState(getClient: () => unknown): Promise<AccountState> {
     void Promise.all([counted("stories", "user_id"), counted("books_projects", "owner_id")]).then(([stories, books]) => {
       saveProgress({ ...(stories !== undefined && { stories }), ...(books !== undefined && { books }) });
     });
-    return { uid, streak };
+    return { uid, streak, createdAt };
   } catch {
     return null; // a streak must never get in the way of writing
   }

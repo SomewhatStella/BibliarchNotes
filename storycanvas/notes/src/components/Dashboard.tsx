@@ -13,6 +13,7 @@ import { getMyInvitations, acceptInvitation, declineInvitation, leaveCollaborati
 import type { Story } from "@/lib/types";
 import { readLastUsed, saveProgress, type Prompt } from "@/lib/retention";
 import { AccountStreak, DailyPrompt } from "./Streak";
+import WelcomeTour from "./WelcomeTour";
 import AddPromptDialog from "./AddPromptDialog";
 
 export default function Dashboard({ userId, username }: { userId: string; username: string }) {
@@ -140,6 +141,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
   return (
     <div className="notes-overview-shell">
     <OverviewNavigation />
+    {stories && <WelcomeTour app="notes" getClient={createClient} />}
     <main className="min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-12">
       <div className="mx-auto max-w-5xl">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -310,6 +312,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
             </div>
           ) : (
             <button
+              data-tour="new-story"
               onClick={() => setCreating(true)}
               className="flex min-h-[148px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gold-500/40 text-ink-500 hover:border-gold-500 hover:text-ink-900"
             >
