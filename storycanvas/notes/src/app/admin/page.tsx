@@ -11,6 +11,7 @@ import { ActivityPanel, type PlayersSummary } from "@/components/ActivityPanel";
 import { PlaytimePanel, type PlaytimeSummary } from "@/components/PlaytimePanel";
 import { VisitorsPanel, type VisitorsSummary } from "@/components/VisitorsPanel";
 import { Chip } from "@/components/AdminBits";
+import { SiteHealth } from "@/components/SiteHealth";
 
 const TABS = [
   { id: "players", label: "Players", icon: Activity },
@@ -119,6 +120,7 @@ export default function AdminPage() {
         <ArrowLeft size={14} /> Your stories
       </Link>
       <h1 className="admin-title">Admin</h1>
+      <SiteHealth />
 
       {/* Today at a glance: every number links to where it comes from. */}
       <div className="admin-glance">

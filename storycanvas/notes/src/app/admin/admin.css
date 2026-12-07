@@ -233,3 +233,12 @@ html[data-ui-theme='dark'] .admin-shell { --a-good: #7fd3a0; --a-bad: #f19aa6; -
   .admin-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-controls .admin-segment button { padding: 0 8px; font-size: 12px; }
 }
+
+/* Site health (SiteHealth.tsx): quiet when fine, loud when something runs away. */
+.admin-health { display: flex; align-items: flex-start; gap: 10px; margin: -8px 0 16px; padding: 8px 12px; border: 1px solid var(--ui-line); border-radius: 10px; background: var(--ui-raised); color: var(--ui-muted); font-size: 13px; }
+.admin-health > svg { flex: none; margin-top: 2px; color: var(--a-good); }
+.admin-health.is-bad { padding: 12px 14px; border-color: var(--a-bad); background: color-mix(in srgb, var(--a-bad) 10%, var(--ui-raised)); color: var(--ui-ink); }
+.admin-health.is-bad > svg { color: var(--a-bad); }
+.admin-health strong { display: block; margin-bottom: 4px; }
+.admin-health ul { margin: 0 0 6px; padding-left: 18px; }
+.admin-health p { margin: 0; }

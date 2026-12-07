@@ -1,3 +1,4 @@
+import {packAssets,unpackAssets} from './cloud-assets';
 export type CloudSession={access_token:string;refresh_token?:string;expires_at:number;user:{id:string;email?:string}};
 export type CloudProject={id:string;name:string;owner_id:string;version:number;content:any;updated_at:string};
 export class CloudConflict extends Error{constructor(){super('Remote project changed. Reload explicitly or merge manually before saving.');this.name='CloudConflict';}}
@@ -66,9 +67,20 @@ export class BooksCloudClient extends CloudClient {
  async signIn(email:string,password:string){this.accept(await this.request('/auth/v1/token?grant_type=password','POST',{email,password},false));return this.session!;}
  async signUp(email:string,password:string){const d=await this.request('/auth/v1/signup','POST',{email,password},false);if(d.access_token)this.accept(d);}
  async signOut(){try{await super.signOut();}finally{this.persist();}}
- private async upload(content:any){await this.sharedSession();if(!this.session)throw new Error('Sign in first');const path=`${this.session.user.id}/${crypto.randomUUID()}.json`;await this.request(`/storage/v1/object/bibliarch-books/${path}`,'POST',content);return {storage_path:path};}
+ // Pictures, ornaments and fonts are uploaded once each (see cloud-assets.ts); the saved copy only references them.
+ private stored=new Set<string>();
+ private async putAsset(path:string,data:string){
+  if(this.stored.has(path))return;
+  try{await this.request(`/storage/v1/object/bibliarch-books/${path}`,'POST',data);}
+  catch(e){
+   // Already there (same fingerprint means same file): fine. Anything else must not be ignored.
+   try{await this.request(`/storage/v1/object/info/authenticated/bibliarch-books/${path}`);}catch{throw e;}
+  }
+  this.stored.add(path);
+ }
+ private async upload(content:any){await this.sharedSession();if(!this.session)throw new Error('Sign in first');const owner=this.session.user.id;const packed=await packAssets(content,owner,(p,d)=>this.putAsset(p,d));const path=`${owner}/${crypto.randomUUID()}.json`;await this.request(`/storage/v1/object/bibliarch-books/${path}`,'POST',packed);return {storage_path:path};}
  private async discard(path:string){await this.request('/storage/v1/object/bibliarch-books','DELETE',{prefixes:[path]});}
- async loadProject(id:string){const p=await super.loadProject(id);if(p.content?.storage_path){const path=p.content.storage_path;if(!/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+\.json$/.test(path))throw new Error('Invalid library blob path');p.content=await this.request(`/storage/v1/object/authenticated/bibliarch-books/${path}`);}return p;}
+ async loadProject(id:string){const p=await super.loadProject(id);if(p.content?.storage_path){const path=p.content.storage_path;if(!/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+\.json$/.test(path))throw new Error('Invalid library blob path');p.content=await this.request(`/storage/v1/object/authenticated/bibliarch-books/${path}`);p.content=await unpackAssets(p.content,a=>this.request(`/storage/v1/object/authenticated/bibliarch-books/${a}`));}return p;}
  async createProject(name:string,content:any){const blob=await this.upload(content);const p=await super.createProject(name,blob);if(!p?.id||!Number.isInteger(p.version))throw new Error('Cloud commit receipt missing. Reload to verify before retrying.');return p;}
  async saveProject(id:string,version:number,content:any){const blob=await this.upload(content);try{const p=await super.saveProject(id,version,blob);if(!p?.id||p.id!==id||!Number.isInteger(p.version)||p.version<=version)throw new Error('Cloud commit receipt missing. Reload to verify before retrying.');return p;}catch(e){/* An ambiguous response may already be committed: retain uploaded blob. */throw e;}}
  async deleteProject(id:string,version:number){const revisions=await this.request(`/rest/v1/project_versions?project_id=eq.${encodeURIComponent(id)}&select=content`);const paths=[...new Set<string>((revisions||[]).map((r:any)=>r.content?.storage_path).filter(Boolean))];await super.deleteProject(id,version);if(paths.length){try{await this.request('/storage/v1/object/bibliarch-books','DELETE',{prefixes:paths});}catch{throw new Error('Cloud metadata deleted, but private blob cleanup failed. Ask the administrator to remove the orphaned blobs.');}}}
