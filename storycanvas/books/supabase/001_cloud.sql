@@ -46,7 +46,7 @@ declare result public.projects;
 begin
  if not public.project_access(p_id,true) then raise exception 'access_denied' using errcode='42501'; end if;
  update public.projects set content=p_content,version=version+1,updated_at=now() where id=p_id and version=p_expected_version returning * into result;
- if not found then raise exception 'version_conflict' using errcode='40001'; end if;
+ if not found then raise exception 'version_conflict' using errcode='P0001'; -- not 40001: PostgREST retries that code forever end if;
  return result;
 end; $$;
 create function public.delete_project(p_id uuid,p_expected_version bigint) returns void
@@ -54,7 +54,7 @@ language plpgsql security definer set search_path='' as $$
 begin
  if not exists(select 1 from public.projects where id=p_id and owner_id=auth.uid()) then raise exception 'access_denied' using errcode='42501'; end if;
  delete from public.projects where id=p_id and version=p_expected_version;
- if not found then raise exception 'version_conflict' using errcode='40001'; end if;
+ if not found then raise exception 'version_conflict' using errcode='P0001'; -- not 40001: PostgREST retries that code forever end if;
 end; $$;
 create function public.share_project(p_id uuid,p_user_id uuid,p_role text) returns void
 language plpgsql security definer set search_path='' as $$
