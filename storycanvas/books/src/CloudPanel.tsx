@@ -6,6 +6,8 @@ import {parseLibrary} from './model';
 import {cloudOpenDecision,syncHash,type CloudBaseline} from './cloud-sync';
 import {askConfirm} from './AskDialog';
 
+/** Shortest gap between two uploads of the library to the account while someone is writing. */
+export const CLOUD_SAVE_GAP=30_000;
 /** Plain-language reason a save to the account failed; the work on this device is always kept. */
 export function saveTrouble(e:unknown){
  const m=e instanceof Error?e.message:String(e);
@@ -63,12 +65,25 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
   else {let id:string|undefined;try{id=JSON.parse(localStorage.getItem(markerKey)||'null')?.id;}catch{}if(rows.some(p=>p.id===id))await open(id!);else{setChoices(rows);setPaused(true);setStatus('You have more than one saved library. Choose which one to open. Your work on this device is kept.');}}
  }
  useEffect(()=>{alive.current=true;void run(connect);return()=>{alive.current=false;};},[client]);
- useEffect(()=>{if(!current||paused||busy||!changed)return;const timer=setTimeout(()=>{
+ // Every upload stores a full copy of the library (pictures included) as a new saved version, so
+ // while someone writes, the account copy is updated at most every 30 seconds, not after every
+ // one-second pause (one writer made 927 uploads, 600 MB, in a day). The work is already saved on
+ // this device the moment typing pauses; leaving or switching tabs uploads straight away.
+ const lastUpload=useRef(0);
+ const sync=useRef(()=>{});
+ sync.current=()=>{
+  if(!current||paused||busy||!changed)return;
   const seen=live.current;
   if(JSON.stringify(seen)===baseline){checked.current=seen;setPending(false);return;}
-  setPending(true);
+  setPending(true);lastUpload.current=Date.now();
   void run(()=>upload(current));
- },1000);return()=>clearTimeout(timer);},[library,current,paused,busy,changed,baseline]);
+ };
+ useEffect(()=>{if(!current||paused||busy||!changed)return;
+  const wait=Math.max(1000,CLOUD_SAVE_GAP-(Date.now()-lastUpload.current));
+  const timer=setTimeout(()=>sync.current(),wait);return()=>clearTimeout(timer);},[library,current,paused,busy,changed,baseline]);
+ useEffect(()=>{const away=()=>{if(document.visibilityState==='hidden')sync.current();};
+  document.addEventListener('visibilitychange',away);window.addEventListener('pagehide',away);
+  return()=>{document.removeEventListener('visibilitychange',away);window.removeEventListener('pagehide',away);};},[]);
  // No leave-page warning for the account copy: the work is always saved on this device first, and the
  // account copy catches up on the next visit. (The device save has its own warning for real failures.)
  /** Conflict choice: upload this device's copy as the account's newest version. The account's
