@@ -10,6 +10,7 @@ import { ActivityPing } from "../components/ActivityPing";
 import { VisitPing } from "../components/VisitPing";
 import { PlaytimePing } from "../components/PlaytimePing";
 import { AccountMark } from "../components/AccountMark";
+import { NotesUpdateNotice } from "../components/NotesUpdateNotice";
 
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <VisitPing />
         <PlaytimePing />
         <AccountMark />
+        <NotesUpdateNotice />
       </body>
     </html>
   );

@@ -104,3 +104,8 @@ html.books-focus .guest-banner{display:none}
 .account-menu-error{margin:10px 0 0;color:#ac3e4b;font-size:13px}
 html[data-ui-theme=dark] .account-menu-error{color:#f2a7b0}
 .guest-carry-notice{background:color-mix(in srgb,#2f8a55 12%,var(--ui-surface,#fff))}
+/* The banner sits above the book editor in the same full-height area. The editor takes the height
+   that is left, not 100% of it: otherwise the bottom 100px (on phones, the Picture / Text box /
+   Ornaments bar) is pushed off the screen while the banner shows. */
+.site-workspace:has(>.guest-banner){display:flex;flex-direction:column}
+.site-workspace:has(>.guest-banner)>:is(.studio,[data-unsaved]){flex:1 1 0;height:auto;min-height:0}

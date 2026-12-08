@@ -16,7 +16,7 @@ export const useCanvasStore=create((set,get)=>({storyId:'fixture',canvases:{main
 const mocks={
  '@/lib/store':storeMock,
  'next/navigation':'export const useRouter=()=>({push:()=>{},replace:h=>{window.log.replaced=h;history.replaceState(null,"","/"+h.replace(/^\\/story\\/[^?]*/,""))}});',
- '@/lib/storage':'export const getImageUrl=()=>null; export const uploadNodeImage=async()=>null;',
+ '@/lib/storage':'export const getImageUrl=()=>null; export const uploadNodeImage=async()=>null; export const IMAGE_TYPES=["image/png"];',
  '@/lib/supabase/client':'export const createClient=()=>({from:()=>({select:()=>({eq:()=>({single:async()=>({data:{username:"Tester"}})})})})});',
  '@/lib/collaboration':'export const getStoryAccess=async()=>{const v=new URLSearchParams(location.search).get("role")==="viewer";return {isOwner:!v,role:v?"viewer":"owner"}};',
  '@/lib/realtime':'export const useRealtimeCanvas=()=>({broadcastChange:()=>{},broadcastNodeLock:()=>{},broadcastNodeUnlock:()=>{}});export const useStoryCoordination=()=>{};export const usePresence=()=>({presenceState:{}});',

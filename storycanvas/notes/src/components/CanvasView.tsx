@@ -30,7 +30,10 @@ export interface BoardActions {
   moveIntoList: (listId: string, nodeId: string) => void;
   /** Drop a card onto a folder or character: it moves onto that card's own board. */
   moveIntoBoard: (targetId: string, nodeId: string) => void;
-  uploadNodeImage: (nodeId: string, file: File) => void;
+  /** Shows its own notice if the picture can't be used or uploaded. */
+  uploadNodeImage: (nodeId: string, file: File) => void | Promise<unknown>;
+  /** Says why the board is view-only, when someone tries to change it. */
+  explainReadOnly?: () => void;
   lockNode: (nodeId: string, field: string) => void;
   unlockNode: (nodeId: string) => void;
   /** Add a ready-made node to the current board (pen strokes). */

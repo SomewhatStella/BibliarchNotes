@@ -62,7 +62,7 @@ export default function VersionHistoryPanel({
                       {new Date(snap.created_at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                     <p className="text-[11px] text-ink-500">
-                      {snap.nodes?.length ?? 0} cards{snap.reason === "before restore" ? " · saved before a restore" : ""}
+                      {snap.nodes?.length ?? 0} cards{snap.reason === "before restore" ? " · saved before a restore" : snap.reason === "outdated tab" ? " · from a page left open since before an update (not shown on the board)" : ""}
                     </p>
                   </div>
                   {!readOnly && confirming !== snap.id && (

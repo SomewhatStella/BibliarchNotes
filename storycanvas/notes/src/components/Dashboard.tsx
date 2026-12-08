@@ -110,7 +110,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
         { story_id: data.id, canvas_type: "main", nodes: tidyTemplateNodes(template.nodes), connections: [] },
         ...Object.entries(template.subCanvases ?? {}).map(([canvas_type, c]) => ({ story_id: data.id, canvas_type, nodes: tidyTemplateNodes(c.nodes), connections: [] })),
       ];
-      const { error: tplError } = await supabase.from("canvas_data").upsert(rows as never, { onConflict: "story_id,canvas_type" });
+      const { error: tplError } = await supabase.from("canvas_data").upsert(rows as never, { onConflict: "story_id,canvas_type", ignoreDuplicates: true });
       if (tplError) setError("The story was made, but its template couldn't be added. You can still use it as a blank story.");
     }
     router.push(`/story/${data.id}`);

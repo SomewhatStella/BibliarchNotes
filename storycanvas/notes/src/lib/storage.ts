@@ -31,15 +31,33 @@ export function getImageUrl(storagePath: string | null | undefined): string {
   return `${base}/storage/v1/object/public/${BUCKET}/${storagePath}`;
 }
 
-export async function uploadNodeImage(file: File, nodeId: string): Promise<string | null> {
+/** Kinds of picture the story-images bucket accepts (it refuses anything else, e.g. iPhone HEIC). */
+export const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
+export const IMAGE_MAX_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Uploads a picture for a card. Never fails silently: anything that goes wrong comes back as a
+ * plain-language `problem` to show the writer (it used to be a console line, so the card just
+ * did nothing).
+ */
+export async function uploadNodeImage(file: File, nodeId: string): Promise<{ path: string } | { problem: string }> {
+  if (!IMAGE_TYPES.includes(file.type)) {
+    return { problem: `That file can't be used${file.type ? ` (${file.type.replace("image/", "").toUpperCase()})` : ""}. Pick a PNG, JPG, GIF or WebP picture.` };
+  }
+  if (file.size > IMAGE_MAX_BYTES) {
+    return { problem: `That picture is ${(file.size / 1024 / 1024).toFixed(1)} MB. Pictures can be up to 10 MB: try a smaller one.` };
+  }
   try {
     const supabase = createClient();
     const { data } = await supabase.auth.getUser();
-    if (!data.user) return null;
-    return await uploadImage(file, data.user.id, nodeId);
+    if (!data.user) return { problem: "You seem to be signed out. Sign in again, then add the picture." };
+    return { path: await uploadImage(file, data.user.id, nodeId) };
   } catch (err) {
     console.error("Image upload failed:", err);
-    return null;
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    const m = err instanceof Error ? err.message : String(err);
+    if (offline || /failed to fetch|network|load failed/i.test(m)) return { problem: "The picture couldn't be uploaded: you seem to be offline. Try again when you're connected." };
+    return { problem: "The picture couldn't be uploaded. Try again in a moment." };
   }
 }
 

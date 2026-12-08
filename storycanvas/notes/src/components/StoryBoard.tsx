@@ -101,13 +101,36 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     },
     [storyId]
   );
+  // A lookup that fails (offline, an overloaded database) is retried, and never read as "no access".
+  // At first open the board stays read-only until the answer arrives, with a notice if it doesn't;
+  // a later re-check that fails keeps the role already known.
+  const [accessProblem, setAccessProblem] = useState(false);
+  const checkAccess = useCallback(
+    async (firstOpen: boolean) => {
+      const waits = [1000, 3000, 8000];
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const a = applyAccess(await getStoryAccess(storyId));
+          setAccessProblem(false);
+          return a;
+        } catch (err) {
+          console.warn("Couldn't check access to this story:", err);
+          if (attempt >= waits.length) break;
+          await new Promise((r) => setTimeout(r, waits[attempt]));
+        }
+      }
+      if (firstOpen) setAccessProblem(true);
+      return null;
+    },
+    [storyId, applyAccess]
+  );
 
   useEffect(() => {
     const loaded = store.loadStory(storyId);
-    const role = getStoryAccess(storyId).then(applyAccess);
+    const role = checkAccess(true);
     Promise.all([loaded, role]).then(([, a]) => {
       // Only someone who can save may rewrite cards: for a viewer this was a refused write.
-      if (a.role !== "owner" && a.role !== "editor") return;
+      if (!a || (a.role !== "owner" && a.role !== "editor")) return;
       // Legacy nodes carrying a base64 image instead of a storage path blow
       // past the Realtime broadcast cap on every unrelated edit — found on
       // a real board with manga-panel moodboard images. Self-heals quietly,
@@ -176,6 +199,14 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   // Read-only until the role is known, for viewers, and once the database refuses a save.
   const saveRefused = store.editable?.[storyId] === false;
   const readOnly = !access || (access.role !== "owner" && access.role !== "editor") || saveRefused;
+  // Said out loud whenever something is refused because the board is view-only.
+  const readOnlyReason = accessProblem
+    ? "Bibliarch couldn't check that you can edit this story, so it's view-only for now. Press Try again below."
+    : !access
+      ? "Still checking that you can edit this story. Try again in a moment."
+      : saveRefused
+        ? "This board couldn't be saved, so it's view-only for now. Reload the page; if that doesn't help, sign out and back in."
+        : "You can only view this story, so it can't be changed here.";
   const isOwner = access?.isOwner ?? false;
 
   // Fold old per-map relationship ties into the story-wide registry once the story is loaded
@@ -235,7 +266,7 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   const coordination = useStoryCoordination(
     storyId,
     () => store.flushAll(),
-    () => getStoryAccess(storyId).then(applyAccess),
+    () => void checkAccess(false),
     () => setKicked(true),
     undefined
   );
@@ -448,9 +479,13 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
       });
     },
     async uploadNodeImage(nodeId, file) {
-      if (readOnly) return;
-      const path = await uploadNodeImage(file, nodeId);
-      if (path) actions.editNode(nodeId, { imageUrl: path });
+      if (readOnly) return setDropNotice({ text: readOnlyReason, stepId: null });
+      const result = await uploadNodeImage(file, nodeId);
+      if (result && "path" in result) actions.editNode(nodeId, { imageUrl: result.path });
+      else setDropNotice({ text: result?.problem ?? "The picture couldn't be uploaded. Try again in a moment.", stepId: null });
+    },
+    explainReadOnly() {
+      setDropNotice({ text: readOnlyReason, stepId: null });
     },
     lockNode(nodeId, field) {
       if (readOnly) return;
@@ -867,6 +902,12 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
           </div>
           {!readOnly && !tourOpen && !penMode && !connectMode && currentCanvas.nodes.length === 0 && (
             <EmptyBoardHint onAdd={addNode} onPlanner={currentCanvasType === "main" ? fillWithPlanner : undefined} />
+          )}
+          {accessProblem && (
+            <div role="alert" className="pop-in absolute bottom-24 left-1/2 z-30 flex max-w-[92%] -translate-x-1/2 items-center gap-3 rounded-2xl solid-chip px-4 py-2 text-[12.5px] shadow-card">
+              Couldn&rsquo;t check that you can edit this story, so it&rsquo;s view-only for now. Nothing is lost.
+              <button onClick={() => { setAccessProblem(false); void checkAccess(true); }} className="flex-none rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-semibold">Try again</button>
+            </div>
           )}
           {dropNotice && (
             <div role="status" className="pop-in absolute bottom-12 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full solid-chip px-4 py-2 text-[12.5px] shadow-card">

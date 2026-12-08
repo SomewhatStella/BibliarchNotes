@@ -30,7 +30,7 @@ import type { BoardActions, LockedNodeInfo } from "./CanvasView";
 import RelationshipEditor from "./RelationshipEditor";
 import TypeIcon from "./TypeIcon";
 import CustomTypeIcon from "./CustomTypeIcon";
-import { getImageUrl } from "@/lib/storage";
+import { getImageUrl, IMAGE_TYPES } from "@/lib/storage";
 import { ChartPie } from "lucide-react";
 import DrawingCard from "./DrawingCard";
 import ShapeCard from "./ShapeCard";
@@ -358,7 +358,7 @@ function CardNode({
               <ChartBody node={node} actions={actions} selected={selected} readOnly={editBlocked} />
             </>
           ) : type === "image" ? (
-            <ImageBody node={node} actions={actions} />
+            <ImageBody node={node} actions={actions} blocked={editBlocked} />
           ) : type === "compact-text" ? (
             <StickyBody node={node} {...edit} />
           ) : type === "event" ? (
@@ -583,26 +583,47 @@ function NameRow({ node, typeColor, link, ...edit }: { node: StoryNode; typeColo
 // the card exactly, edge to edge, clipped to its rounded corners by the
 // parent wrapper. A caption, if there is one, sits as a small legible
 // overlay at the bottom rather than a separate chrome row.
-function ImageBody({ node, actions }: { node: StoryNode; actions: BoardActions }) {
+function ImageBody({ node, actions, blocked }: { node: StoryNode; actions: BoardActions; blocked: boolean }) {
   const url = getImageUrl(node.imageUrl);
-  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (file) actions.uploadNodeImage(node.id, file);
+  const [busy, setBusy] = useState(false);
+  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+    const input = e.currentTarget;
+    const file = input.files?.[0];
+    input.value = ""; // picking the same file again (after a failed try) must still count
+    if (!file) return;
+    setBusy(true);
+    try {
+      await actions.uploadNodeImage(node.id, file);
+    } finally {
+      setBusy(false);
+    }
   }
   // The image IS the node — no caption, no fade, nothing drawn over it.
   if (url) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={url} alt="" className="h-full w-full" style={{ objectFit: node.settings?.image_fit || "cover" }} />
+      <img src={url} alt="" draggable={false} className="h-full w-full" style={{ objectFit: node.settings?.image_fit || "cover" }} />
     );
   }
   return (
-    <label onMouseDown={(e) => e.stopPropagation()} className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 bg-ink-900/4 text-ink-500">
+    <label
+      onMouseDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        // A view-only board says why, instead of opening a picker that can't do anything.
+        if (blocked || busy) {
+          e.preventDefault();
+          if (blocked) actions.explainReadOnly?.();
+        }
+      }}
+      aria-busy={busy || undefined}
+      className={`flex h-full w-full flex-col items-center justify-center gap-1.5 bg-ink-900/4 text-ink-500 ${busy ? "cursor-progress" : "cursor-pointer"}`}
+    >
       <ImageIcon size={18} />
       <span className="flex items-center gap-1 text-[11.5px]">
-        <Upload size={12} /> Click to add an image
+        {busy ? "Uploading…" : <><Upload size={12} /> Click to add an image</>}
       </span>
-      <input type="file" accept="image/*" className="hidden" onChange={onPick} />
+      {/* Only kinds the picture store accepts; Safari then turns iPhone HEIC photos into JPEG itself. */}
+      <input type="file" accept={IMAGE_TYPES.join(",")} className="sr-only" tabIndex={-1} onChange={onPick} />
     </label>
   );
 }

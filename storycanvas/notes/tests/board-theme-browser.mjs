@@ -14,7 +14,7 @@ export const useCanvasStore=create((set,get)=>({canvases:{main:{canvas_type:'mai
 const mocks={
  '@/lib/store':storeMock,
  'next/navigation':'export const useRouter=()=>({push:()=>{}});',
- '@/lib/storage':'export const getImageUrl=()=>null; export const uploadNodeImage=async()=>null;',
+ '@/lib/storage':'export const getImageUrl=()=>null; export const uploadNodeImage=async()=>null; export const IMAGE_TYPES=["image/png"];',
  '@/lib/supabase/client':'export const createClient=()=>({from:()=>({select:()=>({eq:()=>({single:async()=>({data:{username:"Tester"}})})})})});',
  '@/lib/collaboration':'export const getStoryAccess=async()=>({isOwner:true,role:"owner"}); export const MAX_COLLABORATORS=5; export const getCollaborators=async()=>[]; export const getShareTokens=async()=>[]; export const searchUsers=async()=>[]; export const inviteUser=async()=>{}; export const removeCollaborator=async()=>{}; export const updateCollaboratorRole=async()=>{}; export const leaveCollaboration=async()=>{}; export const createShareToken=async()=>{}; export const deleteShareToken=async()=>{};',
  '@/lib/realtime':'export const useRealtimeCanvas=()=>({broadcastChange:()=>{},broadcastNodeLock:()=>{},broadcastNodeUnlock:()=>{}});export const useStoryCoordination=()=>{};export const usePresence=()=>({presenceState:{}});',

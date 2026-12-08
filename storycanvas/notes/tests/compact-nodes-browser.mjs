@@ -5,7 +5,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 const dir='tests/artifacts/compact-nodes';mkdirSync(dir,{recursive:true});
-await build({entryPoints:['tests/compact-nodes-fixture.tsx'],bundle:true,outfile:`${dir}/fixture.js`,jsx:'automatic',alias:{'@':'./src'},plugins:[{name:'offline',setup(b){b.onResolve({filter:/lib\/storage$/},()=>({path:'storage',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'export const getImageUrl=()=>null;',loader:'js'}));}}]});
+await build({entryPoints:['tests/compact-nodes-fixture.tsx'],bundle:true,outfile:`${dir}/fixture.js`,jsx:'automatic',alias:{'@':'./src'},plugins:[{name:'offline',setup(b){b.onResolve({filter:/lib\/storage$/},()=>({path:'storage',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'export const getImageUrl=()=>null; export const IMAGE_TYPES=["image/png"];',loader:'js'}));}}]});
 execFileSync(process.execPath,['node_modules/tailwindcss/lib/cli.js','-i','src/app/globals.css','-o',`${dir}/fixture.css`],{stdio:'pipe'});
 const server=createServer((req,res)=>{const file=['/fixture.js','/fixture.css'].includes(req.url)?req.url:null;res.setHeader('Content-Type',file?.endsWith('js')?'text/javascript':file?'text/css':'text/html');res.end(file?readFileSync(dir+file):'<link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script>');});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;

@@ -36,20 +36,31 @@ function generateToken(): string {
   return out;
 }
 
+/**
+ * The signed-in person's role on a story. Throws when the answer couldn't be fetched (offline, a slow
+ * or overloaded database): a failed lookup must never be mistaken for "no access", which used to turn
+ * the owner's own board read-only (no dragging, no pictures, no saving) without a word.
+ */
 export async function getStoryAccess(storyId: string): Promise<{ isOwner: boolean; role: StoryRole }> {
   const supabase = createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return { isOwner: false, role: null };
+  const { data: auth, error: authError } = await supabase.auth.getUser();
+  if (!auth.user) {
+    // Signed out is a real answer; a network failure while asking is not.
+    if (authError && (authError.name === "AuthRetryableFetchError" || (authError.status ?? 0) >= 500)) throw authError;
+    return { isOwner: false, role: null };
+  }
 
-  const { data: story } = await supabase.from("stories").select("id, user_id").eq("id", storyId).single();
+  const { data: story, error: storyError } = await supabase.from("stories").select("id, user_id").eq("id", storyId).maybeSingle();
+  if (storyError) throw storyError;
   if (story?.user_id === auth.user.id) return { isOwner: true, role: "owner" };
 
-  const { data: collab } = await supabase
+  const { data: collab, error: collabError } = await supabase
     .from("story_collaborators")
     .select("role, accepted_at")
     .eq("story_id", storyId)
     .eq("user_id", auth.user.id)
     .maybeSingle();
+  if (collabError) throw collabError;
   if (collab?.accepted_at) return { isOwner: false, role: collab.role as "editor" | "viewer" };
   return { isOwner: false, role: null };
 }
