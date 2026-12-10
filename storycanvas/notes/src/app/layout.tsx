@@ -11,6 +11,11 @@ import { VisitPing } from "../components/VisitPing";
 import { PlaytimePing } from "../components/PlaytimePing";
 import { AccountMark } from "../components/AccountMark";
 import { NotesUpdateNotice } from "../components/NotesUpdateNotice";
+import { firstVisitGateScript } from "../lib/first-visit-gate";
+
+// Brand-new visitors who arrive on the sign-up screen start on the homepage (lib/first-visit-gate.ts).
+// (Signed-out new browsers opening /notes or /notes/dashboard are sent to /notes/signup first.)
+const firstVisitGate = firstVisitGateScript(["/notes/signup"]);
 
 
 export const metadata: Metadata = {
@@ -32,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: firstVisitGate }} />
         <ThemeBootstrap />
         {/* One app for the whole site: the manifest and icons are served by Books at the site root
             (books/app/manifest.ts), not under /notes, so these are plain links rather than metadata. */}

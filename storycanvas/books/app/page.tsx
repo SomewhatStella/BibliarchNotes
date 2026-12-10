@@ -2,6 +2,7 @@ import './home.css';
 import './tutorials.css';
 import HomeTutorials from '../src/HomeTutorials';
 import HomeContinue from '../src/HomeContinue';
+import HomeSignupPrompt from '../src/HomeSignupPrompt';
 import {JsonLd, SiteLinks, SITE_URL} from '../src/SeoPage';
 
 export const metadata = {alternates: {canonical: '/'}};
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <main className="site-home welcome-home">
       <JsonLd data={structuredData} />
+      <HomeSignupPrompt />
       {/* The original Storycanvas home leads with a centered introduction and
           dashboard action, then explains the tools before the game teaser. */}
       <section className="welcome-hero" aria-labelledby="home-title">

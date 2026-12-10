@@ -39,6 +39,12 @@ function arrival() {
     const r = document.referrer ? new URL(document.referrer).hostname : "";
     if (r && r !== location.hostname) host = r;
   } catch {}
+  // A brand-new visitor sent here by first-visit-gate.ts: credit the site they really came from.
+  try {
+    const hop = JSON.parse(sessionStorage.getItem("bibliarch.arrival.v1") || "null");
+    sessionStorage.removeItem("bibliarch.arrival.v1");
+    if (hop && typeof hop.host === "string" && hop.host !== location.hostname) host = hop.host;
+  } catch {}
   const q = new URLSearchParams(location.search);
   return { host, source: q.get("utm_source") || q.get("ref") || "" };
 }
