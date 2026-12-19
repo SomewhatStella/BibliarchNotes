@@ -1,0 +1,37 @@
+{
+  "name": "Bibliarch OC Studio",
+  "short_name": "OC Studio",
+  "description": "Create original characters, make paper toys and write stories about your cast.",
+  "id": "/oc-studio/",
+  "start_url": "/oc-studio/index.html",
+  "scope": "/oc-studio/",
+  "display": "standalone",
+  "background_color": "#fdfbf4",
+  "theme_color": "#182e58",
+  "icons": [
+    {
+      "src": "/oc-studio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/oc-studio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Studios",
+      "url": "/oc-studio/index.html#/studios"
+    },
+    {
+      "name": "Projects",
+      "url": "/oc-studio/index.html#/projects"
+    },
+    {
+      "name": "Face Bash",
+      "url": "/oc-studio/index.html#/studio/face-bash"
+    }
+  ]
+}

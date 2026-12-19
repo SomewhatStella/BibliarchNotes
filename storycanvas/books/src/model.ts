@@ -141,6 +141,7 @@ export type Revision = {
   chapters: Chapter[];
 };
 export type Book = {
+  castLinks?: import('./characterMentions').CastLink[];
   images?: ImageAsset[];
   updatedAt?: string;
   customFonts?: import('./design').CustomFont[];
@@ -419,6 +420,14 @@ export function parseLibrary(raw: string): Library {
     assert(!ids.has(b.id));
     ids.add(b.id);
     text(b.title);
+    if(b.castLinks!==undefined){
+      assert(Array.isArray(b.castLinks)&&b.castLinks.length<=500);
+      for(const link of b.castLinks){
+        text(link.storyId);text(link.nodeId);
+        assert(Array.isArray(link.aliases)&&link.aliases.length<=20);
+        for(const alias of link.aliases)text(alias,100);
+      }
+    }
     if(b.images!==undefined){assert(Array.isArray(b.images)&&b.images.length<=100);const seen=new Set();for(const im of b.images){text(im.id);assert(!seen.has(im.id));seen.add(im.id);text(im.name,2000);text(im.src,2100000);assert(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\r\n]+$/.test(im.src));assert(Number.isInteger(im.naturalWidth)&&im.naturalWidth>0&&Number.isInteger(im.naturalHeight)&&im.naturalHeight>0&&im.naturalWidth*im.naturalHeight<=16000000);}}
     chapters(b.chapters, ids);
     for(const c of b.chapters)for(const s of c.scenes)for(const p of s.images||[])assert(b.images?.some((im:any)=>im.id===p.assetId));

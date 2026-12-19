@@ -4,7 +4,7 @@ export async function saveBeforeLeaving(
 ): Promise<boolean> {
   try {
     await flush();
-    return !Object.values(statuses()).some(status => status === 'error' || status === 'saving');
+    return !Object.values(statuses()).some(status => status === 'error' || status === 'denied' || status === 'saving');
   } catch {
     return false;
   }

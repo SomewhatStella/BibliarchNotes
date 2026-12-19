@@ -159,7 +159,7 @@ export default function SharedAccount(){
  }
   const why=overlay?.why;
  const title=why==='pdf'?'Create a free account to export a PDF':why==='cover'?'Create a free account to download your cover':mode==='login'?'Welcome back':'Create your account';
- const sub=why?'Everything you wrote as a guest comes with you into your account.':mode==='login'?'One account for Notes and Books.':'One free account for Notes and Books. Anything you’ve written here comes with you.';
+ const sub=why?'Everything you wrote as a guest comes with you into your account.':mode==='login'?'One account for Notes, Books and Activities.':'One free account for Notes, Books and Activities. Anything you’ve written here comes with you.';
  const card=<section className="account-card" role={overlay?'dialog':undefined} aria-modal={overlay?true:undefined} aria-labelledby="account-card-title">
   {overlay&&<button className="account-close" disabled={pending} onClick={()=>setOverlay(null)} aria-label="Keep writing as a guest" title="Keep writing as a guest">×</button>}
   <p className="eyebrow">BIBLIARCH · BOOKS</p><h1 id="account-card-title">{title}</h1><p>{sub}</p>

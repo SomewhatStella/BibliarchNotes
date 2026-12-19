@@ -30,6 +30,7 @@ export default function HomeSignupPrompt() {
   let shown = 0, since = document.visibilityState === 'visible' ? Date.now() : 0;
   const tick = setInterval(() => {
    if (document.visibilityState !== 'visible') { if (since) shown += Date.now() - since; since = 0; return; }
+   if (document.querySelector<HTMLVideoElement>('.game-tour video')?.paused === false) { since = Date.now(); return; }
    if (!since) since = Date.now();
    if (shown + Date.now() - since >= SHOW_AFTER) { clearInterval(tick); if (!hasAccount()) setOpen(true); }
   }, 1000);
@@ -53,7 +54,7 @@ export default function HomeSignupPrompt() {
  return <div ref={card} className="home-signup-prompt" role="dialog" aria-modal="false" aria-labelledby="home-signup-title" tabIndex={-1}>
   <button type="button" className="home-signup-close" onClick={close} aria-label="Close">×</button>
   <h2 id="home-signup-title">Make your free account</h2>
-  <p>Keep your stories, characters and books safe, and open them on any device. It takes a minute, and you can sign up with Google.</p>
+  <p>Bring your Notes, Books and Activities projects with you when you switch devices.</p>
   <div className="home-signup-actions">
    <a className="welcome-button welcome-button-primary" href="/notes/signup">Create a free account</a>
    <button type="button" className="home-signup-later" onClick={close}>Not now</button>

@@ -20,6 +20,8 @@ test('raw paths are prefixed once and auth returns stay in Notes', () => {
   assert.equal(notesPath('/join/abc'), '/notes/join/abc');
   assert.equal(notesPath('/notes/dashboard'), '/notes/dashboard');
   assert.equal(authReturnPath('/join/abc'), '/join/abc');
+  assert.equal(authReturnPath('/activities'), '/activities');
+  assert.equal(authReturnPath('/activities/other'), '/dashboard');
   for (const path of ['//evil.test', 'https://evil.test', '/books', '/notes/../books', '/notes/%2e%2e/books', '/notes\\evil', null]) assert.equal(authReturnPath(path), '/dashboard');
 });
 test('cross-zone departure awaits saving and blocks failed saves', async () => {
@@ -28,5 +30,6 @@ test('cross-zone departure awaits saving and blocks failed saves', async () => {
   assert.equal(await saveBeforeLeaving(async()=>events.push('saved'), ()=>({main:'saved'})), true);
   assert.deepEqual(events,['saved']);
   assert.equal(await saveBeforeLeaving(async()=>{}, ()=>({main:'error'})), false);
+  assert.equal(await saveBeforeLeaving(async()=>{}, ()=>({main:'denied'})), false);
   assert.equal(await saveBeforeLeaving(async()=>{throw Error('offline')}, ()=>({})), false);
 });

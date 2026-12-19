@@ -14,12 +14,12 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
       <SignupGate />
       <p className="eyebrow">BIBLIARCH · NOTES</p>
       <h1>Create your free account</h1>
-      <p>One account for Notes and Books.</p>
+      <p>One account for Notes, Books and Activities.</p>
       <BoardPreview />
       <ul className="auth-perks">
         <li>Free, no card needed</li>
         <li>Works on your phone and your computer</li>
-        <li>Saved to your account, not just this device</li>
+        <li>Account saves for Notes and Books</li>
         <li>Plan characters, plots and worlds on boards</li>
       </ul>
       <AuthForm mode="signup" />

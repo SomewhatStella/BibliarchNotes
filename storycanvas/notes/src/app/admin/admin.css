@@ -242,3 +242,8 @@ html[data-ui-theme='dark'] .admin-shell { --a-good: #7fd3a0; --a-bad: #f19aa6; -
 .admin-health strong { display: block; margin-bottom: 4px; }
 .admin-health ul { margin: 0 0 6px; padding-left: 18px; }
 .admin-health p { margin: 0; }
+.admin-key-home, .admin-home-bar { background: #168779; fill: #168779; }
+.admin-key-activities, .admin-activities-bar { background: #a450ab; fill: #a450ab; }
+.admin-key-legacy, .admin-legacy-bar { background: #88909d; fill: #88909d; }
+.admin-section-bar.is-today { opacity: .65; }
+.admin-section-bar.is-dim { opacity: .4; }

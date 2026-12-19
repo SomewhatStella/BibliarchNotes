@@ -16,7 +16,8 @@ import { AccountStreak, DailyPrompt } from "./Streak";
 import WelcomeTour from "./WelcomeTour";
 import AddPromptDialog from "./AddPromptDialog";
 
-export default function Dashboard({ userId, username }: { userId: string; username: string }) {
+export default function Dashboard({ userId, username, profileId }: { userId: string; username: string; profileId?: string }) {
+  const storyUrl = (id:string) => "/story/"+id+(profileId ? "?linkProfile="+encodeURIComponent(profileId) : "");
   const router = useRouter();
   const [stories, setStories] = useState<Story[] | null>(null);
   const [creating, setCreating] = useState(false);
@@ -113,7 +114,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
       const { error: tplError } = await supabase.from("canvas_data").upsert(rows as never, { onConflict: "story_id,canvas_type", ignoreDuplicates: true });
       if (tplError) setError("The story was made, but its template couldn't be added. You can still use it as a blank story.");
     }
-    router.push(`/story/${data.id}`);
+    router.push(storyUrl(data.id));
   }
 
   async function deleteStory(story: Story) {
@@ -144,6 +145,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
     {stories && <WelcomeTour app="notes" getClient={createClient} />}
     <main className="min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-12">
       <div className="mx-auto max-w-5xl">
+        {profileId && <p className="mb-4 rounded-xl border border-ink-200 p-4 text-sm">Choose a story, then select the character to link to your Activities profile. <Link href="/dashboard" className="underline">Cancel</Link></p>}
         <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">bibliarch · notes</p>
@@ -199,7 +201,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
               const lastId = last?.app === "notes" ? decodeURIComponent(last.path.split("/").pop() ?? "") : "";
               const story = stories.find((s) => s.id === lastId) ?? stories[0]!;
               return (
-                <button type="button" onClick={() => router.push(`/story/${story.id}`)} className="continue-card emboss flex flex-col justify-between gap-4 rounded-2xl p-5 text-left">
+                <button type="button" onClick={() => router.push(storyUrl(story.id))} className="continue-card emboss flex flex-col justify-between gap-4 rounded-2xl p-5 text-left">
                   <span>
                     <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-500">Continue where you left off</span>
                     <span className="mt-1.5 block font-display text-xl font-semibold text-ink-900 [overflow-wrap:anywhere]">{story.title}</span>
@@ -252,7 +254,7 @@ export default function Dashboard({ userId, username }: { userId: string; userna
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stories?.map((s) => (
             <div key={s.id} className="emboss group relative flex flex-col gap-3 rounded-2xl p-5 text-left">
-              <button onClick={() => router.push(`/story/${s.id}`)} className="flex flex-col gap-3 text-left">
+              <button onClick={() => router.push(storyUrl(s.id))} className="flex flex-col gap-3 text-left">
                 <div className="flex h-24 items-center justify-center rounded-xl bg-bibliarch-blue/8">
                   <BookOpen size={28} className="text-bibliarch-blue/50" />
                 </div>

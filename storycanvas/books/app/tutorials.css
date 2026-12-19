@@ -1,5 +1,4 @@
 /* Home-page mini tutorials. Colours come from the shared light/dark UI tokens. */
-.welcome-tutorials { padding-top: 82px; scroll-margin-top: 30px; }
 .tut-tabs { display: flex; justify-content: center; gap: 4px; width: max-content; margin: 0 auto 28px; padding: 4px; border-radius: 12px; background: var(--ui-well); }
 .tut-tab { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 26px; border: 0; border-radius: 9px; background: transparent; color: var(--ui-muted); font: 600 15px var(--ui-font); cursor: pointer; }
 .tut-tab svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -30,7 +29,6 @@
   .tut-list { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
-  .welcome-tutorials { padding-top: 48px; }
   .tut-tabs { width: 100%; }
   .tut-tab { flex: 1; justify-content: center; padding-inline: 12px; }
   .tut-player figcaption strong { font-size: 20px; }
@@ -38,4 +36,8 @@
   .tut-list { grid-template-columns: 1fr; }
   .tut-item { min-height: 56px; }
   .tut-item img { width: 72px; height: 41px; }
+}
+@media (max-width: 540px) {
+  .tut-tab { flex:1 0 auto; padding-inline:6px; font-size:14px; }
+  .tut-tab svg { display:none; }
 }

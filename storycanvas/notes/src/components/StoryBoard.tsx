@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCanvasStore } from "@/lib/store";
+import { saveBeforeLeaving } from "@/lib/workspace-navigation";
 import { newNode } from "@/lib/node-factory";
 import { uploadNodeImage } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/client";
@@ -13,6 +14,7 @@ import { migrateLegacyImages } from "@/lib/migrate-images";
 import { applyPaletteToDOM, isDefaultPalette, normalizePalette, type ColorPalette } from "@/lib/color-palette";
 import type { ConnectionType, NodeType, StoryConnection, StoryNode } from "@/lib/types";
 import CanvasView, { type CanvasViewport, type BoardActions } from "./CanvasView";
+import { BookOpen, IdCard } from "lucide-react";
 import Toolbar from "./Toolbar";
 import Sidebar from "./Sidebar";
 import SettingsPopup from "./SettingsPopup";
@@ -756,6 +758,24 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
   // open that section the way clicking through its cards would, then add the prompt there as a note.
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
+  // Follow a book or Activities link only after access and every board have loaded.
+  const [profileId, setProfileId] = useState("");
+  useEffect(() => { setProfileId(new URLSearchParams(location.search).get("linkProfile") || ""); }, []);
+  const openedCharacter = useRef(false);
+  useEffect(() => {
+    if (openedCharacter.current || !access || store.loading || store.loadError || store.storyId !== storyId) return;
+    const id = new URLSearchParams(location.search).get("character");
+    if (!id) return;
+    openedCharacter.current = true;
+    const found = findNode(store.canvases, id);
+    if (found?.node.type !== "character" || found.node.refNodeId) {
+      setDropNotice({ text: "This character is no longer on the board.", stepId: null });
+      return;
+    }
+    const path = findBoardPath(store.canvases, found.canvasType);
+    for (const ancestor of path ?? []) actionsRef.current.openNode(ancestor);
+    actionsRef.current.openNode(found.node);
+  }, [access, store.loading, store.loadError, store.storyId, store.canvases, storyId]);
   const addNodeRef = useRef(addNode);
   addNodeRef.current = addNode;
   const promptHandled = useRef(false);
@@ -829,6 +849,24 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     return <div className="flex h-screen items-center justify-center text-bibliarch-rose">{store.loadError}</div>;
   }
 
+  async function followCharacterLink(event: React.MouseEvent<HTMLDivElement>) {
+    const anchor = (event.target as Element).closest("a");
+    if (!anchor || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    const href = anchor.href;
+    const saved = await saveBeforeLeaving(() => store.flushAll(), () => useCanvasStore.getState().saveStatus);
+    if (!saved) {
+      setDropNotice({ text: "Your edits haven’t saved yet. Check the board before leaving.", stepId: null });
+      return;
+    }
+    window.location.assign(href);
+  }
+
+  const picked = currentCanvas.nodes.find(n => n.id === selectedId && n.type === "character");
+  const character = picked
+    ? (picked.refNodeId ? findNode(store.canvases, picked.refNodeId)?.node : picked)
+    : currentCanvasType !== "main" ? Object.values(store.canvases).flatMap(c => c.nodes)
+        .find(n => n.type === "character" && !n.refNodeId && boardKeyOf(n) === currentCanvasType) : undefined;
   const inspectorNode = inspectorAnchor ? currentCanvas.nodes.find((n) => n.id === inspectorAnchor.nodeId) : undefined;
 
 
@@ -932,6 +970,25 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
             />
           )}
         </div>
+        {profileId && !character && <p className="bg-white px-3 py-2 text-sm text-ink-800">
+          Select a character on the board to link their Activities profile. <button className="underline" onClick={()=>setProfileId("")}>Cancel</button>
+        </p>}
+        {character && (
+          <div className="flex flex-none items-center gap-1 border-t border-ink-200 bg-white px-2 py-1 text-xs text-ink-800" aria-label="Character links" role="group" onClick={followCharacterLink}>
+            <strong className="min-w-0 flex-1 truncate">{character.text || "Character"}</strong>
+            <a className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-2 text-bibliarch-blue font-semibold hover:bg-ink-100"
+               href={"/books#"+new URLSearchParams({mentions:storyId,character:character.id})}>
+              <BookOpen size={15} /> Book mentions
+            </a>
+            <a className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-2 text-bibliarch-blue font-semibold hover:bg-ink-100"
+               onClick={()=>{
+                 try { sessionStorage.setItem("bibliarch.connect."+userId+":"+JSON.stringify([storyId,character.id]),character.text||""); } catch { /* Name is optional. */ }
+               }}
+               href={"/oc-studio/index.html#/connect?"+new URLSearchParams({story:storyId,character:character.id,...(profileId?{profile:profileId}:{})})}>
+              <IdCard size={15} /> {profileId ? "Link profile" : "Activities"}
+            </a>
+          </div>
+        )}
       </div>
       {settingsOpen && <SettingsPopup gridSize={gridSize} setGridSize={setGridSize} snap={snap} setSnap={setSnap} onClose={() => setSettingsOpen(false)} />}
       {typesOpen && !readOnly && <CustomTypesDialog canvas={currentCanvas} canvases={store.canvases} onCreate={createTypeInstance} onClose={() => setTypesOpen(false)} />}

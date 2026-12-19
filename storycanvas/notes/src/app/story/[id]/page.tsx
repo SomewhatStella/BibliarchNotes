@@ -14,11 +14,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: data?.title || "Story" };
 }
 
-export default async function StoryPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function StoryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{character?:string}> }) {
   const { id } = await params;
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) return redirectSignedOut(`/story/${id}`);
+  if (!data.user) {
+    const {character} = await searchParams;
+    return redirectSignedOut(`/story/${id}` + (typeof character === 'string' ? '?character='+encodeURIComponent(character) : ''));
+  }
 
   const { data: story, error } = await supabase.from("stories").select("*").eq("id", id).single();
   if (error || !story) redirect("/dashboard");

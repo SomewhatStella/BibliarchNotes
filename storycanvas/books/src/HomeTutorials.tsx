@@ -1,15 +1,24 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import {workspaces} from './workspaces';
 
 /*
- * Home-page mini tutorials: short silent screen recordings of the real Notes and Books
+ * Home-page mini tutorials: short silent screen recordings of the real Notes, Books and Activities
  * apps, one per feature. Videos live in /public/tutorials (recorded by
  * bibliarch-promo/tutorials.cjs, encoded by tut-encode.cjs). Nothing downloads until
  * the section scrolls near the screen, and only the selected clip ever loads.
  */
 type Tutorial = { id: string; title: string; caption: string };
-const TUTORIALS: Record<'notes' | 'books', Tutorial[]> = {
+const tabs = workspaces.map(w=>w.id);
+type Tab = typeof tabs[number];
+const TUTORIALS: Record<Tab, Tutorial[]> = {
+  oc: [
+    { id: 'oc-relationships', title: 'Map a relationship', caption: 'Open Relationship web and pick two portraits. Choose a relationship, then drag either character to rearrange the web.' },
+    { id: 'oc-chats', title: 'Write a fake chat', caption: 'Choose New chat and add two characters. Pick a speaker above the message box, type a line and press Enter to send it.' },
+    { id: 'oc-posts', title: 'Post and reply', caption: 'Choose Custom post in Fake posts. Pick a character and write a post. Click Reply and switch characters to write the response.' },
+    { id: 'oc-paper-dolls', title: 'Style a paper toy', caption: 'Choose Just play in Paper toys. Open Hair, pick the bangs and the back separately, then turn the toy to check both sides.' },
+  ],
   notes: [
     { id: 'n-story', title: 'Start a story', caption: 'Click New story, give it a name, and start from a blank board or the ready-made Story planner.' },
     { id: 'n-cards', title: 'Add cards to your board', caption: 'Use the buttons down the left side to add text, characters, places and stickies. Double-click a card to write in it, and drag it wherever you like.' },
@@ -33,7 +42,7 @@ const SRC = (id: string) => `/tutorials/${id}.mp4`;
 const POSTER = (id: string) => `/tutorials/${id}.jpg`;
 
 export default function HomeTutorials() {
-  const [tab, setTab] = useState<'notes' | 'books'>('notes');
+  const [tab, setTab] = useState<Tab>(tabs[0]);
   const [index, setIndex] = useState(0);
   // Clips play one after another until someone picks one; then that one loops.
   const [picked, setPicked] = useState(false);
@@ -70,24 +79,32 @@ export default function HomeTutorials() {
     const r = frame?.getBoundingClientRect();
     if (frame && r && (r.top < 0 || r.bottom > window.innerHeight)) frame.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
   }
-  function switchTab(t: 'notes' | 'books') { if (t !== tab) { setTab(t); setIndex(0); setPicked(false); } }
+  function switchTab(t: Tab) { if (t !== tab) { setTab(t); setIndex(0); setPicked(false); } }
   function onTabKey(e: React.KeyboardEvent) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const t = tab === 'notes' ? 'books' : 'notes'; switchTab(t); document.getElementById(`tut-tab-${t}`)?.focus(); }
+    const i = tabs.indexOf(tab);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+      : e.key === 'ArrowRight' ? (i + 1) % tabs.length
+      : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    switchTab(tabs[next]);
+    document.getElementById('tut-tab-' + tabs[next])?.focus();
   }
 
   return (
     <section className="welcome-tutorials" id="how-it-works" aria-labelledby="tutorials-title" ref={section}>
       <header className="welcome-section-heading">
-        <h2 id="tutorials-title">See how it works.</h2>
-        <p>Short videos of each part of Bibliarch. Pick one to watch it.</p>
+        <h2 id="tutorials-title">Tool tutorials</h2>
       </header>
       <div className="tut-tabs" role="tablist" aria-label="Choose an app" onKeyDown={onTabKey}>
-        {(['notes', 'books'] as const).map(t => (
+        {workspaces.map(({id:t,label}) => (
           <button key={t} id={`tut-tab-${t}`} role="tab" type="button" aria-selected={tab === t} aria-controls="tut-panel" tabIndex={tab === t ? 0 : -1} className="tut-tab" onClick={() => switchTab(t)}>
-            {t === 'notes'
+            {t === 'oc'
+              ? <svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="13" r="8"/><path d="M5 35a15 12 0 0 1 30 0Z"/></svg>
+              : t === 'notes'
               ? <svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" /><rect x="23" y="24" width="14" height="12" rx="2" /><path d="M10 16v14h13M17 10h13v14" /></svg>
               : <svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 9C14 5 8 5 3 6v27c6-1 11-1 17 3 6-4 11-4 17-3V6c-5-1-11-1-17 3Zm0 0v27" /></svg>}
-            {t === 'notes' ? 'Notes' : 'Books'}
+            {label}
           </button>
         ))}
       </div>

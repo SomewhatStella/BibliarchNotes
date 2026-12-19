@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <>
       <p className="eyebrow">BIBLIARCH · NOTES</p>
       <h1>Welcome back</h1>
-      <p>One account for Notes and Books.</p>
+      <p>One account for Notes, Books and Activities.</p>
       <AuthForm mode="login" />
       <ForgotPassword />
       <Link href={authSwitchHref("/signup", returnUrl)} className="switch-mode">New here? Create a free account</Link>

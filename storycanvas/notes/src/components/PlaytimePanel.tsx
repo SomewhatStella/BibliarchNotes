@@ -1,35 +1,19 @@
 "use client";
-// Admin: how long signed-in people actively spend in Notes and Books each day.
-// Rows come from admin_daily_playtime (migrations/20261120000000_playtime.sql); how time is
-// counted is in lib/playtime.ts.
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { fetchAllRows, type AdminPerson } from "@/lib/admin";
 import { activityDay } from "@/lib/activity";
-import { FETCH_DAYS, dayLabel as label, fmtDuration as dur, niceMax, pastLabel, rangeDays, shift, type Range } from "@/lib/admin-days";
+import { dayLabel as label, fmtDuration as dur, niceMax, pastLabel, rangeDays, shift, type Range } from "@/lib/admin-days";
 import { Stat } from "@/components/AdminBits";
 
-interface Row {
-  day: string;
-  user_id: string;
-  app: "notes" | "books";
-  seconds: number;
-}
-interface Split {
-  notes: number;
-  books: number;
-}
-interface Day extends Split {
-  people: Map<string, Split>;
-}
+import { blank, groupSections, sectionReach, sections, titles, total, type Day, type Row, type Split } from "@/lib/sections";
+
 export interface PlaytimeSummary {
   today: number;
   yesterday: number;
 }
 
-const total = (s: Split) => s.notes + s.books;
 const nameOf = (p: AdminPerson | undefined) => p?.username ?? p?.email ?? "Deleted account";
 const TOP = 10;
 
@@ -52,37 +36,39 @@ export function PlaytimePanel({
   const [allPlayers, setAllPlayers] = useState(false);
   const today = activityDay();
 
+  const loaded = useRef({today:"", days:0});
   useEffect(() => {
+    if(loaded.current.today===today && loaded.current.days>=range+1)return;
+    let active=true;
+    setMissing(false);
     const supabase = createClient();
     fetchAllRows<Row>(
       (from, to) =>
-        supabase.rpc("admin_daily_playtime" as never, { p_days: FETCH_DAYS } as never).range(from, to) as unknown as PromiseLike<{
+        supabase.rpc("admin_section_time" as never, { p_days: range+1 } as never).range(from, to) as unknown as PromiseLike<{
           data: Row[] | null;
           error: { message: string } | null;
         }>,
     )
-      .then(setRows)
+      .then(data => {
+        if(!active)return;
+        loaded.current={today,days:range+1};
+        setRows(data);
+      })
       .catch(() => {
+        if(!active)return;
+        loaded.current={today:"", days:0};
         setMissing(true);
-        setRows([]);
       });
-  }, []);
+    return ()=>{active=false;};
+  }, [range,today]);
 
   const days = useMemo(() => rangeDays(range, today), [range, today]);
 
-  const byDay = useMemo(() => {
-    const m = new Map<string, Day>();
-    for (const r of rows ?? []) {
-      if (hideMarked && who.get(r.user_id)?.classification) continue;
-      const d = m.get(r.day) ?? { notes: 0, books: 0, people: new Map() };
-      const p = d.people.get(r.user_id) ?? { notes: 0, books: 0 };
-      d[r.app] += r.seconds;
-      p[r.app] += r.seconds;
-      d.people.set(r.user_id, p);
-      m.set(r.day, d);
-    }
-    return m;
-  }, [rows, who, hideMarked]);
+  const byDay = useMemo(() => groupSections(rows ?? [], id => !hideMarked || !who.get(id)?.classification), [rows, who, hideMarked]);
+  const reach = useMemo(() => sectionReach(rows ?? [], days[0]!, today, id => !hideMarked || !who.get(id)?.classification),
+    [rows, days, today, who, hideMarked]);
+  const visible = sections.filter(key => key !== "legacy" || reach.counts.legacy > 0);
+  const describe = (split: Split) => visible.map(k => titles[k]+" "+dur(split[k])).join(" · ");
 
   const firstTracked = useMemo(() => (rows ?? []).reduce<string | null>((a, r) => (!a || r.day < a ? r.day : a), null), [rows]);
 
@@ -120,20 +106,14 @@ export function PlaytimePanel({
     const m = new Map<string, Split & { days: number }>();
     for (const d of days) {
       for (const [id, s] of byDay.get(d)?.people ?? []) {
-        const p = m.get(id) ?? { notes: 0, books: 0, days: 0 };
-        p.notes += s.notes;
-        p.books += s.books;
+        const p = m.get(id) ?? { ...blank(), days: 0 };
+        for (const key of sections) p[key] += s[key];
         p.days += 1;
         m.set(id, p);
       }
     }
     return [...m.entries()].map(([id, s]) => ({ id, ...s })).sort((a, b) => total(b) - total(a));
   }, [days, byDay]);
-
-  const appTotals = useMemo(
-    () => days.reduce((a, d) => ({ notes: a.notes + (byDay.get(d)?.notes ?? 0), books: a.books + (byDay.get(d)?.books ?? 0) }), { notes: 0, books: 0 }),
-    [days, byDay],
-  );
 
   const shown = picked && days.includes(picked) ? picked : today;
   const shownPeople = [...(byDay.get(shown)?.people ?? [])].map(([id, s]) => ({ id, ...s })).sort((a, b) => total(b) - total(a));
@@ -146,13 +126,12 @@ export function PlaytimePanel({
         <h2 id="playtime-title" className="admin-section-title">
           Playtime
         </h2>
-        <span className="admin-muted">Time signed-in people spent actively using Notes and Books</span>
+        <span className="admin-muted">Active time for signed-in accounts</span>
       </div>
 
       {missing ? (
         <p className="admin-note admin-note-bad">
-          Playtime needs one database update. In Supabase, open SQL Editor, paste{" "}
-          <code>notes/supabase/migrations/20261120000000_playtime.sql</code> and press Run. Counting starts from then.
+          Couldn’t load playtime. Check your connection, admin access and the section time migration.
         </p>
       ) : rows === null ? (
         <div className="admin-activity-loading">
@@ -161,9 +140,9 @@ export function PlaytimePanel({
       ) : (
         <>
           {!firstTracked ? (
-            <p className="admin-note">No playtime recorded yet. It fills in as people use Notes and Books.</p>
+            <p className="admin-note">No playtime recorded in this range.</p>
           ) : (
-            startedInside && <p className="admin-note">Playtime counting started {label(startedInside, "long")}, so days before that are empty.</p>
+            startedInside && <p className="admin-note">The first activity in this range was {label(startedInside, "long")}.</p>
           )}
           <div className="admin-stats admin-activity-stats admin-stats-4">
             <Stat value={dur(stats.today)} label="Today so far" tone="info" />
@@ -179,14 +158,23 @@ export function PlaytimePanel({
             <Stat value={dur(stats.perPlayer)} label={`Each player in total, ${past}`} tone="warm" />
           </div>
 
-          <div className="admin-legend" aria-hidden="true">
-            <span>
-              <i className="admin-key admin-key-notes" /> Notes · {dur(appTotals.notes)}
-            </span>
-            <span>
-              <i className="admin-key admin-key-books" /> Home &amp; Books · {dur(appTotals.books)}
-            </span>
+          <h3 className="admin-h2">By section · {past} and today</h3>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead><tr><th>Section</th><th className="num">People today</th><th className="num">Unique people</th><th className="num">Active time</th><th className="num">Per person</th></tr></thead>
+              <tbody>{visible.map(key => (
+                <tr key={key}>
+                  <th scope="row"><i className={"admin-key admin-key-"+key} /> {titles[key]}</th>
+                  <td className="num">{reach.today[key]}</td>
+                  <td className="num">{reach.counts[key]}</td>
+                  <td className="num">{dur(reach.seconds[key])}</td>
+                  <td className="num">{reach.counts[key] ? dur(reach.seconds[key] / reach.counts[key]) : "–"}</td>
+                </tr>
+              ))}</tbody>
+            </table>
           </div>
+          <p className="admin-muted">{reach.multiple.toLocaleString()} used two or more sections. Each account counts once per section.
+            {reach.counts.legacy > 0 && " Earlier versions combined Home and Books. Those visits are excluded from the multi-section count."}</p>
           <PlayChart days={days} byDay={byDay} average={stats.average} today={today} picked={shown} hover={hover} onHover={setHover} onPick={setPicked} />
 
           <div className="admin-activity-foot">
@@ -203,8 +191,7 @@ export function PlaytimePanel({
                   <tr>
                     <th>Day</th>
                     <th className="num">Playtime</th>
-                    <th className="num">Notes</th>
-                    <th className="num">Home &amp; Books</th>
+                    {visible.map(key => <th key={key} className="num">{titles[key]}</th>)}
                     <th className="num">Players</th>
                     <th className="num">Each player</th>
                   </tr>
@@ -220,8 +207,7 @@ export function PlaytimePanel({
                           {d === today && <span className="admin-muted"> · so far</span>}
                         </td>
                         <td className="num">{dur(day ? total(day) : 0)}</td>
-                        <td className="num">{dur(day?.notes ?? 0)}</td>
-                        <td className="num">{dur(day?.books ?? 0)}</td>
+                        {visible.map(key => <td key={key} className="num">{dur(day?.[key] ?? 0)}</td>)}
                         <td className="num">{n}</td>
                         <td className="num">{n ? dur(total(day!) / n) : "–"}</td>
                       </tr>
@@ -243,7 +229,7 @@ export function PlaytimePanel({
                 {shownPeople.map((p) => {
                   const person = who.get(p.id);
                   return (
-                    <li key={p.id} title={`Notes ${dur(p.notes)} · Home & Books ${dur(p.books)}`}>
+                    <li key={p.id} title={describe(p)}>
                       <span className="admin-day-name">{nameOf(person)}</span>
                       <span className="admin-day-time">{dur(total(p))}</span>
                       {person?.classification && <span className="admin-pill admin-pill-accent">{person.classification}</span>}
@@ -267,8 +253,7 @@ export function PlaytimePanel({
                         <th className="num">#</th>
                         <th>Player</th>
                         <th className="num">Playtime</th>
-                        <th className="num">Notes</th>
-                        <th className="num">Home &amp; Books</th>
+                        {visible.map(key => <th key={key} className="num">{titles[key]}</th>)}
                         <th className="num">Days played</th>
                         <th className="num">A day played</th>
                       </tr>
@@ -284,8 +269,7 @@ export function PlaytimePanel({
                               {person?.classification && <span className="admin-pill admin-pill-accent admin-leader-tag">{person.classification}</span>}
                             </td>
                             <td className="num">{dur(total(p))}</td>
-                            <td className="num">{dur(p.notes)}</td>
-                            <td className="num">{dur(p.books)}</td>
+                            {visible.map(key => <td key={key} className="num">{dur(p[key])}</td>)}
                             <td className="num">{p.days}</td>
                             <td className="num">{dur(total(p) / p.days)}</td>
                           </tr>
@@ -334,7 +318,7 @@ function PlayChart(props: {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const splits = days.map((d) => byDay.get(d) ?? { notes: 0, books: 0 });
+  const splits = days.map((d) => byDay.get(d) ?? blank());
   const most = Math.max(...splits.map(total), average, 1);
   // Minutes until days pass two hours, then hours.
   const unit = most >= 7200 ? 3600 : 60;
@@ -373,14 +357,15 @@ function PlayChart(props: {
           const s = splits[i]!;
           const sum = total(s);
           const mod = `${d === today ? " is-today" : ""}${hover && d !== hover ? " is-dim" : ""}`;
-          // 2px surface gap between the two segments when both are tall enough to show it.
-          const split = s.notes > 0 && s.books > 0 && y(s.notes) - y(sum) > 3;
+          let base = 0;
           return (
             <g key={d}>
-              {s.notes > 0 && <path d={seg(x, 0, s.notes, s.books === 0)} className={`admin-notes-bar${mod}`} />}
-              {s.books > 0 && (
-                <path d={seg(x, s.notes, sum, true)} className={`admin-books-bar${mod}`} transform={split ? "translate(0,-1)" : undefined} />
-              )}
+              {sections.map(key => {
+                if (!s[key]) return null;
+                const from = base;
+                base += s[key];
+                return <path key={key} d={seg(x, from, base, base === sum)} className={"admin-section-bar admin-"+key+"-bar"+mod} />;
+              })}
               {d === picked && <rect x={x} y={H - B + 3} width={bw} height={3} rx={1.5} className="admin-chart-pick" />}
               {(i % labelEvery === 0 && days.length - 1 - i >= labelEvery / 2) || i === days.length - 1 ? (
                 <text x={x + bw / 2} y={H - 6} textAnchor="middle" className="admin-chart-axis">
@@ -414,9 +399,7 @@ function PlayChart(props: {
       {t && (
         <div className="admin-chart-tip" style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(total(t)) / H) * 100}%` }}>
           <strong>{dur(total(t))}</strong>
-          <span>
-            Notes {dur(t.notes)} · Home &amp; Books {dur(t.books)}
-          </span>
+          {sections.filter(key => t[key] > 0).map(key => <span key={key}>{titles[key]} {dur(t[key])}</span>)}
           <span>{days[tip] === today ? "Today, so far" : label(days[tip]!, "long")}</span>
         </div>
       )}

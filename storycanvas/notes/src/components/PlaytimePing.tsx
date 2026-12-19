@@ -1,10 +1,11 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { startPlaytime } from "@/lib/playtime";
 
-/** Counts active time in Notes for signed-in people (see lib/playtime.ts). */
 export function PlaytimePing() {
-  useEffect(() => startPlaytime(createClient, "notes"), []);
+  const inNotes = /^\/(?:notes\/)?(?:dashboard|story|view)(?:\/|$)/.test(usePathname());
+  useEffect(() => inNotes ? startPlaytime(createClient, "notes") : undefined, [inNotes]);
   return null;
 }

@@ -1,21 +1,22 @@
 # Bibliarch: full product description
 
 Website: https://bibliarch.com
-Last reviewed: November 2026
+Last reviewed: December 2026
 
 This is a factual description of Bibliarch for people and software that want to understand what it does.
 
 ## Summary
 
-Bibliarch is a free website for writers and creators. It has two tools that share one account:
+Bibliarch is a free website for writers and creators. It offers three browser tools.
 
 - Bibliarch Notes (https://bibliarch.com/notes): a visual note-taking board for planning stories, fictional worlds and original characters.
 - Bibliarch Books (https://bibliarch.com/books): an online book creator for writing, designing and exporting books.
+- Activities (https://bibliarch.com/oc-tools) opens Bibliarch OC Studio with profiles, chats, relationship maps and printable crafts.
 
-Notes and Books use the same login, but their contents do not sync automatically.
+Activities requires the same free account as Notes and Books. It saves locally first and syncs projects across devices. Wait for Synced before switching. Face Bash source photos stay on the device. Use Back up to keep a separate copy.
 
-Price: free to use. Bibliarch is supported by optional donations (https://bibliarch.com/donate); donating does not unlock any features. An account is required so work can be saved.
-Platform: runs in a web browser on computers, tablets and phones. Nothing to install. No offline app.
+Price: free to use. Bibliarch is supported by optional donations (https://bibliarch.com/donate); donating does not unlock any features.
+Platform: runs in a web browser on computers, tablets and phones. Nothing to install. Opening Activities requires a connection to verify sign-in. Edits can queue locally during a connection outage.
 
 ## Good fit
 
@@ -96,7 +97,13 @@ Bibliarch is not affiliated with Amazon or IngramSpark.
 
 ## Original characters (OCs)
 
-An OC, or original character, is a character someone invented themselves. Bibliarch has no separate OC product. People use Notes to keep each character's details, backstory, art and relationships together, and Books to write about them or make a character guide.
+An OC is an original character you create. Start at https://bibliarch.com/oc-tools or open https://bibliarch.com/oc-studio/index.html to make a character or use a sample cast.
+
+- For dialogue, assign characters to lines in Fake chats or Fake posts. Users can type their own exchanges and export pictures. These features do not post to social networks.
+- For relationships and continuity, use the relationship web, family tree, scale chart and timeline.
+- For crafts, design a paper toy, download the pattern, then print, cut and fold it.
+- For writing activities, make a character quiz, roll prompt dice or rank a cast on a tier list. Who said it? uses at least four quotes across two or more speakers. Open a book on this device to review detected dialogue, star official quotes and play with Quotes from book.
+- For a shared story board, use Bibliarch Notes. To create a book, use Bibliarch Books.
 
 Free resources:
 

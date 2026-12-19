@@ -3,13 +3,13 @@ import SeoPage, {type Faq} from '../../../src/SeoPage';
 
 const path = '/oc-tools/things-to-do-with-your-ocs';
 const description = 'Things to do with your OCs on Bibliarch: take notes on them, keep their art and backstory together, map their relationships, and share them with friends. Free.';
-export const metadata: Metadata = {title: 'Take Notes on Your OCs: Free Character Organizer', description, alternates: {canonical: path}, openGraph: {images: ['/og.png'], title: 'Things to Do With Your OCs — Bibliarch', description, url: path, type: 'article'}};
+export const metadata: Metadata = {title: 'Things to Do With Your OCs | Writing and Art Ideas', description, alternates: {canonical: path}, openGraph: {images: ['/og.png'], title: 'Things to Do With Your OCs — Bibliarch', description, url: path, type: 'article'}};
 
 const faqs: Faq[] = [
   {q: 'Where can I keep notes on my OCs?', a: 'Bibliarch Notes is a free website for this. Each OC gets a card on your board that opens into their own page for notes, backstory and images.'},
   {q: 'How do I organize a lot of OCs?', a: 'Give each character a card, then group them with folders, for example by story, world or friend group. A list or table works well for a full cast.'},
   {q: 'Can I keep my OC’s art with their notes?', a: 'Yes. You can add reference images to a character’s board, right next to their notes.'},
-  {q: 'Is it free?', a: 'Yes. Bibliarch is free to use. You just need an account so your characters are saved.'},
+  {q: 'Is it free?', a: 'Yes. Bibliarch is free to use. Sign in with your free account to save characters and sync Activities across devices. Use Notes for shared boards.'},
 ];
 
 const THINGS: {title: string; text: string}[] = [
@@ -27,9 +27,14 @@ const THINGS: {title: string; text: string}[] = [
 
 export default function Page() {
   return (
-    <SeoPage path={path} name="Things to do with your OCs" kicker="For your OCs" title="Things to do with your OCs on Bibliarch" lead="Bibliarch is a free place to take notes on your original characters. Keep everything about them together, see how they connect, and build their world." cta={[{href: '/notes/dashboard', label: 'Add your first OC'}, {href: '/oc-tools/oc-profile-template', label: 'Get the OC template'}]} faqs={faqs}>
+    <SeoPage path={path} name="Things to do with your OCs" kicker="For your OCs" title="Things to do with your OCs on Bibliarch" lead="Bibliarch is a free place to take notes on your original characters. Keep everything about them together, see how they connect, and build their world." cta={[{href: '/oc-tools', label: 'Explore OC Studio'}, {href: '/oc-tools/oc-profile-template', label: 'Get the OC template'}]} faqs={faqs}>
       <section>
-        <h2>What you can do</h2>
+        <h2>Try a scene in OC Studio</h2>
+        <p>Write a group chat where everyone has a different version of the same event. Start with <a href="/oc-studio/index.html#/studio/chats">Fake chats</a>, then turn one character’s version into a <a href="/oc-studio/index.html#/studio/posts">post with replies</a>.</p>
+        <p>For a visual comparison, put your cast on a <a href="/oc-studio/index.html#/studio/scale-chart">height chart</a> or rank their powers on a <a href="/oc-studio/index.html#/studio/tier-list">tier list</a>.</p>
+      </section>
+      <section>
+        <h2>Organize your cast in Notes</h2>
         <ol className="seo-steps">
           {THINGS.map(t => <li key={t.title}><strong>{t.title}.</strong> {t.text}</li>)}
         </ol>

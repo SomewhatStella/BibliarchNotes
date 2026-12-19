@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import CharacterCards from '../src/CharacterCards';
 import Editor from "../src/Editor";
 import BugReport from '../src/BugReport';
 import {ThemeToggle} from '../src/ThemeToggle';
@@ -107,6 +108,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   const [bookView,setBookView]=useState<BookView>('write');
   const [hydrated,setHydrated]=useState(false);
   const [templateAppearance,setTemplateAppearance]=useState(false);
+  const [castOpen,setCastOpen]=useState(false);
   const [pendingFind,setPendingFind]=useState<{sceneId:string;query:string}|null>(null);
   const [importing,setImporting]=useState<false|true|File>(false),[exporting,setExporting]=useState(false);
   const [home,setHome]=useState(true), [gallery,setGallery]=useState(false),[toolTab,setToolTab]=useState('');
@@ -747,9 +749,19 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
   const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
-  if(home||!lib.books.length)return <>{cloud}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
+  const cards=<CharacterCards owner={userId} books={lib.books} active={home||!lib.books.length?undefined:book}
+    writing={!home&&bookView==='write'} guest={!!guest} open={castOpen} setOpen={setCastOpen}
+    save={(target,castLinks)=>{
+      const current=latest.current!;
+      commit({...current,books:current.books.map(b=>b.id===target.id?{...b,castLinks,updatedAt:new Date().toISOString()}:b)});
+    }}
+    go={(target,sceneId)=>{
+      commit({...latest.current!,activeBook:target.id,activeScene:sceneId});
+      setHome(false);setBookView('write');setPanel('');setOutline(false);setToolTab('');setSpread(false);
+    }}/>;
+  if(home||!lib.books.length)return <>{cloud}{cards}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
   return (
-    <>{cloud}
+    <>{cloud}{cards}
     <div className={`studio${focus?' focus-mode':''}`} data-unsaved={dirty.current||blocked.current}>
       {focus&&<FocusBar goal={goal.goal} words={goal.words} dark={dim} onDark={()=>setDim(d=>!d)} onExit={()=>setFocus(false)}/>}
       {goal.celebrate&&goal.goal>0&&goal.words>=goal.goal&&<GoalToast words={goal.words} onClose={goal.dismiss}/>}
@@ -762,7 +774,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       <style>{fontCss(book.customFonts || []) + designCss + paragraphStyleCss('.paper .editor') + `.toc-list{list-style:none;margin:0;padding:0;font-family:var(--body-font)}.toc-list li{display:flex;align-items:baseline;gap:6px;margin:0 0 .55em}.toc-list i{flex:1;border-bottom:1px dotted #999;transform:translateY(-3px)}.toc-list b{font-weight:400}.paper .editor h1:first-child,.paper .editor h2:first-child,.paper .editor h6:first-child{margin-top:0}` + `.document-heading{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.settings-shortcuts{display:flex;flex-direction:column;gap:8px}.settings-shortcuts h3{margin:12px 0 0;font-size:13px}.format-more{position:relative}.advanced-formatting{position:absolute;top:100%;left:0;min-width:320px;padding:16px;background:white;box-shadow:0 4px 24px #0003;z-index:100;display:flex;flex-wrap:wrap;gap:8px}.page-tools [role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-bottom:16px}.page-tools [role=tab]{padding:8px 5px;font-size:12px}.page-tools [aria-selected=true]{background:#57416e;color:white}.canvas-note,.ruler{display:none}.decal-tray[hidden]{display:none}.artwork-overlay [contenteditable]{min-width:1ch;min-height:1.2em;border:0;outline:1px dashed #777;padding:0;pointer-events:auto}.artwork-overlay [contenteditable],.artwork-overlay [contenteditable]:focus{background:transparent!important}.artwork-overlay{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media print{.artwork-overlay [contenteditable]{outline:none!important}}.crop-controls>p{display:none}.illustration-crop>button[hidden]{display:none}.image-mini-toolbar button{font-size:14px;padding:6px 10px}@media print{.image-mini-toolbar,.artwork-overlay>button{display:none!important}}`}</style>
       {importDialog}
       <header className="masthead">
-        <button className="home-button" onClick={()=>{setHome(true);setPanel('');setGallery(false)}} title="Back to all your books" aria-label="Back to all your books">←<span className="home-label"> My books</span></button>
+        <button className="home-button" onClick={()=>{setHome(true);setPanel('');setGallery(false);setCastOpen(false)}} title="Back to all your books" aria-label="Back to all your books">←<span className="home-label"> My books</span></button>
         <div className="document-heading">
           <input
             aria-label="Book title"
@@ -836,6 +848,10 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
         </button>
         <span className="separator"/>
         <button onClick={()=>addPage()}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg>Add page</button>
+        <button aria-pressed={castOpen} title="Link characters from Notes and find their mentions" onClick={()=>setCastOpen(!castOpen)}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 7m2 3q4 1 4 6"/></svg>
+          Characters
+        </button>
         <button aria-label="Page templates" onClick={()=>setGallery(true)}>Page types</button>
         <span className="separator"/>
         <label title="View">{''}<select aria-label="View" value={bookView} onChange={e=>{setBookView(e.target.value as BookView);setSpread(false);}}><option value="write">Writing</option><option value="facing">Side by side</option><option value="covers">Covers</option><option value="3d">3D book</option></select></label>
@@ -1133,6 +1149,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
                 ))}
                 </>}
                 {reviewTab==='References'&&<>
+                <button onClick={()=>{setPanel('');setCastOpen(true);}}>Link characters from Notes</button>
                 <h3>Who and where is on this page?</h3>
                 <p className="muted">Keep track of the characters and places that show up here.</p>
                 {refDraft?<form className="review-form" onSubmit={e=>{e.preventDefault();if(!refDraft.name.trim())return;const r={id:uid(),kind:refDraft.kind,name:refDraft.name.trim().slice(0,200),notes:refDraft.notes.trim().slice(0,2000)};editPage(scene.id,s=>({...s,references:[...(s.references||[]),r]}));setRefDraft(null);}}>

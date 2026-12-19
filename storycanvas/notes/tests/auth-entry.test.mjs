@@ -64,3 +64,23 @@ test('a taken username at signup says so (trigger failure surfaces as "Database 
   const { authErrorMessage } = load('src/lib/auth/errors.ts');
   assert.equal(authErrorMessage({ status: 500, code: 'unexpected_failure', message: 'Database error saving new user' }), 'That username is already taken. Try another.');
 });
+
+test('Activities returns to the studio after Google login or signup and retains its destination on cancellation', () => {
+  for (const from of ['login', 'signup']) {
+    const url = new URL(O.oauthRedirectTo('https://bibliarch.com', '/activities', false, from));
+    assert.equal(url.pathname, '/notes/auth/callback');
+    url.searchParams.set('code', 'test-code');
+    const plan = O.callbackPlan(url.searchParams);
+    assert.equal(plan.kind, 'exchange');
+    assert.equal(O.callbackLocation(plan.next), '/notes/activities');
+    url.searchParams.delete('code');
+    url.searchParams.set('error', 'access_denied');
+    const cancelled = O.callbackPlan(url.searchParams);
+    assert.equal(O.callbackErrorLocation(cancelled.next, cancelled.reason, cancelled.from),
+      '/notes/' + from + '?oauth=cancelled&returnUrl=%2Factivities');
+  }
+  const response = load('src/app/activities/route.ts').GET();
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('Location'), '/oc-studio/index.html');
+  assert.match(response.headers.get('Cache-Control'), /no-store/);
+});

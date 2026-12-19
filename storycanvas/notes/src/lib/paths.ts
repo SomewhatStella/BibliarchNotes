@@ -10,7 +10,7 @@ export function authReturnPath(value: unknown): string {
   const path = notesPath(value);
   const url = new URL(path, 'http://notes.local');
   // Accept only existing Notes entrypoints; no external or dot-segment escapes.
-  if (url.pathname !== path.split('?')[0] || !/^\/notes\/(join\/[^/]+|story\/[^/]+|dashboard|settings)$/.test(url.pathname)) return fallback;
+  if (url.pathname !== path.split('?')[0] || !/^\/notes\/(join\/[^/]+|story\/[^/]+|dashboard|settings|activities)$/.test(url.pathname)) return fallback;
   return `${url.pathname.slice('/notes'.length)}${url.search}`;
 }
 

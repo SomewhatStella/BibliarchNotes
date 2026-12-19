@@ -1,9 +1,12 @@
 'use client';
 import {useEffect} from 'react';
+import {usePathname} from 'next/navigation';
 import {sharedAuth} from './shared-auth';
 import {startPlaytime} from './playtime';
-/** Counts active time on Home and Books for signed-in people (see playtime.ts). */
+
 export default function PlaytimePing(){
- useEffect(()=>startPlaytime(sharedAuth,'books'),[]);
+ const path=usePathname();
+ const section=path==='/'?'home':/^\/books(?:\/|$)/.test(path)?'books':null;
+ useEffect(()=>section?startPlaytime(sharedAuth,section):undefined,[section]);
  return null;
 }

@@ -21,9 +21,19 @@ const config: NextConfig = {
   // Isolate verification builds from a running studio's .next output.
   distDir: process.env.BIBLIARCH_BUILD_DIR || '.next',
   // Old storycanvas addresses (bookmarks, share links) now live under /notes.
+  async headers() {
+    return [{source:'/oc-studio/:path*', headers:[
+      {key:'X-Robots-Tag',value:'noindex, nofollow'},
+      {key:'Referrer-Policy',value:'no-referrer'},
+      {key:'X-Content-Type-Options',value:'nosniff'},
+      {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
+      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; connect-src 'self' blob: data: https://accounts.spotify.com https://api.spotify.com; frame-src 'self' blob: https://open.spotify.com; img-src 'self' data: blob:; font-src 'self' data:; form-action 'self'"},
+    ]}];
+  },
   async redirects() {
     return [
       ...['/login', '/signup', '/dashboard', '/admin', '/admin/:path*', '/story/:id', '/join/:token'].map(source => ({ source, destination: `/notes${source}`, permanent: false })),
+      { source: '/oc-studio', destination: '/oc-studio/index.html', permanent: false },
       { source: '/home', destination: '/', permanent: false },
       // The link in the TikTok bio. Temporary (307) so it can point somewhere else later; the visitor
       // tracker (src/visits.ts) reads utm_source and the admin's Visitors panel files it under "TikTok".

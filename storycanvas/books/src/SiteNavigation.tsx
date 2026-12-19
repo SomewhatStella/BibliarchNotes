@@ -1,6 +1,9 @@
 'use client';
+import {DONATE_URL} from './donation';
 import {useEffect,useState} from 'react';
+import {workspaces} from './workspaces';
 import {usePathname} from 'next/navigation';
+import {watchHomeNavigation} from './homeNavigation';
 import {ThemeToggle} from './ThemeToggle';
 import BugReport from './BugReport';
 import {sharedAuth} from './shared-auth';
@@ -32,5 +35,17 @@ function useSignedIn(){
 export default function SiteNavigation(){
  const path=usePathname();
  const signedIn=useSignedIn();
- return <header className="site-navigation"><a href="/" className="site-wordmark" aria-label="Bibliarch home"><BookMark/><span>Bibliarch<span className="site-wordmark-note">a home for your stories</span></span></a><nav aria-label="Workspaces" data-tour="workspaces"><a href="/" aria-current={path==='/'?'page':undefined}>Home</a><a href="/notes/dashboard">Notes</a><a href="/books" aria-current={path.startsWith('/books')?'page':undefined}>Books</a></nav><div className="site-nav-end">{signedIn===false&&<div className="site-auth"><a href="/books?mode=login" className="site-auth-login">Log in</a><a href="/books?mode=signup" className="site-auth-signup">Sign up<span className="site-auth-free">free</span></a></div>}<div id="site-nav-tools" className="site-nav-tools"/>{/* Books puts its own feedback button in the slot above (it knows who is signed in). */}{!path.startsWith('/books')&&<BugReport/>}<ThemeToggle /></div></header>;
+ useEffect(() => { if (path === '/') return watchHomeNavigation(); }, [path]);
+ return <header className="site-navigation"><a href="/" className="site-wordmark" aria-label="Bibliarch home"><BookMark/><span>Bibliarch<span className="site-wordmark-note">a home for your stories</span></span></a><nav aria-label="Workspaces" data-tour="workspaces">
+   <a href="/" aria-current={path==='/'?'page':undefined}>Home</a>
+   {workspaces.map(({id,href,label})=><a key={id} href={href}
+     aria-current={id==='books'&&path.startsWith('/books')?'page':undefined}>{label}</a>)}
+ </nav><div className="site-nav-end">{signedIn===false&&<div className="site-auth"><a href="/books?mode=login" className="site-auth-login">Log in</a><a href="/books?mode=signup" className="site-auth-signup">Sign up<span className="site-auth-free">free</span></a></div>}
+   <div className="site-controls">
+    <div id="site-nav-tools" className="site-nav-tools"/>{/* Books puts its own feedback button in the slot above (it knows who is signed in). */}{!path.startsWith('/books')&&<BugReport/>}
+    <a href="/about" aria-current={path==='/about'?'page':undefined}>About</a>
+    <a href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a>
+    <ThemeToggle />
+   </div>
+ </div></header>;
 }

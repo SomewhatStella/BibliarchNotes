@@ -1,0 +1,78 @@
+import {activityFixture,testOwner} from './activity-fixture.mjs';
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const fixture=activityFixture(), origin='https://bibliarch.invalid',url=origin+'/oc-studio/index.html';
+const browser=await chromium.launch();
+const issues=[];
+async function device(){
+  const page=await browser.newPage({serviceWorkers:'block'});
+  page.setDefaultTimeout(6000);
+  page.on('pageerror',e=>issues.push(e.message));
+  await page.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    if(u.origin!==origin)return r.abort();
+    if(u.pathname.startsWith('/api/'))return fixture.handle(r);
+    if(u.pathname.startsWith('/oc-studio/'))return r.fulfill({path:'public'+u.pathname});
+    return r.abort();
+  });
+  return page;
+}
+const button=(page,name)=>page.getByRole('button',{name,exact:true});
+const syncs=()=>fixture.requests.filter(p=>p.endsWith('/sync')).length;
+try{
+  const p=await device();
+  await p.clock.install();
+  fixture.owner=null;
+  await p.goto(url+'#/studio/chats');
+  await p.getByText('Sign in to Activities').waitFor();
+  assert.deepEqual(await p.evaluate(()=>indexedDB.databases()),[]);
+  assert.equal(syncs(),0);
+  fixture.owner=testOwner;
+  await p.goto(url+'?test=1');
+  await button(p,'New character').click();
+  const input=p.locator('.name-input');
+  await input.fill('A');
+  await input.pressSequentially('lexandra');
+  await button(p,'Account sync · On device').waitFor();
+  assert.equal(syncs(),1);
+  await p.clock.fastForward(290_000);
+  await p.evaluate(()=>{
+    window.dispatchEvent(new Event('online'));
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await p.reload();
+  await input.waitFor();
+  assert.equal(await input.inputValue(),'Alexandra');
+  assert.equal(syncs(),1);
+  await p.clock.fastForward(20_000);
+  await button(p,'Account sync · Synced').waitFor();
+  assert.equal(syncs(),2);
+  await input.fill('Alexandra Rose');
+  await button(p,'Account sync · On device').waitFor();
+  await p.clock.fastForward(50_000);
+  assert.equal(syncs(),2);
+  fixture.offline=true;
+  await p.locator('.sync-button').click();
+  await button(p,'Sync now').click();
+  await button(p,'Account sync · Sync paused').waitFor({state:'attached'});
+  await p.reload();
+  await input.waitFor();
+  assert.equal(await input.inputValue(),'Alexandra Rose');
+  assert.equal(syncs(),3);
+  fixture.offline=false;
+  await p.locator('.sync-button').click();
+  await button(p,'Sync now').click();
+  await button(p,'Done').click();
+  await button(p,'Account sync · Synced').waitFor();
+  const other=await device();
+  await other.goto(url);
+  await other.getByText('Alexandra Rose',{exact:true}).first().waitFor();
+  fixture.owner='20000000-1111-1111-1111-111111111111';
+  await p.evaluate(()=>{document.cookie='sb-demo-auth-token=test; path=/';window.dispatchEvent(new Event('focus'));});
+  await p.locator('.directory-card').first().waitFor();
+  await p.goto(url);
+  await button(p,'New character').waitFor();
+  assert.equal(await p.getByText('Alexandra Rose',{exact:true}).count(),0);
+  assert.deepEqual(issues,[]);
+  console.log('Passed sign-in gate, no guest database, five-minute autosave, manual sync, offline reload, same-account restore and account switch.');
+}finally{await browser.close();}
