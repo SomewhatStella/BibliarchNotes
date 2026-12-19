@@ -7,6 +7,7 @@ export const metadata: Metadata = {title: 'Free Visual Note-Taking App for Write
 
 const faqs: Faq[] = [
   {q: 'Is Bibliarch Notes free?', a: 'Yes. Bibliarch Notes is free to use. You only need an account so your boards are saved.'},
+  {q: 'How do I make a custom cover for a Notes board?', a: 'Open Cover maker in Bibliarch Activities, choose the board format and arrange your artwork, text and decals. Select Apply to board and choose your story in Notes.'},
   {q: 'What makes it different from a regular notes app?', a: 'Regular notes apps give you a list of pages. Bibliarch Notes gives you a board, so you can place notes next to each other, connect them, and see a whole project at once. It also has card types made for stories, like characters, locations, events and relationship maps.'},
   {q: 'Can I use it for things other than fiction?', a: 'Yes. Text cards, sticky notes, lists, tables, images and folders work for any project. The character and relationship tools are simply there if you want them.'},
   {q: 'Can I work on a board with someone else?', a: 'Yes. You can invite people by username or email, or share a link. Each person can be an editor or a viewer, and changes show up live. A story can have up to 10 collaborators.'},

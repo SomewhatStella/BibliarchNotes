@@ -10,7 +10,7 @@ import HomeSignupPrompt from '../src/HomeSignupPrompt';
 import {JsonLd, SITE_URL} from '../src/SeoPage';
 
 const title = 'Bibliarch | Free Story Planner, Book Creator and OC Activities';
-const description = 'Plan stories on a visual board in Notes, design and export books in Books, and bring original characters to life with chats, quizzes and printable activities.';
+const description = 'Plan stories in Notes, design books and export PDFs or EPUBs in Books, and try fake chats, relationship maps and quizzes with your OCs in Activities.';
 export const metadata = {title: {absolute: title}, description, alternates: {canonical: '/'},
   openGraph: {title, description, url: '/', type: 'website', siteName: 'Bibliarch', images: ['/images/vespera/Vespera-sunset.webp']},
   twitter: {title, description, card: 'summary_large_image', images: ['/images/vespera/Vespera-sunset.webp']}};
@@ -19,7 +19,7 @@ const free = {'@type': 'Offer', price: '0', priceCurrency: 'USD'};
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {'@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL, name: 'Bibliarch', description: 'Free online tools for planning stories and original characters, and for writing and designing books.'},
+    {'@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL, name: 'Bibliarch', description},
     {'@type': 'WebApplication', name: 'Bibliarch Notes', url: SITE_URL + '/note-taking-app', applicationCategory: 'ProductivityApplication', operatingSystem: 'Any (web browser)', offers: free, description: 'A visual note-taking board for planning stories, fictional worlds and original characters.'},
     {'@type': 'WebApplication', name: 'Bibliarch Books', url: SITE_URL + '/book-creator', applicationCategory: 'DesignApplication', operatingSystem: 'Any (web browser)', offers: free, description: 'An online book creator for writing and designing books, with print-ready PDF and EPUB export.'},
     studioSchema,
@@ -29,7 +29,7 @@ const structuredData = {
 const descriptions = {
   notes: 'Pin characters, places and plot ideas to a board you can rearrange as you write.',
   books: 'Write on the page, design your cover and export your book as a PDF or EPUB.',
-  oc: 'Make fake chats, relationship webs, quizzes and paper toys with your cast.',
+  oc: 'Reuse your cast in fake chats, relationship maps, quizzes, paper toys and covers.',
 };
 
 export default function Home() {

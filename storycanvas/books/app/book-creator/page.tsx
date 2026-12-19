@@ -7,6 +7,7 @@ export const metadata: Metadata = {title: 'Free Online Book Creator: Write and P
 
 const faqs: Faq[] = [
   {q: 'Is Bibliarch Books free?', a: 'Yes. Bibliarch Books is free to use, including PDF and EPUB downloads. You only need an account.'},
+  {q: 'Can I put my original characters on the book cover?', a: 'Yes. In Bibliarch Activities, open Cover maker and choose a book format. Add your portraits, paper dolls and title, then choose Apply to book. Use the cover designer in Books for the spine and back.'},
   {q: 'Can I use it to self-publish on Amazon?', a: 'Yes. Choose Amazon KDP in Preview & export and Bibliarch checks your page count, trim size and margins, then gives you a print-ready PDF. It also makes a matching cover PDF. Bibliarch is not affiliated with Amazon, and you upload the files to KDP yourself.'},
   {q: 'Can I bring in a book I already wrote?', a: 'Yes. You can import a manuscript from a Word document (.docx), a text file or a Markdown file, and Bibliarch splits it into chapters and lays it out.'},
   {q: 'Do I need design experience?', a: 'No. You can start from a template such as Classic novel, Japanese light novel, Botanical journal or Poetry collection, and change as little or as much as you like.'},

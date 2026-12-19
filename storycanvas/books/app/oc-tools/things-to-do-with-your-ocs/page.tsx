@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import SeoPage, {type Faq} from '../../../src/SeoPage';
 
 const path = '/oc-tools/things-to-do-with-your-ocs';
-const description = 'Things to do with your OCs on Bibliarch: take notes on them, keep their art and backstory together, map their relationships, and share them with friends. Free.';
+const description = 'Try a group chat, design a book cover, print a paper toy or turn dialogue into a guessing game with your original characters in Bibliarch Activities.';
 export const metadata: Metadata = {title: 'Things to Do With Your OCs | Writing and Art Ideas', description, alternates: {canonical: path}, openGraph: {images: ['/og.png'], title: 'Things to Do With Your OCs — Bibliarch', description, url: path, type: 'article'}};
 
 const faqs: Faq[] = [
@@ -27,11 +27,19 @@ const THINGS: {title: string; text: string}[] = [
 
 export default function Page() {
   return (
-    <SeoPage path={path} name="Things to do with your OCs" kicker="For your OCs" title="Things to do with your OCs on Bibliarch" lead="Bibliarch is a free place to take notes on your original characters. Keep everything about them together, see how they connect, and build their world." cta={[{href: '/oc-tools', label: 'Explore OC Studio'}, {href: '/oc-tools/oc-profile-template', label: 'Get the OC template'}]} faqs={faqs}>
+    <SeoPage path={path} name="Things to do with your OCs" kicker="For your OCs" title="Things to do with your OCs on Bibliarch" lead="Pick two original characters who remember the same day differently. Write their texts in Activities, save the backstory in Notes and turn the scene into a chapter in Books." cta={[{href: '/oc-tools', label: 'Explore Activities'}, {href: '/oc-tools/oc-profile-template', label: 'Get the OC template'}]} faqs={faqs}>
       <section>
         <h2>Try a scene in OC Studio</h2>
         <p>Write a group chat where everyone has a different version of the same event. Start with <a href="/oc-studio/index.html#/studio/chats">Fake chats</a>, then turn one character’s version into a <a href="/oc-studio/index.html#/studio/posts">post with replies</a>.</p>
         <p>For a visual comparison, put your cast on a <a href="/oc-studio/index.html#/studio/scale-chart">height chart</a> or rank their powers on a <a href="/oc-studio/index.html#/studio/tier-list">tier list</a>.</p>
+      </section>
+      <section>
+        <h2>What else can I make with my OCs?</h2>
+        <ul>
+          <li>Make a <a href="/oc-tools#covers">book cover</a> twice, once from each character’s point of view. Keep the title and swap the portrait and colors.</li>
+          <li>Write a scene without dialogue tags. Try <a href="/oc-tools#who-said-it">Who said it?</a> with the lines you’ve assigned to each speaker and see whose voice you recognize.</li>
+          <li>Give each character a <a href="/oc-tools#printables">printable ID card</a>. Decide which detail they would lie about.</li>
+        </ul>
       </section>
       <section>
         <h2>Organize your cast in Notes</h2>

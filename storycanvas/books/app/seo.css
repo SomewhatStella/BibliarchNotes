@@ -67,6 +67,7 @@
 .about-next figcaption { color: var(--ui-subtle); font-size: 14px; margin-top: 8px; text-align: center; }
 .about-signature { display: inline-block; margin-top: 10px; font: italic 34px/1.2 var(--ui-serif); color: var(--ui-accent-dark); }
 .about-signature::after { content: "✦"; color: var(--ui-brand-yellow); font: 20px var(--ui-serif); vertical-align: top; margin-left: 5px; }
+.seo-article #studios, .seo-article #studios li { scroll-margin-top: 120px; }
 .article-body .seo-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 0; list-style: none; }
 .seo-features li { margin: 0; padding: 16px 0; border-top: 1px solid var(--ui-line); color: var(--ui-subtle); font-size: 15px; line-height: 1.6; }
 .seo-features strong { display: block; font-size: 16px; color: var(--ui-ink); }

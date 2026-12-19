@@ -11,7 +11,7 @@ Bibliarch is a free website for writers and creators. It offers three browser to
 
 - Bibliarch Notes (https://bibliarch.com/notes): a visual note-taking board for planning stories, fictional worlds and original characters.
 - Bibliarch Books (https://bibliarch.com/books): an online book creator for writing, designing and exporting books.
-- Activities (https://bibliarch.com/oc-tools) opens Bibliarch OC Studio with profiles, chats, relationship maps and printable crafts.
+- Bibliarch Activities (https://bibliarch.com/oc-tools), also called Bibliarch OC Studio, is a workspace for original characters. Creators use the same cast across 16 studios to design portraits and covers, write fictional conversations, build worlds, make paper crafts and play games with their own dialogue.
 
 Activities requires the same free account as Notes and Books. It saves locally first and syncs projects across devices. Wait for Synced before switching. Face Bash source photos stay on the device. Use Back up to keep a separate copy.
 
@@ -95,15 +95,47 @@ Export and print:
 
 Bibliarch is not affiliated with Amazon or IngramSpark.
 
-## Original characters (OCs)
+## Bibliarch Activities (OC Studio)
 
-An OC is an original character you create. Start at https://bibliarch.com/oc-tools or open https://bibliarch.com/oc-studio/index.html to make a character or use a sample cast.
+[Activities guide and studio directory](https://bibliarch.com/oc-tools)
+[Open Activities after signing in](https://bibliarch.com/oc-studio/index.html#/studios)
 
-- For dialogue, assign characters to lines in Fake chats or Fake posts. Users can type their own exchanges and export pictures. These features do not post to social networks.
-- For relationships and continuity, use the relationship web, family tree, scale chart and timeline.
-- For crafts, design a paper toy, download the pattern, then print, cut and fold it.
-- For writing activities, make a character quiz, roll prompt dice or rank a cast on a tier list. Who said it? uses at least four quotes across two or more speakers. Open a book on this device to review detected dialogue, star official quotes and play with Quotes from book.
-- For a shared story board, use Bibliarch Notes. To create a book, use Bibliarch Books.
+An OC is an original character. In Characters, choose New character to make a profile with a name, portrait and quotes, or try the sample cast. In Studios, choose a tool and select the characters you want to use. In Projects, reopen saved work.
+
+### How do Activities, Notes and Books work together?
+
+- A story in Activities can have a cast and multiple books, so a series can share its characters. Link a character to a Notes card to pull up their background while writing in Books.
+- Open a manuscript in Books on the same device to make detected dialogue available in Activities. Review speaker assignments and star lines to add official quotes to a profile. Quotes from book lets you play with assigned dialogue without starring every line.
+- Cover maker can send the finished artwork to a Notes story board or the front of a book. Books has a separate cover and spine designer for the full print cover.
+- Use Notes for live collaboration. Sharing a Notes board does not give collaborators access to your Activities library.
+
+### How can I make OC art, covers and printables?
+
+- [Face Bash](https://bibliarch.com/oc-tools#face-bash) combines facial features from photos into a character portrait. Adjust the shape and colors. Source photos and facial landmarks stay on the device. Portraits saved as artwork sync to the account.
+- [Cover maker](https://bibliarch.com/oc-tools#covers) lets you start blank or replace the artwork in an editable preset. Arrange portraits, paper dolls, text, shapes and Books decals in layers. Choose Apply to book, Apply to board or download a PNG.
+- [Paper toys](https://bibliarch.com/oc-tools#paper-dolls) makes a foldable paper doll with custom hair and clothes. Download the PDF, print at actual size, cut, fold and glue.
+- [Printables](https://bibliarch.com/oc-tools#printables) makes character stationery and keepsakes, including ID cards, trading cards, bookmarks, stickers, standees and miniature books.
+
+### How can I organize a fictional cast and world?
+
+- [Relationship web](https://bibliarch.com/oc-tools#relationships) maps feelings in each direction between portraits. For example, one character can trust someone who distrusts them. Chat and post templates can use these relationships when suggesting a cast.
+- [Family tree](https://bibliarch.com/oc-tools#family-tree) connects parents, children, partners, adoptive families and stepfamilies across generations.
+- [Scale chart](https://bibliarch.com/oc-tools#scale-chart) compares heights side by side with characters, reference objects and uploaded images.
+- [Timeline & calendar](https://bibliarch.com/oc-tools#timeline) tracks events, birthdays, holidays and character ages over the course of a story.
+- [Glossary](https://bibliarch.com/oc-tools#glossary) records invented words, pronunciation, definitions, examples, origins and combinations of roots.
+- [Playlists](https://bibliarch.com/oc-tools#playlists) pairs characters with songs and artists and records why each track fits.
+
+### How do I make fake texts or social media posts for my OCs?
+
+- [Fake chats](https://bibliarch.com/oc-tools#chats) supports direct messages and group chats. Write a conversation, recast a template or import a screenshot and review the recognized messages. Add timestamps and emoji reactions. Export a PNG, animated GIF or video in supported browsers.
+- [Fake posts](https://bibliarch.com/oc-tools#posts) makes fictional social media posts, threads and comment chains. Choose a starter, recast a template or write a custom exchange with mentions and replies. Export a PNG. It does not publish to a social network.
+
+### What games can I play with my own characters?
+
+- [Who said it?](https://bibliarch.com/oc-tools#who-said-it) asks players to identify the speaker using Official quotes or Quotes from book. A round needs at least four quotes from at least two speakers.
+- [Which OC are you?](https://bibliarch.com/oc-tools#quiz) lets creators write personality questions and map each answer to a character result.
+- [Tier list](https://bibliarch.com/oc-tools#tier-list) ranks a cast in custom rows by power, trustworthiness or any other criterion.
+- [Prompt dice](https://bibliarch.com/oc-tools#prompt-dice) rolls a character, setting and situation for a writing prompt. Lock individual dice and reroll the rest, then write the scene.
 
 Free resources:
 

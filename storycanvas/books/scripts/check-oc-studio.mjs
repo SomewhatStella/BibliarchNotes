@@ -19,6 +19,10 @@ const browser = await chromium.launch();
 try {
   const ctx = await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});
   const issues = [];
+  const summary = readFileSync('public/llms.txt','utf8');
+  const reference = readFileSync('public/llms-full.txt','utf8');
+  const descriptions = [];
+  let directory;
   await ctx.route('**/*',async route=>{
     const url = new URL(route.request().url()),path=url.pathname;
     if(url.origin===origin && (path==='/api/books-owner'||path.startsWith('/api/activities/')))return fixture.handle(route);
@@ -45,7 +49,17 @@ try {
     assert.ok(sitemap.includes('<loc>'+result.canonical.replace(/\/$/,'')+'</loc>'));
     assert.equal(result.h1,1);
     if(result.faq.length)assert.deepEqual(result.data.find(d=>d['@type']==='FAQPage').mainEntity.map(d=>d.acceptedAnswer.text),result.faq);
-    if(['home','guide'].includes(tag))assert.ok(result.data.find(d=>d.name==='Bibliarch OC Studio'));
+    if(['home','guide'].includes(tag)){
+      const app=result.data.find(d=>d['@id']==='https://bibliarch.com/oc-tools#app');
+      assert.equal(app.name,'Bibliarch Activities');
+      assert.equal(app.alternateName,'Bibliarch OC Studio');
+      descriptions.push(app);
+    }
+    if(tag==='guide'){
+      directory=await p.locator('#studios li').evaluateAll(items=>items.map(item=>[
+        item.querySelector('a').textContent,item.querySelector('a').getAttribute('href'),item.id
+      ]));
+    }
     const utilities=p.locator('.site-controls a');
     assert.deepEqual(await utilities.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/about','https://pay.zaprite.com/pl_mTYYPoOo2S']);
     for(const link of await p.getByRole('link',{name:'Donate',exact:true}).all()){
@@ -110,6 +124,21 @@ try {
   await nav.getByRole('link',{name:'Activities',exact:true}).click();
   await p.locator('.directory-card').first().waitFor();
   assert.equal(p.url(),origin+manifest.start_url+'#/studios');
+  // Compare against the shipped app so new studios cannot silently drop out of the guide.
+  const studios=await p.locator('.directory-card .open-studio').evaluateAll(links=>links.map(a=>[
+    a.querySelector('h3').textContent,a.getAttribute('href')
+  ]));
+  assert.deepEqual(directory.map(([name,url])=>[name,url]).sort(),
+    studios.map(([name,hash])=>[name,manifest.start_url+hash]).sort());
+  assert.deepEqual({'@context':'https://schema.org',...descriptions[0]},descriptions[1]);
+  assert.deepEqual(descriptions[0].featureList,['Original character profiles',...directory.map(([name])=>name)]);
+  for(const [name,,id] of directory){
+    assert.ok(summary.includes(name),name+' missing from llms.txt');
+    assert.ok(reference.includes('['+name+'](https://bibliarch.com/oc-tools#'+id+')'),name+' missing from llms-full.txt');
+  }
+  for(const text of [summary,reference,descriptions[0].description]){
+    assert.ok(text.includes(studios.length+' studios')||text.includes(studios.length+' tools'));
+  }
   await p.goto(origin+manifest.start_url);
   const button=name=>p.getByRole('button',{name,exact:true});
   await button('Meet the sample cast').click();
