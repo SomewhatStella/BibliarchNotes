@@ -10,7 +10,7 @@ import { sendPasswordResetEmail } from "@/lib/auth/recovery";
 
 /*
  * Account settings, as storycanvas had them: see your details, change your username or
- * password, or delete your account. One account covers Notes and Books, so this is the
+ * password, or delete your account. One account covers Notes, Books and Activities, so this is the
  * single place to manage it.
  */
 export default function AccountSettings({ userId, email, username: initialName, createdAt }: { userId: string; email: string; username: string; createdAt: string | null }) {
@@ -28,7 +28,7 @@ export default function AccountSettings({ userId, email, username: initialName, 
           <Link href="/dashboard" className="account-back"><ArrowLeft size={14} /> Your stories</Link>
           <p className="account-eyebrow">BIBLIARCH · ACCOUNT</p>
           <h1 className="account-title">Account settings</h1>
-          <p className="account-sub">One account for Notes and Books.</p>
+          <p className="account-sub">One account for Notes, Books and Activities.</p>
 
           <section className="account-card">
             <h2>Your details</h2>

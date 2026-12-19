@@ -60,6 +60,21 @@ try {
         item.querySelector('a').textContent,item.querySelector('a').getAttribute('href'),item.id
       ]));
     }
+    if(tag==='ideas'){
+      const list=result.data.find(d=>d['@type']==='ItemList');
+      const entries=await p.locator('.oc-ideas li').evaluateAll(nodes=>nodes.map(el=>({
+        id:el.id,text:el.textContent,href:el.querySelector('a')?.getAttribute('href')
+      })));
+      assert.equal(list.numberOfItems,entries.length);
+      assert.equal(new Set(entries.map(entry=>entry.id)).size,entries.length);
+      assert.deepEqual(entries.filter(entry=>entry.href).map(entry=>entry.href),directory.map(([,href])=>href));
+      for(const [i,entry] of entries.entries()){
+        const item=list.itemListElement[i];
+        assert.equal(item.url,result.canonical+'#'+entry.id);
+        assert.ok(entry.text.includes(item.name) && entry.text.includes(item.description));
+      }
+      assert.deepEqual(await p.locator('.oc-ideas').evaluateAll(nodes=>nodes.map(n=>n.id)),['notes','books','activities']);
+    }
     const utilities=p.locator('.site-controls a');
     assert.deepEqual(await utilities.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/about','https://pay.zaprite.com/pl_mTYYPoOo2S']);
     for(const link of await p.getByRole('link',{name:'Donate',exact:true}).all()){
@@ -69,6 +84,11 @@ try {
     if(tag==='home'){
       assert.equal(await p.locator('main a:is([href^="/oc-tools"],[href="/book-creator"],[href="/note-taking-app"])').count(),0);
       assert.equal(await p.locator('footer a[href="/about"]').count(),1);
+    }
+    assert.doesNotMatch(await p.locator('main').innerText(),/two tools under one account|other half of the site/i);
+    if(['home','about'].includes(tag)){
+      const overview=tag==='home' ? await p.locator('footer').innerText() : result.faq[0];
+      assert.match(overview,/three workspaces.*Notes.*Books.*Activities/is);
     }
     if(tag==='about'){
       assert.ok(result.data.find(d=>d['@type']==='AboutPage'));
@@ -83,6 +103,15 @@ try {
       if(tag==='home'){
         const gap=await p.locator('.oc-hero').evaluate(el=>window.innerHeight-el.getBoundingClientRect().bottom);
         assert.ok(Math.abs(gap)<1,'Banner should fill the space under navigation at '+width);
+      }
+      if(tag==='ideas' && [1440,390].includes(width)){
+        await p.locator('.seo-actions a[href="#activities"]').click();
+        await p.waitForURL('**#activities');
+        await p.waitForFunction(()=>document.querySelector('#activities').getBoundingClientRect().top<160);
+        const pos=await p.locator('#activities').boundingBox();
+        assert.ok(pos.y>=(await p.locator('.site-navigation').boundingBox()).height-1);
+        await p.screenshot({path:'artifacts/oc-review/ideas'+width+'.png'});
+        await p.goto(origin+path);
       }
       if(['home','guide'].includes(tag)&&[1440,390].includes(width))await p.screenshot({path:'artifacts/oc-review/'+tag+width+'.png'});
     }

@@ -19,7 +19,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
       <ul className="auth-perks">
         <li>Free, no card needed</li>
         <li>Works on your phone and your computer</li>
-        <li>Account saves for Notes and Books</li>
+        <li>Save work across Notes, Books and Activities</li>
         <li>Plan characters, plots and worlds on boards</li>
       </ul>
       <AuthForm mode="signup" />

@@ -7,7 +7,7 @@ const stats={};
 new Function('exports',ts.transpileModule(read('../src/lib/sections.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText)(stats);
 const {groupSections,sectionReach,total}=stats;
 
-test('distinct accounts, zero-second opens, old combined time and hidden users stay separate',()=>{
+test('earlier activity counts as Books with distinct accounts, zero-second opens and hidden users',()=>{
   const rows=[
     ['01','a','notes',999],['02','a','home',30],['03','a','home',0],
     ['03','a','books',120],['03','a','activities',10],['03','b','notes',45],
@@ -18,10 +18,29 @@ test('distinct accounts, zero-second opens, old combined time and hidden users s
   assert.equal(total(day),190);
   assert.equal(day.people.size,2);
   const reach=sectionReach(rows,'02','03',include);
-  assert.equal(reach.multiple,1);
-  assert.deepEqual(reach.seconds,{home:30,notes:45,books:120,activities:10,legacy:15});
-  assert.deepEqual(reach.counts,{home:1,notes:1,books:1,activities:1,legacy:1});
+  assert.equal(reach.multiple,2);
+  assert.deepEqual(reach.seconds,{home:30,notes:45,books:135,activities:10});
+  assert.deepEqual(reach.counts,{home:1,notes:1,books:2,activities:1});
   assert.equal(reach.today.home,1);
+});
+test('overlapping old and new Books visits add time without counting the person twice',()=>{
+  const rows=[
+    ['01','a','legacy',50],['02','a','books',80],['02','a','legacy',40],
+    ['02','b','home',10],['02','b','legacy',0],['02','staff','legacy',90],
+    ['03','a','home',5]
+  ].map(([day,user_id,app,seconds])=>({day,user_id,app,seconds}));
+  const include=id=>id!=='staff';
+  const day=groupSections(rows,include).get('02');
+  assert.equal(day.people.get('a').books,120);
+  assert.equal(day.books,120);
+  assert.equal(total(day),130);
+  const reach=sectionReach(rows,'01','02',include);
+  assert.deepEqual(reach.today,{home:1,notes:0,books:2,activities:0});
+  assert.deepEqual(reach.counts,reach.today);
+  assert.equal(reach.multiple,1);
+  assert.equal(reach.seconds.books,170);
+  assert.equal(reach.hasLegacy,true);
+  assert.equal(sectionReach(rows,'03','03',include).hasLegacy,false);
 });
 test('both Next apps use the same section timer and account checks',()=>{
   for(const file of ['sectionClock.ts','playtime.ts'])

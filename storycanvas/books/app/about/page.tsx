@@ -8,7 +8,7 @@ const description = 'Meet Stella, the creator of Bibliarch. Read why she built f
 export const metadata: Metadata = {title: {absolute: 'About Bibliarch | A note from Stella'}, description, alternates: {canonical: path}, openGraph: {images: ['/images/vespera/Stella-Austin-Teresa.webp'], title: 'About Bibliarch', description, url: path}};
 
 const faqs: Faq[] = [
-  {q: 'What is Bibliarch?', a: 'Bibliarch is a free website for writers and creators. It includes Notes for visual story planning, Books for page design and Activities for original characters.'},
+  {q: 'What is Bibliarch?', a: 'Bibliarch is a free website for writers and artists with three workspaces under one account. In Notes you plan stories on visual boards. In Books you write, design and export books. In Activities you use your original characters in 16 studios to make things like group chats, relationship maps, quizzes and paper toys.'},
   {q: 'How much does Bibliarch cost?', a: 'Bibliarch is free to use, and it’s supported by donations. Notes, Books and Activities share one free account.'},
   {q: 'Do I need to download anything?', a: 'No. Bibliarch runs in a web browser on computers, tablets and phones.'},
   {q: 'Who is Bibliarch best for?', a: 'People planning stories, keeping track of original characters, building fictional worlds, or making and self-publishing their own books.'},

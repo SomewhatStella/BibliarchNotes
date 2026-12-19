@@ -44,7 +44,7 @@ export default function Page() {
           <li>Worldbuilders and game masters keeping track of places, factions and history</li>
           <li>Anyone who likes seeing notes spread out, like index cards on a table</li>
         </ul>
-        <p>You can start from a blank board or from the ready-made Story planner, which already has sections for characters, plot and worldbuilding. When you’re ready to write the real thing, <a href="/book-creator">Bibliarch Books</a> is the other half of the site.</p>
+        <p>You can start from a blank board or from the ready-made Story planner, which already has sections for characters, plot and worldbuilding. Write your chapters in <a href="/book-creator">Bibliarch Books</a> or try a scene as a group chat in <a href="/oc-tools">Bibliarch Activities</a>.</p>
       </section>
     </SeoPage>
   );

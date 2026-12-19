@@ -34,8 +34,10 @@ try{
   await page.addScriptTag({content:result.outputFiles[0].text});
   await page.locator('.admin-activities-bar').waitFor({timeout:5000});
   assert.deepEqual((await page.locator('table').first().locator('tbody th').allTextContents()).map(t=>t.trim()),
-    ['Home','Notes','Books','Activities','Earlier Home + Books']);
-  assert.equal(await page.locator('.admin-section-bar').count(),5);
+    ['Home','Notes','Books','Activities']);
+  assert.deepEqual(await page.locator('table').first().locator('tbody tr').nth(2).locator('td').allTextContents(),['1','1','8m','8m']);
+  assert.equal(await page.locator('.admin-section-bar').count(),4);
+  assert.equal(await page.locator('.admin-books-bar').count(),1);
   assert.match(await page.locator('main').innerText(),/1 used two or more sections/);
   await page.evaluate(()=>window.show(7));
   await page.locator('.admin-chart-hit').nth(8).waitFor({state:'detached'});
@@ -44,5 +46,7 @@ try{
   assert.deepEqual(await page.evaluate(()=>window.calls),[['admin_section_time',31],['admin_section_time',91]]);
   await page.getByRole('button',{name:'Show as a table'}).click({timeout:2000});
   assert.equal(await page.locator('table').count(),3);
+  assert.deepEqual((await page.locator('.admin-activity-table tbody tr').first().locator('td').allTextContents()).slice(1),
+    ['15m','1m','2m','8m','4m','1','15m']);
   console.log('Passed section rows, chart, multi-section usage, date range caching and daily table.');
 }finally{await browser.close();}

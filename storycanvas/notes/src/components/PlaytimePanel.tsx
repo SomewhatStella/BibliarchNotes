@@ -71,8 +71,7 @@ export function PlaytimePanel({
   const byDay = useMemo(() => groupSections(rows ?? [], id => !hideMarked || !who.get(id)?.classification), [rows, who, hideMarked]);
   const reach = useMemo(() => sectionReach(rows ?? [], days[0]!, today, id => !hideMarked || !who.get(id)?.classification),
     [rows, days, today, who, hideMarked]);
-  const visible = sections.filter(key => key !== "legacy" || reach.counts.legacy > 0);
-  const describe = (split: Split) => visible.map(k => titles[k]+" "+dur(split[k])).join(" · ");
+  const describe = (split: Split) => sections.map(k => titles[k]+" "+dur(split[k])).join(" · ");
 
   const firstTracked = useMemo(() => (rows ?? []).reduce<string | null>((a, r) => (!a || r.day < a ? r.day : a), null), [rows]);
 
@@ -170,7 +169,7 @@ export function PlaytimePanel({
           <div className="admin-table-wrap">
             <table className="admin-table">
               <thead><tr><th>Section</th><th className="num">People today</th><th className="num">Unique people</th><th className="num">Active time</th><th className="num">Per person</th></tr></thead>
-              <tbody>{visible.map(key => (
+              <tbody>{sections.map(key => (
                 <tr key={key}>
                   <th scope="row"><i className={"admin-key admin-key-"+key} /> {titles[key]}</th>
                   <td className="num">{reach.today[key]}</td>
@@ -181,8 +180,8 @@ export function PlaytimePanel({
               ))}</tbody>
             </table>
           </div>
-          <p className="admin-muted">{reach.multiple.toLocaleString()} used two or more sections. Each account counts once per section.
-            {reach.counts.legacy > 0 && " Earlier versions combined Home and Books. Those visits are excluded from the multi-section count."}</p>
+          <p className="admin-muted">{reach.multiple.toLocaleString()} used two or more sections.
+            {reach.hasLegacy && " Books includes the old combined Home and Books data."}</p>
           <PlayChart firstTracked={firstTracked} days={days} byDay={byDay} average={stats.average} today={today} picked={shown} hover={hover} onHover={setHover} onPick={setPicked} />
 
           <div className="admin-activity-foot">
@@ -199,7 +198,7 @@ export function PlaytimePanel({
                   <tr>
                     <th>Day</th>
                     <th className="num">Playtime</th>
-                    {visible.map(key => <th key={key} className="num">{titles[key]}</th>)}
+                    {sections.map(key => <th key={key} className="num">{titles[key]}</th>)}
                     <th className="num">Players</th>
                     <th className="num">Each player</th>
                   </tr>
@@ -214,9 +213,9 @@ export function PlaytimePanel({
                           {label(d, "long")}<LaunchTag day={d} />
                           {d === today && <span className="admin-muted"> · so far</span>}
                         </td>
-                        {!firstTracked || d < firstTracked ? <td colSpan={visible.length + 3} className="admin-muted">No recorded data</td> : <>
+                        {!firstTracked || d < firstTracked ? <td colSpan={sections.length + 3} className="admin-muted">No recorded data</td> : <>
                         <td className="num">{dur(day ? total(day) : 0)}</td>
-                        {visible.map(key => <td key={key} className="num">{dur(day?.[key] ?? 0)}</td>)}
+                        {sections.map(key => <td key={key} className="num">{dur(day?.[key] ?? 0)}</td>)}
                         <td className="num">{n}</td>
                         <td className="num">{n ? dur(total(day!) / n) : "–"}</td>
                         </>}
@@ -264,7 +263,7 @@ export function PlaytimePanel({
                         <th className="num">#</th>
                         <th>Player</th>
                         <th className="num">Playtime</th>
-                        {visible.map(key => <th key={key} className="num">{titles[key]}</th>)}
+                        {sections.map(key => <th key={key} className="num">{titles[key]}</th>)}
                         <th className="num">Days played</th>
                         <th className="num">A day played</th>
                       </tr>
@@ -280,7 +279,7 @@ export function PlaytimePanel({
                               {person?.classification && <span className="admin-pill admin-pill-accent admin-leader-tag">{person.classification}</span>}
                             </td>
                             <td className="num">{dur(total(p))}</td>
-                            {visible.map(key => <td key={key} className="num">{dur(p[key])}</td>)}
+                            {sections.map(key => <td key={key} className="num">{dur(p[key])}</td>)}
                             <td className="num">{p.days}</td>
                             <td className="num">{dur(total(p) / p.days)}</td>
                           </tr>

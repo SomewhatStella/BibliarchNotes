@@ -46,7 +46,7 @@ export default function Page() {
           <li>Design the front, spine and back cover.</li>
           <li>Run the print check, then download your PDF or EPUB.</li>
         </ol>
-        <p>Still working out the story? Plan it first in <a href="/note-taking-app">Bibliarch Notes</a>, a visual board for characters, places and plot. Notes and Books use the same account, but they don’t sync automatically.</p>
+        <p>Still working out the story? Plan it first in <a href="/note-taking-app">Bibliarch Notes</a>, a visual board for characters, places and plot. In <a href="/oc-tools#who-said-it">Bibliarch Activities</a>, turn dialogue from your book into a guessing game. All three workspaces share one account.</p>
       </section>
     </SeoPage>
   );

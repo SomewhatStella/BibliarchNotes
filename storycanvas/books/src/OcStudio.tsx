@@ -2,7 +2,7 @@ import {studio} from './workspaces';
 export {studio};
 // Each entry links to a studio in the shipped app. The integration check compares
 // these names and routes with the signed-in directory.
-const groups = [
+export const studioGroups = [
   {title: 'Make portraits, covers and paper crafts', tools: [
     ['face-bash', 'Face Bash', 'Combine facial features from your photos, reshape the face and save a portrait of your OC.'],
     ['covers', 'Cover maker', 'Layer portraits, paper dolls, text and decals on a book cover or a Notes board cover.'],
@@ -27,9 +27,9 @@ const groups = [
     ['tier-list', 'Tier list', 'Rename the rows and rank your cast by anything from magical power to who you’d trust with a secret.'],
     ['prompt-dice', 'Prompt dice', 'Roll a character, a place and a situation. Keep the parts you like and reroll the rest to start a scene.'],
   ]},
-];
+] as const;
 
-const tools = groups.flatMap(group => group.tools);
+const tools = studioGroups.flatMap(group => group.tools.map(([id,name]) => [id,name]));
 export const studioDescription = `Bibliarch Activities, also called OC Studio, is a free browser workspace for original characters (OCs). Create a cast once and reuse it across ${tools.length} studios, from fake chats and relationship maps to printable paper toys, quizzes and cover design.`;
 export const studioSchema = {
   '@type': 'WebApplication', '@id': 'https://bibliarch.com/oc-tools#app',
@@ -58,7 +58,7 @@ export function StudioExamples() {
 export function StudioDirectory() {
   return <section id="studios">
     <h2>What can I do in Bibliarch Activities?</h2>
-    {groups.map(({title,tools}) => <div key={title}>
+    {studioGroups.map(({title,tools}) => <div key={title}>
       <h3>{title}</h3>
       <ul className="seo-features">
         {tools.map(([id,name,description]) => <li key={id} id={id}>

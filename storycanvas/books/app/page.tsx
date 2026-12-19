@@ -81,7 +81,7 @@ export default function Home() {
         <footer className="welcome-footer">
           <div className="footer-about">
             <a href="/" className="welcome-footer-brand">Bibliarch</a>
-            <p>One free account connects Notes, Books and Activities. Sign in to sync your projects across devices.</p>
+            <p>Bibliarch has three workspaces under one free account. Plan in Notes, write in Books and try out your characters in Activities. Sign in to sync your projects across devices.</p>
           </div>
           <nav aria-label="Bibliarch">
             <a href="/about">About Bibliarch <span aria-hidden="true">↗</span></a>

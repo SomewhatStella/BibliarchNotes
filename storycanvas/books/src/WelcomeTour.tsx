@@ -24,8 +24,8 @@ function stepsFor(app: App, reason: WelcomeReason): Step[] {
     : { title: "Welcome back!", body: "It’s been a while, so here’s a quick reminder of where everything is. Your work is right where you left it." };
   const spaces: Step = {
     target: "[data-tour=workspaces]",
-    title: "Two places to work",
-    body: "Notes is for planning: boards for your characters, places and plot. Books is where you write the actual pages and turn them into a real book. Switch between them up here. One account works for both.",
+    title: "Three workspaces, one account",
+    body: "Plan a story in Notes, write and design it in Books, or try a group chat with your characters in Activities. Switch between all three up here.",
   };
   const streak: Step = { target: ".streak-chip", title: "Your streak", body: "Every day you open Bibliarch counts. Tap the flame to see your calendar, your badges and today’s writing prompt." };
   const videos = "The Home page has short videos for every feature if you want to see more.";
