@@ -1,10 +1,13 @@
 "use client";
+import ActivityCovers, {ApplyActivityCover} from "./ActivityCovers";
+import type { Json } from "@/types/supabase";
+import NotesLoading from "./NotesLoading";
 import OverviewNavigation from "./OverviewNavigation";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, LayoutTemplate, Square, Sparkles, Plus, LogOut, Shield, Mail, Check, X, Settings, Trash2, LogOut as LeaveIcon, ArrowRight } from "lucide-react";
+import { Ellipsis, Image as Picture, ImageOff, BookOpen, LayoutTemplate, Square, Sparkles, Plus, LogOut, Shield, Mail, Check, X, Settings, Trash2, LogOut as LeaveIcon, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { storyTemplates } from "@/lib/story-templates";
 import { tidyTemplateNodes } from "@/lib/board-templates";
@@ -15,6 +18,76 @@ import { readLastUsed, saveProgress, type Prompt } from "@/lib/retention";
 import { AccountStreak, DailyPrompt } from "./Streak";
 import WelcomeTour from "./WelcomeTour";
 import AddPromptDialog from "./AddPromptDialog";
+
+function coverOf(story: Story) {
+  const value = (story.settings as { boardCover?: unknown } | null)?.boardCover;
+  return typeof value === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(value) ? value : "";
+}
+
+function StoryActions({story, owner, onCover, onDelete}: {
+  story: Story;
+  owner: boolean;
+  onCover: (blob?: Blob) => Promise<void>;
+  onDelete: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const picker = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector(".story-options")?.scrollIntoView({block:"nearest"});
+    const away = (event: Event) => {
+      if (!menu.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  useEffect(() => { if (picking) picker.current?.showModal(); }, [picking]);
+  async function removeCover() {
+    setBusy(true);
+    try { await onCover(); setOpen(false); trigger.current?.focus(); }
+    catch { setError("Couldn’t remove the cover. Refresh and try again."); }
+    finally { setBusy(false); }
+  }
+  return <div className="story-actions" ref={menu}>
+    <button type="button" ref={trigger} aria-expanded={open} aria-label={`Options for ${story.title}`}
+      onClick={() => { setError(""); setOpen(!open); }}><Ellipsis size={21} /></button>
+    {open && <div className="story-options">
+      {owner && <button disabled={busy} onClick={() => { setOpen(false); setPicking(true); }}>
+        <Picture size={16} />Change cover
+      </button>}
+      {owner && coverOf(story) && <button disabled={busy} onClick={removeCover}>
+        <ImageOff size={16} />Remove cover
+      </button>}
+      {error && <p role="alert">{error}</p>}
+      <button className="story-delete" disabled={busy} onClick={() => { setOpen(false); onDelete(); }}>
+        {owner ? <><Trash2 size={16} />Delete story</> : <><LeaveIcon size={16} />Leave story</>}
+      </button>
+    </div>}
+    {picking && <dialog ref={picker} aria-label="Change cover" className="story-cover-picker"
+      onClose={() => { setPicking(false); trigger.current?.focus(); }}>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-xl">Change cover</h2>
+        <button aria-label="Close covers" className="p-2" onClick={() => picker.current?.close()}><X size={18} /></button>
+      </div>
+      <ActivityCovers owner={story.user_id} target={story.id} board
+        onPick={async ({blob}) => { await onCover(blob); picker.current?.close(); }}/>
+    </dialog>}
+  </div>;
+}
 
 export default function Dashboard({ userId, username, profileId }: { userId: string; username: string; profileId?: string }) {
   const storyUrl = (id:string) => "/story/"+id+(profileId ? "?linkProfile="+encodeURIComponent(profileId) : "");
@@ -46,6 +119,29 @@ export default function Dashboard({ userId, username, profileId }: { userId: str
     setStories(data ?? []);
     // For the "First story" badge (kept on this device; it only ever goes up).
     saveProgress({ stories: (data ?? []).filter((s) => s.user_id === userId).length });
+  }
+
+  async function setCover(story: Story, blob?: Blob) {
+    if (story.user_id !== userId) throw Error("Only the owner can change this cover.");
+    const original = story.settings ?? {};
+    if (typeof original !== "object" || Array.isArray(original)) throw Error("This story has incompatible settings.");
+    const settings = { ...original } as Record<string, Json>;
+    // Only the small display thumbnail goes into the existing story settings.
+    // The full editable artwork stays in the owner's Activities library.
+    if (blob) {
+      if (blob.size > 96000) throw Error("This thumbnail is too large. Try a simpler cover.");
+      settings.boardCover = await new Promise<string>((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(String(reader.result));
+        reader.onerror=()=>reject(Error("Couldn’t read the thumbnail."));
+        reader.readAsDataURL(blob);
+      });
+    } else delete settings.boardCover;
+    const { data, error } = await createClient().from("stories")
+      .update({ settings, updated_at: new Date().toISOString() }).eq("id",story.id)
+      .eq("user_id",userId).eq("updated_at",story.updated_at).select("*").maybeSingle();
+    if (error || !data) throw Error("Couldn’t save the cover. Refresh your stories and try again.");
+    setStories(rows=>rows?.map(s=>s.id===data.id?data:s)??null);
   }
 
   async function refreshInvitations() {
@@ -139,9 +235,17 @@ export default function Dashboard({ userId, username, profileId }: { userId: str
     }
   }
 
+  if (!stories && !error) return <NotesLoading />;
   return (
     <div className="notes-overview-shell">
     <OverviewNavigation />
+    {stories && <ApplyActivityCover owner={userId} board
+      choices={stories.filter(s=>s.user_id===userId).map(s=>({id:s.id,title:s.title||"Untitled board",covered:!!coverOf(s)}))}
+      onApply={async(id,{blob})=>{
+        const story=stories.find(s=>s.id===id);
+        if(!story)throw Error("Choose an available board.");
+        await setCover(story,blob);
+      }}/>}
     {stories && <WelcomeTour app="notes" getClient={createClient} />}
     <main className="min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-12">
       <div className="mx-auto max-w-5xl">
@@ -253,28 +357,18 @@ export default function Dashboard({ userId, username, profileId }: { userId: str
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stories?.map((s) => (
-            <div key={s.id} className="emboss group relative flex flex-col gap-3 rounded-2xl p-5 text-left">
-              <button onClick={() => router.push(storyUrl(s.id))} className="flex flex-col gap-3 text-left">
-                <div className="flex h-24 items-center justify-center rounded-xl bg-bibliarch-blue/8">
+            <div key={s.id} className="emboss relative min-w-0 rounded-2xl p-4 text-left">
+              <button onClick={() => router.push(storyUrl(s.id))} className="flex w-full flex-col gap-3 text-left">
+                {coverOf(s) ? <img className="aspect-[2/1] w-full rounded-xl object-cover" src={coverOf(s)} alt="" /> :
+                <div className="flex aspect-[2/1] w-full items-center justify-center rounded-xl bg-bibliarch-blue/8">
                   <BookOpen size={28} className="text-bibliarch-blue/50" />
-                </div>
-                <div>
-                  <h2 className="font-display text-lg font-semibold text-ink-900">{s.title}</h2>
-                  <p className="mt-0.5 text-[12.5px] text-ink-500">
-                    Edited {new Date(s.updated_at).toLocaleDateString()}
-                  </p>
+                </div>}
+                <div className="w-full pr-11">
+                  <h2 className="truncate font-display text-lg font-semibold text-ink-900" title={s.title}>{s.title}</h2>
+                  <p className="mt-0.5 text-[12.5px] text-ink-500">Edited {new Date(s.updated_at).toLocaleDateString()}</p>
                 </div>
               </button>
-              {/* Always visible (the old hover-only link didn't exist on phones and was easy to miss on desktop). */}
-              <button
-                onClick={() => setConfirmDelete(s)}
-                title={s.user_id === userId ? "Delete story" : "Leave this shared story"}
-                aria-label={s.user_id === userId ? `Delete ${s.title}` : `Leave ${s.title}`}
-                className="story-card-action absolute right-3 top-3 flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold shadow-card"
-              >
-                {s.user_id === userId ? <Trash2 size={12} /> : <LeaveIcon size={12} />}
-                {s.user_id === userId ? "Delete" : "Leave"}
-              </button>
+              <StoryActions story={s} owner={s.user_id===userId} onCover={blob=>setCover(s,blob)} onDelete={()=>setConfirmDelete(s)}/>
             </div>
           ))}
 

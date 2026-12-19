@@ -6,6 +6,18 @@ import {parseLibrary} from '../src/model';
 const sixByNine = () => { const b = createPresetBook('novel'); b.appearance = {...b.appearance, preset: 'Custom', widthMm: 152.4, heightMm: 228.6, printer: 'kdp'}; return b; };
 
 describe('cover', () => {
+  it('keeps a complete Activities front intact without duplicating words or replacing the spine and back', () => {
+    const b = sixByNine();
+    const cover = {...defaultCover(b),style:'picture' as const,imageOnly:true, title:'Clifftop', blurb:'Over the bay'};
+    const render = {...coverRender(b,300,cover),imageSrc:'data:image/jpeg;base64,QQ=='};
+    const html = coverHtml(render);
+    expect(html).toContain('object-fit:contain');
+    expect(html).not.toContain('<h1 class="t">Clifftop');
+    expect(html).toContain('Over the bay');
+    expect(html).toContain('>Clifftop</span>');
+    expect(coverHtml({...render,imageSrc:undefined})).toContain('<h1 class="t">Clifftop');
+    expect(()=>assertCover({...cover,imageOnly:'false'})).toThrow();
+  });
   it('sizes the wraparound sheet from trim, bleed and spine', () => {
     const book = sixByNine();
     const g = coverGeometry(book, 300, {...defaultCover(book), paper: 'cream'});

@@ -76,11 +76,19 @@ html[data-ui-theme='dark'] .notes-overview-shell main .bg-white\/80{background:v
 /* Phones: identical end buttons in every app, so the page links stay centred. */
 @media(max-width:700px){.site-navigation .ui-theme-toggle{width:44px;min-width:44px;padding:0;gap:0;justify-content:center}.site-navigation :is(.feedback-button,.site-feedback-button){width:40px;min-width:40px}}
 
-/* Story card Delete/Leave: a real pill in both themes (it was white-on-white text in dark mode). */
-.story-card-action { background: #ffffffe6; color: #5b6170; border: 1px solid #1d243314; }
-.story-card-action:hover { background: #fbe9ee; color: #b4475f; border-color: #b4475f40; }
-html[data-ui-theme='dark'] .story-card-action { background: #2a3242; color: #d9dde6; border-color: #ffffff1f; }
-html[data-ui-theme='dark'] .story-card-action:hover { background: #4a2430; color: #ffb3c4; border-color: #ffb3c455; }
+/* Keep controls off the cover and within reach on touch screens. */
+.story-actions {position:absolute;right:12px;bottom:22px}
+.story-actions>button {display:grid;place-items:center;width:40px;height:40px;color:var(--ui-subtle);border-radius:50%}
+.story-actions>button:is(:hover,[aria-expanded=true]),.story-options button:hover {background:var(--ui-hover);color:var(--ui-ink)}
+.story-options,.story-cover-picker {background:var(--ui-raised);color:var(--ui-ink);border:1px solid var(--ui-line);box-shadow:0 8px 30px #10193024;border-radius:14px}
+.story-options {position:absolute;right:0;bottom:100%;z-index:5;width:188px;padding:5px;font-size:14px}
+.story-options button {display:flex;align-items:center;gap:10px;padding:10px 12px;width:100%;border-radius:9px}
+.story-options p {font-size:13px;padding:6px}
+.story-options .story-delete {color:var(--ui-danger,#b4475f)}
+html[data-ui-theme="dark"] .story-options .story-delete {color:#ffb3c4}
+.story-options button+.story-delete {border-top:1px solid var(--ui-line);margin-top:3px}
+.story-cover-picker {margin:auto;width:min(460px,92vw);max-height:85dvh;padding:20px}
+.story-cover-picker::backdrop {background:#0f183849}
 
 /* Solid chips (Done buttons, the "Moved…/Added…" notice, "X is editing" badge): dark on light,
    light on dark. Plain bg-ink-900 + text-white turned into white text on cream in dark mode. */

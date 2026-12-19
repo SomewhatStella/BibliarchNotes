@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {ApplyActivityCover} from '../src/ActivityCovers';
 import CharacterCards from '../src/CharacterCards';
 import Editor from "../src/Editor";
 import BugReport from '../src/BugReport';
@@ -103,6 +104,7 @@ async function pdfErrorText(response: Response): Promise<string> {
 export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks}) {
   const [cloudStatus,setCloudStatus]=useState('Opening your library…');
   const [deviceFresh,setDeviceFresh]=useState(false);
+  const [libraryReady,setLibraryReady]=useState(false);
 
   const cloudOwner=useRef<string|null>(null);
   const [bookView,setBookView]=useState<BookView>('write');
@@ -579,10 +581,8 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       setError(e instanceof PdfError ? e.message : "Sorry, your book couldn’t be made into a file just now. Please try again. (" + friendlyError(e).slice(0,200) + ")");
     } finally { setExporting(false); }
   }
-  /** Adds a cover picture to the book's library; big photos are shrunk to fit the library limit. */
-  async function addCoverImage(file: File): Promise<string|undefined> {
+  async function prepareCoverImage(file:File) {
     if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Choose a PNG, JPEG or WebP picture.');
-    if((book.images?.length||0)>=100)throw Error('Your picture library is full (100 pictures).');
     const url=URL.createObjectURL(file);
     try{
       const image=new Image();image.src=url;await image.decode();
@@ -595,10 +595,34 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
         if(side<600)break;
       }
       if(src.length>2_000_000)throw Error('That picture is too big. Try a smaller one.');
-      const id=uid();
-      update(b=>({...b,images:[...(b.images||[]),{id,src,name:file.name.slice(0,200),naturalWidth:w,naturalHeight:h}]}));
-      return id;
+      return {id:uid(),src,name:file.name.slice(0,200),naturalWidth:w,naturalHeight:h};
     }finally{URL.revokeObjectURL(url);}
+  }
+  async function addCoverImage(file: File): Promise<string|undefined> {
+    if((book.images?.length||0)>=100)throw Error('Your picture library is full (100 pictures).');
+    const image=await prepareCoverImage(file);
+    update(b=>({...b,images:[...(b.images||[]),image]}));
+    return image.id;
+  }
+  async function applyDesignedCover(id:string,{title,blob}:{title:string;blob:Blob}){
+    const before=latest.current?.books.find(b=>b.id===id);
+    const paused=()=>blocked.current||deleting.current||saveFailed.current||!store.current;
+    if(!before||paused())throw Error('Check that your book is available and saving is working, then try again.');
+    const art=await prepareCoverImage(new File([blob],title+'.jpg',{type:blob.type}));
+    const library=latest.current;
+    const target=library?.books.find(b=>b.id===id);
+    if(!library||target!==before||paused())throw Error('The book changed. Check your selection and try again.');
+    const existing=target.images?.find(i=>i.src===art.src);
+    if(!existing&&(target.images?.length??0)>=100)throw Error('Your picture library is full (100 pictures).');
+    const next:Book={...target,images:existing?target.images:[...(target.images??[]),art],
+      cover:{...(target.cover??defaultCover(target)),style:'picture',imageOnly:true,imageFull:false,imageId:existing?.id??art.id},
+      updatedAt:new Date().toISOString()};
+    // The selected destination may differ from the active book. Save both the
+    // artwork and its reference in one revision without switching manuscripts.
+    commit({...library,books:library.books.map(b=>b===target?next:b)});
+    await persist();
+    if(dirty.current||paused())throw Error('Books could not confirm the save. Close this dialog to check the save status.');
+    setHome(true);
   }
   async function downloadCover(cover: Cover) {
     if(guest){void persistRef.current();guest.onAccount('cover');return;}
@@ -748,7 +772,10 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   }
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
-  const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
+  const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} onLibraryReady={setLibraryReady} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
+  const applyCover=hydrated&&((!guest&&libraryReady)||userId==='local-preview')&&<ApplyActivityCover owner={userId}
+    choices={lib.books.map(b=>({id:b.id,title:/^(book name)?$/i.test(b.title.trim())?'Untitled book':b.title,
+      covered:!!b.cover,wrapped:b.cover?.style==='picture'&&!!b.cover.imageFull}))} onApply={applyDesignedCover}/>;
   const cards=<CharacterCards owner={userId} books={lib.books} active={home||!lib.books.length?undefined:book}
     writing={!home&&bookView==='write'} guest={!!guest} open={castOpen} setOpen={setCastOpen}
     save={(target,castLinks)=>{
@@ -759,9 +786,9 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       commit({...latest.current!,activeBook:target.id,activeScene:sceneId});
       setHome(false);setBookView('write');setPanel('');setOutline(false);setToolTab('');setSpread(false);
     }}/>;
-  if(home||!lib.books.length)return <>{cloud}{cards}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
+  if(home||!lib.books.length)return <>{cloud}{applyCover}{cards}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
   return (
-    <>{cloud}{cards}
+    <>{cloud}{applyCover}{cards}
     <div className={`studio${focus?' focus-mode':''}`} data-unsaved={dirty.current||blocked.current}>
       {focus&&<FocusBar goal={goal.goal} words={goal.words} dark={dim} onDark={()=>setDim(d=>!d)} onExit={()=>setFocus(false)}/>}
       {goal.celebrate&&goal.goal>0&&goal.words>=goal.goal&&<GoalToast words={goal.words} onClose={goal.dismiss}/>}
@@ -1070,7 +1097,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
         )}
         {panel==='cover'&&(
           <ToolDialog name="Cover & spine" className="cover-dialog" onClose={()=>setPanel('')}>
-            <CoverDesigner book={book} pages={sequence.total} busy={exporting}
+            <CoverDesigner owner={!guest||userId==='local-preview'?userId:undefined} book={book} pages={sequence.total} busy={exporting}
               onChange={cover=>update(b=>({...b,cover}))} onAddImage={addCoverImage} onDownload={c=>void downloadCover(c)} onClose={()=>setPanel('')}/>
           </ToolDialog>
         )}

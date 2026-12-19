@@ -1,4 +1,6 @@
 "use client";
+
+import { LaunchComparison, LaunchMarkers, LaunchTag, type Launch } from "@/components/AdminLaunches";
 // Admin: people who came to bibliarch.com without an account, where they came from, and how
 // many went on to make one. Numbers come pre-added from admin_visitor_summary (visitors.sql).
 
@@ -38,7 +40,7 @@ export interface VisitorsSummary {
 }
 
 /** Visitors without an account. The range comes from the admin page. */
-export function VisitorsPanel({ range, onSummary }: { range: Range; onSummary?: (s: VisitorsSummary) => void }) {
+export function VisitorsPanel({ range, launch, onSummary }: { range: Range; launch?: Launch; onSummary?: (s: VisitorsSummary) => void }) {
   const [data, setData] = useState<Record<number, Summary>>({});
   const [missing, setMissing] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -106,6 +108,8 @@ export function VisitorsPanel({ range, onSummary }: { range: Range; onSummary?: 
               Counting started {label(startedInside, "long")}, so days before that are empty.
             </p>
           )}
+          {launch && <LaunchComparison launch={launch} today={today} firstDay={sum.tracking_since}
+            metrics={[{label: "Visitors", value: d => sum.days.find(row => row.day === d)?.visitors ?? 0}]} />}
           <div className="admin-stats admin-activity-stats">
             <Stat value={stats.today} label="Today so far" tone="info" />
             <Stat value={fmtAvg(stats.average)} label={`Average a day, ${span(range)}`} tone="good" />
@@ -119,7 +123,7 @@ export function VisitorsPanel({ range, onSummary }: { range: Range; onSummary?: 
             <span><i className="admin-key admin-key-visit" /> Visited</span>
             <span><i className="admin-key admin-key-join" /> Made an account that day</span>
           </div>
-          <StackChart days={sum.days} today={today} hover={hover} onHover={setHover} />
+          <StackChart since={sum.tracking_since} days={sum.days} today={today} hover={hover} onHover={setHover} />
 
           <div className="admin-activity-foot">
             <span className="admin-muted">Hover a bar for that day’s numbers.</span>
@@ -142,12 +146,14 @@ export function VisitorsPanel({ range, onSummary }: { range: Range; onSummary?: 
                   {[...sum.days].reverse().map((d) => (
                     <tr key={d.day}>
                       <td>
-                        {label(d.day, "long")}
+                        {label(d.day, "long")}<LaunchTag day={d.day} />
                         {d.day === today && <span className="admin-muted"> · so far</span>}
                       </td>
+                      {!sum.tracking_since || d.day < sum.tracking_since ? <td colSpan={3} className="admin-muted">No recorded data</td> : <>
                       <td className="num">{d.visitors}</td>
                       <td className="num">{d.new}</td>
                       <td className="num">{d.signups}</td>
+                      </>}
                     </tr>
                   ))}
                 </tbody>
@@ -207,7 +213,7 @@ function Breakdown({ title, first, rows, mono }: { title: string; first: string;
   );
 }
 
-function StackChart({ days, today, hover, onHover }: { days: Day[]; today: string; hover: string | null; onHover: (d: string | null) => void }) {
+function StackChart({ since, days, today, hover, onHover }: { since: string | null; days: Day[]; today: string; hover: string | null; onHover: (d: string | null) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(880);
   useEffect(() => {
@@ -270,19 +276,21 @@ function StackChart({ days, today, hover, onHover }: { days: Day[]; today: strin
                 </text>
               ) : null}
               <rect x={L + i * slot} y={T} width={slot} height={H - T - B + 8} className="admin-chart-hit" onMouseEnter={() => onHover(d.day)}>
-                <title>{`${label(d.day)}: ${visitors(d.visitors)}, ${d.signups} made an account`}</title>
+                <title>{since && d.day >= since ? `${label(d.day)}: ${visitors(d.visitors)}, ${d.signups} made an account` : "No recorded data"}</title>
               </rect>
             </g>
           );
         })}
+        <LaunchMarkers days={days.map(d => d.day)} left={L} slot={slot} top={T} bottom={H - B} />
       </svg>
       {t && (
-        <div className="admin-chart-tip" style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(t.visitors) / H) * 100}%` }}>
-          <strong>{visitors(t.visitors)}</strong>
+        <div className={`admin-chart-tip${tip < days.length / 3 ? " at-start" : tip >= days.length * 2 / 3 ? " at-end" : ""}`} style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(t.visitors) / H) * 100}%` }}>
+          {since && t.day >= since ? <><strong>{visitors(t.visitors)}</strong>
           <span>
             {t.new} first-time · {t.signups} made an account
-          </span>
+          </span></> : <strong>No recorded data</strong>}
           <span>{t.day === today ? "Today, so far" : label(t.day, "long")}</span>
+          <LaunchTag day={t.day} />
         </div>
       )}
     </div>

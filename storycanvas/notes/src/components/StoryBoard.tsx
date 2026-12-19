@@ -1,4 +1,5 @@
 "use client";
+import NotesLoading from "./NotesLoading";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -842,12 +843,11 @@ export default function StoryBoard({ storyId, storyTitle, userId }: { storyId: s
     );
   }
 
-  if (store.loading || !currentCanvas) {
-    return <div className="flex h-screen items-center justify-center text-ink-500">Opening the board…</div>;
-  }
   if (store.loadError) {
     return <div className="flex h-screen items-center justify-center text-bibliarch-rose">{store.loadError}</div>;
   }
+
+  if (store.loading || !currentCanvas) return <NotesLoading board />;
 
   async function followCharacterLink(event: React.MouseEvent<HTMLDivElement>) {
     const anchor = (event.target as Element).closest("a");

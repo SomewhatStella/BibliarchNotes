@@ -1,5 +1,7 @@
 "use client";
 
+import { LaunchComparison, LaunchMarkers, LaunchTag, type Launch } from "@/components/AdminLaunches";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -25,19 +27,23 @@ export interface PlayersSummary {
 /** Daily active people. The range and the "leave out marked people" choice come from the admin page. */
 export function ActivityPanel({
   range,
+  launch,
   who,
   hideMarked,
   onSummary,
 }: {
   range: Range;
+  launch?: Launch;
   who: Map<string, AdminPerson>;
   hideMarked: boolean;
   onSummary?: (s: PlayersSummary) => void;
 }) {
   const [rows, setRows] = useState<DayRow[] | null>(null);
   const [signups, setSignups] = useState<DayRow[]>([]);
+  const [signupsReady, setSignupsReady] = useState(false);
   const [missing, setMissing] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => { setPicked(launch?.day ?? null); }, [launch]);
   const [hover, setHover] = useState<string | null>(null);
   const [asTable, setAsTable] = useState(false);
   const today = activityDay();
@@ -55,7 +61,7 @@ export function ActivityPanel({
         setMissing(true);
         setRows([]);
       });
-    fetchAllRows<DayRow>(rpc("admin_daily_signups")).then(setSignups).catch(() => {});
+    fetchAllRows<DayRow>(rpc("admin_daily_signups")).then(data => { setSignups(data); setSignupsReady(true); }).catch(() => {});
   }, []);
 
   const counted = (id: string) => !hideMarked || !who.get(id)?.classification;
@@ -117,7 +123,7 @@ export function ActivityPanel({
         <h2 id="activity-title" className="admin-section-title">
           Daily active people
         </h2>
-        <span className="admin-muted">Signed-in people who used Notes or Books each day</span>
+        <span className="admin-muted">Signed-in people who used Bibliarch each day</span>
       </div>
 
       {missing ? (
@@ -131,6 +137,11 @@ export function ActivityPanel({
         </div>
       ) : (
         <>
+          {launch && <LaunchComparison launch={launch} today={today} firstDay={days[0] ?? null}
+            historical={launch.day < "2026-11-13"} metrics={[
+              {label: "Active people", value: d => byDay.get(d)?.length ?? 0},
+              ...(signupsReady ? [{label: "Sign-ups", value: (d: string) => signups.filter(s => s.day === d && counted(s.user_id)).length}] : []),
+            ]} />}
           <div className="admin-stats admin-activity-stats admin-stats-4">
             <Stat value={stats.today} label="Today so far" tone="info" />
             <Stat value={stats.yesterday} label="Yesterday" />
@@ -181,7 +192,7 @@ export function ActivityPanel({
                   {[...days].reverse().map((d) => (
                     <tr key={d} onClick={() => setPicked(d)} className={d === shown ? "is-picked" : ""}>
                       <td>
-                        {label(d, "long")}
+                        {label(d, "long")}<LaunchTag day={d} />
                         {d === today && <span className="admin-muted"> · so far</span>}
                       </td>
                       <td className="num">{byDay.get(d)?.length ?? 0}</td>
@@ -196,6 +207,7 @@ export function ActivityPanel({
           <div className="admin-day-detail">
             <p className="admin-h2">
               {shown === today ? "Today" : label(shown, "long")} · {people(shownPeople.length)}
+              <LaunchTag day={shown} />
             </p>
             {shownPeople.length === 0 ? (
               <p className="admin-muted">Nobody signed in this day.</p>
@@ -315,16 +327,18 @@ function DayChart(props: {
             </text>
           </g>
         )}
+        <LaunchMarkers days={days} left={L} slot={slot} top={T} bottom={H - B} />
       </svg>
       {tip >= 0 && (
         <div
-          className="admin-chart-tip"
+          className={`admin-chart-tip${tip < days.length / 3 ? " at-start" : tip >= days.length * 2 / 3 ? " at-end" : ""}`}
           style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(tipCount) / H) * 100}%` }}
         >
           <strong>{people(tipCount)}</strong>
           <span>
             {tipDay === today ? "Today, so far" : label(tipDay, "long")}
           </span>
+          <LaunchTag day={tipDay} />
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./site-theme.css";
+import "./notes-opening.css";
 import "./board-theme.css";
 import "./feedback.css";
 import "./retention.css";

@@ -247,3 +247,24 @@ html[data-ui-theme='dark'] .admin-shell { --a-good: #7fd3a0; --a-bad: #f19aa6; -
 .admin-key-legacy, .admin-legacy-bar { background: #88909d; fill: #88909d; }
 .admin-section-bar.is-today { opacity: .65; }
 .admin-section-bar.is-dim { opacity: .4; }
+
+/* Launch markers share their colour with the range shortcuts. */
+.admin-shell [data-launch="Books"] { --marker: #8052b9; }
+.admin-shell [data-launch="Activities"] { --marker: #a1520d; }
+html[data-ui-theme='dark'] .admin-shell [data-launch="Books"] { --marker: #cdabff; }
+html[data-ui-theme='dark'] .admin-shell [data-launch="Activities"] { --marker: #ffbf7c; }
+.admin-launches { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:0 0 14px; color:var(--ui-muted); font-size:12px; }
+.admin-launches:not(:has(button)) { display:none; }
+.admin-launches button { display:flex; align-items:center; gap:7px; background:var(--ui-raised); color:var(--ui-ink); border:1px solid var(--ui-line); border-radius:9px; padding:8px 11px; font:600 13px var(--ui-font); cursor:pointer; }
+.admin-launches button span { font-size:12px; font-weight:400; color:var(--ui-subtle); }
+.admin-launches button:hover,.admin-launches button[aria-pressed=true] { border-color:var(--marker); background:color-mix(in srgb,var(--marker) 9%,var(--ui-raised)); }
+.admin-launches i { width:8px; height:8px; transform:rotate(45deg); border-radius:1px; background:var(--marker); }
+.admin-launch-tag { display:inline-block; color:var(--marker); font-size:12px; font-weight:600; margin-inline-start:8px; }
+.admin-chart-tip .admin-launch-tag { margin:0; }
+.admin-chart-tip { max-width:100%; white-space:normal; width:max-content; }
+.admin-chart-tip.at-end { transform:translate(-98%,calc(-100% - 8px)); }
+.admin-chart-tip.at-start { transform:translate(-2%,calc(-100% - 8px)); }
+.admin-launch-summary { border-left:3px solid var(--marker); padding:12px 16px; margin:12px 0 16px; font-size:13px; border-radius:0 10px 10px 0; background:color-mix(in srgb,var(--marker) 6%,var(--ui-raised)); }
+.admin-launch-summary p { margin:4px 0 0; color:var(--ui-subtle); line-height:1.5; }
+.admin-launch-summary div { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin-top:8px; font-variant-numeric:tabular-nums; }
+.admin-launch-summary b { margin-left:auto; }

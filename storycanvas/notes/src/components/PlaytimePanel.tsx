@@ -1,4 +1,6 @@
 "use client";
+
+import { LaunchComparison, LaunchMarkers, LaunchTag, type Launch } from "@/components/AdminLaunches";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -19,11 +21,13 @@ const TOP = 10;
 
 export function PlaytimePanel({
   range,
+  launch,
   who,
   hideMarked,
   onSummary,
 }: {
   range: Range;
+  launch?: Launch;
   who: Map<string, AdminPerson>;
   hideMarked: boolean;
   onSummary?: (s: PlaytimeSummary) => void;
@@ -31,14 +35,15 @@ export function PlaytimePanel({
   const [rows, setRows] = useState<Row[] | null>(null);
   const [missing, setMissing] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => { setPicked(launch?.day ?? null); }, [launch]);
   const [hover, setHover] = useState<string | null>(null);
   const [asTable, setAsTable] = useState(false);
   const [allPlayers, setAllPlayers] = useState(false);
   const today = activityDay();
 
-  const loaded = useRef({today:"", days:0});
+  const [loaded, setLoaded] = useState({ today: "", days: 0 });
   useEffect(() => {
-    if(loaded.current.today===today && loaded.current.days>=range+1)return;
+    if(loaded.today===today && loaded.days>=range+1){setMissing(false);return;}
     let active=true;
     setMissing(false);
     const supabase = createClient();
@@ -51,16 +56,15 @@ export function PlaytimePanel({
     )
       .then(data => {
         if(!active)return;
-        loaded.current={today,days:range+1};
+        setLoaded({ today, days: range + 1 });
         setRows(data);
       })
       .catch(() => {
         if(!active)return;
-        loaded.current={today:"", days:0};
         setMissing(true);
       });
     return ()=>{active=false;};
-  }, [range,today]);
+  }, [range,today,loaded]);
 
   const days = useMemo(() => rangeDays(range, today), [range, today]);
 
@@ -116,6 +120,7 @@ export function PlaytimePanel({
   }, [days, byDay]);
 
   const shown = picked && days.includes(picked) ? picked : today;
+  const shownTracked = firstTracked && firstTracked <= shown;
   const shownPeople = [...(byDay.get(shown)?.people ?? [])].map(([id, s]) => ({ id, ...s })).sort((a, b) => total(b) - total(a));
   const past = pastLabel(range);
   const startedInside = firstTracked && days[0] && firstTracked > days[0] ? firstTracked : null;
@@ -133,7 +138,7 @@ export function PlaytimePanel({
         <p className="admin-note admin-note-bad">
           Couldn’t load playtime. Check your connection, admin access and the section time migration.
         </p>
-      ) : rows === null ? (
+      ) : rows === null || loaded.days < range + 1 ? (
         <div className="admin-activity-loading">
           <Loader2 size={18} className="animate-spin" /> Adding up…
         </div>
@@ -144,6 +149,9 @@ export function PlaytimePanel({
           ) : (
             startedInside && <p className="admin-note">The first activity in this range was {label(startedInside, "long")}.</p>
           )}
+          {launch && <LaunchComparison launch={launch} today={today}
+            firstDay={firstTracked && days[0] && days[0] > firstTracked ? days[0] : firstTracked}
+            metrics={[{label: "Playtime", value: d => total(byDay.get(d) ?? blank()), format: dur}]} />}
           <div className="admin-stats admin-activity-stats admin-stats-4">
             <Stat value={dur(stats.today)} label="Today so far" tone="info" />
             <Stat value={dur(stats.yesterday)} label="Yesterday" />
@@ -175,7 +183,7 @@ export function PlaytimePanel({
           </div>
           <p className="admin-muted">{reach.multiple.toLocaleString()} used two or more sections. Each account counts once per section.
             {reach.counts.legacy > 0 && " Earlier versions combined Home and Books. Those visits are excluded from the multi-section count."}</p>
-          <PlayChart days={days} byDay={byDay} average={stats.average} today={today} picked={shown} hover={hover} onHover={setHover} onPick={setPicked} />
+          <PlayChart firstTracked={firstTracked} days={days} byDay={byDay} average={stats.average} today={today} picked={shown} hover={hover} onHover={setHover} onPick={setPicked} />
 
           <div className="admin-activity-foot">
             <span className="admin-muted">Tap a bar to see who played that day.</span>
@@ -203,13 +211,15 @@ export function PlaytimePanel({
                     return (
                       <tr key={d} onClick={() => setPicked(d)} className={d === shown ? "is-picked" : ""}>
                         <td>
-                          {label(d, "long")}
+                          {label(d, "long")}<LaunchTag day={d} />
                           {d === today && <span className="admin-muted"> · so far</span>}
                         </td>
+                        {!firstTracked || d < firstTracked ? <td colSpan={visible.length + 3} className="admin-muted">No recorded data</td> : <>
                         <td className="num">{dur(day ? total(day) : 0)}</td>
                         {visible.map(key => <td key={key} className="num">{dur(day?.[key] ?? 0)}</td>)}
                         <td className="num">{n}</td>
                         <td className="num">{n ? dur(total(day!) / n) : "–"}</td>
+                        </>}
                       </tr>
                     );
                   })}
@@ -220,10 +230,11 @@ export function PlaytimePanel({
 
           <div className="admin-day-detail">
             <p className="admin-h2">
-              {shown === today ? "Today" : label(shown, "long")} · {dur(byDay.get(shown) ? total(byDay.get(shown)!) : 0)}
+              {shown === today ? "Today" : label(shown, "long")}{shownTracked && " · " + dur(total(byDay.get(shown) ?? blank()))}
+              <LaunchTag day={shown} />
             </p>
             {shownPeople.length === 0 ? (
-              <p className="admin-muted">Nobody played this day.</p>
+              <p className="admin-muted">{shownTracked ? "Nobody played this day." : "No playtime data recorded for this day."}</p>
             ) : (
               <ul className="admin-day-people">
                 {shownPeople.map((p) => {
@@ -298,6 +309,7 @@ export function PlaytimePanel({
 }
 
 function PlayChart(props: {
+  firstTracked: string | null;
   days: string[];
   byDay: Map<string, Day>;
   average: number;
@@ -307,7 +319,7 @@ function PlayChart(props: {
   onHover: (d: string | null) => void;
   onPick: (d: string) => void;
 }) {
-  const { days, byDay, average, today, picked, hover, onHover, onPick } = props;
+  const { firstTracked, days, byDay, average, today, picked, hover, onHover, onPick } = props;
   // Draw at the real on-screen width so text stays 11px on a phone instead of shrinking.
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(880);
@@ -382,7 +394,7 @@ function PlayChart(props: {
                 onMouseEnter={() => onHover(d)}
                 onClick={() => onPick(d)}
               >
-                <title>{`${label(d)}: ${dur(sum)}`}</title>
+                <title>{`${label(d)}: ${firstTracked && d >= firstTracked ? dur(sum) : "No recorded data"}`}</title>
               </rect>
             </g>
           );
@@ -395,12 +407,14 @@ function PlayChart(props: {
             </text>
           </g>
         )}
+        <LaunchMarkers days={days} left={L} slot={slot} top={T} bottom={H - B} />
       </svg>
       {t && (
-        <div className="admin-chart-tip" style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(total(t)) / H) * 100}%` }}>
-          <strong>{dur(total(t))}</strong>
+        <div className={`admin-chart-tip${tip < days.length / 3 ? " at-start" : tip >= days.length * 2 / 3 ? " at-end" : ""}`} style={{ left: `${((L + (tip + 0.5) * slot) / W) * 100}%`, top: `${(y(total(t)) / H) * 100}%` }}>
+          <strong>{firstTracked && days[tip]! >= firstTracked ? dur(total(t)) : "No recorded data"}</strong>
           {sections.filter(key => t[key] > 0).map(key => <span key={key}>{titles[key]} {dur(t[key])}</span>)}
           <span>{days[tip] === today ? "Today, so far" : label(days[tip]!, "long")}</span>
+          <LaunchTag day={days[tip]!} />
         </div>
       )}
     </div>

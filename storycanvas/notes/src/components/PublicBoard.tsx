@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- "/" is the Bibliarch home site, outside this app's /notes basePath */
 
+import NotesLoading from "./NotesLoading";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Eye, Sparkles } from "lucide-react";
@@ -79,7 +80,7 @@ export default function PublicBoard({ story }: { story: PublicStory }) {
     return `Saved “${name}” to your downloads.`;
   }
 
-  if (!ready) return <div className="flex h-screen items-center justify-center text-ink-500">Opening the board…</div>;
+  if (!ready) return <NotesLoading board />;
 
   return (
     <div className="notes-board-shell public-board flex h-screen flex-col bg-parchment-50">

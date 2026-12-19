@@ -11,6 +11,8 @@ import { ActivityPanel, type PlayersSummary } from "@/components/ActivityPanel";
 import { PlaytimePanel, type PlaytimeSummary } from "@/components/PlaytimePanel";
 import { VisitorsPanel, type VisitorsSummary } from "@/components/VisitorsPanel";
 import { Chip } from "@/components/AdminBits";
+import { LaunchControls, type Launch } from "@/components/AdminLaunches";
+import { activityDay } from "@/lib/activity";
 import { SiteHealth } from "@/components/SiteHealth";
 
 const TABS = [
@@ -46,6 +48,7 @@ export default function AdminPage() {
   const [who, setWho] = useState<Map<string, AdminPerson> | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [range, setRange] = useState<Range>(30);
+  const [launch, setLaunch] = useState<Launch>();
   const [tab, setTab] = useState<Tab>("players");
   const [hideMarked, setHideMarked] = useState(false);
   const [players, setPlayers] = useState<PlayersSummary | null>(null);
@@ -76,6 +79,7 @@ export default function AdminPage() {
   }, [gate]);
 
   const pickRange = (r: Range) => {
+    setLaunch(undefined);
     setRange(r);
     save("bibliarch.admin.range", String(r));
   };
@@ -187,6 +191,8 @@ export default function AdminPage() {
           ))}
         </div>
       </div>
+      <LaunchControls today={activityDay()} range={range} selected={launch}
+        choose={(event, expanded) => { setLaunch(event); setRange(expanded); }} />
       {marked > 0 && tab !== "visitors" && (
         <div className="admin-chips">
           <Chip on={!hideMarked} onClick={() => pickMarked(false)} label="Everyone" />
@@ -196,13 +202,13 @@ export default function AdminPage() {
 
       {/* All three stay mounted so switching tabs is instant and the glance row stays filled. */}
       <div role="tabpanel" id="panel-players" aria-labelledby="tab-players" hidden={tab !== "players"}>
-        <ActivityPanel range={range} who={people} hideMarked={hideMarked} onSummary={onPlayers} />
+        <ActivityPanel range={range} launch={launch} who={people} hideMarked={hideMarked} onSummary={onPlayers} />
       </div>
       <div role="tabpanel" id="panel-playtime" aria-labelledby="tab-playtime" hidden={tab !== "playtime"}>
-        <PlaytimePanel range={range} who={people} hideMarked={hideMarked} onSummary={onPlaytime} />
+        <PlaytimePanel range={range} launch={launch} who={people} hideMarked={hideMarked} onSummary={onPlaytime} />
       </div>
       <div role="tabpanel" id="panel-visitors" aria-labelledby="tab-visitors" hidden={tab !== "visitors"}>
-        <VisitorsPanel range={range} onSummary={onVisitors} />
+        <VisitorsPanel range={range} launch={launch} onSummary={onVisitors} />
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export function saveTrouble(e:unknown){
  return `Couldn’t save to your account. ${why} Your work is safe on this device. Try again in a moment.`;
 }
 /** No separate account UI: session and owner come from the shared gate. */
-export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,onConnected}:{library:any;userId:string;deviceFresh:boolean;onLoad:(library:any)=>void;onStatus:(status:string)=>void;onConnected?:()=>void}){
+export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,onConnected,onLibraryReady}:{library:any;userId:string;deviceFresh:boolean;onLoad:(library:any)=>void;onStatus:(status:string)=>void;onConnected?:()=>void;onLibraryReady?:(ready:boolean)=>void}){
  const [client]=useState(()=>new BooksCloudClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{ownerId:userId,sessionProvider:sharedSession}));
  const [current,setCurrent]=useState<CloudProject|null>(null),[baseline,setBaseline]=useState(''),[status,setStatus]=useState('Opening your library…');
  const [paused,setPaused]=useState(false),[busy,setBusy]=useState(false),[choices,setChoices]=useState<CloudProject[]>([]),[conflict,setConflict]=useState<CloudProject|null>(null);
@@ -37,6 +37,10 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  // The masthead gets a short word; the full explanation appears once, in the notice below.
  const short=paused?(choices.length?'Needs your choice':'Not saved to your account'):label;
  useEffect(()=>onStatus(short),[short,onStatus]);
+ // A fresh device initially has a placeholder library. Don't offer those
+ // books as cover destinations or interrupt an unresolved library choice.
+ const ready=paused?!choices.length&&!deviceFresh:!!current;
+ useEffect(()=>onLibraryReady?.(ready),[ready,onLibraryReady]);
  // Only a fingerprint of what was synced is kept (not a full copy), so this can't fill the browser's storage.
  function remember(p:CloudProject,snapshot:string){try{localStorage.setItem(markerKey,JSON.stringify({id:p.id,version:p.version,hash:syncHash(snapshot)}));}catch{/* Missing baseline pauses reconciliation next time, never overwrites. */}}
  /** `sent` is the library object whose copy is now in the account. Edits made after it was taken stay "unsaved" and are uploaded next. */

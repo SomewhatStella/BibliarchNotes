@@ -14,7 +14,7 @@ export type Cover = {
   bg: string; fg: string; accent: string;
   title?: string; subtitle?: string; author?: string;
   tagline?: string; blurb?: string;
-  imageId?: string; imageFull?: boolean;
+  imageId?: string; imageFull?: boolean; imageOnly?: boolean;
   font?: string; titleScale?: number;
   spine?: {title?: boolean; author?: boolean; color?: 'cover' | 'accent' | 'dark'; dir?: 'down' | 'up'; text?: string};
   paper?: Paper;
@@ -137,6 +137,10 @@ export function coverParts(p: CoverRender, opts: {guides?: boolean; padMm?: numb
   const author = c.author?.trim() ?? '';
   const sub = c.subtitle?.trim() ?? '';
   const front = (() => {
+    // Cover maker designs already include their own lettering. Keep the
+    // book's metadata for its spine, back and other front layouts.
+    if (c.style === 'picture' && c.imageOnly && img && !full)
+      return `<div class="cover-img"><img style="object-fit:contain" src="${img}" alt=""></div>`;
     const t = `<h1 class="t">${esc(title)}</h1>`, st = sub ? `<p class="sub">${esc(sub)}</p>` : '', a = author ? `<p class="a">${esc(author)}</p>` : '';
     const inset = img && c.style !== 'picture' ? `<div class="inset"><img src="${img}" alt=""></div>` : '<div class="grow"></div>';
     if (c.style === 'bold') return `<div class="safe f bold">${img ? `<div class="hero"><img src="${img}" alt=""></div>` : ''}<div class="grow"></div>${t}<div class="bar"></div>${st}${a}</div>`;
@@ -204,7 +208,7 @@ export function assertCover(c: any): asserts c is Cover {
   if (c.font !== undefined && (typeof c.font !== 'string' || !/^[\w ,'-]{1,100}$/.test(c.font))) throw Error('Invalid cover font');
   if (c.titleScale !== undefined && !(Number.isFinite(c.titleScale) && c.titleScale >= 0.6 && c.titleScale <= 1.5)) throw Error('Invalid title size');
   if (c.paper !== undefined && !['white', 'cream', 'color'].includes(c.paper)) throw Error('Invalid paper');
-  for (const k of ['imageFull', 'barcode']) if (c[k] !== undefined && typeof c[k] !== 'boolean') throw Error('Invalid cover option');
+  for (const k of ['imageFull', 'imageOnly', 'barcode']) if (c[k] !== undefined && typeof c[k] !== 'boolean') throw Error('Invalid cover option');
   if (c.spine !== undefined) {
     const sp = c.spine;
     if (!sp || typeof sp !== 'object') throw Error('Invalid spine');

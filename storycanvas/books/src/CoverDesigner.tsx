@@ -1,5 +1,6 @@
 'use client';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import ActivityCovers from './ActivityCovers';
 import {Choice} from './BookDesignPanel';
 import {COVER_PALETTES, COVER_STYLES, BLEED_MM, coverGeometry, coverImagePpi, coverParts, coverRender, defaultCover, type Cover, type CoverRender} from './cover';
 import {fonts, type Book} from './model';
@@ -47,8 +48,8 @@ function Field({label, children, hint}: {label: string; children: ReactNode; hin
 }
 
 /** Cover & spine: design the printed wraparound cover and download it for the printer. */
-export default function CoverDesigner({book, pages, busy, onChange, onAddImage, onDownload, onClose}: {
-  book: Book; pages: number; busy: boolean;
+export default function CoverDesigner({owner, book, pages, busy, onChange, onAddImage, onDownload, onClose}: {
+  owner?: string; book: Book; pages: number; busy: boolean;
   onChange: (cover: Cover) => void; onAddImage: (file: File) => Promise<string | undefined>;
   onDownload: (cover: Cover) => void; onClose: () => void;
 }) {
@@ -95,6 +96,16 @@ export default function CoverDesigner({book, pages, busy, onChange, onAddImage, 
         <div className="bd-scroll" role="tabpanel">
           {tab === 'Front' && <>
             <section className="bd-section">
+              {owner&&<ActivityCovers owner={owner} target={book.id} onPick={async ({title,blob})=>{
+                const imageId=await onAddImage(new File([blob],title+'.jpg',{type:blob.type}));
+                if(!imageId)throw Error('The cover could not be added.');
+                set({style:'picture',imageId,imageOnly:true,imageFull:false});
+                setView('front');
+              }}/>}
+              {cover.style==='picture'&&cover.imageId&&<label className="bd-check">
+                <input type="checkbox" checked={!!cover.imageOnly} onChange={e=>set({imageOnly:e.target.checked,imageFull:false})}/>
+                Artwork includes the title
+              </label>}
               <h3>Look</h3>
               <div className="cover-styles" role="group" aria-label="Cover look">
                 {COVER_STYLES.map(st => <button key={st.id} type="button" aria-pressed={cover.style === st.id} title={st.hint} onClick={() => set({style: st.id})}>
@@ -138,9 +149,9 @@ export default function CoverDesigner({book, pages, busy, onChange, onAddImage, 
               <input ref={file} type="file" hidden accept="image/png,image/jpeg,image/webp" onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setError(''); try { const id = await onAddImage(f); if (id) set({imageId: id}); } catch (err) { setError(err instanceof Error ? err.message : 'That picture could not be added.'); } }}/>
               {error && <p className="bd-help bd-warn" role="alert">{error}</p>}
               {cover.imageId && <>
-                {cover.style === 'picture' && <label className="bd-check"><input type="checkbox" checked={!!cover.imageFull} onChange={e => set({imageFull: e.target.checked})}/><span>Wrap the picture around the whole cover<small>It continues across the spine onto the back. The blurb gets a soft backing so it stays readable.</small></span></label>}
+                {cover.style === 'picture' && <label className="bd-check"><input type="checkbox" checked={!!cover.imageFull} onChange={e => set({imageFull: e.target.checked,imageOnly:false})}/><span>Wrap the picture around the whole cover<small>It continues across the spine onto the back. The blurb gets a soft backing so it stays readable.</small></span></label>}
                 {ppi !== undefined && <p className={`bd-help ${ppi < 200 ? 'bd-warn' : 'bd-note'}`}>{ppi < 200 ? `This picture will print at about ${ppi} pixels per inch, so it may look soft. Printers suggest 300. Try a larger picture.` : `Sharp enough to print (about ${ppi} pixels per inch).`}</p>}
-                <button type="button" className="link-button" onClick={() => set({imageId: undefined, imageFull: undefined})}>Remove picture from cover</button>
+                <button type="button" className="link-button" onClick={() => set({imageId: undefined, imageFull: undefined,imageOnly:false})}>Remove picture from cover</button>
               </>}
             </section>
           </>}
