@@ -1,6 +1,9 @@
+import {DRAFT_FORMAT,decodeDraft,encodeDraft,gzipJSON} from './draft-codec';
+import type {SavePlan} from './save-policy';
+export type HistoryRow={version:number;created_at:string;reason:string|null};
 import {packAssets,unpackAssets} from './cloud-assets';
 export type CloudSession={access_token:string;refresh_token?:string;expires_at:number;user:{id:string;email?:string}};
-export type CloudProject={id:string;name:string;owner_id:string;version:number;content:any;updated_at:string};
+export type CloudProject={id:string;name:string;owner_id:string;version:number;content:any;updated_at:string;changedWords?:number};
 export class CloudConflict extends Error{constructor(){super('Remote project changed. Reload explicitly or merge manually before saving.');this.name='CloudConflict';}}
 // A local Supabase (http://127.0.0.1:54321) is accepted only when the page itself is served from
 // localhost, i.e. local development. bibliarch.com can never be served from localhost, so the live
@@ -9,6 +12,10 @@ const servedLocally=()=>typeof window!=='undefined'&&['localhost','127.0.0.1'].i
 export function validateCloudUrl(value:string,allowLocalhost=servedLocally()):string{
  const u=new URL(value.trim());const local=allowLocalhost&&u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname);
  if((!local&&(u.protocol!=='https:'||! /^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||!!u.port))||u.username||u.password||u.search||u.hash||(u.pathname!=='/'&&u.pathname!==''))throw new Error('Use your HTTPS https://PROJECT.supabase.co project URL (no path or credentials).');return u.origin;
+}
+// Only a Storage upload opts in. Auth, database RPCs and shared assets stay JSON.
+class CompressedSnapshot {
+ constructor(readonly bytes:ArrayBuffer){}
 }
 export class CloudClient{
  readonly url:string;private key:string;session:CloudSession|null=null;
@@ -19,7 +26,12 @@ export class CloudClient{
  }
  protected async request(path:string,method='GET',body?:unknown,auth=true):Promise<any>{
   if(auth&&(!this.session||this.session.expires_at<=Date.now()/1000)){this.session=null;throw new Error('Session expired. Please sign in again.');}
-  const res=await fetch(this.url+path,{method,headers:{apikey:this.key,...(auth?{Authorization:`Bearer ${this.session!.access_token}`} : {}),'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(20000)});
+  const headers:Record<string,string>={apikey:this.key,'Content-Type':'application/json',Prefer:'return=representation'};
+  if(auth)headers.Authorization=`Bearer ${this.session!.access_token}`;
+  if(body instanceof CompressedSnapshot)headers['Content-Encoding']='gzip';
+  const res=await fetch(this.url+path,{method,headers,
+   body:body instanceof CompressedSnapshot?body.bytes:body===undefined?undefined:JSON.stringify(body),
+   redirect:'error',signal:AbortSignal.timeout(20000)});
   const text=await res.text();let data:any;try{data=text?JSON.parse(text):null;}catch{throw new Error('Cloud returned an invalid response.');}
   if(!res.ok){if(res.status===401){this.session=null;throw new Error('Session expired. Please sign in again.');}if(res.status===409||data?.message==='version_conflict')throw new CloudConflict();throw new Error(`Cloud request failed (${res.status}). Check credentials, membership and database setup.`);}
   return data;
@@ -78,9 +90,70 @@ export class BooksCloudClient extends CloudClient {
   }
   this.stored.add(path);
  }
- private async upload(content:any){await this.sharedSession();if(!this.session)throw new Error('Sign in first');const owner=this.session.user.id;const packed=await packAssets(content,owner,(p,d)=>this.putAsset(p,d));const path=`${owner}/${crypto.randomUUID()}.json`;await this.request(`/storage/v1/object/bibliarch-books/${path}`,'POST',packed);return {storage_path:path};}
- private async discard(path:string){await this.request('/storage/v1/object/bibliarch-books','DELETE',{prefixes:[path]});}
- async loadProject(id:string){const p=await super.loadProject(id);if(p.content?.storage_path){const path=p.content.storage_path;if(!/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+\.json$/.test(path))throw new Error('Invalid library blob path');p.content=await this.request(`/storage/v1/object/authenticated/bibliarch-books/${path}`);p.content=await unpackAssets(p.content,a=>this.request(`/storage/v1/object/authenticated/bibliarch-books/${a}`));}return p;}
+ private async pack(content:unknown){
+  await this.sharedSession();
+  if(!this.session)throw new Error('Sign in first');
+  return packAssets(content,this.session.user.id,(p,d)=>this.putAsset(p,d));
+ }
+ private async upload(content:unknown){
+  const packed=await this.pack(content);
+  const path=`${this.session!.user.id}/${crypto.randomUUID()}.json`;
+  const endpoint=`/storage/v1/object/bibliarch-books/${path}`;
+  // Fetch transparently decodes Content-Encoding on download, including for older clients.
+  // Local Storage emulators may not support this metadata. Keep their wire format unchanged.
+  if(this.url.startsWith('https:')&&typeof CompressionStream!=='undefined'){
+   const json=JSON.stringify(packed);
+   if(json.length>=16*1024){
+    const zipped=await gzipJSON(json);
+    if(zipped.byteLength<json.length){
+     await this.request(endpoint,'POST',new CompressedSnapshot(zipped));
+     const info=await this.request(`/storage/v1/object/info/authenticated/bibliarch-books/${path}`);
+     if(info?.name!==path||info?.size!==zipped.byteLength||info?.content_encoding!=='gzip')
+      throw Error('Snapshot compression was not confirmed. The previous account copy is unchanged.');
+     return {storage_path:path};
+    }
+   }
+  }
+  await this.request(endpoint,'POST',packed);
+  return {storage_path:path};
+ }
+ private async readContent(content:any){
+  let packed:unknown;
+  if(content?.storage_path){
+   const path=content.storage_path;
+   if(!/^[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+\.json$/.test(path))throw new Error('Invalid library blob path');
+   packed=await this.request(`/storage/v1/object/authenticated/bibliarch-books/${path}`);
+  }else if(content?.format===DRAFT_FORMAT)packed=await decodeDraft(content.data);
+  else return content;
+  return unpackAssets(packed,a=>this.request(`/storage/v1/object/authenticated/bibliarch-books/${a}`));
+ }
+ async loadProject(id:string){
+  const p=await super.loadProject(id);
+  p.changedWords=p.content?.format===DRAFT_FORMAT?p.content.words:0;
+  p.content=await this.readContent(p.content);
+  return p;
+ }
+ async syncProject(project:CloudProject,content:unknown,plan:SavePlan):Promise<CloudProject|{retry_ms:number}>{
+  const payload=plan.reason
+   ? {...await this.upload(content),reason:plan.reason,protect:plan.protect}
+   : {format:DRAFT_FORMAT,data:await encodeDraft(await this.pack(content)),words:plan.words};
+  const receipt=await this.request('/rest/v1/rpc/sync_project','POST',{
+   p_id:project.id,p_expected_version:project.version,p_content:payload
+  });
+  if(Number.isInteger(receipt?.retry_ms)&&receipt.retry_ms>0)return {retry_ms:receipt.retry_ms};
+  if(receipt?.id!==project.id||receipt.version!==project.version+1||!Number.isFinite(Date.parse(receipt.updated_at)))
+   throw Error('Cloud commit receipt missing. Reload to verify before retrying.');
+  return {...project,version:receipt.version,updated_at:receipt.updated_at,changedWords:plan.words,content};
+ }
+ async versionPage(id:string,before?:number):Promise<HistoryRow[]>{
+  const cursor=before===undefined?'':`&version=lt.${before}`;
+  return this.request(`/rest/v1/project_versions?project_id=eq.${encodeURIComponent(id)}${cursor}&select=version,created_at,reason:content->>reason&order=version.desc&limit=21`);
+ }
+ async versionContent(id:string,version:number){
+  const [row]=await this.request(`/rest/v1/project_versions?project_id=eq.${encodeURIComponent(id)}&version=eq.${version}&select=content&limit=1`);
+  if(!row)throw Error('Version unavailable.');
+  return this.readContent(row.content);
+ }
  async createProject(name:string,content:any){const blob=await this.upload(content);const p=await super.createProject(name,blob);if(!p?.id||!Number.isInteger(p.version))throw new Error('Cloud commit receipt missing. Reload to verify before retrying.');return p;}
  async saveProject(id:string,version:number,content:any){const blob=await this.upload(content);try{const p=await super.saveProject(id,version,blob);if(!p?.id||p.id!==id||!Number.isInteger(p.version)||p.version<=version)throw new Error('Cloud commit receipt missing. Reload to verify before retrying.');return p;}catch(e){/* An ambiguous response may already be committed: retain uploaded blob. */throw e;}}
  async deleteProject(id:string,version:number){const revisions=await this.request(`/rest/v1/project_versions?project_id=eq.${encodeURIComponent(id)}&select=content`);const paths=[...new Set<string>((revisions||[]).map((r:any)=>r.content?.storage_path).filter(Boolean))];await super.deleteProject(id,version);if(paths.length){try{await this.request('/storage/v1/object/bibliarch-books','DELETE',{prefixes:paths});}catch{throw new Error('Cloud metadata deleted, but private blob cleanup failed. Ask the administrator to remove the orphaned blobs.');}}}

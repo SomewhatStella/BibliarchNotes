@@ -100,3 +100,9 @@ export class LibraryStore {
 export function createLibraryStore(ownerId?:string){return new LibraryStore(new IndexedDBBackend(ownerId?`bibliarch-books:account:${ownerId}`:undefined),{getItem:key=>localStorage.getItem(ownerId?`${key}:account:${ownerId}`:key)});}
 /** Books written without an account: this browser only, kept apart from every account's store. */
 export function createGuestLibraryStore(){return createLibraryStore('guest');}
+
+/** One user-scoped undo slot for the most recent whole-book deletion, including
+ * unsynced edits. Never overwrite a slot another tab changed while we were saving. */
+export function deletedBookStore(userId:string){
+  return new IndexedDBBackend(`bibliarch-books:last-deleted:${userId}`);
+}

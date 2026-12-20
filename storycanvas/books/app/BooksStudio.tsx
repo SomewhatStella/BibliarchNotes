@@ -7,7 +7,10 @@ import BugReport from '../src/BugReport';
 import {ThemeToggle} from '../src/ThemeToggle';
 import CloudPanel from '../src/CloudPanel';
 import {renderAuthHeaders} from '../src/shared-auth';
-import {createLibraryStore, type LibraryStore} from '../src/library-storage';
+import './version-history.css';
+import {freshCopy,MAX_BOOKS} from '../src/guest-library';
+import {largeRemoval,savePlan,CLOUD_SAVE_GAP} from '../src/save-policy';
+import {createLibraryStore,deletedBookStore, type LibraryStore} from '../src/library-storage';
 import {restoreWorkspace,WORKSPACE_KEY} from '../src/workspace';
 import {searchDocument} from '../src/documentSearch';
 import OverlayTextTools from '../src/OverlayTextTools';
@@ -106,7 +109,8 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   const [deviceFresh,setDeviceFresh]=useState(false);
   const [libraryReady,setLibraryReady]=useState(false);
 
-  const cloudOwner=useRef<string|null>(null);
+  const [historyOpen,setHistoryOpen]=useState(false);
+  const guestBaseline=useRef<Library|null>(null);
   const [bookView,setBookView]=useState<BookView>('write');
   const [hydrated,setHydrated]=useState(false);
   const [templateAppearance,setTemplateAppearance]=useState(false);
@@ -269,6 +273,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       // Older books kept titles outside the text; turn them into ordinary editable lines.
       const restored={...loaded,books:loaded.books.map(inlineTitles),activeBook:workspace.bookId,activeScene:workspace.sceneId};
       latest.current=restored;setLib(restored);
+      if(guest)guestBaseline.current=restored;
       setHome(workspace.home);setZoom(workspace.zoom);setBookView(workspace.view);setSpread(workspace.spread);
       setStatus(result.warning?'Unsaved changes':'Saved on this device');
       if(result.warning){dirty.current=true;saveFailed.current=true;setError(result.warning);}
@@ -333,22 +338,24 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
     document.addEventListener("click", leave, true);
     window.addEventListener("storage", storage);
     window.addEventListener("beforeunload", before);
-    let last = "";
-    const timer = setInterval(() => {
-      const l = latest.current;
-      if (!l || blocked.current) return;
-      const b = l.books.find((b) => b.id === l.activeBook)!;
-      if(!b || deleting.current)return;
-      const value = JSON.stringify(b.chapters);
-      if (last && last !== value)
-        commit({
-          ...l,
-          books: l.books.map((x) =>
-            x.id === b.id ? addRevision(x, "Automatic review snapshot") : x,
-          ),
-        });
-      last = value;
-    }, 60000);
+    // Signed-in accounts keep automatic checkpoints in cloud history. Guests
+    // retain major chapter edits on-device without copying every minor edit.
+    const timer = guest && setInterval(() => {
+      const l=latest.current, base=guestBaseline.current;
+      if(!l||!base||blocked.current||deleting.current||base.books===l.books)return;
+      const books=l.books.map(b=>{
+        const prev=base.books.find(x=>x.id===b.id);
+        if(!prev||prev===b||prev.revisions[0]?.id!==b.revisions[0]?.id)return b;
+        const plan=savePlan({...base,books:[prev]},{...l,books:[b]},0,'');
+        return plan.reason?addRevision(b,'Automatic review snapshot'):b;
+      });
+      if(books.some((b,i)=>b!==l.books[i])){
+        guestBaseline.current={...l,books:books.map((b,i)=>b!==l.books[i]?b:base.books.find(x=>x.id===b.id)??b)};
+        commit({...l,books});
+      }else if(l.books.some(b=>!base.books.some(x=>x.id===b.id&&x.revisions[0]?.id===b.revisions[0]?.id))){
+        guestBaseline.current=l;
+      }
+    }, CLOUD_SAVE_GAP);
     return () => {
       cancelled=true;
       clearInterval(timer);
@@ -718,15 +725,21 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   }
   async function deleteBook(target:Book){
     if(blocked.current || deleting.current){setError('Book not deleted: storage is protected or busy.');return;}
-    if(!(await askConfirm({title:`Delete “${target.title}”?`,message:'This can’t be undone. If you might want it later, choose Save backup first.',confirmLabel:'Delete book',danger:true})))return;
+    if(!(await askConfirm({title:`Delete “${target.title}”?`,message:'You can recover the last book deleted on this device under Backup & recovery. Save a backup if you want to keep it longer.',confirmLabel:'Delete book',danger:true})))return;
     goal.exclude(-bookWords(target));
     const current=latest.current!;
     const books=current.books.filter(b=>b.id!==target.id);
     const active=books.find(b=>b.id===current.activeBook)||books[0];
     const next={...current,books,activeBook:active?.id||'',activeScene:active?.id===current.activeBook?current.activeScene:active?.chapters[0].scenes[0].id||''};
-    if(cloudOwner.current){commit(next);setHome(true);setEpoch(x=>x+1);return;}
+
     deleting.current=true;setDeleteBusy(true);++saveGeneration.current;setStatus('Deleting…');
     try{
+      const removed=current.books.find(b=>b.id===target.id);
+      if(!removed)throw Error('The book is no longer available.');
+      const slot=deletedBookStore(userId);
+      const raw=JSON.stringify({version:1,books:[removed],activeBook:removed.id,activeScene:removed.chapters[0].scenes[0].id});
+      parseLibrary(raw);
+      await slot.write(raw,(await slot.read())?.revision??null);
       const result=await store.current!.save(next);
       if(!result.ok)throw Error(result.error);
       announceSaved();
@@ -760,7 +773,24 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       blocked.current=false;commit(imported);setEpoch(x=>x+1);
     }catch(e){setError((e as Error).message)}
   }
-  const backupControls=<><button onClick={backup} title="Download a backup file of all your books">Save backup</button><button onClick={()=>backupInput.current?.click()}>Open backup…</button><input ref={backupInput} hidden aria-label="Import JSON backup" type="file" accept=".json,application/json" onChange={e=>{void importBackup(e.target.files?.[0]);e.target.value='';}}/></>;
+  function restoreCopy(source:Book){
+    const current=latest.current!;
+    if(blocked.current||deleting.current)throw Error('Saving is paused. Resolve the save warning first.');
+    if(current.books.length>=MAX_BOOKS)throw Error('Your library is full. Make room before restoring a book.');
+    const copy=freshCopy(source,'restored');
+    parseLibrary(JSON.stringify({...current,books:[...current.books,copy]}));
+    importBook(copy);
+  }
+  async function recoverDeleted(){
+    try{
+      const slot=await deletedBookStore(userId).read();
+      if(!slot)throw Error('No deleted book on this device yet.');
+      const source=parseLibrary(slot.raw).books[0];
+      if(await askConfirm({title:'Recover “'+source.title+'”?',message:'This adds a new copy to your library.',confirmLabel:'Recover book'}))restoreCopy(source);
+    }catch(e){setError((e as Error).message);}
+  }
+  const historyButton=!guest&&<button disabled={!libraryReady} onClick={()=>setHistoryOpen(true)}>Version history</button>;
+  const backupControls=<>{historyButton}<button onClick={()=>void recoverDeleted()}>Recover last deleted book</button><button onClick={backup} title="Download a backup file of all your books">Save backup</button><button onClick={()=>backupInput.current?.click()}>Open backup…</button><input ref={backupInput} hidden aria-label="Import JSON backup" type="file" accept=".json,application/json" onChange={e=>{void importBackup(e.target.files?.[0]);e.target.value='';}}/></>;
   async function retrySaving(){
     if(blocked.current || !latest.current)return;
     try{
@@ -772,7 +802,9 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   }
   const atRisk = dirty.current || blocked.current;
   const recovery = error ? <div className="error" role="alert"><span>{error}</span>{atRisk&&<button onClick={backup}>Download a copy</button>}{atRisk&&!blocked.current&&<button onClick={()=>void retrySaving()}>Try saving again</button>}{blocked.current&&<button onClick={()=>void downloadStored()}>Download saved data</button>}<button onClick={()=>setError('')}>Dismiss</button></div> : null;
-  const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh} onConnected={()=>setDeviceFresh(false)} onLibraryReady={setLibraryReady} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
+  const cloud=hydrated&&!guest&&<CloudPanel userId={userId} deviceFresh={deviceFresh}
+    canSync={()=>!blocked.current&&!deleting.current&&!saveFailed.current}
+    historyOpen={historyOpen} onCloseHistory={()=>setHistoryOpen(false)} onRestore={restoreCopy} onConnected={()=>setDeviceFresh(false)} onLibraryReady={setLibraryReady} library={lib} onStatus={setCloudStatus} onLoad={value=>{commit(value);setEpoch(x=>x+1);setHome(true);}}/>;
   const applyCover=hydrated&&((!guest&&libraryReady)||userId==='local-preview')&&<ApplyActivityCover owner={userId}
     choices={lib.books.map(b=>({id:b.id,title:/^(book name)?$/i.test(b.title.trim())?'Untitled book':b.title,
       covered:!!b.cover,wrapped:b.cover?.style==='picture'&&!!b.cover.imageFull}))} onApply={applyDesignedCover}/>;
@@ -849,7 +881,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
               </div>
             </details>
             <details className="menu" name="document-menu"><summary role="button">Format</summary><div><button onClick={()=>openDesign('Text')}>Text &amp; fonts</button><button onClick={()=>openDesign('Paper')}>Book size &amp; margins</button><button onClick={()=>openDesign('This page')}>This page</button><button onClick={()=>setPanel('themes')}>Book themes</button></div></details>
-            <details className="menu" name="document-menu"><summary role="button">Review</summary><div><button onClick={()=>{setReviewTab('Comments');setPanel('review');}}>Comments</button><button onClick={()=>{setReviewTab('Changes');setPanel('review');}}>Track changes</button><button onClick={()=>{setReviewTab('History');setPanel('review');}}>Earlier versions</button><button onClick={()=>{setReviewTab('References');setPanel('review');}}>Characters &amp; places</button></div></details>
+            <details className="menu" name="document-menu"><summary role="button">Review</summary><div><button onClick={()=>{setReviewTab('Comments');setPanel('review');}}>Comments</button><button onClick={()=>{setReviewTab('Changes');setPanel('review');}}>Track changes</button><button onClick={()=>{setReviewTab('History');setPanel('review');}}>Earlier versions</button>{historyButton}<button onClick={()=>{setReviewTab('References');setPanel('review');}}>Characters &amp; places</button></div></details>
 
           </nav>
         </div>
@@ -1044,7 +1076,10 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
                     styleKey:JSON.stringify([a.bodyFont,a.bodySize,a.headingFont,a.headingSize,a.lineHeight,a.paragraphSpacing,a.paragraphIndent,a.paragraphAlign,a.tracking,a.indentStepMm]),
                     view:{inlineTitle:!!s.inlineTitle,images:s.images,assets:book.images,onTitleLayout:(patch:Partial<import('../src/design').PageLayout>)=>editPage(s.id,x=>({...x,layout:{...x.layout,...patch}})),onTitleChange:s.inlineTitle?undefined:(title:string)=>s.template==='book-front'?update(b=>({...b,title})):editPage(s.id,x=>({...x,title})),toc:s.template==='toc'?tocEntries.map(p=>({id:p.s.id,title:p.label?`${p.label}: ${p.s.title}`:p.s.title,page:sequence.starts[p.s.id]})):undefined,title:s.template==='book-front'?book.title:s.title,template:s.template,image:s.image,decals:s.decals,layout:s.layout,
                       chapterLabel:s.template==='chapter-title'?'CHAPTER '+chapterNo:undefined}}}
-                  onError={e=>setError(e.message)} onChange={content=>{const before=titleFromContent(s.content),after=titleFromContent(content);editPage(s.id,x=>syncTitle(editTracked(x,content,tracking)));if(s.template==='book-front'&&after&&before===book.title&&after!==before)update(b=>({...b,title:after}));}}/>}
+                  onError={e=>setError(e.message)} onChange={content=>{const before=titleFromContent(s.content),after=titleFromContent(content);const original=latest.current?.books.find(x=>x.id===book.id)?.chapters.flatMap(c=>c.scenes).find(x=>x.id===s.id);
+                    if(original&&wordCount(original.content)>=500&&largeRemoval(documentText(original.content),documentText(content)))
+                      update(b=>addRevision(b,'Before a large edit'));
+                    editPage(s.id,x=>syncTitle(editTracked(x,content,tracking)));if(s.template==='book-front'&&after&&before===book.title&&after!==before)update(b=>({...b,title:after}));}}/>}
               </article>
                 <div className="section-controls" aria-label={`Section ${i+1} actions`}>
                   <button className="section-add" onClick={()=>{select(s.id);setGallery(true)}} aria-label="Add section after this" title="Add a page after this one"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add page</button>
@@ -1201,9 +1236,9 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
                 ))}
                 </>}
                 {reviewTab==='History'&&<>
-                <h3>Earlier versions</h3>
+                <h3>Earlier versions</h3>{historyButton}
                 <p className="muted">
-                  Bibliarch keeps a few earlier copies of your book while you work, so you can go back if something goes wrong. Save one yourself before big changes.
+                  Save a copy before big changes. {guest?'Guest copies stay on this device.':'Manual copies are kept here right away. Check Version history for synced drafts and daily checkpoints.'}
                 </p>
                 <button onClick={() => update((b) => addRevision(b, "Manual review snapshot"))}>
                   Save a copy of this version

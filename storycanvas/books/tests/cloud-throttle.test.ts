@@ -1,5 +1,3 @@
-// While someone writes, the account copy is uploaded at most every 30 seconds (each upload stores a
-// full copy of the library), and straight away when the tab is hidden.
 import {it,expect} from 'vitest';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
@@ -13,10 +11,12 @@ export class BooksCloudClient{
  constructor(){}
  async listProjects(){return [{id:'p',name:'Lib',owner_id:'u',version,updated_at:''}];}
  async loadProject(){return {id:'p',name:'Lib',owner_id:'u',version,updated_at:'',content:JSON.parse(JSON.stringify(window.initial))};}
- async saveProject(id,v,content){window.uploads=(window.uploads||0)+1;version=v+1;return {id,name:'Lib',owner_id:'u',version,updated_at:''};}
+ async syncProject(p,content,plan){window.uploads=(window.uploads||0)+1;version=p.version+1;return {...p,version,content,updated_at:new Date().toISOString()};}
+ async versionPage(){return [{version:1,created_at:new Date().toISOString(),reason:'Daily checkpoint'}];}
+ async versionContent(){return window.initial;}
 }`;
 
-it('uploads to the account at most every 30 seconds while writing, and on leaving the tab',async()=>{
+it('keeps five-minute deadlines through typing, pagehide, hiding, reopening and idle time',async()=>{
  const out=await build({entryPoints:['tests/fixtures/cloud-throttle.tsx'],bundle:true,write:false,jsx:'automatic',format:'iife',
   define:{'process.env.NODE_ENV':'"development"','process.env.NEXT_PUBLIC_SUPABASE_URL':'""','process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY':'""'},
   plugins:[{name:'mock',setup(b){
@@ -38,16 +38,26 @@ it('uploads to the account at most every 30 seconds while writing, and on leavin
   for(let i=0;i<50&&await page.evaluate(()=>(window as any).status)!=='All changes saved';i++)await page.clock.runFor(100);
   expect(await page.evaluate(()=>(window as any).status)).toBe('All changes saved');
   const uploads=()=>page.evaluate(()=>(window as any).uploads||0);
-  // Typing with a pause every 2 seconds for 60 seconds: the old code uploaded ~30 times.
-  for(let s=0;s<60;s+=2){await page.evaluate(()=>(window as any).edit());await page.clock.runFor(2000);}
-  await page.clock.runFor(1500);
-  const n=await uploads();
-  expect(n).toBeGreaterThanOrEqual(2);expect(n).toBeLessThanOrEqual(3);
-  // Last edit, then the writer switches tabs at once: uploaded straight away, no 30-second wait.
-  await page.clock.runFor(31000);const before=await uploads();
-  await page.evaluate(()=>(window as any).edit());await page.clock.runFor(100);
-  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));});
+  const edit=async()=>{await page.evaluate(()=>(window as any).edit());await page.clock.runFor(100);};
+  await edit();
+  for(let s=0;s<4;s++){await page.clock.fastForward(60000);await edit();}
+  await page.evaluate(()=>(window as any).remount());
+  await page.clock.runFor(300);
+  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('pagehide'));});
   await page.clock.runFor(100);
-  expect(await uploads()).toBe(before+1);
+  expect(await uploads()).toBe(0);
+  await page.clock.fastForward(61000);await page.clock.runFor(100);
+  expect(await uploads()).toBe(1);
+  await edit();
+  await page.clock.fastForward(299000);
+  expect(await uploads()).toBe(1);
+  await page.clock.fastForward(2000);await page.clock.runFor(100);
+  expect(await uploads()).toBe(2);
+  await page.clock.fastForward(600000);
+  expect(await uploads()).toBe(2);
+  await page.evaluate(()=>(window as any).historyOpen());
+  await page.getByRole('button',{name:/Daily checkpoint/}).click();
+  await page.getByRole('button',{name:'Restore as a new book'}).click();
+  expect(await page.evaluate(()=>(window as any).restored)).toBeTruthy();
  }finally{await browser.close();server.close();}
 },60000);

@@ -153,7 +153,7 @@ export type Book = {
   cover?: import('./cover').Cover;
   revisions: Revision[];
   /** Snapshots taken just before a page was deleted. Kept apart from the 12 rolling automatic
-   * snapshots, so the every-minute automatic ones can't push them out and "Delete page"
+   * snapshots, so newer checkpoints can't push them out and "Delete page"
    * stays undoable from Review → Earlier versions. */
   deletionRevisions?: Revision[];
 };

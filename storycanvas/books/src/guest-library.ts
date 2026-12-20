@@ -39,11 +39,18 @@ function ids(library:Library):Set<string>{
  return out;
 }
 /** Same book with fresh book/chapter/page ids, so it can sit next to the copy it came from. */
-function freshCopy(book:Book):Book{
+export function freshCopy(book:Book,suffix='written as a guest'):Book{
  const copy=structuredClone(book);
  copy.id=uid();
- for(const c of copy.chapters){c.id=uid();for(const s of c.scenes)s.id=uid();}
- copy.title=`${book.title} (written as a guest)`.slice(0,300);
+ // Restoring an embedded revision later mustn't reintroduce the original book's ids.
+ const replacement=new Map<string,string>();
+ const fresh=(id:string)=>{
+  if(!replacement.has(id))replacement.set(id,uid());
+  return replacement.get(id)!;
+ };
+ for(const draft of [copy,...copy.revisions,...(copy.deletionRevisions??[])])
+  for(const c of draft.chapters){c.id=fresh(c.id);for(const scene of c.scenes)scene.id=fresh(scene.id);}
+ copy.title=`${book.title} (${suffix})`.slice(0,300);
  return copy;
 }
 
