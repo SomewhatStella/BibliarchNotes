@@ -31,7 +31,6 @@ const prompts: Record<StudioId,string> = {
   relationships: 'Map a love triangle where everyone thinks they’re the third wheel. Label each arrow with how that person really feels.',
   'family-tree': 'Trace a family heirloom through three generations. Add the relative everyone leaves out of the story.',
   'scale-chart': 'Line everyone up by height next to a doorway. Who has to duck, and who has been exaggerating by a few inches?',
-  timeline: 'Add birthdays and the day your cast first met. Check everyone’s age when the story’s biggest secret came out.',
   chats: 'Write a group chat where someone sends a screenshot to the very person it’s about. Add reactions and export the exchange as a GIF.',
   posts: 'Have one OC post a terrible apology. Cast the others in a reply chain and see who makes the situation worse.',
   glossary: 'Invent an insult that sounds like a compliment. Record its pronunciation, roots and origin, then use it in a sentence.',

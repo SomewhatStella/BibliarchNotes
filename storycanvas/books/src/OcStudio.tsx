@@ -13,7 +13,6 @@ export const studioGroups = [
     ['relationships', 'Relationship web', 'Draw a map with a label in each direction. One character can call it friendship while the other has a crush.'],
     ['family-tree', 'Family tree', 'Trace generations of parents, children, partners, adoptions and stepfamilies.'],
     ['scale-chart', 'Scale chart', 'Compare heights side by side and see how your cast measures up against a doorway.'],
-    ['timeline', 'Timeline & calendar', 'Plot story events, birthdays and holidays, then check how old everyone was on a particular date.'],
   ]},
   {title: 'Write in character and build your world', tools: [
     ['chats', 'Fake chats', 'Write texts or group chats with timestamps and emoji reactions. Export a still image, GIF or video.'],

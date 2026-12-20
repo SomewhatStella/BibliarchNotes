@@ -11,7 +11,7 @@ Bibliarch is a free website for writers and creators. It offers three browser to
 
 - Bibliarch Notes (https://bibliarch.com/notes): a visual note-taking board for planning stories, fictional worlds and original characters.
 - Bibliarch Books (https://bibliarch.com/books): an online book creator for writing, designing and exporting books.
-- Bibliarch Activities (https://bibliarch.com/oc-tools), also called Bibliarch OC Studio, is a workspace for original characters. Creators use the same cast across 16 studios to design portraits and covers, write fictional conversations, build worlds, make paper crafts and play games with their own dialogue.
+- Bibliarch Activities (https://bibliarch.com/oc-tools), also called Bibliarch OC Studio, is a workspace for original characters. Creators use the same cast across 15 studios to design portraits and covers, write fictional conversations, build worlds, make paper crafts and play games with their own dialogue.
 
 Activities requires the same free account as Notes and Books. It saves locally first and syncs projects across devices. Wait for Synced before switching. Face Bash source photos stay on the device. Use Back up to keep a separate copy.
 
@@ -121,7 +121,6 @@ An OC is an original character. In Characters, choose New character to make a pr
 - [Relationship web](https://bibliarch.com/oc-tools#relationships) maps feelings in each direction between portraits. For example, one character can trust someone who distrusts them. Chat and post templates can use these relationships when suggesting a cast.
 - [Family tree](https://bibliarch.com/oc-tools#family-tree) connects parents, children, partners, adoptive families and stepfamilies across generations.
 - [Scale chart](https://bibliarch.com/oc-tools#scale-chart) compares heights side by side with characters, reference objects and uploaded images.
-- [Timeline & calendar](https://bibliarch.com/oc-tools#timeline) tracks events, birthdays, holidays and character ages over the course of a story.
 - [Glossary](https://bibliarch.com/oc-tools#glossary) records invented words, pronunciation, definitions, examples, origins and combinations of roots.
 - [Playlists](https://bibliarch.com/oc-tools#playlists) pairs characters with songs and artists and records why each track fits.
 

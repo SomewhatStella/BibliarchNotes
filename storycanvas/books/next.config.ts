@@ -27,7 +27,7 @@ const config: NextConfig = {
       {key:'Referrer-Policy',value:'no-referrer'},
       {key:'X-Content-Type-Options',value:'nosniff'},
       {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
-      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; connect-src 'self' blob: data: https://accounts.spotify.com https://api.spotify.com; frame-src 'self' blob: https://open.spotify.com; img-src 'self' data: blob:; font-src 'self' data:; form-action 'self'"},
+      {key:'Content-Security-Policy',value:"object-src 'none'; base-uri 'none'; frame-ancestors 'none'; connect-src 'self' blob: data:; frame-src 'self' blob: https://open.spotify.com; img-src 'self' data: blob:; font-src 'self' data:; form-action 'self'"},
     ]}];
   },
   async redirects() {

@@ -8,7 +8,7 @@
 - Platform: web browser on any device, including phones. Nothing to install.
 - Notes: a visual board instead of a list of pages. Cards for text, sticky notes, characters, locations, events, folders, lists, tables, images and relationship maps, connected with lines and arrows. Characters and folders open into their own boards. Live collaboration with up to 10 people.
 - Books: write directly on real book pages. Templates, manuscript import (.docx, .txt, Markdown), fonts and layout, pictures and ornaments, a cover and spine designer, print checks for Amazon KDP and IngramSpark, and print-ready PDF and EPUB export.
-- [Bibliarch Activities](https://bibliarch.com/oc-tools), also called Bibliarch OC Studio, is a free workspace for original characters. Create profiles in Characters, choose from 16 tools in Studios and reopen saved work in Projects. Sign in with the same account you use for Notes and Books.
+- [Bibliarch Activities](https://bibliarch.com/oc-tools), also called Bibliarch OC Studio, is a free workspace for original characters. Create profiles in Characters, choose from 15 tools in Studios and reopen saved work in Projects. Sign in with the same account you use for Notes and Books.
 - In Notes, every original character gets a card and their own board for notes, backstory and reference art, plus relationship maps for the whole cast.
 - Publishing: Bibliarch makes the book files; users upload them to a printing service such as Amazon KDP or IngramSpark. Bibliarch is not affiliated with those services.
 
@@ -17,7 +17,7 @@
 - Portraits and crafts. Combine features from your photos in Face Bash. Dress a character in Paper toys, print a foldable figure or use Printables to make bookmarks, stickers and ID cards.
 - Book and board covers. In Cover maker, layer portraits, paper dolls, decals and text. Apply a design to a book’s front cover in Books or a story board in Notes, or download a PNG.
 - Fictional conversations. Use Fake chats to write texts and group chats with emoji reactions and export them as animations. Use Fake posts to make fictional social media threads with mentions and replies. Recast a template with your characters or write your own.
-- Worldbuilding. Map feelings in each direction with Relationship web, chart relatives in Family tree, compare heights in Scale chart and track ages in Timeline & calendar. Record invented words in Glossary and make character soundtracks in Playlists.
+- Worldbuilding. Map feelings in each direction with Relationship web, chart relatives in Family tree and compare heights in Scale chart. Record invented words in Glossary and make character soundtracks in Playlists.
 - Games and prompts. Guess who spoke a line from your book in Who said it? Build a personality quiz in Which OC are you? Rank your cast in Tier list or roll a scene with Prompt dice.
 
 Activities saves locally and syncs projects across devices. Wait for Synced before switching. Face Bash source photos stay on the device. Saved portraits sync with the account.
