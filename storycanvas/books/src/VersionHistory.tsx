@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {BooksCloudClient,CloudProject,HistoryRow} from './cloud';
 import {parseLibrary,type Book,type Library} from './model';
+import {packedJSON} from './packed-json';
 import {documentText} from './review';
 
 type Props={
@@ -49,7 +50,7 @@ export default function VersionHistory({client,project,close,restore}:Props){
   setBusy(true);setError('');
   try{
    if(row){
-    const library=parseLibrary(JSON.stringify(await client.versionContent(id,row.version)));
+    const library=parseLibrary(packedJSON(await client.versionContent(id,row.version)));
     setIndex(Math.max(0,library.books.findIndex(b=>b.id===project?.content.activeBook)));
     setPreview({row,library});
    }else append(await client.versionPage(id,rows.at(-1)?.version));

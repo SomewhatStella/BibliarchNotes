@@ -3,6 +3,7 @@ import {assertImagePlacement} from './image-placement';
 import {assertOverlay, type ArtworkOverlay} from './artwork';
 import { assertDesign, fontCss } from './design';
 import { assertCover } from './cover';
+import { shareClone, unpackJSON } from './packed-json';
 import { assertComic } from './comic';
 export const KEY = "bibliarch-books-v1";
 export const MAX_BYTES = 4_000_000;
@@ -265,7 +266,7 @@ export function addRevision(book: Book, kind: string): Book {
         at: new Date().toISOString(),
         kind,
         title: book.title,
-        chapters: structuredClone(book.chapters),
+        chapters: shareClone(book.chapters),
       },
       ...book.revisions,
     ].slice(0, 12),
@@ -282,7 +283,7 @@ export function addDeletionRevision(book: Book): Book {
         at: new Date().toISOString(),
         kind: "Before deleting page",
         title: book.title,
-        chapters: structuredClone(book.chapters),
+        chapters: shareClone(book.chapters),
       },
       ...(book.deletionRevisions || []),
     ].slice(0, DELETION_SNAPSHOTS),
@@ -298,7 +299,7 @@ export function restoreRevision(book: Book, id: string): Book {
   return {
     ...addRevision(book, "Before restore"),
     title: r.title,
-    chapters: structuredClone(r.chapters),
+    chapters: shareClone(r.chapters),
   };
 }
 const assert = (ok: unknown): void => {
@@ -407,7 +408,7 @@ function chapters(cs: any, ids: Set<string>) {
 export function parseLibrary(raw: string): Library {
   // Storage quotas belong to the storage backend, not the backup format.
   // Per-field, image and collection validation below still applies.
-  const l = JSON.parse(raw);
+  const l = unpackJSON(raw);
   assert(
     l?.version === 1 &&
       Array.isArray(l.books) &&

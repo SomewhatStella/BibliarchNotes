@@ -1,5 +1,6 @@
 import {newBook,parseLibrary,uid,type Book,type Library} from './model';
 import {syncHash} from './cloud-sync';
+import {packedJSON,shareClone} from './packed-json';
 import {CloudConflict,type CloudProject} from './cloud';
 
 /**
@@ -40,7 +41,7 @@ function ids(library:Library):Set<string>{
 }
 /** Same book with fresh book/chapter/page ids, so it can sit next to the copy it came from. */
 export function freshCopy(book:Book,suffix='written as a guest'):Book{
- const copy=structuredClone(book);
+ const copy=shareClone(book);
  copy.id=uid();
  // Restoring an embedded revision later mustn't reintroduce the original book's ids.
  const replacement=new Map<string,string>();
@@ -63,14 +64,14 @@ export type GuestMerge={library:Library;added:Book[];alreadyThere:Book[];noRoom:
  * - The account can hold at most 50 books; guest books past that are left out (and stay on the device).
  */
 export function mergeGuestLibrary(account:Library|null|undefined,guest:Library|null|undefined):GuestMerge{
- const base:Library=account?structuredClone(account):{version:1,books:[],activeBook:'',activeScene:''};
+ const base:Library=account?shareClone(account):{version:1,books:[],activeBook:'',activeScene:''};
  const taken=ids(base),added:Book[]=[],alreadyThere:Book[]=[],noRoom:Book[]=[];
  for(const book of guestBooksToCarry(guest)){
   const same=base.books.find(b=>b.id===book.id);
-  if(same&&JSON.stringify(same)===JSON.stringify(book)){alreadyThere.push(book);continue;}
+  if(same&&packedJSON(same)===packedJSON(book)){alreadyThere.push(book);continue;}
   if(base.books.length>=MAX_BOOKS){noRoom.push(book);continue;}
   const clash=taken.has(book.id)||book.chapters.some(c=>taken.has(c.id)||c.scenes.some(s=>taken.has(s.id)));
-  const next=clash?freshCopy(book):structuredClone(book);
+  const next=clash?freshCopy(book):shareClone(book);
   taken.add(next.id);for(const c of next.chapters){taken.add(c.id);for(const s of c.scenes)taken.add(s.id);}
   base.books.push(next);added.push(next);
  }
@@ -102,18 +103,18 @@ export async function carryGuestBooks({userId,cloud,readGuest,storage}:{userId:s
  const rows=await cloud.listProjects();
  if(!rows.length){
   result=mergeGuestLibrary(null,guest);
-  await cloud.createProject('My Bibliarch library',parseLibrary(JSON.stringify(result.library)));
+  await cloud.createProject('My Bibliarch library',parseLibrary(packedJSON(result.library)));
  }else{
   // The library this device last synced, else the most recently changed one (the list is newest first).
   let synced:string|undefined;try{synced=JSON.parse(storage.getItem(`bibliarch-books-sync:${userId}`)||'null')?.id;}catch{}
   const target=rows.find(r=>r.id===synced)??rows[0];
   for(let attempt=0;;attempt++){
    const project=await cloud.loadProject(target.id);
-   const account=parseLibrary(JSON.stringify(project.content));
+   const account=parseLibrary(packedJSON(project.content));
    result=mergeGuestLibrary(account,guest);
    if(!result.added.length)break;
    // Validated before sending: a library the app can't open again is never written.
-   try{await cloud.saveProject(project.id,project.version,parseLibrary(JSON.stringify(result.library)));break;}
+   try{await cloud.saveProject(project.id,project.version,parseLibrary(packedJSON(result.library)));break;}
    catch(e){if(e instanceof CloudConflict&&attempt<2)continue;throw e;}
   }
  }

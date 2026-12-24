@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {BooksCloudClient,CloudConflict,type CloudProject} from './cloud';
 import {sharedSession} from './shared-auth';
 import {parseLibrary,type Library,type Book} from './model';
+import {packedJSON,shareClone} from './packed-json';
 import {savePlan,CLOUD_SAVE_GAP} from './save-policy';
 import VersionHistory from './VersionHistory';
 import {IndexedDBBackend} from './library-storage';
@@ -30,7 +31,7 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  // "New device" only ever means: this device still holds the untouched starter library it opened with,
  // and only until the first successful connect. A later Try again must never pull the account copy
  // over anything written here.
- const freshText=useRef<string|null>(deviceFresh?JSON.stringify(library):null);
+ const freshText=useRef<string|null>(deviceFresh?packedJSON(library):null);
  const connected=useRef(onConnected);connected.current=onConnected;
  const [checked,setChecked]=useState<Library|null>(null);
  const [retryAt,setRetryAt]=useState(0);
@@ -46,7 +47,7 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  useEffect(()=>onLibraryReady?.(ready),[ready,onLibraryReady]);
  // Only a fingerprint of what was synced is kept (not a full copy), so this can't fill the browser's storage.
  function remember(p:CloudProject,sent:Library){
-  try{localStorage.setItem(markerKey,JSON.stringify({id:p.id,version:p.version,hash:syncHash(JSON.stringify(sent.books)),booksOnly:true}));}
+  try{localStorage.setItem(markerKey,JSON.stringify({id:p.id,version:p.version,hash:syncHash(packedJSON(sent.books)),booksOnly:true}));}
   catch{/* A missing baseline will pause reconciliation. */}
  }
  function accept(p:CloudProject,sent:Library,local:Library=sent){
@@ -57,12 +58,12 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  async function upload(p:CloudProject){
   const sent=live.current;
   if(canSync && !canSync()){setRetryAt(Date.now()+CLOUD_SAVE_GAP);return;}
-  if(!forceRecovery.current && JSON.stringify(sent.books)===JSON.stringify(p.content.books)){
+  if(!forceRecovery.current && packedJSON(sent.books)===packedJSON(p.content.books)){
    setChecked(sent);return;
   }
   const plan=forceRecovery.current?{reason:'Device copy selected',protect:true,words:0}
    :savePlan(p.content,sent,p.changedWords??0,p.updated_at);
-  const saved=await client.syncProject(p,parseLibrary(JSON.stringify(sent)),plan);
+  const saved=await client.syncProject(p,parseLibrary(packedJSON(sent)),plan);
   if(!alive.current)return;
   if('retry_ms' in saved){setRetryAt(Date.now()+saved.retry_ms);return;}
   forceRecovery.current=false;
@@ -72,11 +73,11 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  async function run(fn:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);try{await fn();}catch(e){if(alive.current){setPaused(true);setStatus(saveTrouble(e));}}finally{lock.current=false;if(alive.current)setBusy(false);}}
  async function open(id:string,explicit=false){
   forceRecovery.current=false;
-  const before=JSON.stringify(live.current),p=await client.loadProject(id);if(!alive.current)return;
-  const shown=live.current,remote=JSON.stringify(p.content),validated=parseLibrary(remote),local=JSON.stringify(shown);
+  const before=packedJSON(live.current),p=await client.loadProject(id);if(!alive.current)return;
+  const shown=live.current,remote=packedJSON(p.content),validated=parseLibrary(remote),local=packedJSON(shown);
   let marker:(CloudBaseline&{id:string;booksOnly?:boolean})|null=null;try{marker=JSON.parse(localStorage.getItem(markerKey)||'null');}catch{}
   const fresh=freshText.current!==null&&local===freshText.current;
-  const localBooks=JSON.stringify(shown.books),remoteBooks=JSON.stringify(validated.books);
+  const localBooks=packedJSON(shown.books),remoteBooks=packedJSON(validated.books);
   if(localBooks===remoteBooks){accept(p,validated,shown);return;}
   const decision=explicit&&before===local?'load':cloudOpenDecision(fresh,before===local,
     marker?.booksOnly?localBooks:local,marker?.booksOnly?remoteBooks:remote,
@@ -98,7 +99,7 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
  }
  async function connect(){
   const rows=await client.listProjects();if(!alive.current)return;
-  if(rows.length===0){const sent=live.current,snapshot=structuredClone(sent);const p=await client.createProject('My Bibliarch library',snapshot);if(alive.current)accept(p,sent);}
+  if(rows.length===0){const sent=live.current,snapshot=shareClone(sent);const p=await client.createProject('My Bibliarch library',snapshot);if(alive.current)accept(p,sent);}
   else if(rows.length===1)await open(rows[0].id);
   else {let id:string|undefined;try{id=JSON.parse(localStorage.getItem(markerKey)||'null')?.id;}catch{}if(rows.some(p=>p.id===id))await open(id!);else{setChoices(rows);setPaused(true);setStatus('You have more than one saved library. Choose which one to open. Your work on this device is kept.');}}
  }
@@ -136,7 +137,7 @@ export default function CloudPanel({library,userId,deviceFresh,onLoad,onStatus,o
   if(!(await askConfirm({title:'Keep this device’s copy?',message:'The copy on this device becomes the newest version in your account. The account’s older copy isn’t deleted: it stays in your account’s saved versions.',confirmLabel:'Keep this device’s copy'})))return;
   // Only supersede the version the user reviewed. A later edit must conflict again.
   forceRecovery.current=true;
-  accept(p,parseLibrary(JSON.stringify(p.content)));
+  accept(p,parseLibrary(packedJSON(p.content)));
  }
  if(historyOpen&&onCloseHistory&&onRestore)return <VersionHistory client={client} project={current} close={onCloseHistory} restore={onRestore}/>;
  if(!paused)return null;

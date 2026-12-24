@@ -60,6 +60,7 @@ import DecalTray from '../src/DecalTray';
 import ChangeReview from '../src/ChangeReview';
 import {fontCss, designCss} from '../src/design';
 import {moveScene, pageMargins} from '../src/model';
+import {packedJSON} from '../src/packed-json';
 import {editTracked,documentText} from "../src/review";
 import {
   KEY,
@@ -447,7 +448,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
   }
   function openDesign(tab:'Text'|'Paper'|'This page'){setDesignTab(tab);setPanel('style');}
   function backup() {
-    download(JSON.stringify(latest.current, null, 2), "bibliarch-library.json");
+    download(packedJSON(latest.current), "bibliarch-library.json");
   }
   async function downloadStored(){
     try{download(await store.current!.storedRaw(),'bibliarch-stored-recovery.json');}
@@ -737,7 +738,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       const removed=current.books.find(b=>b.id===target.id);
       if(!removed)throw Error('The book is no longer available.');
       const slot=deletedBookStore(userId);
-      const raw=JSON.stringify({version:1,books:[removed],activeBook:removed.id,activeScene:removed.chapters[0].scenes[0].id});
+      const raw=packedJSON({version:1,books:[removed],activeBook:removed.id,activeScene:removed.chapters[0].scenes[0].id});
       parseLibrary(raw);
       await slot.write(raw,(await slot.read())?.revision??null);
       const result=await store.current!.save(next);
@@ -778,7 +779,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
     if(blocked.current||deleting.current)throw Error('Saving is paused. Resolve the save warning first.');
     if(current.books.length>=MAX_BOOKS)throw Error('Your library is full. Make room before restoring a book.');
     const copy=freshCopy(source,'restored');
-    parseLibrary(JSON.stringify({...current,books:[...current.books,copy]}));
+    parseLibrary(packedJSON({...current,books:[...current.books,copy]}));
     importBook(copy);
   }
   async function recoverDeleted(){

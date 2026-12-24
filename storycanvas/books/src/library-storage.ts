@@ -1,4 +1,5 @@
 import {KEY,parseLibrary,seed,type Library} from './model';
+import {packedJSON} from './packed-json';
 
 export type StoredLibrary={raw:string;revision:string};
 export interface DurableBackend {
@@ -7,6 +8,12 @@ export interface DurableBackend {
 }
 export type SaveResult={ok:boolean;error?:string};
 const message=(e:unknown)=>e instanceof Error?e.message:'Device storage unavailable';
+/** Chrome refuses a single stored value over about 133 MB, and counts text with any curly quote or
+ * accent at two bytes a character. A file-like Blob is stored outside that limit, so large libraries
+ * are kept as one. Smaller ones stay plain text, exactly as before. */
+export const BLOB_FROM=16_000_000;
+const toStored=(raw:string):string|Blob=>raw.length>=BLOB_FROM&&typeof Blob!=='undefined'?new Blob([raw],{type:'application/json'}):raw;
+const fromStored=async(raw:unknown):Promise<string>=>typeof raw==='string'?raw:raw instanceof Blob?await raw.text():(()=>{throw Error('Stored library is unreadable');})();
 
 /** Atomic compare-and-swap prevents an old tab from replacing a newer library. */
 export class IndexedDBBackend implements DurableBackend {
@@ -23,9 +30,10 @@ export class IndexedDBBackend implements DurableBackend {
     try{return await new Promise((resolve,reject)=>{
       const tx=db.transaction('library','readonly');const req=tx.objectStore('library').get(KEY);
       tx.oncomplete=()=>resolve(req.result??null);tx.onabort=()=>reject(tx.error||Error('Storage read aborted'));
-    });}finally{db.close();}
+    }).then(async(record:any)=>record?{raw:await fromStored(record.raw),revision:record.revision}:null);}finally{db.close();}
   }
   async write(raw:string,expected:string|null):Promise<string>{
+    const stored=toStored(raw);
     const db=await this.open();
     try{return await new Promise((resolve,reject)=>{
       const tx=db.transaction('library','readwrite');const store=tx.objectStore('library');
@@ -33,7 +41,7 @@ export class IndexedDBBackend implements DurableBackend {
       const req=store.get(KEY);
       req.onsuccess=()=>{
         if((req.result?.revision??null)!==expected){conflict=true;tx.abort();return;}
-        try{store.put({raw,revision},KEY);}catch(e){failure=e;tx.abort();}
+        try{store.put({raw:stored,revision},KEY);}catch(e){failure=e;tx.abort();}
       };
       // A successful put request is NOT a durable commit. Wait for the transaction.
       tx.oncomplete=()=>resolve(revision);
@@ -61,7 +69,7 @@ export class LibraryStore {
       const result=await this.save(library);
       if(!result.ok)return {library,warning:result.error};
       const verified=await this.backend.read();
-      if(!verified||verified.raw!==JSON.stringify(library))throw Error('Migration verification failed; legacy data retained');
+      if(!verified||verified.raw!==packedJSON(library))throw Error('Migration verification failed; legacy data retained');
     }
     return {library,fresh:!raw};
   }
@@ -72,13 +80,13 @@ export class LibraryStore {
     const record=await this.backend.read();
     if(this.loaded)return;
     // Without the draft's original revision, a different durable record is unsafe.
-    if(record && record.raw!==JSON.stringify(library))throw Error('Another tab or session has stored a different library. Download this draft and reload.');
+    if(record && record.raw!==packedJSON(library))throw Error('Another tab or session has stored a different library. Download this draft and reload.');
     this.revision=record?.revision??null;
     this.loaded=true;
   }
   save(library:Library):Promise<SaveResult>{
     let raw:string;
-    try{raw=JSON.stringify(library);parseLibrary(raw);}catch(e){return Promise.resolve({ok:false,error:message(e)});}
+    try{raw=packedJSON(library);parseLibrary(raw);}catch(e){return Promise.resolve({ok:false,error:message(e)});}
     const task=this.queue.then(async()=>{
       if(!this.loaded)return {ok:false,error:'Library has not finished loading'};
       try{this.revision=await this.backend.write(raw,this.revision);return {ok:true};}
