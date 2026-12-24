@@ -15,6 +15,8 @@ export type Cover = {
   title?: string; subtitle?: string; author?: string;
   tagline?: string; blurb?: string;
   imageId?: string; imageFull?: boolean; imageOnly?: boolean;
+  /** A finished back cover the writer made elsewhere. It fills the back and replaces the tagline and blurb. */
+  backImageId?: string;
   font?: string; titleScale?: number;
   spine?: {title?: boolean; author?: boolean; color?: 'cover' | 'accent' | 'dark'; dir?: 'down' | 'up'; text?: string};
   paper?: Paper;
@@ -102,7 +104,7 @@ function fade(edge: 'top' | 'bottom', reachPct: number, max: number, steps = 24)
 
 export type CoverRender = {
   cover: Cover; title: string; trimW: number; trimH: number; spine: number; spineText: boolean;
-  headingFont?: string; bodyFont?: string; customFonts?: CustomFont[]; imageSrc?: string;
+  headingFont?: string; bodyFont?: string; customFonts?: CustomFont[]; imageSrc?: string; backImageSrc?: string;
 };
 
 /** Title size that keeps the longest word on one line inside the safe area. */
@@ -150,7 +152,8 @@ export function coverParts(p: CoverRender, opts: {guides?: boolean; padMm?: numb
   })();
   const blurb = (c.blurb ?? '').trim().split(/\n\s*\n/).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
   const hint = opts.guides && !blurb && !c.tagline?.trim() ? '<p class="hint">Your blurb goes here. Write it on the Back tab.</p>' : '';
-  const back = `<div class="safe bk">${c.tagline?.trim() ? `<p class="tag">${esc(c.tagline.trim())}</p>` : ''}<div class="blurb">${blurb}</div>${hint}</div>`;
+  const backImg = p.backImageSrc && /^data:image\/(png|jpeg|webp);base64,/.test(p.backImageSrc) ? p.backImageSrc : '';
+  const back = backImg ? `<div class="back-img"><img src="${backImg}" alt=""></div>` : `<div class="safe bk">${c.tagline?.trim() ? `<p class="tag">${esc(c.tagline.trim())}</p>` : ''}<div class="blurb">${blurb}</div>${hint}</div>`;
   const spineFs = r(Math.min(s * 0.46, 6.2));
   const spineWords = [c.spine?.title !== false ? `<span class="st">${esc((c.spine?.text ?? '').trim() || title)}</span>` : '', c.spine?.author !== false && author ? `<span class="sa">${esc(author)}</span>` : ''].filter(Boolean).join('');
   const guides = opts.guides ? `<div class="g trim" style="left:${b}mm;top:${b}mm;width:${2 * w + s}mm;height:${h}mm"></div>
@@ -163,13 +166,13 @@ ${fontCss(p.customFonts || [])}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${r(W + (opts.padMm ?? 0))}mm;height:${r(H + (opts.padMm ?? 0))}mm;overflow:hidden;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .wrap{position:relative;width:${r(W)}mm;height:${r(H)}mm;background:${c.bg};color:${c.fg};font-family:${body};overflow:hidden}
-.full-img,.cover-img,.hero{position:absolute;overflow:hidden}.full-img{inset:0}.full-img img,.cover-img img,.hero img,.inset img{width:100%;height:100%;object-fit:cover;display:block}
+.full-img,.cover-img,.hero,.back-img{position:absolute;overflow:hidden}.full-img,.back-img{inset:0}.back-img{background:${c.bg}}.full-img img,.cover-img img,.hero img,.inset img,.back-img img{width:100%;height:100%;object-fit:cover;display:block}
 .panel{position:absolute;top:0;height:100%}
 .back{left:0;width:${r(b + w)}mm}.spine{left:${r(b + w)}mm;width:${r(s)}mm;background:${spineBg};color:${spineFg};display:flex;align-items:center;justify-content:center}
 .front{left:${r(b + w + s)}mm;width:${r(w + b)}mm}
 .front .safe{position:absolute;top:${r(b + SAFE_MM)}mm;bottom:${r(b + SAFE_MM)}mm;left:${r(SAFE_MM)}mm;right:${r(b + SAFE_MM)}mm;display:flex;flex-direction:column}
 .back .safe{position:absolute;top:${r(b + SAFE_MM)}mm;bottom:${r(b + SAFE_MM + (c.barcode !== false ? BARCODE.h + 2 : 0))}mm;left:${r(b + SAFE_MM)}mm;right:${r(SAFE_MM)}mm;display:flex;flex-direction:column;justify-content:center}
-${full ? `.back::before{content:"";position:absolute;inset:0;background:${c.bg};opacity:.78}.back .safe{z-index:1}` : ''}
+${full && !backImg ? `.back::before{content:"";position:absolute;inset:0;background:${c.bg};opacity:.78}.back .safe{z-index:1}` : ''}
 .t{font-family:${head};font-weight:400;font-size:${tSize}mm;line-height:1.08;overflow-wrap:break-word;hyphens:none}
 .sub{font-family:${head};font-style:italic;font-size:${r(Math.max(3.4, w * 0.032))}mm;line-height:1.3;opacity:.9}
 .a{font-family:${body};font-size:${r(Math.max(3.4, w * 0.034))}mm;letter-spacing:.18em;text-transform:uppercase}
@@ -204,7 +207,7 @@ export function assertCover(c: any): asserts c is Cover {
   if (!c || typeof c !== 'object') throw Error('Invalid cover');
   if (!COVER_STYLES.some(s => s.id === c.style)) throw Error('Invalid cover style');
   for (const k of ['bg', 'fg', 'accent']) if (!HEX.test(c[k])) throw Error('Invalid cover colour');
-  text(c.title, 300); text(c.subtitle, 300); text(c.author, 200); text(c.tagline, 300); text(c.blurb, 4000); text(c.imageId, 100);
+  text(c.title, 300); text(c.subtitle, 300); text(c.author, 200); text(c.tagline, 300); text(c.blurb, 4000); text(c.imageId, 100); text(c.backImageId, 100);
   if (c.font !== undefined && (typeof c.font !== 'string' || !/^[\w ,'-]{1,100}$/.test(c.font))) throw Error('Invalid cover font');
   if (c.titleScale !== undefined && !(Number.isFinite(c.titleScale) && c.titleScale >= 0.6 && c.titleScale <= 1.5)) throw Error('Invalid title size');
   if (c.paper !== undefined && !['white', 'cream', 'color'].includes(c.paper)) throw Error('Invalid paper');
@@ -225,17 +228,18 @@ export function assertCoverRender(p: any): asserts p is CoverRender {
   if (typeof p.spineText !== 'boolean') throw Error('Invalid spine flag');
   for (const f of [p.headingFont, p.bodyFont]) if (f !== undefined && (typeof f !== 'string' || !/^[\w ,'-]{1,100}$/.test(f))) throw Error('Invalid font');
   fontCss(p.customFonts || []);
-  if (p.imageSrc !== undefined && (typeof p.imageSrc !== 'string' || p.imageSrc.length > 2_100_000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\r\n]+$/.test(p.imageSrc))) throw Error('Invalid cover picture');
+  for (const src of [p.imageSrc, p.backImageSrc]) if (src !== undefined && (typeof src !== 'string' || src.length > 2_100_000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\r\n]+$/.test(src))) throw Error('Invalid cover picture');
 }
 
 /** Everything the renderer needs, from the stored book. */
 export function coverRender(book: Book, pages: number, cover: Cover): CoverRender {
   const g = coverGeometry(book, pages, cover);
   const asset = cover.imageId ? book.images?.find(i => i.id === cover.imageId) : undefined;
+  const backAsset = cover.backImageId ? book.images?.find(i => i.id === cover.backImageId) : undefined;
   const used = new Set([book.appearance.headingFont, book.appearance.bodyFont, cover.font]);
   return {cover, title: book.title, trimW: g.trimW, trimH: g.trimH, spine: g.spine, spineText: g.spineText,
     headingFont: book.appearance.headingFont, bodyFont: book.appearance.bodyFont,
-    customFonts: (book.customFonts || []).filter(f => used.has(f.family)), imageSrc: asset?.src};
+    customFonts: (book.customFonts || []).filter(f => used.has(f.family)), imageSrc: asset?.src, backImageSrc: backAsset?.src};
 }
 
 /** Pixels per inch the cover picture will print at (300 is ideal). */
@@ -247,4 +251,14 @@ export function coverImagePpi(book: Book, cover: Cover, pages: number): number |
   const wideMm = cover.style === 'picture' ? (cover.imageFull ? g.width : g.trimW + g.bleed) : cover.style === 'bold' ? g.trimW + g.bleed : g.trimW * 0.7;
   const tallMm = cover.style === 'picture' ? g.height : g.trimH * (cover.style === 'bold' ? 0.56 : 0.35);
   return Math.round(Math.min(asset.naturalWidth / (wideMm / IN), asset.naturalHeight / (tallMm / IN)));
+}
+
+/** How well a finished back cover fits: print sharpness, the pixel size to aim for, and whether its edges get trimmed. */
+export function backImageFit(book: Book, cover: Cover, pages: number): {ppi: number; idealW: number; idealH: number; cropped: boolean} | undefined {
+  const asset = cover.backImageId ? book.images?.find(i => i.id === cover.backImageId) : undefined;
+  if (!asset) return undefined;
+  const g = coverGeometry(book, pages, cover);
+  const wIn = (g.trimW + g.bleed) / IN, hIn = g.height / IN;
+  const ratio = (asset.naturalWidth / asset.naturalHeight) / (wIn / hIn);
+  return {ppi: Math.round(Math.min(asset.naturalWidth / wIn, asset.naturalHeight / hIn)), idealW: Math.round(wIn * 300), idealH: Math.round(hIn * 300), cropped: Math.abs(ratio - 1) > 0.03};
 }

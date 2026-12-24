@@ -6,7 +6,7 @@ import {renderUser, takeRender} from "../../../src/render-auth";
 import {assertCoverRender, coverHtml, BLEED_MM} from "../../../src/cover";
 export const runtime = "nodejs";
 export const maxDuration = 60;
-const MAX_BYTES = 4_000_000;
+const MAX_BYTES = 4_450_000; // Two cover pictures (front and back) of up to 2 MB each, under Vercel's 4.5 MB body limit.
 let active = false;
 
 /** The wraparound cover as one print-ready PDF page, with trim and bleed boxes set. */

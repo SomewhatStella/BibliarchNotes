@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {assertCover, assertCoverRender, coverGeometry, coverHtml, coverRender, defaultCover, guessTitlePage, titleSizeMm} from '../src/cover';
+import {assertCover, assertCoverRender, backImageFit, coverGeometry, coverHtml, coverRender, defaultCover, guessTitlePage, titleSizeMm} from '../src/cover';
 import {createPresetBook} from '../src/templates';
 import {parseLibrary} from '../src/model';
 
@@ -17,6 +17,27 @@ describe('cover', () => {
     expect(html).toContain('>Clifftop</span>');
     expect(coverHtml({...render,imageSrc:undefined})).toContain('<h1 class="t">Clifftop');
     expect(()=>assertCover({...cover,imageOnly:'false'})).toThrow();
+  });
+  it('prints a finished back cover in place of the tagline and blurb', () => {
+    const b = sixByNine();
+    b.images = [{id: 'bk', src: 'data:image/jpeg;base64,QkI=', name: 'back.jpg', naturalWidth: 1838, naturalHeight: 2775}];
+    const cover = {...defaultCover(b), tagline: 'Hook line', blurb: 'Over the bay', backImageId: 'bk'};
+    const render = coverRender(b, 300, cover);
+    expect(render.backImageSrc).toBe('data:image/jpeg;base64,QkI=');
+    const html = coverHtml(render, {guides: true});
+    expect(html).toContain('<div class="back-img"><img src="data:image/jpeg;base64,QkI="');
+    expect(html).not.toContain('Over the bay');
+    expect(html).not.toContain('Hook line');
+    expect(html).toContain('Barcode goes here');
+    expect(coverHtml(coverRender(b, 300, {...cover, backImageId: undefined}))).toContain('Over the bay');
+    expect(() => assertCoverRender(render)).not.toThrow();
+    expect(() => assertCoverRender({...render, backImageSrc: 'javascript:alert(1)'})).toThrow();
+    expect(() => assertCover({...cover, backImageId: 5})).toThrow();
+    const fit = backImageFit(b, cover, 300)!;
+    expect(fit.idealW).toBe(1838); expect(fit.idealH).toBe(2775);
+    expect(fit.ppi).toBe(300); expect(fit.cropped).toBe(false);
+    b.images[0] = {...b.images[0], naturalWidth: 2000, naturalHeight: 2000};
+    expect(backImageFit(b, cover, 300)!.cropped).toBe(true);
   });
   it('sizes the wraparound sheet from trim, bleed and spine', () => {
     const book = sixByNine();

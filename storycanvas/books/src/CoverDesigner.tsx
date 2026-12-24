@@ -2,7 +2,7 @@
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import ActivityCovers from './ActivityCovers';
 import {Choice} from './BookDesignPanel';
-import {COVER_PALETTES, COVER_STYLES, BLEED_MM, coverGeometry, coverImagePpi, coverParts, coverRender, defaultCover, type Cover, type CoverRender} from './cover';
+import {COVER_PALETTES, COVER_STYLES, BLEED_MM, coverGeometry, coverImagePpi, coverParts, coverRender, backImageFit, defaultCover, type Cover, type CoverRender} from './cover';
 import {fonts, type Book} from './model';
 import {fontLabel} from './design';
 import {PRINTERS} from './print-check';
@@ -61,10 +61,13 @@ export default function CoverDesigner({owner, book, pages, busy, onChange, onAdd
   const [guides, setGuides] = useState(true);
   const [error, setError] = useState('');
   const file = useRef<HTMLInputElement>(null);
+  const backFile = useRef<HTMLInputElement>(null);
+  const [backError, setBackError] = useState('');
   const g = coverGeometry(book, pages, cover);
   const render = useMemo(() => coverRender(book, pages, cover), [book, pages, cover]);
   const printer = book.appearance.printer ?? 'home';
   const ppi = coverImagePpi(book, cover, pages);
+  const backFit = backImageFit(book, cover, pages);
   const words = (cover.blurb ?? '').trim().split(/\s+/).filter(Boolean).length;
   const palette = COVER_PALETTES.find(p => p.bg === cover.bg && p.fg === cover.fg && p.accent === cover.accent)?.id;
   const allFonts = [...fonts, ...(book.customFonts || []).map(f => f.family)];
@@ -180,11 +183,28 @@ export default function CoverDesigner({owner, book, pages, busy, onChange, onAdd
           </>}
           {tab === 'Back' && <>
             <section className="bd-section">
+              <h3>Your own back cover</h3>
+              <p className="bd-help">Made your back cover somewhere else? Upload it here and it fills the whole back of the book. For a sharp print, make it {backFit ? `${backFit.idealW} × ${backFit.idealH}` : `${Math.round((g.trimW + g.bleed) / 25.4 * 300)} × ${Math.round(g.height / 25.4 * 300)}`} pixels and keep words away from the edges.</p>
+              <div className="cover-pictures">
+                <button type="button" className="cover-upload" onClick={() => backFile.current?.click()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Upload back cover</button>
+                {(book.images || []).map(im => <button key={im.id} type="button" aria-pressed={cover.backImageId === im.id} title={im.name} aria-label={`Use ${im.name} as the back cover`} onClick={() => set({backImageId: cover.backImageId === im.id ? undefined : im.id})}>
+                  <img src={im.src} alt=""/>{cover.backImageId === im.id && <span className="bd-check-badge" aria-hidden="true">✓</span>}
+                </button>)}
+              </div>
+              <input ref={backFile} type="file" hidden accept="image/png,image/jpeg,image/webp" aria-label="Upload back cover" onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setBackError(''); try { const id = await onAddImage(f); if (id) { set({backImageId: id}); setView('back'); } } catch (err) { setBackError(err instanceof Error ? err.message : 'That picture could not be added.'); } }}/>
+              {backError && <p className="bd-help bd-warn" role="alert">{backError}</p>}
+              {backFit && <>
+                <p className={`bd-help ${backFit.ppi < 200 ? 'bd-warn' : 'bd-note'}`}>{backFit.ppi < 200 ? `This picture will print at about ${backFit.ppi} pixels per inch, so it may look soft. Printers suggest 300. Try a larger picture.` : `Sharp enough to print (about ${backFit.ppi} pixels per inch).`}</p>
+                {backFit.cropped && <p className="bd-help bd-warn">Your picture is a different shape from the back of the book, so a little of its edges will be trimmed. Check the preview.</p>}
+                <button type="button" className="link-button" onClick={() => set({backImageId: undefined})}>Remove back cover picture</button>
+              </>}
+            </section>
+            {cover.backImageId ? <section className="bd-section"><p className="bd-help">Your picture replaces the tagline and blurb. Remove it to write them here instead.</p></section> : <section className="bd-section">
               <Field label="Tagline or review quote" hint="One line in bigger letters at the top."><input maxLength={300} value={cover.tagline ?? ''} placeholder="“Impossible to put down.”" onChange={e => set({tagline: e.target.value || undefined})}/></Field>
               <Field label="Blurb" hint={`${words} ${words === 1 ? 'word' : 'words'}. Most back covers have 120–200. Leave a blank line between paragraphs.`}>
                 <textarea rows={9} maxLength={4000} value={cover.blurb ?? ''} placeholder="Who is the story about, what do they want, and what stands in their way?" onChange={e => set({blurb: e.target.value || undefined})}/>
               </Field>
-            </section>
+            </section>}
             <section className="bd-section">
               <label className="bd-check"><input type="checkbox" checked={cover.barcode !== false} onChange={e => set({barcode: e.target.checked})}/><span>Leave room for the barcode<small>{printer === 'kdp' ? 'Amazon KDP prints the barcode here for you.' : printer === 'ingram' ? 'IngramSpark gives you a barcode to place here.' : 'Only needed if you will sell the book in shops.'}</small></span></label>
             </section>
