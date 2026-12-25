@@ -99,6 +99,33 @@ const versionLabel=(kind:string)=>({'Automatic review snapshot':'Saved automatic
 const plural=(n:number,word:string)=>`${n.toLocaleString()} ${word}${n===1?'':'s'}`;
 /** The PDF route answers {"error": "..."} in plain words: show that sentence, not the raw JSON. */
 class PdfError extends Error {}
+/** Bigger requests are refused by the host before they reach the PDF maker. */
+const PDF_UPLOAD_LIMIT = 4_300_000;
+/**
+ * Print only the book, laid out by the same page design the PDF maker uses, from a hidden frame.
+ * (Printing the editor itself would print the website around the book.)
+ */
+async function printBookHere(html: string) {
+  const frame = document.createElement('iframe');
+  frame.title = 'Book for printing';
+  frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:1000px;border:0;opacity:0;pointer-events:none';
+  const loaded = new Promise<void>(resolve => frame.addEventListener('load', () => resolve(), {once: true}));
+  frame.srcdoc = html;
+  document.body.append(frame);
+  try {
+    await loaded;
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    if (!doc || !win) throw Error('The print window could not be opened.');
+    await doc.fonts?.ready;
+    await Promise.all(Array.from(doc.images).map(img => img.decode().catch(() => {})));
+    // Some browsers return from print() before the window closes: keep the frame until it does.
+    win.addEventListener('afterprint', () => setTimeout(() => frame.remove(), 1000), {once: true});
+    setTimeout(() => frame.remove(), 10 * 60_000);
+    win.focus();
+    win.print();
+  } catch (e) { frame.remove(); throw e; }
+}
 async function pdfErrorText(response: Response): Promise<string> {
   const text = await response.text().catch(() => "");
   try { const message = JSON.parse(text)?.error; if (typeof message === "string" && message) return message; } catch {}
@@ -544,6 +571,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
           image: s.image,
           overlay: s.overlay,
           decals: s.decals,
+          images: s.images?.length ? s.images.flatMap(placed => { const im = book.images?.find(x => x.id === placed.assetId); return im ? [{src: im.src, alt: im.name, naturalWidth: im.naturalWidth, naturalHeight: im.naturalHeight, page: placed.page, x: placed.x, y: placed.y, width: placed.width, mode: placed.mode, contour: placed.contour, wrapGap: placed.wrapGap, contourMode: placed.contourMode}] : []; }) : undefined,
           layout: s.layout,
           comic: s.template === 'comic' ? (() => { const c = comicOf(s); return {...c, art: visiblePanels(c).map(p => { const im = book.images?.find(x => x.id === p.assetId); return im ? {src: im.src, width: im.naturalWidth, height: im.naturalHeight} : null; })}; })() : undefined,
           chapterStart: c.scenes[0].id === s.id && !c.folder,
@@ -553,36 +581,39 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
           label: s.template === 'chapter-title' ? 'CHAPTER ' + (book.chapters.filter(x => !x.folder && !x.scenes.some(y => y.template === 'book-front')).indexOf(c) + 1) : undefined,
         })),
       };
+      if(kind!=='EPUB'){
+        const body=JSON.stringify(payload);
+        // Picture-heavy books are bigger than the server accepts (about 4.5 MB per upload).
+        // Lay those out here with the same page design and open the print window on just the book.
+        if(body.length>PDF_UPLOAD_LIMIT){
+          await printBookHere(p.buildPrintHtml(payload,Infinity));
+          setStatus(dirty.current?'Unsaved changes':'Saved on this device');
+          setError('Your book has a lot of pictures, so it opens in your browser’s print window instead. To get a PDF, choose “Save as PDF” as the printer. The print window shows a preview of every page.');
+          return;
+        }
+        const warnings = p.validatePrint(payload);
+        const response = await fetch("/api/pdf", {method:"POST",headers:{"Content-Type":"application/json",...await renderAuthHeaders()},body});
+        if (!response.ok) throw new PdfError(await pdfErrorText(response));
+        if (kind === "preview") {
+          if (preview) URL.revokeObjectURL(preview);
+          setPreview(URL.createObjectURL(await response.blob()));
+          if (warnings.length) setError(warnings.join(" "));
+        } else download(await response.blob(), "book.pdf", "application/pdf");
+        setStatus("Saved on this device");
+        return;
+      }
       if(pages.some(({s})=>s.images?.length)){
-        if(kind!=='EPUB'){window.print();setStatus('Choose “Save as PDF” in the print window to download your book.');return;}
         // Reflowable EPUB cannot preserve free page coordinates: package each used
         // image after its section, without changing the editable manuscript.
         payload.sections=pages.flatMap(({s},i)=>[payload.sections[i],...(s.images||[]).flatMap(placement=>{const asset=book.images?.find(a=>a.id===placement.assetId);return asset?[{...payload.sections[i],id:placement.id,title:asset.name,kind:'color-art' as const,content:emptyDoc(),image:{src:asset.src,alt:asset.name},overlay:undefined,decals:undefined,layout:undefined,chapterStart:false}]:[];})]);
         setError('Your e-book is downloading. E-readers can’t place pictures freely, so each picture appears after the text of its page.');
       }
-      const warnings = p.validatePrint(payload);
-      if (kind === "preview") {
-        const response = await fetch("/api/pdf", {method:"POST",headers:{"Content-Type":"application/json",...await renderAuthHeaders()},body:JSON.stringify(payload)});
-        if (!response.ok) throw new PdfError(await pdfErrorText(response));
-        if (preview) URL.revokeObjectURL(preview);
-        setPreview(URL.createObjectURL(await response.blob()));
-        if (warnings.length) setError(warnings.join(" "));
-      } else if (kind === "EPUB") {
-        const bytes = await p.buildEpub(payload);
-        download(
-          new Uint8Array(bytes).buffer,
-          "book.epub",
-          "application/epub+zip",
-        );
-      } else {
-        const response = await fetch("/api/pdf", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...await renderAuthHeaders() },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new PdfError(await pdfErrorText(response));
-        download(await response.blob(), "book.pdf", "application/pdf");
-      }
+      const bytes = await p.buildEpub(payload);
+      download(
+        new Uint8Array(bytes).buffer,
+        "book.epub",
+        "application/epub+zip",
+      );
       setStatus("Saved on this device");
     } catch (e) {
       setStatus(dirty.current?'Unsaved changes':'Saved on this device');

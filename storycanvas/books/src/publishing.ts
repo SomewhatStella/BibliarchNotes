@@ -33,9 +33,27 @@ export type PublishSection = {
   };
   decoration?: string;
   decals?: Decal[];
+  /** Pictures placed freely on the section's pages in the editor (wrapped by text, or laid over the page). */
+  images?: PublishPlacedImage[];
   layout?: Partial<PageLayout>;
   /** Comic / manga page. `art[i]` is panel i's picture (from the book's picture library). */
   comic?: ComicPage & {art?: ({src: string; width: number; height: number} | null)[]};
+};
+export type PublishPlacedImage = {
+  src: string;
+  alt: string;
+  naturalWidth: number;
+  naturalHeight: number;
+  /** Which page of the section, counting from 0. */
+  page: number;
+  x: number;
+  y: number;
+  /** Percent of the text width (wrap) or of the page width (overlay), as in the editor. */
+  width: number;
+  mode: 'wrap' | 'overlay';
+  contour?: [number, number][];
+  wrapGap?: number;
+  contourMode?: 'alpha' | 'background' | 'rectangle';
 };
 export type PublishBook = {
   title: string;
@@ -152,11 +170,13 @@ export function imageData(src: string) {
 }
 export function assertPublishBook(
   value: unknown,
+  maxBytes = MAX_PUBLISH_BYTES,
 ): asserts value is PublishBook {
   if (!value || typeof value !== "object") throw new Error("Invalid book");
   const b = value as PublishBook;
   fontCss(b.customFonts || []);
-  if (JSON.stringify(value).length > MAX_PUBLISH_BYTES)
+  // Books printed in the writer's own browser have no upload limit.
+  if (Number.isFinite(maxBytes) && JSON.stringify(value).length > maxBytes)
     throw new Error("Book exceeds 12 MiB limit");
   text(b.title, "title");
   if (b.author !== undefined) text(b.author, "author");
@@ -213,6 +233,33 @@ export function assertPublishBook(
           imageData(a.src);
           range(a.width, 1, 100000, "comic art width");
           range(a.height, 1, 100000, "comic art height");
+        }
+      }
+    }
+    if (s.images !== undefined) {
+      if (!Array.isArray(s.images) || s.images.length > 100) throw new Error("Invalid placed pictures");
+      for (const im of s.images) {
+        if (!im || typeof im !== "object") throw new Error("Invalid placed picture");
+        text(im.src, "picture", MAX_PUBLISH_BYTES);
+        imageData(im.src);
+        text(im.alt, "picture name");
+        range(im.naturalWidth, 1, 100000, "picture width");
+        range(im.naturalHeight, 1, 100000, "picture height");
+        if (!Number.isInteger(im.page)) throw new Error("Invalid picture page");
+        range(im.page, 0, 999, "picture page");
+        range(im.x, -200, 200, "picture position");
+        range(im.y, -200, 200, "picture position");
+        range(im.width, 0.1, 300, "picture size");
+        if (!["wrap", "overlay"].includes(im.mode)) throw new Error("Invalid picture mode");
+        if (im.wrapGap !== undefined) range(im.wrapGap, 0, 200, "picture gap");
+        if (im.contourMode !== undefined && !["alpha", "background", "rectangle"].includes(im.contourMode)) throw new Error("Invalid picture outline");
+        if (im.contour !== undefined) {
+          if (!Array.isArray(im.contour) || im.contour.length > 1000) throw new Error("Invalid picture outline");
+          for (const pt of im.contour) {
+            if (!Array.isArray(pt) || pt.length !== 2) throw new Error("Invalid picture outline");
+            range(pt[0], -1, 101, "picture outline");
+            range(pt[1], -1, 101, "picture outline");
+          }
         }
       }
     }
@@ -312,7 +359,7 @@ function section(
   epub = false,
   imageSrc?: string,
   all:PublishSection[]=[],
-  page?:{widthMm:number;heightMm:number},
+  page?:{widthMm:number;heightMm:number;marginMm?:number},
   comicSrc?:(panel:number)=>string|undefined,
 ) {
   if (s.kind === 'comic' && s.comic) {
@@ -335,13 +382,50 @@ function section(
   const img=image?`<img src="${esc(imageSrc??image.src)}" alt="${esc(image.alt)}"${style} />`:'';
   const figure=image?`<figure class="design-image image-${isIllustration(s.kind)?'inline':mode}">${mode==='spread'&&!epub&&!isIllustration(s.kind)?`<div class="spread-panel">${img}</div><div class="spread-panel"><img src="${esc(imageSrc??image.src)}" alt="" /></div>`:img}${image.caption&&!isIllustration(s.kind)?`<figcaption>${esc(image.caption)}</figcaption>`:''}</figure>`:'';
   const decals=epub?'':(s.decals||[]).map(d=>`<img class="decal" src="${decalSource(d.src,d.color)}" alt="" style="left:${d.x}%;top:${d.page?`calc(${d.page} * var(--decal-content-h) + ${d.y / 100} * var(--decal-page-h) - var(--decal-margin))`:`${d.y}%`};width:${d.width}%;transform:rotate(${d.rotation}deg);opacity:${d.opacity}" />`).join('');
+  const placed=epub||!page?{wrap:'',overlay:'',minHeightMm:0}:placedImagesHtml(s,l,page);
   const divider=l.divider==='none'||isIllustration(s.kind)?'':`<div class="scene-divider">${ORNAMENTS[l.divider]}</div>`;
   const chapterPage=!epub&&s.chapter?`page:ch${[...new Set(all.map(x=>x.chapter).filter(Boolean))].indexOf(s.chapter)};`:'';
-  return `<section data-kind="${esc(s.kind)}" id="section-${i + 1}" class="page-design ${art ? "art" : "text"}${["book-front", "chapter-title"].includes(s.kind)&&!s.inlineTitle ? " title-page" : ""}" style="${!epub&&["book-front","copyright"].includes(s.kind)?"page:front;":!epub&&s.kind==="toc"?"page:contents;":chapterPage}border:${l.border==='none'?'none':`3px ${l.border} currentColor;padding:8mm;min-height:var(--page-content-h)`}">${decals}${isIllustration(s.kind)?'':s.inlineTitle?(l.chapterSpacing>0?`<div class="first-line-space" style="height:${l.chapterSpacing}mm"></div>`:''):s.kind==='prose'?'':`${s.kind==='chapter-title'&&s.label?`<p class="chapter-label" style="padding-top:${l.chapterSpacing}mm">${esc(s.label)}</p>`:''}<h1 style="text-align:${l.titleAlign};padding-top:${s.kind==='chapter-title'&&s.label?0:l.chapterSpacing}mm">${esc(s.title)}</h1>`}${s.inlineTitle?'':toc}${figure}<div class="page-design-content${l.dropCap?' drop-cap':''}">${isIllustration(s.kind)?'':lexical(s.content?.root)}</div>${s.inlineTitle?toc:''}${s.overlay?`<div class="artwork-overlay" style="${epub?'':overlayStyle(s.overlay)}">${epub?'':`<span aria-hidden="true" class="overlay-background" style="${overlayBackgroundStyle(s.overlay)}"></span>`}${overlayTextHtml(s.overlay)}</div>`:''}${divider}</section>`;
+  return `<section data-kind="${esc(s.kind)}" id="section-${i + 1}" class="page-design ${art ? "art" : "text"}${["book-front", "chapter-title"].includes(s.kind)&&!s.inlineTitle ? " title-page" : ""}" style="${!epub&&["book-front","copyright"].includes(s.kind)?"page:front;":!epub&&s.kind==="toc"?"page:contents;":chapterPage}border:${l.border==='none'?'none':`3px ${l.border} currentColor;padding:8mm;min-height:var(--page-content-h)`}${placed.overlay?`;overflow-clip-margin:${page?.marginMm??0}mm;min-height:${placed.minHeightMm.toFixed(3)}mm`:''}">${decals}${placed.overlay}${isIllustration(s.kind)?'':s.inlineTitle?(l.chapterSpacing>0?`<div class="first-line-space" style="height:${l.chapterSpacing}mm"></div>`:''):s.kind==='prose'?'':`${s.kind==='chapter-title'&&s.label?`<p class="chapter-label" style="padding-top:${l.chapterSpacing}mm">${esc(s.label)}</p>`:''}<h1 style="text-align:${l.titleAlign};padding-top:${s.kind==='chapter-title'&&s.label?0:l.chapterSpacing}mm">${esc(s.title)}</h1>`}${s.inlineTitle?'':toc}${figure}<div class="page-design-content${l.dropCap?' drop-cap':''}">${placed.wrap}${isIllustration(s.kind)?'':lexical(s.content?.root)}</div>${s.inlineTitle?toc:''}${s.overlay?`<div class="artwork-overlay" style="${epub?'':overlayStyle(s.overlay)}">${epub?'':`<span aria-hidden="true" class="overlay-background" style="${overlayBackgroundStyle(s.overlay)}"></span>`}${overlayTextHtml(s.overlay)}</div>`:''}${divider}</section>`;
 }
-export function validatePrint(book: PublishBook): string[] {
+/**
+ * Pictures placed freely on a section's pages, drawn where the editor shows them.
+ * Overlay pictures sit over the page like ornaments. Wrapped pictures are floats the text
+ * flows around. Each is pushed down to its page and height by an invisible zero-width float
+ * above it, because a float that itself crosses a page break loses its text wrap in Chromium.
+ */
+function placedImagesHtml(s: PublishSection, l: ReturnType<typeof normalizeLayout>, f: {widthMm:number;heightMm:number;marginMm?:number}) {
+  const m = f.marginMm ?? 0, contentW = f.widthMm - 2 * m, contentH = f.heightMm - 2 * m, px = 25.4 / 96;
+  const images = s.images || [];
+  const overlay = images.filter(p => p.mode === 'overlay').map(p => {
+    const w = f.widthMm * p.width / 100, h = w * p.naturalHeight / p.naturalWidth;
+    return `<img class="placed-image" src="${esc(p.src)}" alt="${esc(p.alt)}" style="position:absolute;z-index:4;left:${(f.widthMm * p.x / 100 - m).toFixed(3)}mm;top:${(p.page * contentH + f.heightMm * p.y / 100 - m).toFixed(3)}mm;width:${w.toFixed(3)}mm;height:${h.toFixed(3)}mm;max-width:none;max-height:none;margin:0;object-fit:contain" />`;
+  }).join('');
+  // The editor measures from the top of the text on each page; on the first page that is just
+  // below the heading, which in print sits above this content too. Later pages start a whole
+  // page further down, less the opening space and heading already above the content.
+  const above = s.inlineTitle ? l.chapterSpacing : s.kind === 'prose' ? 0 : l.chapterSpacing + 20;
+  const wraps = images.filter(p => p.mode === 'wrap').map(p => {
+    const w = contentW * p.width / 100, h = w * p.naturalHeight / p.naturalWidth;
+    const top = Math.min(p.y / 100 * contentH, Math.max(0, contentH - h - 24 * px));
+    return {p, w, h, at: p.page ? p.page * contentH - above + top : top};
+  }).sort((a, b) => a.at - b.at);
+  let floor = 0;
+  const wrap = wraps.map(({p, w, h, at}) => {
+    const side = p.x < 50 ? 'left' : 'right', gap = Math.max(0, Math.min(48, p.wrapGap ?? 12)) * px;
+    // A float can't start above an earlier float, so each spacer begins where the last picture did.
+    const spacer = Math.max(0, at - floor);
+    floor = Math.max(floor, at);
+    const shape = p.contour?.length ? `polygon(${p.contour.map(([x, y]) => `${(x / 100 * w).toFixed(3)}mm ${(y / 100 * h).toFixed(3)}mm`).join(',')})` : 'none';
+    const clip = p.contourMode === 'background' && p.contour?.length ? `clip-path:polygon(${p.contour.map(([x, y]) => `${x}% ${y}%`).join(',')});` : '';
+    return `<span class="placed-spacer" aria-hidden="true" style="display:block;float:${side};width:0;height:${spacer.toFixed(3)}mm;margin:0"></span><img class="placed-image" src="${esc(p.src)}" alt="${esc(p.alt)}" style="display:block;float:${side};clear:${side};width:${w.toFixed(3)}mm;height:${h.toFixed(3)}mm;max-width:none;max-height:none;margin:0 0 ${gap.toFixed(3)}mm 0;object-fit:contain;shape-outside:${shape};shape-margin:${gap.toFixed(3)}mm;${clip}" />`;
+  }).join('');
+  // The section must reach down through the last page with a laid-over picture, or the picture is cut off.
+  const last = Math.max(-1, ...images.filter(p => p.mode === 'overlay').map(p => p.page));
+  return {wrap, overlay, minHeightMm: last < 0 ? 0 : (last + 1) * contentH - 2};
+}
+export function validatePrint(book: PublishBook, maxBytes = MAX_PUBLISH_BYTES): string[] {
   try {
-    assertPublishBook(book);
+    assertPublishBook(book, maxBytes);
   } catch (e) {
     return [(e as Error).message];
   }
@@ -382,8 +466,8 @@ export function validatePrint(book: PublishBook): string[] {
     );
   return warnings;
 }
-export function buildPrintHtml(book: PublishBook): string {
-  assertPublishBook(book);
+export function buildPrintHtml(book: PublishBook, maxBytes = MAX_PUBLISH_BYTES): string {
+  assertPublishBook(book, maxBytes);
   const f = book.format;
   const m = f.marginMm;
   const inner = f.mirror ? (f.insideMm ?? Math.min(m + 5, f.widthMm / 3)) : m;
