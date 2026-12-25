@@ -819,7 +819,7 @@ export default function Studio({userId,guest}:{userId:string;guest?:GuestHooks})
       commit({...latest.current!,activeBook:target.id,activeScene:sceneId});
       setHome(false);setBookView('write');setPanel('');setOutline(false);setToolTab('');setSpread(false);
     }}/>;
-  if(home||!lib.books.length)return <>{cloud}{applyCover}{cards}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/><BugReport userId={guest?undefined:userId}/></>}/></fieldset></div>{importDialog}</>;
+  if(home||!lib.books.length)return <>{cloud}{applyCover}{cards}<div className="library-scroll" data-unsaved={dirty.current||blocked.current}><fieldset disabled={deleteBusy} style={{border:0,padding:0,margin:0,minWidth:0}}><LibraryHome books={lib.books} status={cloudStatus} error={recovery} onOpen={openBook} onDelete={deleteBook} onCreate={createBook} onImport={(file?:File)=>setImporting(file??true)} recoveryTools={backupControls} tools={<><AccountStreak getClient={sharedAuth} showPrompt/><WelcomeTour app="books" getClient={sharedAuth}/></>}/></fieldset></div>{importDialog}</>;
   return (
     <>{cloud}{applyCover}{cards}
     <div className={`studio${focus?' focus-mode':''}`} data-unsaved={dirty.current||blocked.current}>

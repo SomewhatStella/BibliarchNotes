@@ -13,8 +13,8 @@ export default function OverviewNavigation({ signedIn }: { signedIn?: boolean } 
   <nav aria-label="Workspaces" data-tour="workspaces"><a href="/">Home</a><a href="/notes/dashboard" aria-current="page">Notes</a><a href="/books">Books</a><a href="/oc-studio/index.html#/studios">Activities</a></nav>
   <div className="site-nav-end"><NavAuth signedIn={signedIn} />
     <div className="site-controls">
-      <HeaderFeedback />
       <a href="/about">About</a>
+      <HeaderFeedback />
       <a href="https://pay.zaprite.com/pl_mTYYPoOo2S" target="_blank" rel="noopener noreferrer">Donate</a>
       <ThemeToggle />
     </div>

@@ -10,6 +10,7 @@ export default function HeaderFeedback() {
     <>
       <button type="button" className="site-feedback-button" aria-label="Send feedback" title="Send feedback" onClick={() => setOpen(true)}>
         <MessageSquare size={16} aria-hidden="true" />
+        <span className="feedback-label">Feedback</span>
       </button>
       {open && <FeedbackModal onClose={() => setOpen(false)} />}
     </>

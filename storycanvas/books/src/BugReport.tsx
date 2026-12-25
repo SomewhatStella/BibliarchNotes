@@ -51,7 +51,7 @@ export default function BugReport({userId}:{userId?:string}){
   }
  }
  const close=()=>{ref.current?.close();setOpen(false);if(status==='sent')setStatus('idle');};
- return <><button className="feedback-button" aria-label="Send feedback" title="Send feedback" onClick={()=>setOpen(true)}>{Icon.general}</button>{open&&createPortal(<dialog ref={ref} className="feedback-dialog" aria-label="Send feedback" onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
+ return <><button className="feedback-button" aria-label="Send feedback" title="Send feedback" onClick={()=>setOpen(true)}>{Icon.general}<span className="feedback-label">Feedback</span></button>{open&&createPortal(<dialog ref={ref} className="feedback-dialog" aria-label="Send feedback" onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
   <div className="fb-head"><h2>Send feedback</h2><button type="button" className="fb-close" aria-label="Close" onClick={close}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   {status==='sent'?<div className="fb-sent"><span className="fb-sent-icon" aria-hidden="true">✓</span><p><strong>Thank you!</strong> We read every message.</p><div className="fb-actions"><button type="button" className="fb-primary" onClick={close}>Done</button></div></div>:
   <form className="fb-form" onSubmit={e=>{e.preventDefault();void submit();}}>

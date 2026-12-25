@@ -5,7 +5,6 @@ import {finishSignInReturn,sharedAuth,sharedSession,setEmailReminders,startGoogl
 import {BooksCloudClient,type CloudSession} from './cloud';
 import './shared-account.css';
 import LoadingScreen from './LoadingScreen';
-import BugReport from './BugReport';
 import ForgotPassword from './ForgotPassword';
 import {createPortal} from 'react-dom';
 import {recordActivity} from './activity';
@@ -54,7 +53,7 @@ export default function SharedAccount(){
  const [carry,setCarry]=useState<Carry|null>(null),[studioEpoch,setStudioEpoch]=useState(0);
  const signedIn=useRef(false);signedIn.current=!!session;
  const guestOpened=useRef(false);
- // Signed out, the header still gets Send feedback (signed in, the library or editor adds its own).
+ // The account menu goes in the header slot once signed in. (Feedback is always in the header itself.)
  const [slot,setSlot]=useState<HTMLElement|null>(null);useEffect(()=>setSlot(document.getElementById('site-nav-tools')),[]);
  useEffect(()=>{
   let live=true,serial=0;
@@ -181,5 +180,5 @@ export default function SharedAccount(){
   <Studio key="guest" userId={GUEST_OWNER} guest={guestHooks}/>
   {overlay&&<div className="shared-account account-overlay" onPointerDown={e=>{if(e.target===e.currentTarget&&!pending)setOverlay(null);}}>{card}</div>}
  </>;
- return <main className="shared-account">{slot&&createPortal(<BugReport/>,slot)}<div className="account-layout">{card}<StudioPreview/></div></main>;
+ return <main className="shared-account"><div className="account-layout">{card}<StudioPreview/></div></main>;
 }

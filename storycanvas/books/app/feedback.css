@@ -40,3 +40,16 @@ html[data-ui-theme=dark] .fb-error{color:#f2a7b0}
 .fb-sent p{margin:0}
 .fb-sent .fb-actions{justify-self:stretch;margin-top:8px}
 @media(max-width:520px){.fb-types{grid-template-columns:1fr}.fb-types button{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:8px}.fb-types small{flex-basis:100%}}
+/* "Feedback" is written out, not just an icon, so people know where to tell us things. In the site
+   header it reads like About and Donate beside it; elsewhere (the Books editor) it is a pill. */
+.feedback-button{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 14px;font:600 13px var(--ui-font,system-ui,sans-serif)}
+.site-controls .feedback-button{height:auto;padding:12px 10px;border:0;border-radius:10px;background:none;color:inherit}
+.site-controls .feedback-button svg{display:none}
+.site-controls .feedback-button:hover{background:var(--ui-hover,#f8f2e2)}
+.site-shell:has(.oc-hero) > .site-navigation:not([data-past-hero]) .site-controls .feedback-button{background:none;border:0;color:inherit}
+.site-shell:has(.oc-hero) > .site-navigation:not([data-past-hero]) .site-controls .feedback-button:hover{background:#14203852}
+@media(max-width:700px){.site-navigation .site-controls .feedback-button{width:auto;min-width:0}}
+@media(max-width:600px){.site-controls .feedback-button{font-size:12px;padding-inline:6px}}
+@media(max-width:520px){.feedback-button:not(.site-controls *){padding:0;width:40px;justify-content:center}.feedback-button:not(.site-controls *) .feedback-label{display:none}}
+.site-controls .feedback-button{flex-shrink:0;white-space:nowrap}
+.site-nav-tools .library-tools:empty{display:none}

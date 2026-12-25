@@ -42,8 +42,10 @@ export default function SiteNavigation(){
      aria-current={id==='books'&&path.startsWith('/books')?'page':undefined}>{label}</a>)}
  </nav><div className="site-nav-end">{signedIn===false&&<div className="site-auth"><a href="/books?mode=login" className="site-auth-login">Log in</a><a href="/books?mode=signup" className="site-auth-signup">Sign up<span className="site-auth-free">free</span></a></div>}
    <div className="site-controls">
-    <div id="site-nav-tools" className="site-nav-tools"/>{/* Books puts its own feedback button in the slot above (it knows who is signed in). */}{!path.startsWith('/books')&&<BugReport/>}
+    <div id="site-nav-tools" className="site-nav-tools"/>
     <a href="/about" aria-current={path==='/about'?'page':undefined}>About</a>
+    {/* Feedback sits with About and Donate on every page, so people can always find it. */}
+    <BugReport/>
     <a href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a>
     <ThemeToggle />
    </div>
